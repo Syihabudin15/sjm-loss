@@ -23,6 +23,7 @@ import {
   FormOutlined,
   PrinterOutlined,
   TransactionOutlined,
+  WhatsAppOutlined,
 } from "@ant-design/icons";
 import type { Sumdan } from "../../../../generated/prisma/client";
 import {
@@ -66,6 +67,7 @@ export default function Page() {
     open: false,
     data: [],
   });
+  const [loadingNotif, setLoadingNotif] = useState(false);
   const { hasAccess } = useAccess(
     window ? window.location.pathname : "/pencairan/dropping",
   );
@@ -112,6 +114,24 @@ export default function Page() {
         .then((res) => setSumdans(res.data));
     })();
   }, []);
+
+  const handleSendNotif = async (record: IDropping) => {
+    setLoadingNotif(true);
+    const res = await fetch(`/api/whatsapp/sendmessage`, {
+      method: "POST",
+      body: JSON.stringify({
+        id: record.id,
+        isfor: "DROPPING",
+      }),
+    });
+    const json = await res.json();
+    if (json.status === 200) {
+      modal.success({ title: "Notify Success", content: json.msg });
+    } else {
+      modal.error({ title: "Notify Failed", content: json.msg });
+    }
+    setLoadingNotif(false);
+  };
 
   const printSI = async (record: IDropping) => {
     switch (record.Sumdan.code) {
@@ -447,6 +467,14 @@ export default function Page() {
                 }
               ></Button>
             )}
+            {hasAccess("notify") && !record.process_at && record.file_sub && (
+              <Button
+                size="small"
+                icon={<WhatsAppOutlined />}
+                onClick={() => handleSendNotif(record)}
+                loading={loadingNotif}
+              ></Button>
+            )}
           </div>
         );
       },
@@ -465,13 +493,14 @@ export default function Page() {
       <div className="flex justify-between items-center my-1 gap-2 flex-wrap">
         <div className="flex gap-2 flex-wrap">
           <FilterData
+            // eslint-disable-next-line react/no-children-prop
             children={
               <>
                 <div className="my-2">
                   <p>Periode : </p>
                   <RangePicker
                     size="small"
-                    onChange={(date, dateStr) =>
+                    onChange={(_date, dateStr) =>
                       setPageProps({ ...pageProps, backdate: dateStr })
                     }
                     style={{ width: "100%" }}

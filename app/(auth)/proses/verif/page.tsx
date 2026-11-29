@@ -139,7 +139,7 @@ export default function Page() {
       method: "POST",
       body: JSON.stringify({
         id: record.id,
-        isfor: "SLIK",
+        isfor: record.slik_status === "PENDING" ? "SLIK" : "APPROVAL",
       }),
     });
     const json = await res.json();
@@ -388,14 +388,16 @@ export default function Page() {
               }
             ></Button>
           )}
-          {hasAccess("notify") && record.verif_status === "PENDING" && (
-            <Button
-              size="small"
-              icon={<WhatsAppOutlined />}
-              onClick={() => handleSendNotif(record)}
-              loading={loadingNotif}
-            ></Button>
-          )}
+          {hasAccess("notify") &&
+            record.verif_status === "DISETUJUI" &&
+            record.approv_status === "PENDING" && (
+              <Button
+                size="small"
+                icon={<WhatsAppOutlined />}
+                onClick={() => handleSendNotif(record)}
+                loading={loadingNotif}
+              ></Button>
+            )}
         </div>
       ),
     },

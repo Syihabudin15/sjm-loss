@@ -157,7 +157,7 @@ export const listMenuUI: IMenuType[] = [
         key: "/pencairan/dropping",
         icon: <DollarCircleOutlined />,
         needaccess: true,
-        availableAccess: ["read", "update", "proses"],
+        availableAccess: ["read", "update", "proses", "notify"],
       },
     ],
   },

@@ -10,6 +10,7 @@ import { NextRequest, NextResponse } from "next/server";
 export const POST = async (req: NextRequest) => {
   const { id, isfor, ids } = await req.json();
   let messages = "";
+  let target = undefined;
 
   if (!id && !ids) {
     return NextResponse.json(
@@ -32,6 +33,7 @@ export const POST = async (req: NextRequest) => {
         where: id,
         select: {
           id: true,
+          Sumdan: { select: { group_id: true } },
           Dapems: {
             select: {
               id: true,
@@ -51,6 +53,7 @@ export const POST = async (req: NextRequest) => {
         );
       }
       messages = DroppingMessage(find as IDropping);
+      target = find.Sumdan.group_id || undefined;
     } else {
       const find = await prisma.dapem.findFirst({
         where: { id },
@@ -61,7 +64,9 @@ export const POST = async (req: NextRequest) => {
           c_takeover: true,
           takeover_from: true,
           JenisPembiayaan: { select: { name: true } },
-          ProdukPembiayaan: { select: { name: true } },
+          ProdukPembiayaan: {
+            select: { name: true, Sumdan: { select: { group_id: true } } },
+          },
           Debitur: { select: { fullname: true } },
         },
       });
@@ -72,10 +77,11 @@ export const POST = async (req: NextRequest) => {
         );
       }
       messages = ProsesMessage(find as IDapem, isfor || "SLIK");
+      target = find.ProdukPembiayaan.Sumdan.group_id || undefined;
     }
   }
 
-  const sent = await sendWaNotification(messages);
+  const sent = await sendWaNotification(messages, target || undefined);
   if (!sent) {
     return NextResponse.json(
       { status: 502, msg: "Notifikasi gagal dikirim ke WhatsApp." },
