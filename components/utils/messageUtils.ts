@@ -16,6 +16,21 @@ export const ProsesMessage = (dapem: IDapem, isfor: "SLIK" | "APPROVAL") => {
 
   return lines.join("\n");
 };
+export const ApproveMessage = (dapem: IDapem) => {
+  const lines = [
+    `🔔 *PENGAJUAN DISETUJUI MITRA*`,
+    "",
+    `• *No. Pengajuan:* \`${dapem.id}\``,
+    `• *Nama Debitur:* \`${dapem.Debitur.fullname}\``,
+    `• *Produk:* \`${dapem.JenisPembiayaan.name}\` | \`${dapem.ProdukPembiayaan.name}\``,
+    `• *Plafond:* \`Rp. ${IDRFormat(dapem.plafond)}\` | \`${dapem.tenor} Bulan\``,
+    "",
+    "_Cek segera dan lakukan proses akad._",
+    "> @SJM Notify",
+  ];
+
+  return lines.join("\n");
+};
 
 export const DroppingMessage = (record: IDropping) => {
   const totalplafond = record.Dapems.reduce(

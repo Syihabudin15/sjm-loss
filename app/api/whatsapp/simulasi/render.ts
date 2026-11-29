@@ -129,9 +129,9 @@ export async function renderSimulationImage(data: SimulationImageData) {
   ${row(76, 488, 484, "Usia Pemohon", `${age.year} Thn ${age.month} Bln ${age.day} Hr`)}
 
   ${card(612, 198, 540, 350, "DATA PEMBIAYAAN")}
-  ${row(640, 356, 484, "Kantor Bayar", payOffice || "-")}
   ${row(640, 268, 484, "Jenis Pembiayaan", jenis.name)}
   ${row(640, 312, 484, "Produk Pembiayaan", `${product.name} (${sumdan.code})`)}
+  ${row(640, 356, 484, "Kantor Bayar", payOffice || "-")}
   ${row(640, 400, 484, "Plafond", currency(plafond))}
   ${row(640, 444, 484, "Tenor", `${maxTenor} Bulan`)}
   ${row(640, 488, 484, "Usia/Tanggal Lunas", `${payoffAge.year} Thn ${payoffAge.month} Bln ${payoffAge.day} Hr (${payoffDate.format("DD/MM/YYYY")})`)}

@@ -129,7 +129,15 @@ export function selectSimulationType(
     );
   }
 
-  if (!selection.hasPayOffice || selection.isMitraOffice) {
+  if (!selection.hasPayOffice) {
+    return (
+      chooseByName(types, ["mutasi takeover", "mutasi take over"]) ||
+      types.find((type) => type.status_mutasi && type.status_takeover) ||
+      null
+    );
+  }
+
+  if (selection.isMitraOffice) {
     return chooseByName(types, ["sk on hand", "on hand", "sk di tangan"]);
   }
 

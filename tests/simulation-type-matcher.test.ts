@@ -84,7 +84,7 @@ test("selects financing types using office status and payoff amount", () => {
       hasPayOffice: false,
       hasPayoff: false,
     })?.id,
-    "sk",
+    "combined",
   );
   assert.equal(
     selectSimulationType(types, {

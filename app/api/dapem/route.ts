@@ -11,6 +11,8 @@ import {
 import moment from "moment";
 import { NextRequest, NextResponse } from "next/server";
 import { GetUserSession, ORDapem, WheresDapem } from "../utils/wheres";
+import { ApproveMessage } from "@/components/utils/messageUtils";
+import { sendWaNotification } from "@/libs/whatsapp";
 
 export const GET = async (request: NextRequest) => {
   const params = Object.fromEntries(request.nextUrl.searchParams);
@@ -500,6 +502,15 @@ export const PUT = async (req: NextRequest) => {
       await tx.dapem.update({ where: { id }, data: { ...saved } });
       return true;
     });
+
+    if (
+      prevDapem.approv_status === "PENDING" &&
+      data.approv_status === "DISETUJUI"
+    ) {
+      const approvmessage = ApproveMessage(data);
+      sendWaNotification(approvmessage);
+    }
+
     return NextResponse.json(
       { msg: "Data berhasil ditambahkan", status: 200 },
       { status: 200 },
