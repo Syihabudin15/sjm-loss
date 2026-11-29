@@ -47,6 +47,7 @@ module.exports = {
       env: {
         NODE_ENV: "production",
         TZ: "Asia/Jakarta",
+        PORT: 6001,
         CRON_WORKER_SECRET: "cron-secret",
       },
     },
