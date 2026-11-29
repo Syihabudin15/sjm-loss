@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:wa": "node --test wa-worker/commands/index.test.mjs && tsx --test tests/whatsapp-simulasi.test.ts",
+    "test:wa": "node --test wa-worker/commands/index.test.mjs && tsx --test tests/simulation-type-matcher.test.ts tests/whatsapp-simulasi.test.ts",
     "dev:wa": "node --env-file=.env --watch wa-worker/index.mjs",
     "dev:cron": "node --env-file=.env --watch cron-worker/index.mjs",
     "dev:local": "concurrently -n \"NEXT,WA\" -c \"cyan,green\" \"next dev\" \"node --env-file=.env --watch wa-worker/index.mjs\"",

@@ -54,11 +54,36 @@ test("uses the age-eligible product and renders a PNG simulation", async () => {
     jenis,
     configuredProduct: null,
   });
+  const withPayoff = calculateOtsSimulation({
+    birthdate,
+    simulationDate,
+    salary: 2500000,
+    sumdan,
+    jenis,
+    configuredProduct: null,
+    takeoverAmount: 5000000,
+  });
+  const withZeroPayoff = calculateOtsSimulation({
+    birthdate,
+    simulationDate,
+    salary: 2500000,
+    sumdan,
+    jenis,
+    configuredProduct: null,
+    takeoverAmount: 0,
+  });
 
   assert.equal(simulation.age.year, 71);
   assert.equal(simulation.product?.id, "eligible");
   assert.equal(simulation.maxTenor, 47);
   assert.ok(simulation.calculation);
+  assert.ok(withPayoff.calculation);
+  assert.ok(withZeroPayoff.calculation);
+  assert.equal(
+    simulation.calculation.tb - withPayoff.calculation.tb,
+    5000000,
+  );
+  assert.equal(simulation.calculation.tb, withZeroPayoff.calculation.tb);
 
   const image = await renderSimulationImage({
     birthdate,
@@ -71,6 +96,8 @@ test("uses the age-eligible product and renders a PNG simulation", async () => {
     maxTenor: simulation.maxTenor,
     plafond: simulation.plafond,
     calculation: simulation.calculation,
+    payOffice: "Kantor Contoh",
+    payoffAmount: 5000000,
   });
   const metadata = await sharp(image).metadata();
 

@@ -59,6 +59,7 @@ export function calculateOtsSimulation({
   sumdan,
   jenis,
   configuredProduct,
+  takeoverAmount = 0,
 }: {
   birthdate: Date;
   simulationDate: Date;
@@ -66,6 +67,7 @@ export function calculateOtsSimulation({
   sumdan: SimulationSumdan | null | undefined;
   jenis: SimulationJenis | null | undefined;
   configuredProduct: SimulationProduct | null;
+  takeoverAmount?: number;
 }) {
   const age = GetFullAge(birthdate, simulationDate);
   const eligibleProducts = (sumdan?.ProdukPembiayaans || []).filter(
@@ -85,7 +87,7 @@ export function calculateOtsSimulation({
   );
   const maxInstallment = Math.max(
     0,
-    ((salary - 100000) * (sumdan?.dsr || 0)) / 100,
+    ((salary - 150000) * (sumdan?.dsr || 0)) / 100,
   );
   const plafond = Math.max(
     0,
@@ -125,7 +127,7 @@ export function calculateOtsSimulation({
           c_fee_bpp: 0,
           c_flagging: sumdan.c_flagging,
           fee_banpot: sumdan.fee_banpot,
-          c_takeover: 0,
+          c_takeover: takeoverAmount,
           c_blokir: jenis.c_blokir,
         })
       : null;

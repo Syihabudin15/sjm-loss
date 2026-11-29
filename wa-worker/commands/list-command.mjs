@@ -5,7 +5,7 @@ export function listCommands() {
 \`@update_report\`: Laporan terbaru;
 \`@pending_report\`: Semua daftar pending;
 \`@info\`: Informasi ringkas tentang bot;
-\`@simulasi [tahun] [nominal]\`: Simulasi pembiayaan;
+\`@simulasi [tgl lahir] [gaji] [kantor bayar?] [pelunasan?]\`: Simulasi pembiayaan;
 
 > @SJM Notify`;
 }

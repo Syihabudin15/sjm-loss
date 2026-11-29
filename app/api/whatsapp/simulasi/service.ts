@@ -1,4 +1,8 @@
 import { calculateOtsSimulation } from "@/libs/OtsSimulation";
+import {
+  isSimulationTypeAlias,
+  selectSimulationType,
+} from "@/libs/SimulationTypeMatcher";
 import prisma from "@/libs/Prisma";
 import { renderSimulationImage } from "./render";
 
@@ -9,7 +13,61 @@ type SimulationResult =
 export async function createSimulationImage(
   birthdate: Date,
   salary: number,
+  payOfficeQuery = "",
+  payoffAmount?: number,
 ): Promise<SimulationResult> {
+  const takeoverAmount = payoffAmount ?? 0;
+  const explicitType = Boolean(
+    payOfficeQuery && isSimulationTypeAlias(payOfficeQuery),
+  );
+  let payOffice: { id: string; name: string; code: string | null; mitra: boolean } | null =
+    null;
+
+  if (payOfficeQuery && !explicitType) {
+    const matches = await prisma.payOffice.findMany({
+      where: {
+        status: true,
+        OR: [
+          { name: { contains: payOfficeQuery } },
+          { code: { contains: payOfficeQuery } },
+        ],
+      },
+      select: { id: true, name: true, code: true, mitra: true },
+    });
+    const normalizedQuery = normalizeOfficeQuery(payOfficeQuery);
+    const exactMatches = matches.filter(
+      (office) =>
+        normalizeOfficeQuery(office.name) === normalizedQuery ||
+        normalizeOfficeQuery(office.code || "") === normalizedQuery,
+    );
+    const candidates = exactMatches.length ? exactMatches : matches;
+
+    if (candidates.length === 0) {
+      return {
+        ok: false,
+        status: 404,
+        msg: `Kantor bayar "${payOfficeQuery}" tidak ditemukan atau tidak aktif.`,
+      };
+    }
+
+    if (candidates.length > 1) {
+      return {
+        ok: false,
+        status: 409,
+        msg: `Nama/kode kantor bayar "${payOfficeQuery}" cocok dengan beberapa kantor. Gunakan nama atau kode yang lebih spesifik.`,
+      };
+    }
+    payOffice = candidates[0];
+  }
+
+  if (!payOffice && payoffAmount !== undefined && !explicitType) {
+    return {
+      ok: false,
+      status: 400,
+      msg: "Nominal pelunasan memerlukan kantor bayar atau nama jenis pembiayaan.",
+    };
+  }
+
   const defaults = await prisma.oTSDefault.findFirst({
     orderBy: { id: "asc" },
     include: {
@@ -34,14 +92,45 @@ export async function createSimulationImage(
     };
   }
 
+  const types = await prisma.jenisPembiayaan.findMany({
+    where: { status: true },
+    orderBy: { name: "asc" },
+    select: {
+      id: true,
+      name: true,
+      c_blokir: true,
+      c_mutasi: true,
+      status_mutasi: true,
+      status_takeover: true,
+    },
+  });
+  const selectedType = selectSimulationType(
+    types,
+    {
+      explicitName: explicitType ? payOfficeQuery : undefined,
+      isMitraOffice: payOffice?.mitra || false,
+      hasPayOffice: Boolean(payOffice),
+      hasPayoff: payoffAmount !== undefined,
+    },
+  );
+
+  if (!selectedType) {
+    return {
+      ok: false,
+      status: 422,
+      msg: `Jenis pembiayaan yang sesuai tidak ditemukan. Periksa master jenis pembiayaan aktif.`,
+    };
+  }
+
   const simulationDate = new Date();
   const simulation = calculateOtsSimulation({
     birthdate,
     simulationDate,
     salary,
     sumdan: defaults.Sumdan,
-    jenis: defaults.JenisPembiayaan,
+    jenis: selectedType,
     configuredProduct: defaults.ProdukPembiayaan,
+    takeoverAmount,
   });
 
   if (!simulation.product) {
@@ -66,12 +155,24 @@ export async function createSimulationImage(
     salary,
     age: simulation.age,
     sumdan: defaults.Sumdan,
-    jenis: defaults.JenisPembiayaan,
+    jenis: selectedType,
     product: simulation.product,
     maxTenor: simulation.maxTenor,
     plafond: simulation.plafond,
     calculation: simulation.calculation,
+    payOffice: payOffice?.name || (explicitType ? payOfficeQuery : ""),
+    payoffAmount: takeoverAmount,
   });
 
   return { ok: true, image };
+}
+
+function normalizeOfficeQuery(value: string) {
+  return value
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .replace(/\s+/g, " ");
 }

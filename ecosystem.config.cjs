@@ -16,6 +16,7 @@ module.exports = {
           "VS5JQq6Nsu73wVZEF4j4BFGMEzymKgD3XNZ0eL+BDCU=",
         WA_PORT: 6002,
         WA_WORKER_SECRET: "wa-secret",
+        CRON_WORKER_SECRET: "cron-secret",
       },
     },
     {
@@ -46,6 +47,7 @@ module.exports = {
       env: {
         NODE_ENV: "production",
         TZ: "Asia/Jakarta",
+        CRON_WORKER_SECRET: "cron-secret",
       },
     },
   ],

@@ -21,6 +21,8 @@ test("requires a complete birth date and a positive salary for simulasi", () => 
     ok: true,
     birthdate: "1955-01-01",
     salary: 2500000,
+    payOffice: "",
+    payoffAmount: null,
   });
   assert.equal(
     parseSimulationArgs("01/01/1955 0").ok,
@@ -29,4 +31,35 @@ test("requires a complete birth date and a positive salary for simulasi", () => 
   assert.equal(parseSimulationArgs("01/01/1955 gaji").ok, false);
   assert.equal(validCommand.name, "@simulasi");
   assert.equal(validCommand.args, "01/01/1955 2500000");
+
+  assert.deepEqual(
+    parseSimulationArgs("01/01/1955 2.500.000 Kantor Bayar 5.000.000"),
+    {
+      ok: true,
+      birthdate: "1955-01-01",
+      salary: 2500000,
+      payOffice: "Kantor Bayar",
+      payoffAmount: 5000000,
+    },
+  );
+  assert.deepEqual(
+    parseSimulationArgs("01/01/1955 2500000 Kantor Bayar 0"),
+    {
+      ok: true,
+      birthdate: "1955-01-01",
+      salary: 2500000,
+      payOffice: "Kantor Bayar",
+      payoffAmount: 0,
+    },
+  );
+  assert.deepEqual(
+    parseSimulationArgs("01/01/1955 2500000 SK di tangan"),
+    {
+      ok: true,
+      birthdate: "1955-01-01",
+      salary: 2500000,
+      payOffice: "SK di tangan",
+      payoffAmount: null,
+    },
+  );
 });

@@ -1,7 +1,7 @@
 const usageError =
-  "⚠️ Format: `@simulasi DD/MM/YYYY gaji`\nContoh: `@simulasi 01/01/1955 2500000`";
+  "⚠️ Format: `@simulasi DD/MM/YYYY gaji [kantor bayar] [nominal pelunasan]`\nContoh: `@simulasi 01/01/1955 2500000 Kantor ABC 5000000`";
 const invalidError =
-  "⚠️ Tanggal lahir atau gaji tidak valid. Gunakan format `DD/MM/YYYY` dan gaji lebih dari 0.";
+  "⚠️ Tanggal lahir, gaji, atau nominal pelunasan tidak valid.";
 
 function parseBirthDate(value) {
   let year;
@@ -39,12 +39,12 @@ function parseBirthDate(value) {
 }
 
 export function parseSimulationArgs(args) {
-  const [birthDateInput, salaryInput, ...extraArgs] = args
+  const [birthDateInput, salaryInput, ...optionalArgs] = args
     .trim()
     .split(/\s+/)
     .filter(Boolean);
 
-  if (!birthDateInput || !salaryInput || extraArgs.length > 0) {
+  if (!birthDateInput || !salaryInput) {
     return { ok: false, message: usageError };
   }
 
@@ -60,7 +60,25 @@ export function parseSimulationArgs(args) {
     return { ok: false, message: invalidError };
   }
 
-  return { ok: true, birthdate, salary };
+  let payoffAmount = null;
+  const lastArg = optionalArgs[optionalArgs.length - 1];
+  if (optionalArgs.length >= 2 && /^\d[\d.,]*$/.test(lastArg)) {
+    payoffAmount = Number(lastArg.replace(/[.,]/g, ""));
+    optionalArgs.pop();
+    if (!Number.isSafeInteger(payoffAmount) || payoffAmount < 0) {
+      return { ok: false, message: invalidError };
+    }
+  }
+
+  const payOffice = optionalArgs.join(" ").trim();
+  if (payoffAmount !== null && !payOffice) {
+    return {
+      ok: false,
+      message: "Sebutkan kantor bayar atau nama jenis pembiayaan sebelum nominal pelunasan.",
+    };
+  }
+
+  return { ok: true, birthdate, salary, payOffice, payoffAmount };
 }
 
 export async function simulate(args, { appPort, workerSecret }) {
@@ -70,6 +88,10 @@ export async function simulate(args, { appPort, workerSecret }) {
   const url = new URL("/api/whatsapp/simulasi", `http://127.0.0.1:${appPort}`);
   url.searchParams.set("birthdate", parsed.birthdate);
   url.searchParams.set("salary", String(parsed.salary));
+  if (parsed.payOffice) url.searchParams.set("payoffice", parsed.payOffice);
+  if (parsed.payoffAmount !== null) {
+    url.searchParams.set("payoff", String(parsed.payoffAmount));
+  }
 
   const response = await fetch(url, {
     headers: { "x-api-key": workerSecret || "" },

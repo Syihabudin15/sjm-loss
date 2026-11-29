@@ -1,60 +1,59 @@
+import "dotenv/config";
 import cron from "node-cron";
-import { PrismaClient } from "@prisma/client";
 
-const prisma = new PrismaClient();
+const appPort = process.env.PORT || process.env.APP_PORT || "6001";
+const appUrl =
+  process.env.CRON_APP_URL || `http://127.0.0.1:${appPort}`;
+const cronSecret = process.env.CRON_WORKER_SECRET || "";
 
 async function runDailyOtsCleanup() {
   console.log("[CRON] Data OTS Menjalankan tugas pukul 01:00 WIB...");
-  try {
-    const findResetOts = await prisma.oTSDetail.findMany({
-      where: {
-        ots_status: { in: ["PENDING", "HAPUS", "PROSES"] },
-        reset_date: { lte: new Date() },
-      },
-    });
 
-    if (findResetOts.length !== 0) {
-      await prisma.oTSDetail.deleteMany({
-        where: { id: { in: findResetOts.map((f) => f.id) } },
-      });
+  if (!cronSecret) {
+    console.error("[CRON] CRON_WORKER_SECRET belum dikonfigurasi.");
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      new URL("/api/cron/ots-cleanup", appUrl),
+      {
+        method: "POST",
+        headers: { "x-cron-secret": cronSecret },
+      },
+    );
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        result.msg || `API gagal dengan status ${response.status}.`,
+      );
     }
 
     console.log(
-      `[CRON] Data OTS Berhasil Dijalankan. ${findResetOts.length} data ots berhasil dihapus.`,
+      `[CRON] Data OTS berhasil dijalankan. ${result.deleted} data berhasil dihapus.`,
     );
   } catch (error) {
-    console.error("[CRON] Data OTS Gagal menjalankan tugas:", error);
+    console.error("[CRON] Data OTS gagal menjalankan tugas:", error);
   }
 }
 
-// async function runDailyPendingReport() {
-//   console.log("[CRON] Morning Report Menjalankan tugas pukul 07:00 WIB...");
-//   try {
-//     // console.log(
-//     //   `[CRON] Morning Report Berhasil Dijalankan. ${findResetOts.length} data ots berhasil dihapus.`,
-//     // );
-//   } catch (error) {
-//     console.error("[CRON] Morning Report Gagal menjalankan tugas:", error);
-//   }
-// }
-
-// Menjalankan setiap hari pukul 01:00 WIB
 cron.schedule("0 1 * * *", runDailyOtsCleanup, {
   timezone: "Asia/Jakarta",
 });
 
-// Menjalankan setiap hari pukul 07:00 WIB
-// cron.schedule("0 7 * * *", runMorningSevenCheck, {
-//   timezone: "Asia/Jakarta",
-// });
+if (!cronSecret) {
+  console.error(
+    "[CRON] CRON_WORKER_SECRET belum dikonfigurasi; request pembersihan akan gagal.",
+  );
+}
 
 console.log(
   "[CRON] Worker aktif. Jadwal: setiap hari 01:00 WIB (Asia/Jakarta).",
 );
 
-async function shutdown(signal) {
-  console.log(`[CRON] Menerima sinyal ${signal}, menutup koneksi Prisma...`);
-  await prisma.$disconnect();
+function shutdown(signal) {
+  console.log(`[CRON] Menerima sinyal ${signal}, worker dihentikan.`);
   process.exit(0);
 }
 

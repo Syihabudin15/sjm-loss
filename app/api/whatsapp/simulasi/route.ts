@@ -24,9 +24,19 @@ export async function GET(req: NextRequest) {
 
   const birthdateInput = req.nextUrl.searchParams.get("birthdate") || "";
   const salaryInput = req.nextUrl.searchParams.get("salary") || "";
+  const payOffice = req.nextUrl.searchParams.get("payoffice")?.trim() || "";
+  const payoffInput = req.nextUrl.searchParams.get("payoff");
   const salary = Number(salaryInput);
+  const payoffAmount =
+    payoffInput === null ? undefined : Number(payoffInput);
 
-  if (!isValidDateOnly(birthdateInput) || !Number.isSafeInteger(salary) || salary <= 0) {
+  if (
+    !isValidDateOnly(birthdateInput) ||
+    !Number.isSafeInteger(salary) ||
+    salary <= 0 ||
+    (payoffAmount !== undefined &&
+      (!Number.isSafeInteger(payoffAmount) || payoffAmount < 0))
+  ) {
     return NextResponse.json(
       {
         msg: "Tanggal lahir atau gaji tidak valid. Kirim tanggal format YYYY-MM-DD dan gaji lebih dari 0.",
@@ -39,6 +49,8 @@ export async function GET(req: NextRequest) {
     const result = await createSimulationImage(
       new Date(`${birthdateInput}T00:00:00.000Z`),
       salary,
+      payOffice,
+      payoffAmount,
     );
     if (!result.ok) {
       return NextResponse.json({ msg: result.msg }, { status: result.status });

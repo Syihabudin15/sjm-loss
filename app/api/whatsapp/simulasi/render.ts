@@ -29,6 +29,8 @@ type SimulationImageData = {
   maxTenor: number;
   plafond: number;
   calculation: IOutputDapemDetail;
+  payOffice: string;
+  payoffAmount: number;
 };
 
 const WIDTH = 1200;
@@ -104,6 +106,8 @@ export async function renderSimulationImage(data: SimulationImageData) {
     salary,
     simulationDate,
     sumdan,
+    payOffice,
+    payoffAmount,
   } = data;
   const payoffDate = moment(simulationDate).add(maxTenor, "month");
   const payoffAge = GetFullAge(birthdate, payoffDate.toDate());
@@ -119,15 +123,15 @@ export async function renderSimulationImage(data: SimulationImageData) {
   ${card(48, 198, 540, 350, "DATA PEMOHON")}
   ${row(76, 268, 484, "Tanggal Simulasi", moment(simulationDate).format("DD/MM/YYYY"))}
   ${row(76, 312, 484, "Nomor Pensiun", "-")}
-  ${row(76, 356, 484, "Nama Lengkap", "Simulasi WhatsApp")}
+  ${row(76, 356, 484, "Nama Lengkap", "-")}
   ${row(76, 400, 484, "Gaji Pensiun", currency(salary))}
   ${row(76, 444, 484, "Tanggal Lahir", moment(birthdate).format("DD/MM/YYYY"))}
   ${row(76, 488, 484, "Usia Pemohon", `${age.year} Thn ${age.month} Bln ${age.day} Hr`)}
 
   ${card(612, 198, 540, 350, "DATA PEMBIAYAAN")}
+  ${row(640, 356, 484, "Kantor Bayar", payOffice || "-")}
   ${row(640, 268, 484, "Jenis Pembiayaan", jenis.name)}
   ${row(640, 312, 484, "Produk Pembiayaan", `${product.name} (${sumdan.code})`)}
-  ${row(640, 356, 484, "Sumdan", sumdan.name)}
   ${row(640, 400, 484, "Plafond", currency(plafond))}
   ${row(640, 444, 484, "Tenor", `${maxTenor} Bulan`)}
   ${row(640, 488, 484, "Usia/Tanggal Lunas", `${payoffAge.year} Thn ${payoffAge.month} Bln ${payoffAge.day} Hr (${payoffDate.format("DD/MM/YYYY")})`)}
@@ -148,7 +152,7 @@ export async function renderSimulationImage(data: SimulationImageData) {
   ${row(78, 1172, 494, "Sisa Gaji", currency(salary - calculation.angsuran))}
   ${row(78, 1216, 494, "DBR", `${((detail.angsuranrounded / salary) * 100 || 0).toFixed(2)}% / ${sumdan.dsr}%`)}
   ${row(626, 1040, 494, "Terima Kotor", currency(calculation.tk))}
-  ${row(626, 1084, 494, "Nominal Takeover", currency(0))}
+  ${row(626, 1084, 494, "Nominal Takeover", currency(payoffAmount))}
   ${row(626, 1128, 494, `Blokir Angsuran ${jenis.c_blokir}X`, currency(jenis.c_blokir * calculation.angsuran))}
   ${row(626, 1184, 494, "Terima Bersih", currency(calculation.tb), { bold: true, color: "#16803c" })}
 
