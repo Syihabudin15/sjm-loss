@@ -85,7 +85,7 @@ export default function Page() {
     const params = new URLSearchParams({
       page: pageProps.page.toString(),
       limit: pageProps.limit.toString(),
-      verif_status: pageProps.approv_status || "all",
+      verif_status: pageProps.verif_status || "all",
       ...(pageProps.search && { search: pageProps.search }),
       ...(pageProps.sumdanId && { sumdanId: pageProps.sumdanId }),
       ...(pageProps.jenisPembiayaanId && {
@@ -391,12 +391,16 @@ export default function Page() {
           {hasAccess("notify") &&
             record.verif_status === "DISETUJUI" &&
             record.approv_status === "PENDING" && (
-              <Button
-                size="small"
-                icon={<WhatsAppOutlined />}
-                onClick={() => handleSendNotif(record)}
-                loading={loadingNotif}
-              ></Button>
+              <Tooltip
+                title={`Infokan Pending ${record.slik_status === "PENDING" ? "SLIK" : "APPROVAL"} ke group mitra?`}
+              >
+                <Button
+                  size="small"
+                  icon={<WhatsAppOutlined />}
+                  onClick={() => handleSendNotif(record)}
+                  loading={loadingNotif}
+                ></Button>
+              </Tooltip>
             )}
         </div>
       ),
@@ -420,7 +424,7 @@ export default function Page() {
                 ...prev,
                 sumdanId: "",
                 jenisPembiayaanId: "",
-                slik_status: "all",
+                verif_status: "all",
                 backdate: "",
               }))
             }

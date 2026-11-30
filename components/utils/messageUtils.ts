@@ -11,7 +11,7 @@ export const ProsesMessage = (dapem: IDapem, isfor: "SLIK" | "APPROVAL") => {
     `• *Plafond:* \`Rp. ${IDRFormat(dapem.plafond)}\` | \`${dapem.tenor} Bulan\``,
     "",
     "_Mohon dibantu untuk diproses, terimakasih._",
-    "> @SJM Notify",
+    "> _@SJM Notify_",
   ];
 
   return lines.join("\n");
@@ -26,7 +26,7 @@ export const ApproveMessage = (dapem: IDapem) => {
     `• *Plafond:* \`Rp. ${IDRFormat(dapem.plafond)}\` | \`${dapem.tenor} Bulan\``,
     "",
     "_Cek segera dan lakukan proses akad._",
-    "> @SJM Notify",
+    "> _@SJM Notify_",
   ];
 
   return lines.join("\n");
@@ -63,7 +63,7 @@ export const DroppingMessage = (record: IDropping) => {
     `• *List:* \`${record.Dapems.map((d) => `${d.Debitur.fullname} (Rp. ${IDRFormat(d.plafond)})`).join(" / ")}\``,
     "",
     "Mohon dibantu untuk proses, terimakasih.",
-    "> @SJM Notify",
+    "> _@SJM Notify_",
   ];
 
   return lines.join("\n");

@@ -23,13 +23,20 @@ export async function handleCommandMessage(sock, msg, options = {}) {
   if (!msg.message || msg.key.fromMe) return;
 
   const chatJid = msg.key.remoteJid;
-  if (!chatJid || !chatJid.endsWith("@g.us")) return;
+  if (!chatJid) return;
+  const isGroup = chatJid.endsWith("@g.us");
+  const isPrivate =
+    chatJid.endsWith("@s.whatsapp.net") || chatJid.endsWith("@lid");
+  if (!isGroup && !isPrivate) return;
 
   const text = extractMessageText(msg);
   if (!text) return;
 
   const command = parseCommand(text);
   if (!command) return;
+  if (isPrivate && !["@simulasi", "@simulasi_info"].includes(command.name)) {
+    return;
+  }
 
   const senderJid = msg.key.participant || chatJid;
   if (isOnCooldown(senderJid)) {
@@ -44,7 +51,7 @@ export async function handleCommandMessage(sock, msg, options = {}) {
   }
 
   const allowedGroups = options.allowedGroups || [];
-  const internalGroup = allowedGroups.includes(chatJid);
+  const internalGroup = isGroup && allowedGroups.includes(chatJid);
 
   try {
     await sock.sendMessage(chatJid, {

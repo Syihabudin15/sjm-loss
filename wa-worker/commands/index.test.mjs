@@ -2,11 +2,13 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { parseCommand } from "./index.mjs";
 import { parseSimulationArgs } from "./simulasi.mjs";
+import { handleCommandMessage } from "../command_service.mjs";
 
 test("parses supported commands without accepting arguments on static commands", () => {
   assert.equal(parseCommand("@UPDATE_REPORT").name, "@update_report");
   assert.equal(parseCommand("@update_report today"), null);
   assert.equal(parseCommand("@unknown"), null);
+  assert.equal(parseCommand("@simulasi_info").name, "@simulasi_info");
 });
 
 test("requires a complete birth date and a positive salary for simulasi", () => {
@@ -62,4 +64,58 @@ test("requires a complete birth date and a positive salary for simulasi", () => 
       payoffAmount: null,
     },
   );
+});
+
+test("supports simulation and its help command in private chats only", async () => {
+  const sentMessages = [];
+  const sock = {
+    sendMessage: async (...args) => sentMessages.push(args),
+  };
+  const makeMessage = (remoteJid, text) => ({
+    key: { remoteJid, id: `message-${remoteJid}`, fromMe: false },
+    message: { conversation: text },
+  });
+
+  await handleCommandMessage(
+    sock,
+    makeMessage("628111111111@s.whatsapp.net", "@simulasi_info"),
+    { appPort: 6001 },
+  );
+  assert.ok(sentMessages.some(([, message]) =>
+    message.text?.includes("Kantor bayar") &&
+    message.text?.includes("Nominal pelunasan"),
+  ));
+
+  sentMessages.length = 0;
+  await handleCommandMessage(
+    sock,
+    makeMessage("628222222222@s.whatsapp.net", "@info"),
+    { appPort: 6001 },
+  );
+  assert.equal(sentMessages.length, 0);
+
+  const originalFetch = globalThis.fetch;
+  let requestedUrl;
+  globalThis.fetch = async (url) => {
+    requestedUrl = url;
+    return {
+      headers: { get: () => "image/png" },
+      arrayBuffer: async () => new Uint8Array([1, 2, 3]).buffer,
+    };
+  };
+  try {
+    sentMessages.length = 0;
+    await handleCommandMessage(
+      sock,
+      makeMessage(
+        "628333333333@s.whatsapp.net",
+        "@simulasi 01/01/1955 2500000",
+      ),
+      { appPort: 6001, workerSecret: "test-secret" },
+    );
+    assert.match(requestedUrl.toString(), /\/api\/whatsapp\/simulasi/);
+    assert.ok(sentMessages.some(([, message]) => Buffer.isBuffer(message.image)));
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });

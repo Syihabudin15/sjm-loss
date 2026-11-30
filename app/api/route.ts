@@ -222,10 +222,28 @@ export const POST = async (req: NextRequest) => {
       agentFrontingId: user.agentFrontingId,
     }),
     ...(backdate && {
-      created_at: {
-        gte: moment(backdate.split(",")[0]).toDate(),
-        lte: moment(backdate.split(",")[1]).toDate(),
-      },
+      OR: [
+        {
+          created_at: {
+            gte: moment(backdate.split(",")[0]).toDate(),
+            lte: moment(backdate.split(",")[1]).toDate(),
+          },
+        },
+        {
+          date_contract: {
+            gte: moment(backdate.split(",")[0]).toDate(),
+            lte: moment(backdate.split(",")[1]).toDate(),
+          },
+        },
+        {
+          Dropping: {
+            process_at: {
+              gte: moment(backdate.split(",")[0]).toDate(),
+              lte: moment(backdate.split(",")[1]).toDate(),
+            },
+          },
+        },
+      ],
     }),
   };
 
