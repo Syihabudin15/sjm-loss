@@ -24,20 +24,15 @@ export const SimulasiAutomation = ({
   const simulationDate = record.OTSData.get_date;
   const configuredProduct = appData.ProdukPembiayaan;
   const sumdan = appData.Sumdan;
-  const {
-    age,
-    product,
-    maxTenor,
-    plafond,
-    calculation,
-  } = calculateOtsSimulation({
-    birthdate: record.Debitur.birthdate,
-    simulationDate,
-    salary: record.Debitur.salary,
-    sumdan: appData.Sumdan,
-    jenis,
-    configuredProduct,
-  });
+  const { age, product, maxTenor, plafond, calculation } =
+    calculateOtsSimulation({
+      birthdate: record.Debitur.birthdate,
+      simulationDate,
+      salary: record.Debitur.salary,
+      sumdan: appData.Sumdan,
+      jenis,
+      configuredProduct,
+    });
 
   const handleDownloadImage = async () => {
     if (!printRef.current) return;
@@ -85,15 +80,6 @@ export const SimulasiAutomation = ({
         />
       ) : (
         <>
-          {configuredProduct?.id !== product.id && (
-            <Alert
-              className="mb-3"
-              type="info"
-              showIcon
-              message={`Produk ${product.name} dipilih otomatis`}
-              description={`Produk pada Sumdan ${sumdan?.name} sesuai rentang usia ${product.min_age}-${product.max_age} tahun.`}
-            />
-          )}
           <div ref={printRef} style={{ padding: 10, backgroundColor: "#fff" }}>
             <p className="font-bold text-lg mb-1">PERHITUNGAN PEMBIAYAAN</p>
             <div className="flex gap-2 flex-col sm:flex-row justify-between">
