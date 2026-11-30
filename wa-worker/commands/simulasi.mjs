@@ -1,5 +1,9 @@
 const usageError =
-  "⚠️ Format: `@simulasi DD/MM/YYYY gaji [kantor bayar] [nominal pelunasan]`\nContoh: `@simulasi 01/01/1955 2500000 Kantor ABC 5000000`";
+  "⚠️ Format:\n" +
+  "1. `@simulasi DD/MM/YYYY gaji [kantor bayar/jenis pembiayaan] [nominal pelunasan]`\n" +
+  "2. `@simulasi CODE_SUMDAN DD/MM/YYYY gaji [kantor bayar/jenis pembiayaan] [nominal pelunasan]`\n" +
+  "Contoh: `@simulasi 01/01/1955 2500000 Kantor ABC 5000000`\n" +
+  "Contoh kode: `@simulasi HM 01/01/1955 2500000 Mantap 5000000`";
 const invalidError =
   "⚠️ Tanggal lahir, gaji, atau nominal pelunasan tidak valid.";
 
@@ -39,10 +43,18 @@ function parseBirthDate(value) {
 }
 
 export function parseSimulationArgs(args) {
-  const [birthDateInput, salaryInput, ...optionalArgs] = args
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean);
+  const parts = args.trim().split(/\s+/).filter(Boolean);
+  const firstPartIsBirthDate = parseBirthDate(parts[0]) !== null;
+  let sumdanCode = null;
+  let birthDateInput;
+  let salaryInput;
+  let optionalArgs;
+
+  if (firstPartIsBirthDate) {
+    [birthDateInput, salaryInput, ...optionalArgs] = parts;
+  } else {
+    [sumdanCode, birthDateInput, salaryInput, ...optionalArgs] = parts;
+  }
 
   if (!birthDateInput || !salaryInput) {
     return { ok: false, message: usageError };
@@ -74,11 +86,19 @@ export function parseSimulationArgs(args) {
   if (payoffAmount !== null && !payOffice) {
     return {
       ok: false,
-      message: "Sebutkan kantor bayar atau nama jenis pembiayaan sebelum nominal pelunasan.",
+      message:
+        "Sebutkan kantor bayar atau nama jenis pembiayaan sebelum nominal pelunasan.",
     };
   }
 
-  return { ok: true, birthdate, salary, payOffice, payoffAmount };
+  return {
+    ok: true,
+    birthdate,
+    salary,
+    payOffice,
+    payoffAmount,
+    sumdanCode: sumdanCode ? "BPR " + sumdanCode.toUpperCase() : null,
+  };
 }
 
 export async function simulate(args, { appPort, workerSecret }) {
@@ -88,6 +108,9 @@ export async function simulate(args, { appPort, workerSecret }) {
   const url = new URL("/api/whatsapp/simulasi", `http://127.0.0.1:${appPort}`);
   url.searchParams.set("birthdate", parsed.birthdate);
   url.searchParams.set("salary", String(parsed.salary));
+  if (parsed.sumdanCode) {
+    url.searchParams.set("sumdan", parsed.sumdanCode);
+  }
   if (parsed.payOffice) url.searchParams.set("payoffice", parsed.payOffice);
   if (parsed.payoffAmount !== null) {
     url.searchParams.set("payoff", String(parsed.payoffAmount));

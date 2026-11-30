@@ -68,6 +68,7 @@ export default function Page() {
       );
       return { ...s, ProdukPembiayaans: prod };
     });
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSumdanAv(newAv);
     if (
       data.produkPembiayaanId &&
@@ -185,6 +186,7 @@ export default function Page() {
 
   useEffect(() => {
     if (data.Debitur.birthdate) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setTglLahirStr(moment(data.Debitur.birthdate).format("DD/MM/YYYY"));
     }
   }, [data.Debitur.birthdate]);

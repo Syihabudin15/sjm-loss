@@ -60,6 +60,10 @@ export function calculateOtsSimulation({
   jenis,
   configuredProduct,
   takeoverAmount = 0,
+  tenor,
+  plafond: plafondOverride,
+  insurancePercent,
+  remainingSalary,
 }: {
   birthdate: Date;
   simulationDate: Date;
@@ -68,28 +72,47 @@ export function calculateOtsSimulation({
   jenis: SimulationJenis | null | undefined;
   configuredProduct: SimulationProduct | null;
   takeoverAmount?: number;
+  tenor?: number;
+  plafond?: number;
+  insurancePercent?: number;
+  remainingSalary?: number;
 }) {
   const age = GetFullAge(birthdate, simulationDate);
   const eligibleProducts = (sumdan?.ProdukPembiayaans || []).filter(
     (product) => age.year >= product.min_age && age.year < product.max_age,
   );
-  const product =
+  const selectedProduct =
     configuredProduct &&
     eligibleProducts.some((item) => item.id === configuredProduct.id)
       ? configuredProduct
       : (eligibleProducts[0] ?? null);
-  const maxTenor = Math.max(
+  const product =
+    selectedProduct && insurancePercent !== undefined
+      ? { ...selectedProduct, c_insurance: insurancePercent }
+      : selectedProduct;
+  const calculatedMaxTenor = Math.max(
     0,
     Math.min(
       product?.max_tenor || 0,
       GetMaxTenor(product?.max_paid || 0, age.year, age.month),
     ),
   );
-  const maxInstallment = Math.max(
+  const dsrMaxInstallment = Math.max(
     0,
     ((salary - 150000) * (sumdan?.dsr || 0)) / 100,
   );
-  const plafond = Math.max(
+  const maxInstallment =
+    remainingSalary !== undefined
+      ? Math.max(
+          0,
+          Math.min(dsrMaxInstallment, salary - Math.max(0, remainingSalary)),
+        )
+      : dsrMaxInstallment;
+  const maxTenor =
+    tenor !== undefined
+      ? Math.max(0, Math.min(calculatedMaxTenor, Math.trunc(tenor)))
+      : calculatedMaxTenor;
+  const calculatedPlafond = Math.max(
     0,
     Math.min(
       product?.max_plafond || 0,
@@ -104,6 +127,13 @@ export function calculateOtsSimulation({
         : 0,
     ),
   );
+  const plafond =
+    plafondOverride !== undefined
+      ? Math.max(
+          0,
+          Math.min(product?.max_plafond || 0, Math.trunc(plafondOverride)),
+        )
+      : calculatedPlafond;
   const calculation =
     product?.id && jenis?.id && sumdan && maxTenor >= 1
       ? GetDetailDapem({

@@ -15,13 +15,18 @@ export async function createSimulationImage(
   salary: number,
   payOfficeQuery = "",
   payoffAmount?: number,
+  sumdanCode = "",
 ): Promise<SimulationResult> {
   const takeoverAmount = payoffAmount ?? 0;
   const explicitType = Boolean(
     payOfficeQuery && isSimulationTypeAlias(payOfficeQuery),
   );
-  let payOffice: { id: string; name: string; code: string | null; mitra: boolean } | null =
-    null;
+  let payOffice: {
+    id: string;
+    name: string;
+    code: string | null;
+    mitra: boolean;
+  } | null = null;
 
   if (payOfficeQuery && !explicitType) {
     const matches = await prisma.payOffice.findMany({
@@ -68,28 +73,65 @@ export async function createSimulationImage(
     };
   }
 
-  const defaults = await prisma.oTSDefault.findFirst({
-    orderBy: { id: "asc" },
-    include: {
-      ProdukPembiayaan: true,
-      JenisPembiayaan: true,
-      Sumdan: {
-        include: {
-          ProdukPembiayaans: {
-            where: { status: true },
-            orderBy: { name: "asc" },
+  let selectedSumdan: any = null;
+  let configuredProduct: any = null;
+
+  if (sumdanCode) {
+    const sumdanMatches = await prisma.sumdan.findFirst({
+      where: {
+        status: true,
+        code: sumdanCode,
+        // OR: [
+        //   { code: { contains: sumdanCode } },
+        //   { code: { contains: sumdanCode.toUpperCase() } },
+        //   { code: { contains: sumdanCode.toLowerCase() } },
+        // ],
+      },
+      include: {
+        ProdukPembiayaans: {
+          where: { status: true },
+          orderBy: { name: "asc" },
+        },
+      },
+    });
+
+    if (!sumdanMatches) {
+      return {
+        ok: false,
+        status: 404,
+        msg: `Sumdan dengan kode "${sumdanCode}" tidak ditemukan atau tidak aktif.`,
+      };
+    }
+
+    selectedSumdan = sumdanMatches;
+    configuredProduct = sumdanMatches.ProdukPembiayaans;
+  } else {
+    const defaults = await prisma.oTSDefault.findFirst({
+      orderBy: { id: "asc" },
+      include: {
+        ProdukPembiayaan: true,
+        JenisPembiayaan: true,
+        Sumdan: {
+          include: {
+            ProdukPembiayaans: {
+              where: { status: true },
+              orderBy: { name: "asc" },
+            },
           },
         },
       },
-    },
-  });
+    });
 
-  if (!defaults) {
-    return {
-      ok: false,
-      status: 404,
-      msg: "Konfigurasi simulasi OTSDefault belum tersedia.",
-    };
+    if (!defaults) {
+      return {
+        ok: false,
+        status: 404,
+        msg: "Konfigurasi simulasi OTSDefault belum tersedia.",
+      };
+    }
+
+    selectedSumdan = defaults.Sumdan;
+    configuredProduct = defaults.ProdukPembiayaan;
   }
 
   const types = await prisma.jenisPembiayaan.findMany({
@@ -104,15 +146,12 @@ export async function createSimulationImage(
       status_takeover: true,
     },
   });
-  const selectedType = selectSimulationType(
-    types,
-    {
-      explicitName: explicitType ? payOfficeQuery : undefined,
-      isMitraOffice: payOffice?.mitra || false,
-      hasPayOffice: Boolean(payOffice),
-      hasPayoff: payoffAmount !== undefined,
-    },
-  );
+  const selectedType = selectSimulationType(types, {
+    explicitName: explicitType ? payOfficeQuery : undefined,
+    isMitraOffice: payOffice?.mitra || false,
+    hasPayOffice: Boolean(payOffice),
+    hasPayoff: payoffAmount !== undefined,
+  });
 
   if (!selectedType) {
     return {
@@ -127,9 +166,9 @@ export async function createSimulationImage(
     birthdate,
     simulationDate,
     salary,
-    sumdan: defaults.Sumdan,
+    sumdan: selectedSumdan,
     jenis: selectedType,
-    configuredProduct: defaults.ProdukPembiayaan,
+    configuredProduct,
     takeoverAmount,
   });
 
@@ -137,7 +176,7 @@ export async function createSimulationImage(
     return {
       ok: false,
       status: 422,
-      msg: `Produk sesuai usia ${simulation.age.year} tahun tidak tersedia pada Sumdan ${defaults.Sumdan.name}.`,
+      msg: `Produk sesuai usia ${simulation.age.year} tahun tidak tersedia pada Sumdan ${selectedSumdan.name}.`,
     };
   }
 
@@ -154,7 +193,7 @@ export async function createSimulationImage(
     simulationDate,
     salary,
     age: simulation.age,
-    sumdan: defaults.Sumdan,
+    sumdan: selectedSumdan,
     jenis: selectedType,
     product: simulation.product,
     maxTenor: simulation.maxTenor,

@@ -3,10 +3,10 @@
 import { GetFullAge, IDRFormat } from "@/components/utils/PembiayaanUtil";
 import { IOTSDefault, IOTSDetail } from "@/libs/IInterfaces";
 import { calculateOtsSimulation } from "@/libs/OtsSimulation";
-import { Alert, Button, Descriptions, Modal } from "antd";
+import { Alert, Button, Descriptions, InputNumber, Modal, Space } from "antd";
 import { PrinterOutlined } from "@ant-design/icons";
 import moment from "moment";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 export const SimulasiAutomation = ({
   open,
@@ -24,6 +24,30 @@ export const SimulasiAutomation = ({
   const simulationDate = record.OTSData.get_date;
   const configuredProduct = appData.ProdukPembiayaan;
   const sumdan = appData.Sumdan;
+  const [tenorInput, setTenorInput] = useState<number | null>(null);
+  const [plafondInput, setPlafondInput] = useState<number | null>(null);
+  const [insuranceInput, setInsuranceInput] = useState<number | null>(null);
+  const [remainingSalaryInput, setRemainingSalaryInput] = useState<number | null>(null);
+
+  const initialSimulation = calculateOtsSimulation({
+    birthdate: record.Debitur.birthdate,
+    simulationDate,
+    salary: record.Debitur.salary,
+    sumdan,
+    jenis,
+    configuredProduct,
+  });
+  const initialTenor = initialSimulation.maxTenor;
+  const initialPlafond = initialSimulation.plafond;
+  const initialInsurance =
+    (configuredProduct?.id === initialSimulation.product?.id
+      ? configuredProduct?.c_insurance
+      : initialSimulation.product?.c_insurance) ?? 0;
+
+  const activeTenor = tenorInput ?? initialTenor;
+  const activeRemainingSalary =
+    remainingSalaryInput ?? record.Debitur.salary - (initialSimulation.calculation?.angsuran || 0);
+  const activeInsurance = insuranceInput ?? initialInsurance;
   const {
     age,
     product,
@@ -34,9 +58,13 @@ export const SimulasiAutomation = ({
     birthdate: record.Debitur.birthdate,
     simulationDate,
     salary: record.Debitur.salary,
-    sumdan: appData.Sumdan,
+    sumdan,
     jenis,
     configuredProduct,
+    tenor: activeTenor,
+    plafond: plafondInput ?? undefined,
+    insurancePercent: activeInsurance,
+    remainingSalary: activeRemainingSalary,
   });
 
   const handleDownloadImage = async () => {
@@ -68,6 +96,78 @@ export const SimulasiAutomation = ({
       style={{ top: 20 }}
       width={1100}
     >
+      {product && (
+        <div className="mb-3 grid grid-cols-2 gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3 md:grid-cols-4">
+          <div>
+            <div className="mb-1 text-xs font-medium text-slate-600">Tenor (bulan)</div>
+            <InputNumber
+              className="w-full"
+              min={1}
+              max={initialTenor}
+              value={activeTenor}
+              onChange={(value) => {
+                setTenorInput(value);
+                setPlafondInput(null);
+              }}
+            />
+          </div>
+          <div>
+            <div className="mb-1 text-xs font-medium text-slate-600">Plafond</div>
+            <InputNumber
+              className="w-full"
+              min={0}
+              max={product.max_plafond}
+              value={plafondInput ?? plafond}
+              formatter={(value) =>
+                `${value ?? ""}`.replace(/\B(?=(\d{3})+(?!\d))/g, ".")
+              }
+              parser={(value) => Number((value || "").replace(/\./g, ""))}
+              onChange={(value) => setPlafondInput(value)}
+            />
+          </div>
+          <div>
+            <div className="mb-1 text-xs font-medium text-slate-600">Asuransi (%)</div>
+            <InputNumber
+              className="w-full"
+              min={0}
+              max={100}
+              value={activeInsurance}
+              onChange={(value) => setInsuranceInput(value)}
+            />
+          </div>
+          <div>
+            <div className="mb-1 text-xs font-medium text-slate-600">Sisa gaji</div>
+            <InputNumber
+              className="w-full"
+              min={0}
+              max={record.Debitur.salary}
+              value={activeRemainingSalary}
+              formatter={(value) =>
+                `${value ?? ""}`.replace(/\B(?=(\d{3})+(?!\d))/g, ".")
+              }
+              parser={(value) => Number((value || "").replace(/\./g, ""))}
+              onChange={(value) => {
+                setRemainingSalaryInput(value);
+                setPlafondInput(null);
+              }}
+            />
+          </div>
+          <div className="col-span-2 md:col-span-4">
+            <Space>
+              <Button
+                onClick={() => {
+                  setTenorInput(null);
+                  setPlafondInput(null);
+                  setInsuranceInput(null);
+                  setRemainingSalaryInput(null);
+                }}
+              >
+                Kembalikan ke nilai awal
+              </Button>
+            </Space>
+          </div>
+        </div>
+      )}
       {!calculation ? (
         <Alert
           type="warning"

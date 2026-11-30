@@ -2,7 +2,16 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { parseCommand } from "./index.mjs";
 import { parseSimulationArgs } from "./simulasi.mjs";
+import { showInfo } from "./info.mjs";
 import { handleCommandMessage } from "../command_service.mjs";
+
+test("info command includes both simulation formats", () => {
+  const info = showInfo();
+
+  assert.match(info, /@simulasi \[tgl lahir\] \[gaji\]/);
+  assert.match(info, /@simulasi \[kode Sumdan\] \[tgl lahir\] \[gaji\]/);
+  assert.match(info, /@simulasi HM 01\/01\/1955 2500000 Mantap 5000000/);
+});
 
 test("parses supported commands without accepting arguments on static commands", () => {
   assert.equal(parseCommand("@UPDATE_REPORT").name, "@update_report");
@@ -25,6 +34,7 @@ test("requires a complete birth date and a positive salary for simulasi", () => 
     salary: 2500000,
     payOffice: "",
     payoffAmount: null,
+    sumdanCode: null,
   });
   assert.equal(
     parseSimulationArgs("01/01/1955 0").ok,
@@ -42,6 +52,7 @@ test("requires a complete birth date and a positive salary for simulasi", () => 
       salary: 2500000,
       payOffice: "Kantor Bayar",
       payoffAmount: 5000000,
+      sumdanCode: null,
     },
   );
   assert.deepEqual(
@@ -52,6 +63,7 @@ test("requires a complete birth date and a positive salary for simulasi", () => 
       salary: 2500000,
       payOffice: "Kantor Bayar",
       payoffAmount: 0,
+      sumdanCode: null,
     },
   );
   assert.deepEqual(
@@ -62,6 +74,18 @@ test("requires a complete birth date and a positive salary for simulasi", () => 
       salary: 2500000,
       payOffice: "SK di tangan",
       payoffAmount: null,
+      sumdanCode: null,
+    },
+  );
+  assert.deepEqual(
+    parseSimulationArgs("HM 01/01/1955 2500000 Mantap 5000000"),
+    {
+      ok: true,
+      birthdate: "1955-01-01",
+      salary: 2500000,
+      payOffice: "Mantap",
+      payoffAmount: 5000000,
+      sumdanCode: "HM",
     },
   );
 });

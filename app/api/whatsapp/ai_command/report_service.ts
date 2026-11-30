@@ -121,3 +121,79 @@ export async function loadReportData(
     ),
   };
 }
+
+export async function GetSumdanReport(sumdanId?: string) {
+  const sumdan = await prisma.sumdan.findMany({
+    where: {
+      status: true,
+      ...(sumdanId && { id: sumdanId }),
+    },
+    select: {
+      name: true,
+      code: true,
+      ProdukPembiayaans: {
+        select: {
+          Dapems: {
+            where: {
+              dropping_status: { in: ["DISETUJUI", "PROSES"] },
+              OR: [
+                {
+                  date_contract: {
+                    gte: moment().startOf("month").toDate(),
+                    lte: moment().endOf("month").toDate(),
+                  },
+                },
+                {
+                  created_at: {
+                    gte: moment().startOf("month").toDate(),
+                    lte: moment().endOf("month").toDate(),
+                  },
+                },
+                {
+                  Dropping: {
+                    process_at: {
+                      gte: moment().startOf("month").toDate(),
+                      lte: moment().endOf("month").toDate(),
+                    },
+                  },
+                },
+              ],
+            },
+          },
+        },
+      },
+    },
+  });
+  return sumdan.flatMap((s) => ({
+    ...s,
+    Dapems: s.ProdukPembiayaans.flatMap((p) => p.Dapems),
+  }));
+}
+
+export const findSumdanByGroupId = async (groupId: string) => {
+  const sumdan = await prisma.sumdan.findFirst({
+    where: { group_id: groupId },
+  });
+
+  if (!sumdan) {
+    return {
+      ok: false,
+      status: 403,
+      msg: "Group ID belum terkonfigurasi di SJM Notify",
+    };
+  }
+
+  if (!sumdan.allow_bot) {
+    return {
+      ok: false,
+      status: 403,
+      msg: "Mitra belum diizinkan untk menggunakan SJM Notify",
+    };
+  }
+  return {
+    ok: true,
+    status: 200,
+    msg: "data ditemukan",
+    id: sumdan.id,
+  };
+};

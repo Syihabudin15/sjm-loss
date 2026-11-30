@@ -1,10 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
+import { formatCommandReport, formatSumdanReport } from "./report_formatter";
 import {
-  formatCommandReport,
-  formatLegacyReport,
-} from "./report_formatter";
-import { loadReportData } from "./report_service";
+  findSumdanByGroupId,
+  GetSumdanReport,
+  loadReportData,
+} from "./report_service";
 import type { ReportData } from "./report_service";
+import { ISumdanDropping } from "@/libs/IInterfaces";
 
 type ReportFormatter = (
   report: ReportData,
@@ -44,5 +46,26 @@ async function handleReportRequest(
 export const GET = (req: NextRequest) =>
   handleReportRequest(req, formatCommandReport);
 
-export const POST = (req: NextRequest) =>
-  handleReportRequest(req, (report) => formatLegacyReport(report));
+export const POST = async (req: NextRequest) => {
+  const { groupid, internalgroup } = Object.fromEntries(
+    req.nextUrl.searchParams,
+  );
+
+  let sumdanId: string | undefined;
+
+  if (!internalgroup && groupid) {
+    const sumdan = await findSumdanByGroupId(groupid);
+    if (sumdan.ok) {
+      sumdanId = sumdan.id;
+    } else {
+      return NextResponse.json(
+        { msg: "GroupId mitra belum di konfigurasi!", status: 403 },
+        { status: 403 },
+      );
+    }
+  }
+
+  const data = await GetSumdanReport(sumdanId || undefined);
+  const message = formatSumdanReport(data as unknown as ISumdanDropping[]);
+  return NextResponse.json({ status: 200, msg: message }, { status: 200 });
+};

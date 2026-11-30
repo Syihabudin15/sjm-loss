@@ -15,22 +15,26 @@ const commandHandlers = new Map([
 function showSimulationInfo() {
   return `❖ *Panduan Simulasi Pembiayaan*
 
-Format: \`@simulasi [tanggal lahir DD/MM/YYYY] [nominal gaji] [nama bank kantor bayar] [nominal pelunasan]\`
+Ada 2 format:
+1. \`@simulasi [tanggal lahir DD/MM/YYYY] [nominal gaji] [nama bank/kode kantor bayar atau jenis pembiayaan] [nominal pelunasan]\`
+2. \`@simulasi [kode mitra] [tanggal lahir DD/MM/YYYY] [nominal gaji] [nama bank/kode kantor bayar atau jenis pembiayaan] [nominal pelunasan]\`
 
-• Tanggal lahir gunakan format \`DD/MM/YYYY\` (atau \`YYYY-MM-DD\`); gaji diisi dalam rupiah.
+• Tanggal lahir gunakan format \`DD/MM/YYYY\` (atau \`YYYY-MM-DD\`).
 • Gaji diisi dalam rupiah, tanpa tanda titik maupun koma contoh (2500000) sama dengan senilai Rp. 2.500.000.
 • Kantor bayar bersifat opsional. Jika diisi, gunakan nama atau kode kantor bayar yang aktif. Sistem memakainya untuk menentukan jenis pembiayaan;
-• Sebagai alternatif kantor bayar, Anda dapat mengisi jenis pembiayaan, misalnya \`SK di tangan\`, \`mutasi\`, \`mutasi takeover\`, \`takeover\`, \`topup\`, atau \`rehab\`.
+• Sebagai alternatif kantor bayar, Anda dapat mengisi jenis pembiayaan, misalnya \`SK di tangan\`, \`mutasi\`, \`mutasi takeover\`, \`takeover\`, atau \`topup\`.
 • Nominal pelunasan adalah jumlah kewajiban pembiayaan lama yang akan dilunasi (takeover). Nilai ini mengurangi jumlah *Terima Bersih* pada hasil simulasi. Untuk memasukkan nominal pelunasan, isi kantor bayar atau jenis pembiayaan terlebih dahulu.
 • Jika tidak ada pelunasan, cukup hilangkan bagian nominal pelunasan.
+• Untuk memilih mitra tertentu, letakkan kode mitra di awal, misalnya \`@simulasi HM 11/11/1955 2500000\`.
 
 Contoh:
 \`@simulasi 01/01/1955 2500000\`
 \`@simulasi 01/01/1955 2500000 Mantap\`
 \`@simulasi 01/01/1955 2500000 Mantap 5000000\`
 \`@simulasi 01/01/1955 2500000 Bws 5000000\`
+\`@simulasi HM 01/01/1955 2500000 Mantap 5000000\`
 
-> @SJM Notify`;
+> _@SJM Notify_`;
 }
 
 export function parseCommand(text) {

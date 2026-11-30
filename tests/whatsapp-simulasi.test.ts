@@ -85,6 +85,33 @@ test("uses the age-eligible product and renders a PNG simulation", async () => {
   );
   assert.equal(simulation.calculation.tb, withZeroPayoff.calculation.tb);
 
+  const withOverrides = calculateOtsSimulation({
+    birthdate,
+    simulationDate,
+    salary: 2500000,
+    sumdan,
+    jenis,
+    configuredProduct: null,
+    tenor: 24,
+    insurancePercent: 2,
+  });
+  const withRemainingSalary = calculateOtsSimulation({
+    birthdate,
+    simulationDate,
+    salary: 2500000,
+    sumdan,
+    jenis,
+    configuredProduct: null,
+    tenor: 24,
+    remainingSalary: 1000000,
+  });
+
+  assert.equal(withOverrides.maxTenor, 24);
+  assert.equal(withOverrides.product?.c_insurance, 2);
+  assert.ok(withOverrides.calculation);
+  assert.ok(withRemainingSalary.calculation);
+  assert.ok(withRemainingSalary.plafond < withOverrides.plafond);
+
   const image = await renderSimulationImage({
     birthdate,
     simulationDate,
