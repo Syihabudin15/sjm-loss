@@ -12,6 +12,26 @@ import { handleCommandMessage } from "./command_service.mjs";
 let sock = null;
 let isConnected = false;
 let pairingRequested = false;
+let reconnectTimer = null;
+let reconnectAttempt = 0;
+
+function scheduleReconnect() {
+  if (reconnectTimer) return;
+
+  const delay = Math.min(3000 * 2 ** reconnectAttempt, 60000);
+  reconnectAttempt += 1;
+  console.log(`[WA] Mencoba reconnect dalam ${Math.round(delay / 1000)} detik.`);
+
+  reconnectTimer = setTimeout(async () => {
+    reconnectTimer = null;
+    try {
+      await startWhatsApp();
+    } catch (error) {
+      console.error("[WA] Gagal memulai ulang koneksi:", error);
+      scheduleReconnect();
+    }
+  }, delay);
+}
 
 async function startWhatsApp() {
   // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -24,32 +44,55 @@ async function startWhatsApp() {
   }
   console.log(`[WA] Menggunakan WhatsApp Web versi ${version.join(".")}.`);
 
-  sock = makeWASocket({
+  const socket = makeWASocket({
     version,
     auth: state,
     logger: pino({ level: "silent" }),
     browser: ["SJM-SIPP", "Chrome", "1.0.0"],
     printQRInTerminal: false,
   });
+  sock = socket;
 
-  sock.ev.on("creds.update", saveCreds);
+  socket.ev.on("creds.update", saveCreds);
 
-  sock.ev.on("connection.update", async (update) => {
+  socket.ev.on("connection.update", async (update) => {
+    if (socket !== sock) return;
+
     const { connection, lastDisconnect, qr } = update;
 
-    if (qr && !sock.authState.creds.registered) {
-      console.log("[WA] Scan QR Code berikut:");
-      qrcode.generate(qr, { small: true });
+    if (qr && !socket.authState.creds.registered) {
+      if (config.phoneNumber) {
+        if (!pairingRequested) {
+          pairingRequested = true;
+          try {
+            const cleanPhone = config.phoneNumber.replace(/\D/g, "");
+            const code = await socket.requestPairingCode(cleanPhone);
+            console.log("========================================");
+            console.log("KODE PAIRING WHATSAPP:", code);
+            console.log("========================================");
+          } catch (error) {
+            pairingRequested = false;
+            console.error("[WA] Gagal meminta pairing code:", error);
+          }
+        }
+      } else {
+        console.log("[WA] Scan QR Code berikut:");
+        qrcode.generate(qr, { small: true });
+      }
     }
 
     if (connection === "open") {
+      reconnectAttempt = 0;
       isConnected = true;
       pairingRequested = false;
       console.log("[WA] WhatsApp terhubung dan siap mengirim pesan.");
     }
 
     if (connection === "close") {
+      if (socket !== sock) return;
+
       isConnected = false;
+      pairingRequested = false;
       const statusCode = lastDisconnect?.error?.output?.statusCode;
       const shouldReconnect = statusCode !== DisconnectReason.loggedOut;
 
@@ -58,49 +101,25 @@ async function startWhatsApp() {
       );
 
       if (shouldReconnect) {
-        setTimeout(() => {
-          startWhatsApp().catch((error) =>
-            {
-              console.error("[WA] Gagal reconnect:", error);
-              server.close(() => {
-                process.exitCode = 1;
-              });
-            },
-          );
-        }, 3000);
+        scheduleReconnect();
       } else {
         console.log(
-          "[WA] Sesi logged out. Hapus wa-worker/auth_session lalu login ulang.",
+          "[WA] Sesi ditolak (401/loggedOut). Pastikan tidak ada worker lain yang memakai auth_session yang sama. Jika tetap terjadi, sesi perlu dipasangkan ulang.",
         );
       }
     }
   });
 
-  sock.ev.on("messages.upsert", async ({ messages, type }) => {
+  socket.ev.on("messages.upsert", async ({ messages, type }) => {
     if (type !== "notify") return;
     for (const msg of messages) {
-      await handleCommandMessage(sock, msg, {
+      await handleCommandMessage(socket, msg, {
         allowedGroups: config.allowedGroups,
         appPort: config.appPort,
         workerSecret: config.secret,
       });
     }
   });
-
-  if (!sock.authState.creds.registered && config.phoneNumber && !pairingRequested) {
-    pairingRequested = true;
-    setTimeout(async () => {
-      try {
-        const cleanPhone = config.phoneNumber.replace(/\D/g, "");
-        const code = await sock.requestPairingCode(cleanPhone);
-        console.log("========================================");
-        console.log("KODE PAIRING WHATSAPP:", code);
-        console.log("========================================");
-      } catch (error) {
-        console.error("[WA] Gagal meminta pairing code:", error);
-      }
-    }, 3000);
-  }
 }
 
 const server = createWorkerHttpServer({
