@@ -1,7 +1,7 @@
 import makeWASocket, {
   DisconnectReason,
   useMultiFileAuthState,
-  fetchLatestBaileysVersion,
+  fetchLatestWaWebVersion,
 } from "@whiskeysockets/baileys";
 import pino from "pino";
 import qrcode from "qrcode-terminal";
@@ -16,7 +16,13 @@ let pairingRequested = false;
 async function startWhatsApp() {
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const { state, saveCreds } = await useMultiFileAuthState(config.authDir);
-  const { version } = await fetchLatestBaileysVersion();
+  const { version, isLatest, error } = await fetchLatestWaWebVersion();
+  if (!isLatest) {
+    const detail =
+      error instanceof Error ? error.message : String(error ?? "unknown error");
+    throw new Error(`Gagal mengambil versi WhatsApp Web terbaru: ${detail}`);
+  }
+  console.log(`[WA] Menggunakan WhatsApp Web versi ${version.join(".")}.`);
 
   sock = makeWASocket({
     version,
@@ -54,7 +60,12 @@ async function startWhatsApp() {
       if (shouldReconnect) {
         setTimeout(() => {
           startWhatsApp().catch((error) =>
-            console.error("[WA] Gagal reconnect:", error),
+            {
+              console.error("[WA] Gagal reconnect:", error);
+              server.close(() => {
+                process.exitCode = 1;
+              });
+            },
           );
         }, 3000);
       } else {
@@ -102,5 +113,12 @@ server.listen(config.port, "127.0.0.1", async () => {
   console.log(
     `[WA] Server lokal berjalan di http://127.0.0.1:${config.port}`,
   );
-  await startWhatsApp();
+  try {
+    await startWhatsApp();
+  } catch (error) {
+    console.error("[WA] Gagal memulai worker:", error);
+    server.close(() => {
+      process.exitCode = 1;
+    });
+  }
 });

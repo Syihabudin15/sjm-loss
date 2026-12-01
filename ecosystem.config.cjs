@@ -34,7 +34,6 @@ module.exports = {
         WA_WORKER_SECRET: "wa-secret",
         WA_DEFAULT_ID: "120363432282929126@g.us",
         WA_GROUP_ALLOWED: "120363432282929126@g.us,120363406964279192@g.us",
-        WA_PHONE_NUMBER: "6283897547432",
       },
     },
     {
