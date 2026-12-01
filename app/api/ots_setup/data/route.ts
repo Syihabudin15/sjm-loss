@@ -91,6 +91,7 @@ export const GET = async (req: NextRequest) => {
     ? await prisma.oTSDetail.findMany({
         where: {
           ots_status: status as EOTSStatus,
+          OTSData: { userId: user.id },
         },
         include: {
           Debitur: { include: { PayOffice: { select: { name: true } } } },
@@ -106,7 +107,7 @@ export const GET = async (req: NextRequest) => {
 };
 
 export const POST = async (req: NextRequest) => {
-  const { province, city, district, ward } = await req.json();
+  const { province, city, district, ward, payOfficeId } = await req.json();
 
   const session = await getSession();
   if (!session)
@@ -170,12 +171,12 @@ export const POST = async (req: NextRequest) => {
       Otsdetails: {
         none: {},
       },
-      payOfficeId: app.payOfficeId,
       nopen: { notIn: debId },
       ...(province && { province }),
       ...(city && { city }),
       ...(district && { district }),
       ...(ward && { ward }),
+      ...(payOfficeId && { payOfficeId }),
     },
     take: availableTake,
   });

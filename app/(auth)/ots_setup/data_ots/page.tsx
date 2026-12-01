@@ -1,7 +1,12 @@
 "use client";
 
 import { IDRFormat } from "@/components/utils/PembiayaanUtil";
-import { defaultApp, IOTSDefault, IOTSDetail } from "@/libs/IInterfaces";
+import {
+  defaultApp,
+  IOTSDefault,
+  IOTSDetail,
+  IPayOffice,
+} from "@/libs/IInterfaces";
 import {
   CalendarOutlined,
   CalculatorOutlined,
@@ -30,6 +35,7 @@ import {
   Pagination,
   Popover,
   Progress,
+  Select,
   Spin,
   Tabs,
   Tag,
@@ -54,6 +60,7 @@ export default function Page() {
   const [datastatus, setDataStatus] = useState<string | null>(null);
   const [data, setData] = useState<IOTSDetail[]>([]);
   const [app, setApp] = useState<IOTSDefault>(defaultApp);
+  const [payOffices, setPayOffices] = useState<IPayOffice[]>([]);
   const [searchText, setSearchText] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [openGetData, setOpenGetData] = useState(false);
@@ -95,6 +102,7 @@ export default function Page() {
       const res = await fetch(`/api/ots_setup`);
       const json = await res.json();
       setApp(json.data);
+      setPayOffices(json.payOffice || []);
       setLoading(false);
     })();
   }, []);
@@ -563,6 +571,7 @@ export default function Page() {
         setOpen={(b: boolean) => setOpenGetData(b)}
         getData={getData}
         hook={modal}
+        payOffices={payOffices}
       />
       {openSimulasi.record && (
         <SimulasiAutomation
@@ -582,17 +591,20 @@ const GetNewData = ({
   setOpen,
   getData,
   hook,
+  payOffices,
 }: {
   open: boolean;
   setOpen: Function;
   getData: Function;
   hook: HookAPI;
+  payOffices: IPayOffice[];
 }) => {
   const [data, setdata] = useState({
     province: "",
     city: "",
     district: "",
     ward: "",
+    payOfficeId: "",
   });
   const [loading, setLoading] = useState(false);
   const [loadingOptions, setLoadingOptions] = useState<LocationField | null>(
@@ -679,6 +691,7 @@ const GetNewData = ({
         city: data.city.trim(),
         district: data.district.trim(),
         ward: data.ward.trim(),
+        ...(data.payOfficeId && { payOfficeId: data.payOfficeId }),
       }),
     });
     const json = await res.json();
@@ -694,7 +707,13 @@ const GetNewData = ({
 
   const closeModal = () => {
     setOpen(false);
-    setdata({ province: "", city: "", district: "", ward: "" });
+    setdata({
+      province: "",
+      city: "",
+      district: "",
+      ward: "",
+      payOfficeId: "",
+    });
     setLocationOptions(emptyLocationOptions);
     setLocationError(null);
   };
@@ -750,6 +769,35 @@ const GetNewData = ({
         )}
 
         <div className="grid gap-4 sm:grid-cols-2">
+          <div className="space-y-1.5 sm:col-span-2">
+            <label
+              htmlFor="ots-pay-office"
+              className="text-sm font-medium text-slate-700"
+            >
+              Kantor Bayar
+            </label>
+            <Select
+              id="ots-pay-office"
+              allowClear
+              showSearch
+              optionFilterProp="label"
+              placeholder="Pilih Kantor Bayar (opsional)"
+              value={data.payOfficeId || undefined}
+              options={payOffices.map((office) => ({
+                value: office.id,
+                label: office.code
+                  ? `${office.name} (${office.code})`
+                  : office.name,
+              }))}
+              onChange={(payOfficeId) =>
+                setdata((prev) => ({
+                  ...prev,
+                  payOfficeId: payOfficeId || "",
+                }))
+              }
+              className="w-full"
+            />
+          </div>
           {(
             [
               ["province", "Provinsi", "Pilih atau ketik provinsi"],
