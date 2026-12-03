@@ -71,8 +71,7 @@ export default function AbsenceLayout({ user }: { user: IUser }) {
   const [messageError, setMessageError] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
-  const faceApiRef =
-    useRef<typeof import("@vladmandic/face-api") | null>(null);
+  const faceApiRef = useRef<typeof import("@vladmandic/face-api") | null>(null);
   const autoSubmitRef = useRef(false);
   const mismatchDescriptorRef = useRef<number[] | null>(null);
   const submitScanRef = useRef<
@@ -205,9 +204,7 @@ export default function AbsenceLayout({ user }: { user: IUser }) {
               candidateFaceDescriptor = descriptor;
               setFaceFound(true);
 
-              if (
-                stableFaceDetections >= STABLE_FACE_DETECTIONS_REQUIRED
-              ) {
+              if (stableFaceDetections >= STABLE_FACE_DETECTIONS_REQUIRED) {
                 setFaceStable(true);
                 const rejectedFace = mismatchDescriptorRef.current;
                 const isNewFace =
@@ -250,8 +247,8 @@ export default function AbsenceLayout({ user }: { user: IUser }) {
           error instanceof DOMException && error.name === "NotAllowedError"
             ? "Izin kamera ditolak. Aktifkan akses kamera untuk melanjutkan."
             : error instanceof Error
-            ? error.message
-            : "Kamera tidak dapat dibuka.",
+              ? error.message
+              : "Kamera tidak dapat dibuka.",
         );
       }
     });
@@ -443,7 +440,9 @@ export default function AbsenceLayout({ user }: { user: IUser }) {
               </div>
               <div>
                 <h2 className="text-base font-bold text-slate-900">Absensi</h2>
-                <p className="text-xs text-slate-500">Verifikasi wajah & lokasi</p>
+                <p className="text-xs text-slate-500">
+                  Verifikasi wajah & lokasi
+                </p>
               </div>
             </div>
             <button
@@ -476,9 +475,7 @@ export default function AbsenceLayout({ user }: { user: IUser }) {
               </div>
               <div className="mt-5 flex items-center gap-2 border-t border-white/15 pt-3 text-xs text-emerald-50">
                 <Clock3 size={15} />
-                <span>
-                  {status?.now ?? "Waktu Indonesia Barat (WIB)"}
-                </span>
+                <span>{status?.now ?? "Waktu Indonesia Barat (WIB)"}</span>
               </div>
             </div>
 
@@ -570,19 +567,6 @@ export default function AbsenceLayout({ user }: { user: IUser }) {
                     <span>{scanError}</span>
                   </div>
                 )}
-
-                <div className="mt-4 flex items-start gap-2 rounded-2xl bg-slate-50 p-3 text-xs leading-relaxed text-slate-600">
-                  <ShieldCheck
-                    size={17}
-                    className="mt-0.5 shrink-0 text-emerald-700"
-                  />
-                  <span>
-                    {scanAction === "register"
-                      ? "Registrasi wajah diproses langsung dari kamera. Foto tidak diambil atau disimpan."
-                      : "Foto bukti diambil langsung dari kamera, diberi watermark alamat dan koordinat, lalu disimpan. Tidak perlu upload foto manual."}{" "}
-                    Pencocokan ini belum mencakup deteksi liveness/anti-spoof.
-                  </span>
-                </div>
 
                 <div
                   aria-live="polite"
@@ -720,13 +704,6 @@ export default function AbsenceLayout({ user }: { user: IUser }) {
                     </div>
                   )}
                 </section>
-
-                <div className="flex items-start gap-2 rounded-2xl border border-blue-100 bg-blue-50 p-3 text-xs leading-relaxed text-blue-800">
-                  <MapPin size={16} className="mt-0.5 shrink-0" />
-                  Koordinat perangkat dikirim ke OpenStreetMap untuk mencari
-                  alamat dan dicatat saat absensi. Aktifkan GPS serta izin
-                  lokasi.
-                </div>
               </>
             )}
           </div>
@@ -762,9 +739,7 @@ function AttendanceRow({
     <div className="flex items-center gap-3 rounded-2xl bg-slate-50 p-3">
       <div
         className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
-          detail
-            ? "bg-emerald-100 text-emerald-700"
-            : "bg-white text-slate-400"
+          detail ? "bg-emerald-100 text-emerald-700" : "bg-white text-slate-400"
         }`}
       >
         {detail ? <Check size={20} /> : <Clock3 size={20} />}
