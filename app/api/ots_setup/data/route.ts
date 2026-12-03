@@ -18,7 +18,6 @@ const getTodayData = async (id: string) => {
     },
     orderBy: {
       OTSData: { get_date: "desc" },
-      ots_status: "asc",
     },
   });
   return data;
