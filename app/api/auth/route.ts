@@ -16,6 +16,7 @@ export const POST = async (req: NextRequest) => {
   try {
     const find = await prisma.user.findFirst({
       where: { username: username, status: true },
+      omit: { vector: true },
       include: {
         Role: true,
         Sumdan: true,
@@ -70,10 +71,19 @@ export const GET = async () => {
   try {
     const user = await prisma.user.findFirst({
       where: { id: session.user.id },
+      omit: { vector: true },
       include: {
-        Role: true,
-        Cabang: { include: { Area: true } },
-        Sumdan: true,
+        Role: {
+          select: {
+            id: true,
+            name: true,
+            permission: true,
+            absence: true,
+            tracking: true,
+          },
+        },
+        Cabang: { select: { name: true, Area: { select: { name: true } } } },
+        Sumdan: { select: { name: true, id: true } },
       },
     });
     if (!user) {
@@ -117,6 +127,7 @@ export const DELETE = async (req: NextRequest) => {
     }
     const user = await prisma.user.findFirst({
       where: { id: session.user.id },
+      omit: { vector: true },
       include: {
         Role: true,
       },

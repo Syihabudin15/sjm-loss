@@ -94,6 +94,7 @@ export type UserCountAggregateOutputType = {
   start_pkwt: number
   end_pkwt: number
   nik: number
+  vector: number
   status: number
   created_at: number
   updated_at: number
@@ -173,6 +174,7 @@ export type UserCountAggregateInputType = {
   start_pkwt?: true
   end_pkwt?: true
   nik?: true
+  vector?: true
   status?: true
   created_at?: true
   updated_at?: true
@@ -283,6 +285,7 @@ export type UserGroupByOutputType = {
   start_pkwt: Date | null
   end_pkwt: Date | null
   nik: string | null
+  vector: runtime.JsonValue
   status: boolean
   created_at: Date
   updated_at: Date
@@ -329,6 +332,7 @@ export type UserWhereInput = {
   start_pkwt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   end_pkwt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   nik?: Prisma.StringNullableFilter<"User"> | string | null
+  vector?: Prisma.JsonFilter<"User">
   status?: Prisma.BoolFilter<"User"> | boolean
   created_at?: Prisma.DateTimeFilter<"User"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -347,6 +351,7 @@ export type UserWhereInput = {
   JournalDetails?: Prisma.JournalDetailListRelationFilter
   DataSimulasi?: Prisma.DataSimulasiListRelationFilter
   Otsdata?: Prisma.OTSDataListRelationFilter
+  Absences?: Prisma.AbsenceListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -363,6 +368,7 @@ export type UserOrderByWithRelationInput = {
   start_pkwt?: Prisma.SortOrderInput | Prisma.SortOrder
   end_pkwt?: Prisma.SortOrderInput | Prisma.SortOrder
   nik?: Prisma.SortOrderInput | Prisma.SortOrder
+  vector?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -381,6 +387,7 @@ export type UserOrderByWithRelationInput = {
   JournalDetails?: Prisma.JournalDetailOrderByRelationAggregateInput
   DataSimulasi?: Prisma.DataSimulasiOrderByRelationAggregateInput
   Otsdata?: Prisma.OTSDataOrderByRelationAggregateInput
+  Absences?: Prisma.AbsenceOrderByRelationAggregateInput
   _relevance?: Prisma.UserOrderByRelevanceInput
 }
 
@@ -401,6 +408,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   start_pkwt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   end_pkwt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   nik?: Prisma.StringNullableFilter<"User"> | string | null
+  vector?: Prisma.JsonFilter<"User">
   status?: Prisma.BoolFilter<"User"> | boolean
   created_at?: Prisma.DateTimeFilter<"User"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -419,6 +427,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   JournalDetails?: Prisma.JournalDetailListRelationFilter
   DataSimulasi?: Prisma.DataSimulasiListRelationFilter
   Otsdata?: Prisma.OTSDataListRelationFilter
+  Absences?: Prisma.AbsenceListRelationFilter
 }, "id" | "username">
 
 export type UserOrderByWithAggregationInput = {
@@ -435,6 +444,7 @@ export type UserOrderByWithAggregationInput = {
   start_pkwt?: Prisma.SortOrderInput | Prisma.SortOrder
   end_pkwt?: Prisma.SortOrderInput | Prisma.SortOrder
   nik?: Prisma.SortOrderInput | Prisma.SortOrder
+  vector?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -466,6 +476,7 @@ export type UserScalarWhereWithAggregatesInput = {
   start_pkwt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   end_pkwt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   nik?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  vector?: Prisma.JsonWithAggregatesFilter<"User">
   status?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   created_at?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updated_at?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -489,6 +500,7 @@ export type UserCreateInput = {
   start_pkwt?: Date | string | null
   end_pkwt?: Date | string | null
   nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -503,6 +515,7 @@ export type UserCreateInput = {
   JournalDetails?: Prisma.JournalDetailCreateNestedManyWithoutUserInput
   DataSimulasi?: Prisma.DataSimulasiCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataCreateNestedManyWithoutUserInput
+  Absences?: Prisma.AbsenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -519,6 +532,7 @@ export type UserUncheckedCreateInput = {
   start_pkwt?: Date | string | null
   end_pkwt?: Date | string | null
   nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -533,6 +547,7 @@ export type UserUncheckedCreateInput = {
   JournalDetails?: Prisma.JournalDetailUncheckedCreateNestedManyWithoutUserInput
   DataSimulasi?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataUncheckedCreateNestedManyWithoutUserInput
+  Absences?: Prisma.AbsenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -549,6 +564,7 @@ export type UserUpdateInput = {
   start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -563,6 +579,7 @@ export type UserUpdateInput = {
   JournalDetails?: Prisma.JournalDetailUpdateManyWithoutUserNestedInput
   DataSimulasi?: Prisma.DataSimulasiUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUpdateManyWithoutUserNestedInput
+  Absences?: Prisma.AbsenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -579,6 +596,7 @@ export type UserUncheckedUpdateInput = {
   start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -593,6 +611,7 @@ export type UserUncheckedUpdateInput = {
   JournalDetails?: Prisma.JournalDetailUncheckedUpdateManyWithoutUserNestedInput
   DataSimulasi?: Prisma.DataSimulasiUncheckedUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUncheckedUpdateManyWithoutUserNestedInput
+  Absences?: Prisma.AbsenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -609,6 +628,7 @@ export type UserCreateManyInput = {
   start_pkwt?: Date | string | null
   end_pkwt?: Date | string | null
   nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -632,6 +652,7 @@ export type UserUpdateManyMutationInput = {
   start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -651,6 +672,7 @@ export type UserUncheckedUpdateManyInput = {
   start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -690,6 +712,7 @@ export type UserCountOrderByAggregateInput = {
   start_pkwt?: Prisma.SortOrder
   end_pkwt?: Prisma.SortOrder
   nik?: Prisma.SortOrder
+  vector?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -1037,6 +1060,20 @@ export type UserUpdateOneRequiredWithoutOtsdataNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutOtsdataInput, Prisma.UserUpdateWithoutOtsdataInput>, Prisma.UserUncheckedUpdateWithoutOtsdataInput>
 }
 
+export type UserCreateNestedOneWithoutAbsencesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAbsencesInput, Prisma.UserUncheckedCreateWithoutAbsencesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAbsencesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAbsencesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAbsencesInput, Prisma.UserUncheckedCreateWithoutAbsencesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAbsencesInput
+  upsert?: Prisma.UserUpsertWithoutAbsencesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAbsencesInput, Prisma.UserUpdateWithoutAbsencesInput>, Prisma.UserUncheckedUpdateWithoutAbsencesInput>
+}
+
 export type UserCreateWithoutRoleInput = {
   id?: string
   nip?: string | null
@@ -1051,6 +1088,7 @@ export type UserCreateWithoutRoleInput = {
   start_pkwt?: Date | string | null
   end_pkwt?: Date | string | null
   nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1064,6 +1102,7 @@ export type UserCreateWithoutRoleInput = {
   JournalDetails?: Prisma.JournalDetailCreateNestedManyWithoutUserInput
   DataSimulasi?: Prisma.DataSimulasiCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataCreateNestedManyWithoutUserInput
+  Absences?: Prisma.AbsenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRoleInput = {
@@ -1080,6 +1119,7 @@ export type UserUncheckedCreateWithoutRoleInput = {
   start_pkwt?: Date | string | null
   end_pkwt?: Date | string | null
   nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1093,6 +1133,7 @@ export type UserUncheckedCreateWithoutRoleInput = {
   JournalDetails?: Prisma.JournalDetailUncheckedCreateNestedManyWithoutUserInput
   DataSimulasi?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataUncheckedCreateNestedManyWithoutUserInput
+  Absences?: Prisma.AbsenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRoleInput = {
@@ -1138,6 +1179,7 @@ export type UserScalarWhereInput = {
   start_pkwt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   end_pkwt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   nik?: Prisma.StringNullableFilter<"User"> | string | null
+  vector?: Prisma.JsonFilter<"User">
   status?: Prisma.BoolFilter<"User"> | boolean
   created_at?: Prisma.DateTimeFilter<"User"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -1161,6 +1203,7 @@ export type UserCreateWithoutSumdanInput = {
   start_pkwt?: Date | string | null
   end_pkwt?: Date | string | null
   nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1174,6 +1217,7 @@ export type UserCreateWithoutSumdanInput = {
   JournalDetails?: Prisma.JournalDetailCreateNestedManyWithoutUserInput
   DataSimulasi?: Prisma.DataSimulasiCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataCreateNestedManyWithoutUserInput
+  Absences?: Prisma.AbsenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSumdanInput = {
@@ -1190,6 +1234,7 @@ export type UserUncheckedCreateWithoutSumdanInput = {
   start_pkwt?: Date | string | null
   end_pkwt?: Date | string | null
   nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1203,6 +1248,7 @@ export type UserUncheckedCreateWithoutSumdanInput = {
   JournalDetails?: Prisma.JournalDetailUncheckedCreateNestedManyWithoutUserInput
   DataSimulasi?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataUncheckedCreateNestedManyWithoutUserInput
+  Absences?: Prisma.AbsenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSumdanInput = {
@@ -1245,6 +1291,7 @@ export type UserCreateWithoutCabangInput = {
   start_pkwt?: Date | string | null
   end_pkwt?: Date | string | null
   nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1258,6 +1305,7 @@ export type UserCreateWithoutCabangInput = {
   JournalDetails?: Prisma.JournalDetailCreateNestedManyWithoutUserInput
   DataSimulasi?: Prisma.DataSimulasiCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataCreateNestedManyWithoutUserInput
+  Absences?: Prisma.AbsenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCabangInput = {
@@ -1274,6 +1322,7 @@ export type UserUncheckedCreateWithoutCabangInput = {
   start_pkwt?: Date | string | null
   end_pkwt?: Date | string | null
   nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1287,6 +1336,7 @@ export type UserUncheckedCreateWithoutCabangInput = {
   JournalDetails?: Prisma.JournalDetailUncheckedCreateNestedManyWithoutUserInput
   DataSimulasi?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataUncheckedCreateNestedManyWithoutUserInput
+  Absences?: Prisma.AbsenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCabangInput = {
@@ -1329,6 +1379,7 @@ export type UserCreateWithoutAOsInput = {
   start_pkwt?: Date | string | null
   end_pkwt?: Date | string | null
   nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1342,6 +1393,7 @@ export type UserCreateWithoutAOsInput = {
   JournalDetails?: Prisma.JournalDetailCreateNestedManyWithoutUserInput
   DataSimulasi?: Prisma.DataSimulasiCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataCreateNestedManyWithoutUserInput
+  Absences?: Prisma.AbsenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAOsInput = {
@@ -1358,6 +1410,7 @@ export type UserUncheckedCreateWithoutAOsInput = {
   start_pkwt?: Date | string | null
   end_pkwt?: Date | string | null
   nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1371,6 +1424,7 @@ export type UserUncheckedCreateWithoutAOsInput = {
   JournalDetails?: Prisma.JournalDetailUncheckedCreateNestedManyWithoutUserInput
   DataSimulasi?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataUncheckedCreateNestedManyWithoutUserInput
+  Absences?: Prisma.AbsenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAOsInput = {
@@ -1392,6 +1446,7 @@ export type UserCreateWithoutAOCabangsInput = {
   start_pkwt?: Date | string | null
   end_pkwt?: Date | string | null
   nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1405,6 +1460,7 @@ export type UserCreateWithoutAOCabangsInput = {
   JournalDetails?: Prisma.JournalDetailCreateNestedManyWithoutUserInput
   DataSimulasi?: Prisma.DataSimulasiCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataCreateNestedManyWithoutUserInput
+  Absences?: Prisma.AbsenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAOCabangsInput = {
@@ -1421,6 +1477,7 @@ export type UserUncheckedCreateWithoutAOCabangsInput = {
   start_pkwt?: Date | string | null
   end_pkwt?: Date | string | null
   nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1434,6 +1491,7 @@ export type UserUncheckedCreateWithoutAOCabangsInput = {
   JournalDetails?: Prisma.JournalDetailUncheckedCreateNestedManyWithoutUserInput
   DataSimulasi?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataUncheckedCreateNestedManyWithoutUserInput
+  Absences?: Prisma.AbsenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAOCabangsInput = {
@@ -1455,6 +1513,7 @@ export type UserCreateWithoutAOAreasInput = {
   start_pkwt?: Date | string | null
   end_pkwt?: Date | string | null
   nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1468,6 +1527,7 @@ export type UserCreateWithoutAOAreasInput = {
   JournalDetails?: Prisma.JournalDetailCreateNestedManyWithoutUserInput
   DataSimulasi?: Prisma.DataSimulasiCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataCreateNestedManyWithoutUserInput
+  Absences?: Prisma.AbsenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAOAreasInput = {
@@ -1484,6 +1544,7 @@ export type UserUncheckedCreateWithoutAOAreasInput = {
   start_pkwt?: Date | string | null
   end_pkwt?: Date | string | null
   nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1497,6 +1558,7 @@ export type UserUncheckedCreateWithoutAOAreasInput = {
   JournalDetails?: Prisma.JournalDetailUncheckedCreateNestedManyWithoutUserInput
   DataSimulasi?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataUncheckedCreateNestedManyWithoutUserInput
+  Absences?: Prisma.AbsenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAOAreasInput = {
@@ -1518,6 +1580,7 @@ export type UserCreateWithoutDapemsInput = {
   start_pkwt?: Date | string | null
   end_pkwt?: Date | string | null
   nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1531,6 +1594,7 @@ export type UserCreateWithoutDapemsInput = {
   JournalDetails?: Prisma.JournalDetailCreateNestedManyWithoutUserInput
   DataSimulasi?: Prisma.DataSimulasiCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataCreateNestedManyWithoutUserInput
+  Absences?: Prisma.AbsenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutDapemsInput = {
@@ -1547,6 +1611,7 @@ export type UserUncheckedCreateWithoutDapemsInput = {
   start_pkwt?: Date | string | null
   end_pkwt?: Date | string | null
   nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1560,6 +1625,7 @@ export type UserUncheckedCreateWithoutDapemsInput = {
   JournalDetails?: Prisma.JournalDetailUncheckedCreateNestedManyWithoutUserInput
   DataSimulasi?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataUncheckedCreateNestedManyWithoutUserInput
+  Absences?: Prisma.AbsenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutDapemsInput = {
@@ -1592,6 +1658,7 @@ export type UserUpdateWithoutAOsInput = {
   start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1605,6 +1672,7 @@ export type UserUpdateWithoutAOsInput = {
   JournalDetails?: Prisma.JournalDetailUpdateManyWithoutUserNestedInput
   DataSimulasi?: Prisma.DataSimulasiUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUpdateManyWithoutUserNestedInput
+  Absences?: Prisma.AbsenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAOsInput = {
@@ -1621,6 +1689,7 @@ export type UserUncheckedUpdateWithoutAOsInput = {
   start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1634,6 +1703,7 @@ export type UserUncheckedUpdateWithoutAOsInput = {
   JournalDetails?: Prisma.JournalDetailUncheckedUpdateManyWithoutUserNestedInput
   DataSimulasi?: Prisma.DataSimulasiUncheckedUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUncheckedUpdateManyWithoutUserNestedInput
+  Absences?: Prisma.AbsenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutAOCabangsInput = {
@@ -1661,6 +1731,7 @@ export type UserUpdateWithoutAOCabangsInput = {
   start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1674,6 +1745,7 @@ export type UserUpdateWithoutAOCabangsInput = {
   JournalDetails?: Prisma.JournalDetailUpdateManyWithoutUserNestedInput
   DataSimulasi?: Prisma.DataSimulasiUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUpdateManyWithoutUserNestedInput
+  Absences?: Prisma.AbsenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAOCabangsInput = {
@@ -1690,6 +1762,7 @@ export type UserUncheckedUpdateWithoutAOCabangsInput = {
   start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1703,6 +1776,7 @@ export type UserUncheckedUpdateWithoutAOCabangsInput = {
   JournalDetails?: Prisma.JournalDetailUncheckedUpdateManyWithoutUserNestedInput
   DataSimulasi?: Prisma.DataSimulasiUncheckedUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUncheckedUpdateManyWithoutUserNestedInput
+  Absences?: Prisma.AbsenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutAOAreasInput = {
@@ -1730,6 +1804,7 @@ export type UserUpdateWithoutAOAreasInput = {
   start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1743,6 +1818,7 @@ export type UserUpdateWithoutAOAreasInput = {
   JournalDetails?: Prisma.JournalDetailUpdateManyWithoutUserNestedInput
   DataSimulasi?: Prisma.DataSimulasiUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUpdateManyWithoutUserNestedInput
+  Absences?: Prisma.AbsenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAOAreasInput = {
@@ -1759,6 +1835,7 @@ export type UserUncheckedUpdateWithoutAOAreasInput = {
   start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1772,6 +1849,7 @@ export type UserUncheckedUpdateWithoutAOAreasInput = {
   JournalDetails?: Prisma.JournalDetailUncheckedUpdateManyWithoutUserNestedInput
   DataSimulasi?: Prisma.DataSimulasiUncheckedUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUncheckedUpdateManyWithoutUserNestedInput
+  Absences?: Prisma.AbsenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutDapemsInput = {
@@ -1799,6 +1877,7 @@ export type UserUpdateWithoutDapemsInput = {
   start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1812,6 +1891,7 @@ export type UserUpdateWithoutDapemsInput = {
   JournalDetails?: Prisma.JournalDetailUpdateManyWithoutUserNestedInput
   DataSimulasi?: Prisma.DataSimulasiUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUpdateManyWithoutUserNestedInput
+  Absences?: Prisma.AbsenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDapemsInput = {
@@ -1828,6 +1908,7 @@ export type UserUncheckedUpdateWithoutDapemsInput = {
   start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1841,6 +1922,7 @@ export type UserUncheckedUpdateWithoutDapemsInput = {
   JournalDetails?: Prisma.JournalDetailUncheckedUpdateManyWithoutUserNestedInput
   DataSimulasi?: Prisma.DataSimulasiUncheckedUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUncheckedUpdateManyWithoutUserNestedInput
+  Absences?: Prisma.AbsenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutJournalDetailsInput = {
@@ -1857,6 +1939,7 @@ export type UserCreateWithoutJournalDetailsInput = {
   start_pkwt?: Date | string | null
   end_pkwt?: Date | string | null
   nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1870,6 +1953,7 @@ export type UserCreateWithoutJournalDetailsInput = {
   Dapems?: Prisma.DapemCreateNestedManyWithoutUserInput
   DataSimulasi?: Prisma.DataSimulasiCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataCreateNestedManyWithoutUserInput
+  Absences?: Prisma.AbsenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutJournalDetailsInput = {
@@ -1886,6 +1970,7 @@ export type UserUncheckedCreateWithoutJournalDetailsInput = {
   start_pkwt?: Date | string | null
   end_pkwt?: Date | string | null
   nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1899,6 +1984,7 @@ export type UserUncheckedCreateWithoutJournalDetailsInput = {
   Dapems?: Prisma.DapemUncheckedCreateNestedManyWithoutUserInput
   DataSimulasi?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataUncheckedCreateNestedManyWithoutUserInput
+  Absences?: Prisma.AbsenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutJournalDetailsInput = {
@@ -1931,6 +2017,7 @@ export type UserUpdateWithoutJournalDetailsInput = {
   start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1944,6 +2031,7 @@ export type UserUpdateWithoutJournalDetailsInput = {
   Dapems?: Prisma.DapemUpdateManyWithoutUserNestedInput
   DataSimulasi?: Prisma.DataSimulasiUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUpdateManyWithoutUserNestedInput
+  Absences?: Prisma.AbsenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutJournalDetailsInput = {
@@ -1960,6 +2048,7 @@ export type UserUncheckedUpdateWithoutJournalDetailsInput = {
   start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1973,6 +2062,7 @@ export type UserUncheckedUpdateWithoutJournalDetailsInput = {
   Dapems?: Prisma.DapemUncheckedUpdateManyWithoutUserNestedInput
   DataSimulasi?: Prisma.DataSimulasiUncheckedUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUncheckedUpdateManyWithoutUserNestedInput
+  Absences?: Prisma.AbsenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAgentFrontingInput = {
@@ -1989,6 +2079,7 @@ export type UserCreateWithoutAgentFrontingInput = {
   start_pkwt?: Date | string | null
   end_pkwt?: Date | string | null
   nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2002,6 +2093,7 @@ export type UserCreateWithoutAgentFrontingInput = {
   JournalDetails?: Prisma.JournalDetailCreateNestedManyWithoutUserInput
   DataSimulasi?: Prisma.DataSimulasiCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataCreateNestedManyWithoutUserInput
+  Absences?: Prisma.AbsenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAgentFrontingInput = {
@@ -2018,6 +2110,7 @@ export type UserUncheckedCreateWithoutAgentFrontingInput = {
   start_pkwt?: Date | string | null
   end_pkwt?: Date | string | null
   nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2031,6 +2124,7 @@ export type UserUncheckedCreateWithoutAgentFrontingInput = {
   JournalDetails?: Prisma.JournalDetailUncheckedCreateNestedManyWithoutUserInput
   DataSimulasi?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataUncheckedCreateNestedManyWithoutUserInput
+  Absences?: Prisma.AbsenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAgentFrontingInput = {
@@ -2073,6 +2167,7 @@ export type UserCreateWithoutDataSimulasiInput = {
   start_pkwt?: Date | string | null
   end_pkwt?: Date | string | null
   nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2086,6 +2181,7 @@ export type UserCreateWithoutDataSimulasiInput = {
   Dapems?: Prisma.DapemCreateNestedManyWithoutUserInput
   JournalDetails?: Prisma.JournalDetailCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataCreateNestedManyWithoutUserInput
+  Absences?: Prisma.AbsenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutDataSimulasiInput = {
@@ -2102,6 +2198,7 @@ export type UserUncheckedCreateWithoutDataSimulasiInput = {
   start_pkwt?: Date | string | null
   end_pkwt?: Date | string | null
   nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2115,6 +2212,7 @@ export type UserUncheckedCreateWithoutDataSimulasiInput = {
   Dapems?: Prisma.DapemUncheckedCreateNestedManyWithoutUserInput
   JournalDetails?: Prisma.JournalDetailUncheckedCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataUncheckedCreateNestedManyWithoutUserInput
+  Absences?: Prisma.AbsenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutDataSimulasiInput = {
@@ -2147,6 +2245,7 @@ export type UserUpdateWithoutDataSimulasiInput = {
   start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2160,6 +2259,7 @@ export type UserUpdateWithoutDataSimulasiInput = {
   Dapems?: Prisma.DapemUpdateManyWithoutUserNestedInput
   JournalDetails?: Prisma.JournalDetailUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUpdateManyWithoutUserNestedInput
+  Absences?: Prisma.AbsenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDataSimulasiInput = {
@@ -2176,6 +2276,7 @@ export type UserUncheckedUpdateWithoutDataSimulasiInput = {
   start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2189,6 +2290,7 @@ export type UserUncheckedUpdateWithoutDataSimulasiInput = {
   Dapems?: Prisma.DapemUncheckedUpdateManyWithoutUserNestedInput
   JournalDetails?: Prisma.JournalDetailUncheckedUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUncheckedUpdateManyWithoutUserNestedInput
+  Absences?: Prisma.AbsenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutOtsdataInput = {
@@ -2205,6 +2307,7 @@ export type UserCreateWithoutOtsdataInput = {
   start_pkwt?: Date | string | null
   end_pkwt?: Date | string | null
   nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2218,6 +2321,7 @@ export type UserCreateWithoutOtsdataInput = {
   Dapems?: Prisma.DapemCreateNestedManyWithoutUserInput
   JournalDetails?: Prisma.JournalDetailCreateNestedManyWithoutUserInput
   DataSimulasi?: Prisma.DataSimulasiCreateNestedManyWithoutUserInput
+  Absences?: Prisma.AbsenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutOtsdataInput = {
@@ -2234,6 +2338,7 @@ export type UserUncheckedCreateWithoutOtsdataInput = {
   start_pkwt?: Date | string | null
   end_pkwt?: Date | string | null
   nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2247,6 +2352,7 @@ export type UserUncheckedCreateWithoutOtsdataInput = {
   Dapems?: Prisma.DapemUncheckedCreateNestedManyWithoutUserInput
   JournalDetails?: Prisma.JournalDetailUncheckedCreateNestedManyWithoutUserInput
   DataSimulasi?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutUserInput
+  Absences?: Prisma.AbsenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutOtsdataInput = {
@@ -2279,6 +2385,7 @@ export type UserUpdateWithoutOtsdataInput = {
   start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2292,6 +2399,7 @@ export type UserUpdateWithoutOtsdataInput = {
   Dapems?: Prisma.DapemUpdateManyWithoutUserNestedInput
   JournalDetails?: Prisma.JournalDetailUpdateManyWithoutUserNestedInput
   DataSimulasi?: Prisma.DataSimulasiUpdateManyWithoutUserNestedInput
+  Absences?: Prisma.AbsenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOtsdataInput = {
@@ -2308,6 +2416,7 @@ export type UserUncheckedUpdateWithoutOtsdataInput = {
   start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2321,6 +2430,147 @@ export type UserUncheckedUpdateWithoutOtsdataInput = {
   Dapems?: Prisma.DapemUncheckedUpdateManyWithoutUserNestedInput
   JournalDetails?: Prisma.JournalDetailUncheckedUpdateManyWithoutUserNestedInput
   DataSimulasi?: Prisma.DataSimulasiUncheckedUpdateManyWithoutUserNestedInput
+  Absences?: Prisma.AbsenceUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutAbsencesInput = {
+  id?: string
+  nip?: string | null
+  fullname: string
+  username: string
+  password: string
+  email?: string | null
+  phone?: string | null
+  target?: number
+  position?: string | null
+  pkwt_status?: string | null
+  start_pkwt?: Date | string | null
+  end_pkwt?: Date | string | null
+  nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string
+  Role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  Cabang: Prisma.CabangCreateNestedOneWithoutUsersInput
+  Sumdan?: Prisma.SumdanCreateNestedOneWithoutUsersInput
+  AgentFronting?: Prisma.AgentFrontingCreateNestedOneWithoutUsersInput
+  AOs?: Prisma.DapemCreateNestedManyWithoutAOInput
+  AOCabangs?: Prisma.DapemCreateNestedManyWithoutAOCabangInput
+  AOAreas?: Prisma.DapemCreateNestedManyWithoutAOAreaInput
+  Dapems?: Prisma.DapemCreateNestedManyWithoutUserInput
+  JournalDetails?: Prisma.JournalDetailCreateNestedManyWithoutUserInput
+  DataSimulasi?: Prisma.DataSimulasiCreateNestedManyWithoutUserInput
+  Otsdata?: Prisma.OTSDataCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutAbsencesInput = {
+  id?: string
+  nip?: string | null
+  fullname: string
+  username: string
+  password: string
+  email?: string | null
+  phone?: string | null
+  target?: number
+  position?: string | null
+  pkwt_status?: string | null
+  start_pkwt?: Date | string | null
+  end_pkwt?: Date | string | null
+  nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string
+  roleId: string
+  cabangId: string
+  sumdanId?: string | null
+  agentFrontingId?: string | null
+  AOs?: Prisma.DapemUncheckedCreateNestedManyWithoutAOInput
+  AOCabangs?: Prisma.DapemUncheckedCreateNestedManyWithoutAOCabangInput
+  AOAreas?: Prisma.DapemUncheckedCreateNestedManyWithoutAOAreaInput
+  Dapems?: Prisma.DapemUncheckedCreateNestedManyWithoutUserInput
+  JournalDetails?: Prisma.JournalDetailUncheckedCreateNestedManyWithoutUserInput
+  DataSimulasi?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutUserInput
+  Otsdata?: Prisma.OTSDataUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutAbsencesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAbsencesInput, Prisma.UserUncheckedCreateWithoutAbsencesInput>
+}
+
+export type UserUpsertWithoutAbsencesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAbsencesInput, Prisma.UserUncheckedUpdateWithoutAbsencesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAbsencesInput, Prisma.UserUncheckedCreateWithoutAbsencesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAbsencesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAbsencesInput, Prisma.UserUncheckedUpdateWithoutAbsencesInput>
+}
+
+export type UserUpdateWithoutAbsencesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nip?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullname?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  target?: Prisma.IntFieldUpdateOperationsInput | number
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pkwt_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  Cabang?: Prisma.CabangUpdateOneRequiredWithoutUsersNestedInput
+  Sumdan?: Prisma.SumdanUpdateOneWithoutUsersNestedInput
+  AgentFronting?: Prisma.AgentFrontingUpdateOneWithoutUsersNestedInput
+  AOs?: Prisma.DapemUpdateManyWithoutAONestedInput
+  AOCabangs?: Prisma.DapemUpdateManyWithoutAOCabangNestedInput
+  AOAreas?: Prisma.DapemUpdateManyWithoutAOAreaNestedInput
+  Dapems?: Prisma.DapemUpdateManyWithoutUserNestedInput
+  JournalDetails?: Prisma.JournalDetailUpdateManyWithoutUserNestedInput
+  DataSimulasi?: Prisma.DataSimulasiUpdateManyWithoutUserNestedInput
+  Otsdata?: Prisma.OTSDataUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAbsencesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nip?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullname?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  target?: Prisma.IntFieldUpdateOperationsInput | number
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pkwt_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roleId?: Prisma.StringFieldUpdateOperationsInput | string
+  cabangId?: Prisma.StringFieldUpdateOperationsInput | string
+  sumdanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agentFrontingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  AOs?: Prisma.DapemUncheckedUpdateManyWithoutAONestedInput
+  AOCabangs?: Prisma.DapemUncheckedUpdateManyWithoutAOCabangNestedInput
+  AOAreas?: Prisma.DapemUncheckedUpdateManyWithoutAOAreaNestedInput
+  Dapems?: Prisma.DapemUncheckedUpdateManyWithoutUserNestedInput
+  JournalDetails?: Prisma.JournalDetailUncheckedUpdateManyWithoutUserNestedInput
+  DataSimulasi?: Prisma.DataSimulasiUncheckedUpdateManyWithoutUserNestedInput
+  Otsdata?: Prisma.OTSDataUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyRoleInput = {
@@ -2337,6 +2587,7 @@ export type UserCreateManyRoleInput = {
   start_pkwt?: Date | string | null
   end_pkwt?: Date | string | null
   nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2359,6 +2610,7 @@ export type UserUpdateWithoutRoleInput = {
   start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2372,6 +2624,7 @@ export type UserUpdateWithoutRoleInput = {
   JournalDetails?: Prisma.JournalDetailUpdateManyWithoutUserNestedInput
   DataSimulasi?: Prisma.DataSimulasiUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUpdateManyWithoutUserNestedInput
+  Absences?: Prisma.AbsenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRoleInput = {
@@ -2388,6 +2641,7 @@ export type UserUncheckedUpdateWithoutRoleInput = {
   start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2401,6 +2655,7 @@ export type UserUncheckedUpdateWithoutRoleInput = {
   JournalDetails?: Prisma.JournalDetailUncheckedUpdateManyWithoutUserNestedInput
   DataSimulasi?: Prisma.DataSimulasiUncheckedUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUncheckedUpdateManyWithoutUserNestedInput
+  Absences?: Prisma.AbsenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutRoleInput = {
@@ -2417,6 +2672,7 @@ export type UserUncheckedUpdateManyWithoutRoleInput = {
   start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2439,6 +2695,7 @@ export type UserCreateManySumdanInput = {
   start_pkwt?: Date | string | null
   end_pkwt?: Date | string | null
   nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2461,6 +2718,7 @@ export type UserUpdateWithoutSumdanInput = {
   start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2474,6 +2732,7 @@ export type UserUpdateWithoutSumdanInput = {
   JournalDetails?: Prisma.JournalDetailUpdateManyWithoutUserNestedInput
   DataSimulasi?: Prisma.DataSimulasiUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUpdateManyWithoutUserNestedInput
+  Absences?: Prisma.AbsenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSumdanInput = {
@@ -2490,6 +2749,7 @@ export type UserUncheckedUpdateWithoutSumdanInput = {
   start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2503,6 +2763,7 @@ export type UserUncheckedUpdateWithoutSumdanInput = {
   JournalDetails?: Prisma.JournalDetailUncheckedUpdateManyWithoutUserNestedInput
   DataSimulasi?: Prisma.DataSimulasiUncheckedUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUncheckedUpdateManyWithoutUserNestedInput
+  Absences?: Prisma.AbsenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutSumdanInput = {
@@ -2519,6 +2780,7 @@ export type UserUncheckedUpdateManyWithoutSumdanInput = {
   start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2541,6 +2803,7 @@ export type UserCreateManyCabangInput = {
   start_pkwt?: Date | string | null
   end_pkwt?: Date | string | null
   nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2563,6 +2826,7 @@ export type UserUpdateWithoutCabangInput = {
   start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2576,6 +2840,7 @@ export type UserUpdateWithoutCabangInput = {
   JournalDetails?: Prisma.JournalDetailUpdateManyWithoutUserNestedInput
   DataSimulasi?: Prisma.DataSimulasiUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUpdateManyWithoutUserNestedInput
+  Absences?: Prisma.AbsenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCabangInput = {
@@ -2592,6 +2857,7 @@ export type UserUncheckedUpdateWithoutCabangInput = {
   start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2605,6 +2871,7 @@ export type UserUncheckedUpdateWithoutCabangInput = {
   JournalDetails?: Prisma.JournalDetailUncheckedUpdateManyWithoutUserNestedInput
   DataSimulasi?: Prisma.DataSimulasiUncheckedUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUncheckedUpdateManyWithoutUserNestedInput
+  Absences?: Prisma.AbsenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutCabangInput = {
@@ -2621,6 +2888,7 @@ export type UserUncheckedUpdateManyWithoutCabangInput = {
   start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2643,6 +2911,7 @@ export type UserCreateManyAgentFrontingInput = {
   start_pkwt?: Date | string | null
   end_pkwt?: Date | string | null
   nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2665,6 +2934,7 @@ export type UserUpdateWithoutAgentFrontingInput = {
   start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2678,6 +2948,7 @@ export type UserUpdateWithoutAgentFrontingInput = {
   JournalDetails?: Prisma.JournalDetailUpdateManyWithoutUserNestedInput
   DataSimulasi?: Prisma.DataSimulasiUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUpdateManyWithoutUserNestedInput
+  Absences?: Prisma.AbsenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAgentFrontingInput = {
@@ -2694,6 +2965,7 @@ export type UserUncheckedUpdateWithoutAgentFrontingInput = {
   start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2707,6 +2979,7 @@ export type UserUncheckedUpdateWithoutAgentFrontingInput = {
   JournalDetails?: Prisma.JournalDetailUncheckedUpdateManyWithoutUserNestedInput
   DataSimulasi?: Prisma.DataSimulasiUncheckedUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUncheckedUpdateManyWithoutUserNestedInput
+  Absences?: Prisma.AbsenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutAgentFrontingInput = {
@@ -2723,6 +2996,7 @@ export type UserUncheckedUpdateManyWithoutAgentFrontingInput = {
   start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2744,6 +3018,7 @@ export type UserCountOutputType = {
   JournalDetails: number
   DataSimulasi: number
   Otsdata: number
+  Absences: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2754,6 +3029,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   JournalDetails?: boolean | UserCountOutputTypeCountJournalDetailsArgs
   DataSimulasi?: boolean | UserCountOutputTypeCountDataSimulasiArgs
   Otsdata?: boolean | UserCountOutputTypeCountOtsdataArgs
+  Absences?: boolean | UserCountOutputTypeCountAbsencesArgs
 }
 
 /**
@@ -2815,6 +3091,13 @@ export type UserCountOutputTypeCountOtsdataArgs<ExtArgs extends runtime.Types.Ex
   where?: Prisma.OTSDataWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAbsencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AbsenceWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2830,6 +3113,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   start_pkwt?: boolean
   end_pkwt?: boolean
   nik?: boolean
+  vector?: boolean
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
@@ -2848,6 +3132,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   JournalDetails?: boolean | Prisma.User$JournalDetailsArgs<ExtArgs>
   DataSimulasi?: boolean | Prisma.User$DataSimulasiArgs<ExtArgs>
   Otsdata?: boolean | Prisma.User$OtsdataArgs<ExtArgs>
+  Absences?: boolean | Prisma.User$AbsencesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -2867,6 +3152,7 @@ export type UserSelectScalar = {
   start_pkwt?: boolean
   end_pkwt?: boolean
   nik?: boolean
+  vector?: boolean
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
@@ -2876,7 +3162,7 @@ export type UserSelectScalar = {
   agentFrontingId?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nip" | "fullname" | "username" | "password" | "email" | "phone" | "target" | "position" | "pkwt_status" | "start_pkwt" | "end_pkwt" | "nik" | "status" | "created_at" | "updated_at" | "roleId" | "cabangId" | "sumdanId" | "agentFrontingId", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nip" | "fullname" | "username" | "password" | "email" | "phone" | "target" | "position" | "pkwt_status" | "start_pkwt" | "end_pkwt" | "nik" | "vector" | "status" | "created_at" | "updated_at" | "roleId" | "cabangId" | "sumdanId" | "agentFrontingId", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
   Cabang?: boolean | Prisma.CabangDefaultArgs<ExtArgs>
@@ -2889,6 +3175,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   JournalDetails?: boolean | Prisma.User$JournalDetailsArgs<ExtArgs>
   DataSimulasi?: boolean | Prisma.User$DataSimulasiArgs<ExtArgs>
   Otsdata?: boolean | Prisma.User$OtsdataArgs<ExtArgs>
+  Absences?: boolean | Prisma.User$AbsencesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -2906,6 +3193,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     JournalDetails: Prisma.$JournalDetailPayload<ExtArgs>[]
     DataSimulasi: Prisma.$DataSimulasiPayload<ExtArgs>[]
     Otsdata: Prisma.$OTSDataPayload<ExtArgs>[]
+    Absences: Prisma.$AbsencePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2921,6 +3209,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     start_pkwt: Date | null
     end_pkwt: Date | null
     nik: string | null
+    vector: runtime.JsonValue
     status: boolean
     created_at: Date
     updated_at: Date
@@ -3279,6 +3568,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   JournalDetails<T extends Prisma.User$JournalDetailsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$JournalDetailsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JournalDetailPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   DataSimulasi<T extends Prisma.User$DataSimulasiArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$DataSimulasiArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DataSimulasiPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   Otsdata<T extends Prisma.User$OtsdataArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$OtsdataArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OTSDataPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  Absences<T extends Prisma.User$AbsencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$AbsencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AbsencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3321,6 +3611,7 @@ export interface UserFieldRefs {
   readonly start_pkwt: Prisma.FieldRef<"User", 'DateTime'>
   readonly end_pkwt: Prisma.FieldRef<"User", 'DateTime'>
   readonly nik: Prisma.FieldRef<"User", 'String'>
+  readonly vector: Prisma.FieldRef<"User", 'Json'>
   readonly status: Prisma.FieldRef<"User", 'Boolean'>
   readonly created_at: Prisma.FieldRef<"User", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"User", 'DateTime'>
@@ -3879,6 +4170,30 @@ export type User$OtsdataArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.OTSDataScalarFieldEnum | Prisma.OTSDataScalarFieldEnum[]
+}
+
+/**
+ * User.Absences
+ */
+export type User$AbsencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Absence
+   */
+  select?: Prisma.AbsenceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Absence
+   */
+  omit?: Prisma.AbsenceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AbsenceInclude<ExtArgs> | null
+  where?: Prisma.AbsenceWhereInput
+  orderBy?: Prisma.AbsenceOrderByWithRelationInput | Prisma.AbsenceOrderByWithRelationInput[]
+  cursor?: Prisma.AbsenceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AbsenceScalarFieldEnum | Prisma.AbsenceScalarFieldEnum[]
 }
 
 /**

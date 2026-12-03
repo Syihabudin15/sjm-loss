@@ -1,4 +1,6 @@
 import {
+  Absence,
+  AbsenceDetail,
   AgentFronting,
   Angsuran,
   Area,
@@ -26,7 +28,8 @@ import {
   User,
 } from "../generated/prisma/client";
 
-export interface IUser extends User {
+export interface IUser extends Omit<User, "vector"> {
+  vector?: User["vector"];
   sumdan: string | null;
   cabang: string;
   area: string;
@@ -254,3 +257,11 @@ export const defaultApp: IOTSDefault = {
   PayOffice: {} as PayOffice,
   Sumdan: {} as Sumdan & { ProdukPembiayaans: ProdukPembiayaan[] },
 };
+
+export interface IAbsenceDetail extends AbsenceDetail {
+  Absence: IAbsence;
+}
+export interface IAbsence extends Absence {
+  User: IUser;
+  AbsenceDetails: IAbsenceDetail[];
+}

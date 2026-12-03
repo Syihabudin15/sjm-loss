@@ -186,3 +186,13 @@ export type OTSData = Prisma.OTSDataModel
  * 
  */
 export type OTSDetail = Prisma.OTSDetailModel
+/**
+ * Model Absence
+ * 
+ */
+export type Absence = Prisma.AbsenceModel
+/**
+ * Model AbsenceDetail
+ * 
+ */
+export type AbsenceDetail = Prisma.AbsenceDetailModel

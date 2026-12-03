@@ -71,11 +71,19 @@ enum EOTSStatus {
   LUNAS
 }
 
+enum EAbsenceTime {
+  IN
+  VISIT
+  LEAVE
+}
+
 model Role {
   id          String      @id @default(uuid())
   name        String      @unique
   data_status EDataStatus @default(SEMUA)
   permission  String      @db.Text
+  absence     Boolean     @default(false)
+  tracking    Boolean     @default(false)
 
   status     Boolean  @default(true)
   created_at DateTime @default(now())
@@ -187,6 +195,7 @@ model User {
   start_pkwt  DateTime?
   end_pkwt    DateTime?
   nik         String?
+  vector      Json      @default("[]")
 
   status          Boolean         @default(true)
   created_at      DateTime        @default(now())
@@ -206,6 +215,7 @@ model User {
   agentFrontingId String?
   DataSimulasi    DataSimulasi[]
   Otsdata         OTSData[]
+  Absences        Absence[]
 
   @@index([status, fullname])
   @@index([status, cabangId, fullname])
@@ -896,4 +906,28 @@ model OTSDetail {
   @@index([reset_date])
   @@index([oTSDataId, ots_status, debiturNopen])
   @@map("ots_detail")
+}
+
+model Absence {
+  id   String   @id @default(uuid())
+  date DateTime
+
+  User           User            @relation(fields: [userId], references: [id])
+  userId         String
+  AbsenceDetails AbsenceDetail[]
+}
+
+model AbsenceDetail {
+  id           String       @id @default(uuid())
+  type         EAbsenceTime
+  time         DateTime
+  geo_in       String
+  geo_out      String
+  address_name String?      @db.Text
+  desc         String?      @db.Text
+  file         String?
+  files        Json         @default("[]")
+
+  Absence   Absence @relation(fields: [absenceId], references: [id])
+  absenceId String
 }

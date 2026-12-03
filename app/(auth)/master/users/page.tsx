@@ -334,6 +334,7 @@ export default function Page() {
                 pkwt_status: "",
               }))
             }
+            // eslint-disable-next-line react/no-children-prop
             children={
               <>
                 <div className="my-2 flex gap-2 items-center">
@@ -522,6 +523,7 @@ function UpsertUser({
   const handleSave = async () => {
     setLoading(true);
     if ("Cabang" in data) {
+      // eslint-disable-next-line react-hooks/immutability
       delete data.Cabang;
     }
     if ("Role" in data) {
@@ -871,6 +873,7 @@ const defaultUser: User = {
   pkwt_status: "BARU",
   nik: null,
   agentFrontingId: null,
+  vector: "[]",
 
   status: true,
   created_at: new Date(),

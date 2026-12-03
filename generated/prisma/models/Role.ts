@@ -29,6 +29,8 @@ export type RoleMinAggregateOutputType = {
   name: string | null
   data_status: $Enums.EDataStatus | null
   permission: string | null
+  absence: boolean | null
+  tracking: boolean | null
   status: boolean | null
   created_at: Date | null
   updated_at: Date | null
@@ -39,6 +41,8 @@ export type RoleMaxAggregateOutputType = {
   name: string | null
   data_status: $Enums.EDataStatus | null
   permission: string | null
+  absence: boolean | null
+  tracking: boolean | null
   status: boolean | null
   created_at: Date | null
   updated_at: Date | null
@@ -49,6 +53,8 @@ export type RoleCountAggregateOutputType = {
   name: number
   data_status: number
   permission: number
+  absence: number
+  tracking: number
   status: number
   created_at: number
   updated_at: number
@@ -61,6 +67,8 @@ export type RoleMinAggregateInputType = {
   name?: true
   data_status?: true
   permission?: true
+  absence?: true
+  tracking?: true
   status?: true
   created_at?: true
   updated_at?: true
@@ -71,6 +79,8 @@ export type RoleMaxAggregateInputType = {
   name?: true
   data_status?: true
   permission?: true
+  absence?: true
+  tracking?: true
   status?: true
   created_at?: true
   updated_at?: true
@@ -81,6 +91,8 @@ export type RoleCountAggregateInputType = {
   name?: true
   data_status?: true
   permission?: true
+  absence?: true
+  tracking?: true
   status?: true
   created_at?: true
   updated_at?: true
@@ -164,6 +176,8 @@ export type RoleGroupByOutputType = {
   name: string
   data_status: $Enums.EDataStatus
   permission: string
+  absence: boolean
+  tracking: boolean
   status: boolean
   created_at: Date
   updated_at: Date
@@ -195,6 +209,8 @@ export type RoleWhereInput = {
   name?: Prisma.StringFilter<"Role"> | string
   data_status?: Prisma.EnumEDataStatusFilter<"Role"> | $Enums.EDataStatus
   permission?: Prisma.StringFilter<"Role"> | string
+  absence?: Prisma.BoolFilter<"Role"> | boolean
+  tracking?: Prisma.BoolFilter<"Role"> | boolean
   status?: Prisma.BoolFilter<"Role"> | boolean
   created_at?: Prisma.DateTimeFilter<"Role"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Role"> | Date | string
@@ -206,6 +222,8 @@ export type RoleOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   data_status?: Prisma.SortOrder
   permission?: Prisma.SortOrder
+  absence?: Prisma.SortOrder
+  tracking?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -221,6 +239,8 @@ export type RoleWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.RoleWhereInput | Prisma.RoleWhereInput[]
   data_status?: Prisma.EnumEDataStatusFilter<"Role"> | $Enums.EDataStatus
   permission?: Prisma.StringFilter<"Role"> | string
+  absence?: Prisma.BoolFilter<"Role"> | boolean
+  tracking?: Prisma.BoolFilter<"Role"> | boolean
   status?: Prisma.BoolFilter<"Role"> | boolean
   created_at?: Prisma.DateTimeFilter<"Role"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Role"> | Date | string
@@ -232,6 +252,8 @@ export type RoleOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   data_status?: Prisma.SortOrder
   permission?: Prisma.SortOrder
+  absence?: Prisma.SortOrder
+  tracking?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -248,6 +270,8 @@ export type RoleScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Role"> | string
   data_status?: Prisma.EnumEDataStatusWithAggregatesFilter<"Role"> | $Enums.EDataStatus
   permission?: Prisma.StringWithAggregatesFilter<"Role"> | string
+  absence?: Prisma.BoolWithAggregatesFilter<"Role"> | boolean
+  tracking?: Prisma.BoolWithAggregatesFilter<"Role"> | boolean
   status?: Prisma.BoolWithAggregatesFilter<"Role"> | boolean
   created_at?: Prisma.DateTimeWithAggregatesFilter<"Role"> | Date | string
   updated_at?: Prisma.DateTimeWithAggregatesFilter<"Role"> | Date | string
@@ -258,6 +282,8 @@ export type RoleCreateInput = {
   name: string
   data_status?: $Enums.EDataStatus
   permission: string
+  absence?: boolean
+  tracking?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -269,6 +295,8 @@ export type RoleUncheckedCreateInput = {
   name: string
   data_status?: $Enums.EDataStatus
   permission: string
+  absence?: boolean
+  tracking?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -280,6 +308,8 @@ export type RoleUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   data_status?: Prisma.EnumEDataStatusFieldUpdateOperationsInput | $Enums.EDataStatus
   permission?: Prisma.StringFieldUpdateOperationsInput | string
+  absence?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -291,6 +321,8 @@ export type RoleUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   data_status?: Prisma.EnumEDataStatusFieldUpdateOperationsInput | $Enums.EDataStatus
   permission?: Prisma.StringFieldUpdateOperationsInput | string
+  absence?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -302,6 +334,8 @@ export type RoleCreateManyInput = {
   name: string
   data_status?: $Enums.EDataStatus
   permission: string
+  absence?: boolean
+  tracking?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -312,6 +346,8 @@ export type RoleUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   data_status?: Prisma.EnumEDataStatusFieldUpdateOperationsInput | $Enums.EDataStatus
   permission?: Prisma.StringFieldUpdateOperationsInput | string
+  absence?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -322,6 +358,8 @@ export type RoleUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   data_status?: Prisma.EnumEDataStatusFieldUpdateOperationsInput | $Enums.EDataStatus
   permission?: Prisma.StringFieldUpdateOperationsInput | string
+  absence?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -338,6 +376,8 @@ export type RoleCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   data_status?: Prisma.SortOrder
   permission?: Prisma.SortOrder
+  absence?: Prisma.SortOrder
+  tracking?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -348,6 +388,8 @@ export type RoleMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   data_status?: Prisma.SortOrder
   permission?: Prisma.SortOrder
+  absence?: Prisma.SortOrder
+  tracking?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -358,6 +400,8 @@ export type RoleMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   data_status?: Prisma.SortOrder
   permission?: Prisma.SortOrder
+  absence?: Prisma.SortOrder
+  tracking?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -403,6 +447,8 @@ export type RoleCreateWithoutUsersInput = {
   name: string
   data_status?: $Enums.EDataStatus
   permission: string
+  absence?: boolean
+  tracking?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -413,6 +459,8 @@ export type RoleUncheckedCreateWithoutUsersInput = {
   name: string
   data_status?: $Enums.EDataStatus
   permission: string
+  absence?: boolean
+  tracking?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -439,6 +487,8 @@ export type RoleUpdateWithoutUsersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   data_status?: Prisma.EnumEDataStatusFieldUpdateOperationsInput | $Enums.EDataStatus
   permission?: Prisma.StringFieldUpdateOperationsInput | string
+  absence?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -449,6 +499,8 @@ export type RoleUncheckedUpdateWithoutUsersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   data_status?: Prisma.EnumEDataStatusFieldUpdateOperationsInput | $Enums.EDataStatus
   permission?: Prisma.StringFieldUpdateOperationsInput | string
+  absence?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -490,6 +542,8 @@ export type RoleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   name?: boolean
   data_status?: boolean
   permission?: boolean
+  absence?: boolean
+  tracking?: boolean
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
@@ -504,12 +558,14 @@ export type RoleSelectScalar = {
   name?: boolean
   data_status?: boolean
   permission?: boolean
+  absence?: boolean
+  tracking?: boolean
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
 }
 
-export type RoleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "data_status" | "permission" | "status" | "created_at" | "updated_at", ExtArgs["result"]["role"]>
+export type RoleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "data_status" | "permission" | "absence" | "tracking" | "status" | "created_at" | "updated_at", ExtArgs["result"]["role"]>
 export type RoleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Users?: boolean | Prisma.Role$UsersArgs<ExtArgs>
   _count?: boolean | Prisma.RoleCountOutputTypeDefaultArgs<ExtArgs>
@@ -525,6 +581,8 @@ export type $RolePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     name: string
     data_status: $Enums.EDataStatus
     permission: string
+    absence: boolean
+    tracking: boolean
     status: boolean
     created_at: Date
     updated_at: Date
@@ -902,6 +960,8 @@ export interface RoleFieldRefs {
   readonly name: Prisma.FieldRef<"Role", 'String'>
   readonly data_status: Prisma.FieldRef<"Role", 'EDataStatus'>
   readonly permission: Prisma.FieldRef<"Role", 'String'>
+  readonly absence: Prisma.FieldRef<"Role", 'Boolean'>
+  readonly tracking: Prisma.FieldRef<"Role", 'Boolean'>
   readonly status: Prisma.FieldRef<"Role", 'Boolean'>
   readonly created_at: Prisma.FieldRef<"Role", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"Role", 'DateTime'>

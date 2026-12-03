@@ -79,7 +79,9 @@ export const ModelName = {
   DataSimulasi: 'DataSimulasi',
   OTSDefault: 'OTSDefault',
   OTSData: 'OTSData',
-  OTSDetail: 'OTSDetail'
+  OTSDetail: 'OTSDetail',
+  Absence: 'Absence',
+  AbsenceDetail: 'AbsenceDetail'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -103,6 +105,8 @@ export const RoleScalarFieldEnum = {
   name: 'name',
   data_status: 'data_status',
   permission: 'permission',
+  absence: 'absence',
+  tracking: 'tracking',
   status: 'status',
   created_at: 'created_at',
   updated_at: 'updated_at'
@@ -195,6 +199,7 @@ export const UserScalarFieldEnum = {
   start_pkwt: 'start_pkwt',
   end_pkwt: 'end_pkwt',
   nik: 'nik',
+  vector: 'vector',
   status: 'status',
   created_at: 'created_at',
   updated_at: 'updated_at',
@@ -750,6 +755,31 @@ export const OTSDetailScalarFieldEnum = {
 export type OTSDetailScalarFieldEnum = (typeof OTSDetailScalarFieldEnum)[keyof typeof OTSDetailScalarFieldEnum]
 
 
+export const AbsenceScalarFieldEnum = {
+  id: 'id',
+  date: 'date',
+  userId: 'userId'
+} as const
+
+export type AbsenceScalarFieldEnum = (typeof AbsenceScalarFieldEnum)[keyof typeof AbsenceScalarFieldEnum]
+
+
+export const AbsenceDetailScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  time: 'time',
+  geo_in: 'geo_in',
+  geo_out: 'geo_out',
+  address_name: 'address_name',
+  desc: 'desc',
+  file: 'file',
+  files: 'files',
+  absenceId: 'absenceId'
+} as const
+
+export type AbsenceDetailScalarFieldEnum = (typeof AbsenceDetailScalarFieldEnum)[keyof typeof AbsenceDetailScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -820,6 +850,23 @@ export const CabangOrderByRelevanceFieldEnum = {
 } as const
 
 export type CabangOrderByRelevanceFieldEnum = (typeof CabangOrderByRelevanceFieldEnum)[keyof typeof CabangOrderByRelevanceFieldEnum]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
 export const UserOrderByRelevanceFieldEnum = {
@@ -1197,23 +1244,6 @@ export const OTSDataOrderByRelevanceFieldEnum = {
 export type OTSDataOrderByRelevanceFieldEnum = (typeof OTSDataOrderByRelevanceFieldEnum)[keyof typeof OTSDataOrderByRelevanceFieldEnum]
 
 
-export const JsonNullValueFilter = {
-  DbNull: DbNull,
-  JsonNull: JsonNull,
-  AnyNull: AnyNull
-} as const
-
-export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
-
-
-export const QueryMode = {
-  default: 'default',
-  insensitive: 'insensitive'
-} as const
-
-export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
-
-
 export const OTSDetailOrderByRelevanceFieldEnum = {
   id: 'id',
   desc: 'desc',
@@ -1222,4 +1252,25 @@ export const OTSDetailOrderByRelevanceFieldEnum = {
 } as const
 
 export type OTSDetailOrderByRelevanceFieldEnum = (typeof OTSDetailOrderByRelevanceFieldEnum)[keyof typeof OTSDetailOrderByRelevanceFieldEnum]
+
+
+export const AbsenceOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId'
+} as const
+
+export type AbsenceOrderByRelevanceFieldEnum = (typeof AbsenceOrderByRelevanceFieldEnum)[keyof typeof AbsenceOrderByRelevanceFieldEnum]
+
+
+export const AbsenceDetailOrderByRelevanceFieldEnum = {
+  id: 'id',
+  geo_in: 'geo_in',
+  geo_out: 'geo_out',
+  address_name: 'address_name',
+  desc: 'desc',
+  file: 'file',
+  absenceId: 'absenceId'
+} as const
+
+export type AbsenceDetailOrderByRelevanceFieldEnum = (typeof AbsenceDetailOrderByRelevanceFieldEnum)[keyof typeof AbsenceDetailOrderByRelevanceFieldEnum]
 

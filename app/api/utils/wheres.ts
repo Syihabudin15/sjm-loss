@@ -123,9 +123,16 @@ export const GetUserSession = async (session: any) => {
   // Jika tidak ada di cache, baru lakukan query ke database
   const user = await prisma.user.findFirst({
     where: { id: userId },
+    omit: { vector: true },
     include: {
       Role: {
-        select: { data_status: true, id: true, name: true, permission: true },
+        select: {
+          data_status: true,
+          id: true,
+          name: true,
+          permission: true,
+          absence: true,
+        },
       },
       Cabang: {
         select: { areaId: true, id: true, Area: { select: { name: true } } },

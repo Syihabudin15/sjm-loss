@@ -425,7 +425,9 @@ export const ModelName = {
   DataSimulasi: 'DataSimulasi',
   OTSDefault: 'OTSDefault',
   OTSData: 'OTSData',
-  OTSDetail: 'OTSDetail'
+  OTSDetail: 'OTSDetail',
+  Absence: 'Absence',
+  AbsenceDetail: 'AbsenceDetail'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -441,7 +443,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "role" | "sumdan" | "area" | "cabang" | "user" | "produkPembiayaan" | "jenisPembiayaan" | "debitur" | "dapem" | "aIAnalysis" | "payOffice" | "insurance" | "dropping" | "berkas" | "jaminan" | "pelunasan" | "angsuran" | "categoryOfAccount" | "journalEntry" | "journalDetail" | "agentFronting" | "sumdanAgentFronting" | "dPKStatus" | "guestBook" | "gBookParticipant" | "dataSimulasi" | "oTSDefault" | "oTSData" | "oTSDetail"
+    modelProps: "role" | "sumdan" | "area" | "cabang" | "user" | "produkPembiayaan" | "jenisPembiayaan" | "debitur" | "dapem" | "aIAnalysis" | "payOffice" | "insurance" | "dropping" | "berkas" | "jaminan" | "pelunasan" | "angsuran" | "categoryOfAccount" | "journalEntry" | "journalDetail" | "agentFronting" | "sumdanAgentFronting" | "dPKStatus" | "guestBook" | "gBookParticipant" | "dataSimulasi" | "oTSDefault" | "oTSData" | "oTSDetail" | "absence" | "absenceDetail"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2359,6 +2361,138 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Absence: {
+      payload: Prisma.$AbsencePayload<ExtArgs>
+      fields: Prisma.AbsenceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AbsenceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AbsencePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AbsenceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AbsencePayload>
+        }
+        findFirst: {
+          args: Prisma.AbsenceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AbsencePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AbsenceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AbsencePayload>
+        }
+        findMany: {
+          args: Prisma.AbsenceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AbsencePayload>[]
+        }
+        create: {
+          args: Prisma.AbsenceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AbsencePayload>
+        }
+        createMany: {
+          args: Prisma.AbsenceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.AbsenceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AbsencePayload>
+        }
+        update: {
+          args: Prisma.AbsenceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AbsencePayload>
+        }
+        deleteMany: {
+          args: Prisma.AbsenceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AbsenceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.AbsenceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AbsencePayload>
+        }
+        aggregate: {
+          args: Prisma.AbsenceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAbsence>
+        }
+        groupBy: {
+          args: Prisma.AbsenceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AbsenceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AbsenceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AbsenceCountAggregateOutputType> | number
+        }
+      }
+    }
+    AbsenceDetail: {
+      payload: Prisma.$AbsenceDetailPayload<ExtArgs>
+      fields: Prisma.AbsenceDetailFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AbsenceDetailFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AbsenceDetailPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AbsenceDetailFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AbsenceDetailPayload>
+        }
+        findFirst: {
+          args: Prisma.AbsenceDetailFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AbsenceDetailPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AbsenceDetailFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AbsenceDetailPayload>
+        }
+        findMany: {
+          args: Prisma.AbsenceDetailFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AbsenceDetailPayload>[]
+        }
+        create: {
+          args: Prisma.AbsenceDetailCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AbsenceDetailPayload>
+        }
+        createMany: {
+          args: Prisma.AbsenceDetailCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.AbsenceDetailDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AbsenceDetailPayload>
+        }
+        update: {
+          args: Prisma.AbsenceDetailUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AbsenceDetailPayload>
+        }
+        deleteMany: {
+          args: Prisma.AbsenceDetailDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AbsenceDetailUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.AbsenceDetailUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AbsenceDetailPayload>
+        }
+        aggregate: {
+          args: Prisma.AbsenceDetailAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAbsenceDetail>
+        }
+        groupBy: {
+          args: Prisma.AbsenceDetailGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AbsenceDetailGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AbsenceDetailCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AbsenceDetailCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2403,6 +2537,8 @@ export const RoleScalarFieldEnum = {
   name: 'name',
   data_status: 'data_status',
   permission: 'permission',
+  absence: 'absence',
+  tracking: 'tracking',
   status: 'status',
   created_at: 'created_at',
   updated_at: 'updated_at'
@@ -2495,6 +2631,7 @@ export const UserScalarFieldEnum = {
   start_pkwt: 'start_pkwt',
   end_pkwt: 'end_pkwt',
   nik: 'nik',
+  vector: 'vector',
   status: 'status',
   created_at: 'created_at',
   updated_at: 'updated_at',
@@ -3050,6 +3187,31 @@ export const OTSDetailScalarFieldEnum = {
 export type OTSDetailScalarFieldEnum = (typeof OTSDetailScalarFieldEnum)[keyof typeof OTSDetailScalarFieldEnum]
 
 
+export const AbsenceScalarFieldEnum = {
+  id: 'id',
+  date: 'date',
+  userId: 'userId'
+} as const
+
+export type AbsenceScalarFieldEnum = (typeof AbsenceScalarFieldEnum)[keyof typeof AbsenceScalarFieldEnum]
+
+
+export const AbsenceDetailScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  time: 'time',
+  geo_in: 'geo_in',
+  geo_out: 'geo_out',
+  address_name: 'address_name',
+  desc: 'desc',
+  file: 'file',
+  files: 'files',
+  absenceId: 'absenceId'
+} as const
+
+export type AbsenceDetailScalarFieldEnum = (typeof AbsenceDetailScalarFieldEnum)[keyof typeof AbsenceDetailScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -3120,6 +3282,23 @@ export const CabangOrderByRelevanceFieldEnum = {
 } as const
 
 export type CabangOrderByRelevanceFieldEnum = (typeof CabangOrderByRelevanceFieldEnum)[keyof typeof CabangOrderByRelevanceFieldEnum]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
 export const UserOrderByRelevanceFieldEnum = {
@@ -3497,23 +3676,6 @@ export const OTSDataOrderByRelevanceFieldEnum = {
 export type OTSDataOrderByRelevanceFieldEnum = (typeof OTSDataOrderByRelevanceFieldEnum)[keyof typeof OTSDataOrderByRelevanceFieldEnum]
 
 
-export const JsonNullValueFilter = {
-  DbNull: DbNull,
-  JsonNull: JsonNull,
-  AnyNull: AnyNull
-} as const
-
-export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
-
-
-export const QueryMode = {
-  default: 'default',
-  insensitive: 'insensitive'
-} as const
-
-export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
-
-
 export const OTSDetailOrderByRelevanceFieldEnum = {
   id: 'id',
   desc: 'desc',
@@ -3522,6 +3684,27 @@ export const OTSDetailOrderByRelevanceFieldEnum = {
 } as const
 
 export type OTSDetailOrderByRelevanceFieldEnum = (typeof OTSDetailOrderByRelevanceFieldEnum)[keyof typeof OTSDetailOrderByRelevanceFieldEnum]
+
+
+export const AbsenceOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId'
+} as const
+
+export type AbsenceOrderByRelevanceFieldEnum = (typeof AbsenceOrderByRelevanceFieldEnum)[keyof typeof AbsenceOrderByRelevanceFieldEnum]
+
+
+export const AbsenceDetailOrderByRelevanceFieldEnum = {
+  id: 'id',
+  geo_in: 'geo_in',
+  geo_out: 'geo_out',
+  address_name: 'address_name',
+  desc: 'desc',
+  file: 'file',
+  absenceId: 'absenceId'
+} as const
+
+export type AbsenceDetailOrderByRelevanceFieldEnum = (typeof AbsenceDetailOrderByRelevanceFieldEnum)[keyof typeof AbsenceDetailOrderByRelevanceFieldEnum]
 
 
 
@@ -3576,6 +3759,20 @@ export type BigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -3636,16 +3833,9 @@ export type EnumEOTSStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Prism
 
 
 /**
- * Reference to a field of type 'Json'
+ * Reference to a field of type 'EAbsenceTime'
  */
-export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-/**
- * Reference to a field of type 'QueryMode'
- */
-export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+export type EnumEAbsenceTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EAbsenceTime'>
     
 
 /**
@@ -3828,6 +4018,8 @@ export type GlobalOmitConfig = {
   oTSDefault?: Prisma.OTSDefaultOmit
   oTSData?: Prisma.OTSDataOmit
   oTSDetail?: Prisma.OTSDetailOmit
+  absence?: Prisma.AbsenceOmit
+  absenceDetail?: Prisma.AbsenceDetailOmit
 }
 
 /* Types for Logging */

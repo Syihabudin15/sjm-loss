@@ -91,6 +91,15 @@ export const EOTSStatus = {
 export type EOTSStatus = (typeof EOTSStatus)[keyof typeof EOTSStatus]
 
 
+export const EAbsenceTime = {
+  IN: 'IN',
+  VISIT: 'VISIT',
+  LEAVE: 'LEAVE'
+} as const
+
+export type EAbsenceTime = (typeof EAbsenceTime)[keyof typeof EAbsenceTime]
+
+
 export const AccountType = {
   ASSET: 'ASSET',
   KEWAJIBAN: 'KEWAJIBAN',

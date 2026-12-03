@@ -256,6 +256,7 @@ export function UpsertRole({
       .filter((m) => m.access.length !== 0)
       .map((m) => ({ ...m }));
 
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setData((prev: Role) => ({
       ...prev,
       permission: JSON.stringify(newMenu),
@@ -502,6 +503,8 @@ const defaultRole: Role = {
   name: "",
   data_status: "SEMUA",
   permission: "",
+  absence: false,
+  tracking: false,
   status: true,
   created_at: new Date(),
   updated_at: new Date(),

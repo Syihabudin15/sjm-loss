@@ -14,8 +14,16 @@ import { useUser } from "./UserContext";
 import { listMenuUI, MenuPermission } from "./IMenu";
 import { useAccess } from "@/libs/Permission";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 
 const { Header, Content, Sider } = Layout;
+
+const AbsenceLayout = dynamic(
+  () => import("@/components/utils/AbsenceLayout"),
+  {
+    ssr: false,
+  },
+);
 
 export default function ILayout({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -488,7 +496,7 @@ export default function ILayout({ children }: { children: React.ReactNode }) {
           }
           styles={{ body: { padding: "8px 0" } }}
         >
-          {user && (
+          {user && user.Role.absence && (
             <Menu
               mode="inline"
               style={{ borderRight: "none" }}
@@ -504,7 +512,7 @@ export default function ILayout({ children }: { children: React.ReactNode }) {
           )}
         </Drawer>
       )}
-
+      {isMobile && user?.Role.absence && <AbsenceLayout user={user} />}
       <style jsx global>{`
         .custom-scrollbar::-webkit-scrollbar {
           width: 6px;
