@@ -4,7 +4,7 @@ interface AbsenceWatermark {
   width: number;
   height: number;
   fullname: string;
-  type: "IN" | "LEAVE";
+  type: "IN" | "LEAVE" | "VISIT";
   time: string;
   address: string;
   coordinates: string;
@@ -66,8 +66,12 @@ export const buildAbsenceWatermarkSvg = ({
     16,
     Math.floor((width - padding * 2) / (fontSize * 0.56)),
   );
+  const watermarkTitle =
+    type === "VISIT"
+      ? "SJM • KUNJUNGAN"
+      : `SJM • ABSEN ${type === "IN" ? "MASUK" : "KELUAR"}`;
   const lines = [
-    ...wrapText(`SJM • ABSEN ${type === "IN" ? "MASUK" : "KELUAR"}`, maxCharacters),
+    ...wrapText(watermarkTitle, maxCharacters),
     ...wrapText(`Nama: ${fullname}`, maxCharacters),
     ...wrapText(`Waktu: ${time} WIB`, maxCharacters),
     ...wrapText(`Alamat: ${address}`, maxCharacters),

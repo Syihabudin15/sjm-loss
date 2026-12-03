@@ -289,4 +289,8 @@ export const listMenuServer: { key: string; needaccess: boolean }[] = [
     key: "/master/insurance",
     needaccess: true,
   },
+  {
+    key: "/visit",
+    needaccess: true,
+  },
 ];

@@ -37,6 +37,17 @@ layanan tersebut untuk reverse geocoding. Atur `NOMINATIM_USER_AGENT` menjadi
 identitas aplikasi beserta kontak operator sebelum deployment dan ikuti
 kebijakan penggunaan layanan Nominatim.
 
+## Data Visit
+
+Menu Data Visit menggunakan permission `/visit`: `read` untuk membuka rekap dan
+`write` untuk menambahkan kunjungan. Rekap mengikuti `Role.data_status`, dapat
+difilter dengan rentang tanggal dan nama user, serta menampilkan detail absensi
+dan kunjungan per tanggal. Visit ditambahkan langsung ke `AbsenceDetail` dengan
+`type: VISIT`, keterangan pada `desc`, URL foto ber-watermark pada `files`, dan
+field `file` kosong. Foto diambil dari kamera (maksimal 10 foto JPEG per
+kunjungan), diberi watermark nama, waktu, alamat, dan koordinat, lalu disimpan
+di Azure. Kamera serta geolocation memerlukan HTTPS.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

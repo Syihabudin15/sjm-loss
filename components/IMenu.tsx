@@ -11,6 +11,7 @@ import {
   DatabaseOutlined,
   DiffOutlined,
   DollarCircleOutlined,
+  EnvironmentOutlined,
   FileProtectOutlined,
   FolderOpenOutlined,
   GlobalOutlined,
@@ -390,6 +391,13 @@ export const listMenuUI: IMenuType[] = [
     ],
   },
   {
+    label: "Data Visit",
+    key: "/visit",
+    icon: <EnvironmentOutlined />,
+    needaccess: true,
+    availableAccess: ["read", "write"],
+  },
+  {
     label: "Buku Tamu",
     key: "/guest_book",
     icon: <BookOutlined />,
@@ -565,6 +573,10 @@ export const listMenuServer: { key: string; needaccess: boolean }[] = [
   },
   {
     key: "/master/whatsapp",
+    needaccess: true,
+  },
+  {
+    key: "/visit",
     needaccess: true,
   },
   {

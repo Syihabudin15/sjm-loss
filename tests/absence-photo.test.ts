@@ -40,3 +40,17 @@ test("watermarked absence photo preserves the full address on the image", async 
   assert.equal(metadata.width, 640);
   assert.ok((metadata.height ?? 0) > 480);
 });
+
+test("visit watermark is labeled as a visit", () => {
+  const watermark = buildAbsenceWatermarkSvg({
+    width: 640,
+    height: 480,
+    fullname: "Nama Pengguna",
+    type: "VISIT",
+    time: "3 Desember 2026 08.00.00",
+    address: "Alamat Kunjungan",
+    coordinates: "-6.200000, 106.816666",
+  });
+
+  assert.ok(watermark.svg.includes("SJM • KUNJUNGAN"));
+});
