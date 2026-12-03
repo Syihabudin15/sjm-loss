@@ -183,7 +183,7 @@ export const POST = async (req: NextRequest) => {
       ...(payOfficeId && { payOfficeId }),
     },
     take: availableTake,
-    orderBy: { end_date: "asc", birthdate: "asc" },
+    orderBy: [{ end_date: "asc" }, { birthdate: "asc" }],
   });
 
   if (find.length === 0) {
@@ -225,7 +225,7 @@ export const POST = async (req: NextRequest) => {
   );
 
   return NextResponse.json(
-    { status: 200, msg: `Total ${availableTake} berhasil di dapatkan` },
+    { status: 200, msg: `Total ${find.length} berhasil di dapatkan` },
     { status: 200 },
   );
 };
