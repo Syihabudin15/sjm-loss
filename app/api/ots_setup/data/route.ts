@@ -97,6 +97,10 @@ export const GET = async (req: NextRequest) => {
           Debitur: { include: { PayOffice: { select: { name: true } } } },
           OTSData: true,
         },
+        orderBy: {
+          ots_status: "asc",
+          OTSData: { get_date: "desc" },
+        },
       })
     : [];
 
@@ -179,6 +183,7 @@ export const POST = async (req: NextRequest) => {
       ...(payOfficeId && { payOfficeId }),
     },
     take: availableTake,
+    orderBy: { end_date: "asc", birthdate: "asc" },
   });
 
   if (find.length === 0) {

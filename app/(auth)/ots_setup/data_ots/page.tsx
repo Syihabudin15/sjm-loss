@@ -186,7 +186,7 @@ export default function Page() {
         </div>
         <div>
           <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
-            Plafond Sebelumnya
+            Asumsi Pembiayaan
           </div>
           <div>{IDRFormat(record.Debitur.plafond)}</div>
         </div>
@@ -232,7 +232,7 @@ export default function Page() {
       (record.Debitur.city || "").toLocaleLowerCase().includes(query)
     );
   });
-  const cardPageSize = 12;
+  const cardPageSize = 15;
   const pageData = filteredData.slice(
     (currentPage - 1) * cardPageSize,
     currentPage * cardPageSize,
@@ -504,6 +504,61 @@ export default function Page() {
                                 icon={<CheckCircleOutlined />}
                               >
                                 Proses
+                              </Button>
+                            </Popover>
+                            <Popover
+                              title="Konfirmasi hapus data ini?"
+                              trigger="click"
+                              placement="topRight"
+                              content={
+                                <div className="flex justify-end">
+                                  <Button
+                                    size="small"
+                                    danger
+                                    onClick={() =>
+                                      handleUpdate(record.id, "HAPUS")
+                                    }
+                                  >
+                                    Ya, hapus
+                                  </Button>
+                                </div>
+                              }
+                            >
+                              <Button
+                                danger
+                                icon={<DeleteOutlined />}
+                                className="ml-auto"
+                              >
+                                Hapus
+                              </Button>
+                            </Popover>
+                          </>
+                        )}
+                        {record.ots_status === "PROSES" && (
+                          <>
+                            <Popover
+                              title="Konfirmasi perpanjangan waktu reset?"
+                              trigger="click"
+                              placement="topRight"
+                              content={
+                                <div className="flex justify-end">
+                                  <Button
+                                    size="small"
+                                    type="primary"
+                                    onClick={() =>
+                                      handleUpdate(record.id, "PROSES")
+                                    }
+                                  >
+                                    Ya, Perpanjang
+                                  </Button>
+                                </div>
+                              }
+                            >
+                              <Button
+                                type="primary"
+                                icon={<CheckCircleOutlined />}
+                              >
+                                Perpanjang Reset
                               </Button>
                             </Popover>
                             <Popover
