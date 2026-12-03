@@ -1,4 +1,7 @@
+import { randomUUID } from "node:crypto";
 import { getSession } from "@/libs/Auth";
+import { getContainerClient } from "@/libs/Azure";
+import { createWatermarkedAbsencePhoto } from "@/libs/AbsencePhoto";
 import { NextRequest, NextResponse } from "next/server";
 import { GetUserSession } from "../utils/wheres";
 import prisma from "@/libs/Prisma";
@@ -87,6 +90,54 @@ const reverseGeocode = (latitude: number, longitude: number) => {
   return lookup;
 };
 
+const uploadAttendancePhoto = async (
+  file: File,
+  details: {
+    fullname: string;
+    type: "IN" | "LEAVE";
+    time: Date;
+    address: string;
+    coordinates: string;
+  },
+) => {
+  if (file.type !== "image/jpeg" || file.size > 5 * 1024 * 1024) {
+    throw new Error("Foto harus berupa JPEG dengan ukuran maksimal 5 MB.");
+  }
+  const image = await createWatermarkedAbsencePhoto(
+    Buffer.from(await file.arrayBuffer()),
+    {
+      fullname: details.fullname,
+      type: details.type,
+      time: new Intl.DateTimeFormat("id-ID", {
+        timeZone: "Asia/Jakarta",
+        dateStyle: "medium",
+        timeStyle: "medium",
+      }).format(details.time),
+      address: details.address,
+      coordinates: details.coordinates,
+    },
+  );
+  const folderName = process.env.NEXT_PUBLIC_APP_FOLDER;
+  const nestedFolderName = process.env.NEXT_PUBLIC_APP_NESTED_FOLDER;
+  if (!folderName || !nestedFolderName) {
+    throw new Error("Konfigurasi folder Azure untuk absensi belum tersedia.");
+  }
+
+  const blobClient = getContainerClient().getBlockBlobClient(
+    `${folderName}/${nestedFolderName}/absence/${randomUUID()}.jpg`,
+  );
+  await blobClient.uploadData(image, {
+    blobHTTPHeaders: {
+      blobContentType: "image/jpeg",
+      blobContentDisposition: "inline",
+    },
+  });
+  return {
+    url: blobClient.url,
+    remove: () => blobClient.deleteIfExists(),
+  };
+};
+
 export const GET = async (request: NextRequest) => {
   const params = Object.fromEntries(request.nextUrl.searchParams);
   const { page = "1", limit = "50", search, month } = params;
@@ -142,10 +193,38 @@ export const POST = async (request: NextRequest) => {
     latitude?: unknown;
     longitude?: unknown;
   };
+  let photo: File | null = null;
   try {
-    data = await request.json();
+    if (request.headers.get("content-type")?.includes("multipart/form-data")) {
+      const formData = await request.formData();
+      const descriptor = formData.get("descriptor");
+      if (typeof descriptor !== "string") {
+        return NextResponse.json(
+          { msg: "Data scan wajah tidak valid" },
+          { status: 400 },
+        );
+      }
+      const photoValue = formData.get("photo");
+      photo = photoValue && typeof photoValue !== "string" ? photoValue : null;
+      const numberValue = (key: string) => {
+        const value = formData.get(key);
+        return typeof value === "string" ? Number(value) : Number.NaN;
+      };
+      data = {
+        action: formData.get("action"),
+        type: formData.get("type"),
+        descriptor: JSON.parse(descriptor),
+        latitude: numberValue("latitude"),
+        longitude: numberValue("longitude"),
+      };
+    } else {
+      data = await request.json();
+    }
   } catch {
-    return NextResponse.json({ msg: "Request tidak valid" }, { status: 400 });
+    return NextResponse.json(
+      { msg: "Request absensi tidak valid" },
+      { status: 400 },
+    );
   }
 
   const session = await getSession();
@@ -155,6 +234,7 @@ export const POST = async (request: NextRequest) => {
   if (!user || !(await hasAbsenceAccess(user.roleId)))
     return NextResponse.json({ msg: "Akses ditolak" }, { status: 403 });
 
+  let removeUploadedPhoto: (() => Promise<unknown>) | null = null;
   try {
     if (!isFaceVector(data.descriptor)) {
       return NextResponse.json(
@@ -198,6 +278,12 @@ export const POST = async (request: NextRequest) => {
       );
     }
     const attendanceType = data.type;
+    if (!photo || photo.type !== "image/jpeg" || photo.size > 5 * 1024 * 1024) {
+      return NextResponse.json(
+        { msg: "Foto dari kamera wajib berupa JPEG maksimal 5 MB." },
+        { status: 400 },
+      );
+    }
     if (
       typeof data.latitude !== "number" ||
       typeof data.longitude !== "number" ||
@@ -265,6 +351,24 @@ export const POST = async (request: NextRequest) => {
       );
     }
     const location = `${data.latitude},${data.longitude}`;
+    let uploadedPhoto: Awaited<ReturnType<typeof uploadAttendancePhoto>>;
+    try {
+      uploadedPhoto = await uploadAttendancePhoto(photo, {
+        fullname: user.fullname,
+        type: attendanceType,
+        time: now,
+        address,
+        coordinates: `${data.latitude.toFixed(6)}, ${data.longitude.toFixed(6)}`,
+      });
+    } catch (error) {
+      console.error("Failed to process or upload attendance photo", error);
+      return NextResponse.json(
+        { msg: "Foto absensi gagal diproses atau disimpan." },
+        { status: 502 },
+      );
+    }
+    removeUploadedPhoto = uploadedPhoto.remove;
+
     await prisma.$transaction(async (transaction) => {
       let absence = await transaction.absence.findFirst({
         where: {
@@ -294,10 +398,12 @@ export const POST = async (request: NextRequest) => {
           geo_in: attendanceType === "IN" ? location : "",
           geo_out: attendanceType === "LEAVE" ? location : "",
           address_name: address,
+          file: uploadedPhoto.url,
           desc: "Verifikasi wajah berhasil",
         },
       });
     });
+    removeUploadedPhoto = null;
 
     return NextResponse.json(
       {
@@ -309,6 +415,13 @@ export const POST = async (request: NextRequest) => {
       { status: 200 },
     );
   } catch (error) {
+    if (removeUploadedPhoto) {
+      try {
+        await removeUploadedPhoto();
+      } catch (cleanupError) {
+        console.error("Failed to remove unattached attendance photo", cleanupError);
+      }
+    }
     if (
       error instanceof Error &&
       error.message.startsWith("ABSENCE_") &&

@@ -14,11 +14,12 @@ import {
   UserRound,
   X,
 } from "lucide-react";
-import { Drawer } from "antd";
+import { Drawer, Image } from "antd";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 type AttendanceType = "IN" | "LEAVE";
 type ScanAction = "register" | AttendanceType;
+const STABLE_FACE_DETECTIONS_REQUIRED = 3;
 type FaceApiTensorflowRuntime = typeof import("@vladmandic/face-api").tf & {
   setBackend: (backend: "webgl" | "cpu") => Promise<boolean>;
   ready: () => Promise<void>;
@@ -35,6 +36,7 @@ interface AttendanceDetail {
   type: AttendanceType | "VISIT";
   time: string;
   address_name: string | null;
+  file: string | null;
 }
 
 interface AttendanceStatus {
@@ -61,6 +63,7 @@ export default function AbsenceLayout({ user }: { user: IUser }) {
   const [scanAction, setScanAction] = useState<ScanAction | null>(null);
   const [cameraReady, setCameraReady] = useState(false);
   const [faceFound, setFaceFound] = useState(false);
+  const [faceStable, setFaceStable] = useState(false);
   const [faceDescriptor, setFaceDescriptor] = useState<number[] | null>(null);
   const [scanError, setScanError] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -70,6 +73,10 @@ export default function AbsenceLayout({ user }: { user: IUser }) {
   const streamRef = useRef<MediaStream | null>(null);
   const faceApiRef =
     useRef<typeof import("@vladmandic/face-api") | null>(null);
+  const autoSubmitRef = useRef(false);
+  const submitScanRef = useRef<
+    ((descriptor: number[]) => Promise<void>) | null
+  >(null);
 
   const loadStatus = useCallback(async () => {
     setLoadingStatus(true);
@@ -111,12 +118,15 @@ export default function AbsenceLayout({ user }: { user: IUser }) {
     let cancelled = false;
     let detectionTimer: number | undefined;
     let detecting = false;
+    let stableFaceDetections = 0;
 
     const startCamera = async () => {
       setCameraReady(false);
       setFaceFound(false);
+      setFaceStable(false);
       setFaceDescriptor(null);
       setScanError("");
+      autoSubmitRef.current = false;
 
       if (!navigator.mediaDevices?.getUserMedia) {
         throw new Error(
@@ -181,8 +191,27 @@ export default function AbsenceLayout({ user }: { user: IUser }) {
             .withFaceLandmarks(true)
             .withFaceDescriptor();
           if (!cancelled) {
-            setFaceFound(!!result);
-            setFaceDescriptor(result ? Array.from(result.descriptor) : null);
+            if (result) {
+              stableFaceDetections += 1;
+              const descriptor = Array.from(result.descriptor);
+              setFaceFound(true);
+              setFaceDescriptor(descriptor);
+
+              if (
+                stableFaceDetections >= STABLE_FACE_DETECTIONS_REQUIRED
+              ) {
+                setFaceStable(true);
+                if (!autoSubmitRef.current) {
+                  autoSubmitRef.current = true;
+                  void submitScanRef.current?.(descriptor);
+                }
+              }
+            } else {
+              stableFaceDetections = 0;
+              setFaceFound(false);
+              setFaceStable(false);
+              setFaceDescriptor(null);
+            }
           }
         } catch (error) {
           if (!cancelled) {
@@ -221,6 +250,7 @@ export default function AbsenceLayout({ user }: { user: IUser }) {
       if (videoRef.current) videoRef.current.srcObject = null;
       setCameraReady(false);
       setFaceFound(false);
+      setFaceStable(false);
       setFaceDescriptor(null);
     };
   }, [open, scanAction]);
@@ -228,12 +258,15 @@ export default function AbsenceLayout({ user }: { user: IUser }) {
   const startScan = (action: ScanAction) => {
     setMessage("");
     setScanError("");
+    autoSubmitRef.current = false;
     setScanAction(action);
   };
 
   const closeScan = () => {
     setScanAction(null);
     setScanError("");
+    setFaceStable(false);
+    autoSubmitRef.current = false;
   };
 
   const getPosition = () =>
@@ -260,37 +293,71 @@ export default function AbsenceLayout({ user }: { user: IUser }) {
       );
     });
 
-  const submitScan = async () => {
-    if (!scanAction || !faceDescriptor) {
+  const captureCameraFrame = () =>
+    new Promise<Blob>((resolve, reject) => {
+      const video = videoRef.current;
+      if (!video || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
+        reject(new Error("Kamera belum siap mengambil foto."));
+        return;
+      }
+
+      const canvas = document.createElement("canvas");
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      const context = canvas.getContext("2d");
+      if (!context) {
+        reject(new Error("Foto kamera tidak dapat diproses."));
+        return;
+      }
+      context.translate(canvas.width, 0);
+      context.scale(-1, 1);
+      context.drawImage(video, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob(
+        (photo) =>
+          photo
+            ? resolve(photo)
+            : reject(new Error("Gagal mengambil foto dari kamera.")),
+        "image/jpeg",
+        0.88,
+      );
+    });
+
+  const submitScan = async (detectedDescriptor = faceDescriptor) => {
+    if (!scanAction || !detectedDescriptor) {
       setScanError("Posisikan wajah di dalam bingkai hingga terdeteksi.");
       return;
     }
+    if (submitting) return;
+    autoSubmitRef.current = true;
     setSubmitting(true);
     setScanError("");
     try {
-      const payload: {
-        action: "register" | "attendance";
-        descriptor: number[];
-        type?: AttendanceType;
-        latitude?: number;
-        longitude?: number;
-      } = {
-        action: scanAction === "register" ? "register" : "attendance",
-        descriptor: faceDescriptor,
-      };
-
-      if (scanAction !== "register") {
+      let response: Response;
+      if (scanAction === "register") {
+        response = await fetch("/api/absence", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "register",
+            descriptor: detectedDescriptor,
+          }),
+        });
+      } else {
         const position = await getPosition();
-        payload.type = scanAction;
-        payload.latitude = position.coords.latitude;
-        payload.longitude = position.coords.longitude;
+        const photo = await captureCameraFrame();
+        const formData = new FormData();
+        formData.set("action", "attendance");
+        formData.set("type", scanAction);
+        formData.set("descriptor", JSON.stringify(detectedDescriptor));
+        formData.set("latitude", String(position.coords.latitude));
+        formData.set("longitude", String(position.coords.longitude));
+        formData.set("photo", photo, `absence-${scanAction.toLowerCase()}.jpg`);
+        response = await fetch("/api/absence", {
+          method: "POST",
+          body: formData,
+        });
       }
 
-      const response = await fetch("/api/absence", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
       const result = await response.json();
       if (!response.ok) throw new Error(result.msg || "Absensi gagal diproses");
 
@@ -306,6 +373,9 @@ export default function AbsenceLayout({ user }: { user: IUser }) {
       setSubmitting(false);
     }
   };
+  useEffect(() => {
+    submitScanRef.current = submitScan;
+  }, [submitScan]);
 
   const closeDrawer = () => {
     setOpen(false);
@@ -463,9 +533,11 @@ export default function AbsenceLayout({ user }: { user: IUser }) {
                   <div className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-black/55 px-3 py-1.5 text-xs font-medium text-white backdrop-blur">
                     {!cameraReady
                       ? "Menyiapkan kamera..."
-                      : faceFound
-                        ? "Wajah terdeteksi"
-                        : "Posisikan wajah di dalam bingkai"}
+                      : faceStable
+                        ? "Wajah stabil terdeteksi"
+                        : faceFound
+                          ? "Menahan posisi wajah..."
+                          : "Posisikan wajah di dalam bingkai"}
                   </div>
                 </div>
 
@@ -482,40 +554,58 @@ export default function AbsenceLayout({ user }: { user: IUser }) {
                     className="mt-0.5 shrink-0 text-emerald-700"
                   />
                   <span>
-                    Pemindaian dilakukan di perangkat ini. Foto/video tidak
-                    disimpan; hanya data representasi wajah yang digunakan
-                    untuk verifikasi. Pencocokan ini belum mencakup deteksi
-                    liveness/anti-spoof.
-                    {scanAction !== "register" &&
-                      " Lokasi GPS akan diminta saat konfirmasi."}
+                    {scanAction === "register"
+                      ? "Registrasi wajah diproses langsung dari kamera. Foto tidak diambil atau disimpan."
+                      : "Foto bukti diambil langsung dari kamera, diberi watermark alamat dan koordinat, lalu disimpan. Tidak perlu upload foto manual."}{" "}
+                    Pencocokan ini belum mencakup deteksi liveness/anti-spoof.
                   </span>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={submitScan}
-                  disabled={!cameraReady || !faceFound || !faceDescriptor || submitting}
-                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-700 px-4 py-3.5 text-sm font-bold text-white transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:bg-slate-300"
+                <div
+                  aria-live="polite"
+                  className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-slate-50 px-4 py-3 text-center text-sm font-semibold text-slate-700"
                 >
                   {submitting ? (
                     <>
-                      <Loader2 size={18} className="animate-spin" />
+                      <Loader2
+                        size={18}
+                        className="shrink-0 animate-spin text-emerald-700"
+                      />
                       {scanAction === "register"
-                        ? "Mendaftarkan wajah..."
-                        : "Memverifikasi dan menyimpan..."}
+                        ? "Mendaftarkan wajah otomatis..."
+                        : "Memverifikasi wajah dan menyimpan absensi..."}
                     </>
-                  ) : scanAction === "register" ? (
+                  ) : faceStable ? (
                     <>
-                      <ScanFace size={18} />
-                      Daftarkan wajah saya
+                      <Check size={18} className="shrink-0 text-emerald-700" />
+                      Wajah terdeteksi. Proses otomatis dimulai...
                     </>
                   ) : (
                     <>
-                      <LocateFixed size={18} />
-                      Konfirmasi dengan lokasi
+                      <ScanFace
+                        size={18}
+                        className="shrink-0 text-emerald-700"
+                      />
+                      Pemindaian otomatis aktif. Posisikan wajah di dalam
+                      bingkai.
                     </>
                   )}
-                </button>
+                </div>
+                {scanError && faceDescriptor && !submitting && (
+                  <button
+                    type="button"
+                    onClick={() => void submitScan()}
+                    disabled={!cameraReady}
+                    className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-700 px-4 py-3.5 text-sm font-bold text-white transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:bg-slate-300"
+                  >
+                    {scanAction === "register" ? (
+                      <ScanFace size={18} />
+                    ) : (
+                      <LocateFixed size={18} />
+                    )}
+                    Coba proses lagi
+                  </button>
+                )}
               </section>
             ) : !status ? (
               <section className="rounded-3xl border border-rose-200 bg-white p-5 text-center shadow-sm">
@@ -665,13 +755,24 @@ function AttendanceRow({
       </div>
       <div className="min-w-0 flex-1">
         <p className="text-sm font-semibold text-slate-800">{label}</p>
-        <p className="mt-0.5 truncate text-xs text-slate-500">
+        <p className="mt-0.5 whitespace-normal break-words text-xs leading-relaxed text-slate-500">
           {detail
             ? `${formatTime(detail.time)} WIB${detail.address_name ? ` · ${detail.address_name}` : ""}`
             : required
               ? "Belum tercatat"
               : "Belum waktunya"}
         </p>
+        {detail?.file && (
+          <div className="mt-2">
+            <Image
+              src={detail.file}
+              alt={`Foto bukti ${label.toLowerCase()}`}
+              width={112}
+              height={112}
+              className="rounded-xl object-cover"
+            />
+          </div>
+        )}
       </div>
       {detail && (
         <span className="shrink-0 rounded-full bg-emerald-100 px-2 py-1 text-[10px] font-bold text-emerald-700">

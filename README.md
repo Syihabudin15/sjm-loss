@@ -23,11 +23,14 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 ## Absensi mobile
 
 Absensi hanya ditampilkan pada perangkat mobile untuk pengguna dengan izin
-absensi pada role-nya. Kamera memproses wajah di browser; foto/video tidak
-dikirim atau disimpan. Face descriptor disimpan pada kolom `User.vector` dan
-dicocokkan oleh API saat absensi. Browser harus mengakses aplikasi melalui
-HTTPS agar kamera dan geolocation dapat digunakan.
-Pencocokan descriptor ini belum menyediakan deteksi liveness/anti-spoof.
+absensi pada role-nya. Kamera memproses wajah di browser; face descriptor
+disimpan pada kolom `User.vector` dan dicocokkan oleh API saat absensi. Saat
+masuk/pulang, satu frame kamera dikirim ke server, diberi watermark nama,
+waktu, alamat lengkap, dan koordinat, lalu disimpan di Azure. URL foto
+disimpan pada `AbsenceDetail.file`; `AbsenceDetail.files` tidak digunakan
+karena disediakan untuk Visit. Browser harus mengakses aplikasi melalui HTTPS
+agar kamera dan geolocation dapat digunakan. Pencocokan descriptor ini belum
+menyediakan deteksi liveness/anti-spoof.
 
 Alamat lokasi dibaca melalui OpenStreetMap Nominatim. Koordinat dikirim ke
 layanan tersebut untuk reverse geocoding. Atur `NOMINATIM_USER_AGENT` menjadi
