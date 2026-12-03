@@ -2,9 +2,25 @@ import { NextRequest, NextResponse } from "next/server";
 import { GetUserSession } from "../../utils/wheres";
 import { getSession } from "@/libs/Auth";
 import prisma from "@/libs/Prisma";
-import { EOTSStatus } from "@/generated/prisma/client";
+import { EOTSStatus, Prisma } from "@/generated/prisma/client";
 import moment from "moment";
 import { defaultApp } from "@/libs/IInterfaces";
+
+const isEOTSStatus = (value: string): value is EOTSStatus =>
+  Object.values(EOTSStatus).some((status) => status === value);
+
+const readJsonObject = async (
+  req: NextRequest,
+): Promise<Record<string, unknown> | null> => {
+  try {
+    const body: unknown = await req.json();
+    return typeof body === "object" && body !== null && !Array.isArray(body)
+      ? (body as Record<string, unknown>)
+      : null;
+  } catch {
+    return null;
+  }
+};
 
 const getTodayData = async (id: string) => {
   const data = await prisma.oTSDetail.findMany({
@@ -33,6 +49,13 @@ export const GET = async (req: NextRequest) => {
   const user = await GetUserSession(session);
   if (!user)
     return NextResponse.json({ data: [], status: 200 }, { status: 200 });
+
+  if (status && !isEOTSStatus(status)) {
+    return NextResponse.json(
+      { msg: "Status OTS tidak valid." },
+      { status: 400 },
+    );
+  }
 
   if (locations) {
     let values: string[];
@@ -111,129 +134,202 @@ export const GET = async (req: NextRequest) => {
 };
 
 export const POST = async (req: NextRequest) => {
-  const { province, city, district, ward, payOfficeId } = await req.json();
-
   const session = await getSession();
   if (!session)
-    return NextResponse.json({ data: [], status: 200 }, { status: 200 });
+    return NextResponse.json(
+      { data: [], status: 401, msg: "Sesi login tidak valid." },
+      { status: 401 },
+    );
   const user = await GetUserSession(session);
   if (!user)
-    return NextResponse.json({ data: [], status: 200 }, { status: 200 });
+    return NextResponse.json(
+      { data: [], status: 401, msg: "Pengguna tidak ditemukan." },
+      { status: 401 },
+    );
+
+  const body = await readJsonObject(req);
+  if (!body) {
+    return NextResponse.json(
+      { msg: "Body request harus berupa JSON object yang valid." },
+      { status: 400 },
+    );
+  }
+
+  const { province, city, district, ward, payOfficeId } = body;
+  if (
+    (province !== undefined && typeof province !== "string") ||
+    (city !== undefined && typeof city !== "string") ||
+    (district !== undefined && typeof district !== "string") ||
+    (ward !== undefined && typeof ward !== "string") ||
+    (payOfficeId !== undefined && typeof payOfficeId !== "string")
+  ) {
+    return NextResponse.json(
+      { msg: "Filter wilayah atau kantor bayar tidak valid." },
+      { status: 400 },
+    );
+  }
 
   const findApp = await prisma.oTSDefault.findFirst();
   const app = findApp || defaultApp;
 
-  const findOtsBeffore = await prisma.oTSDetail.findMany({
-    where: {
-      OTSData: { userId: user.id },
-    },
-  });
-  const debId = findOtsBeffore.map((f) => f.debiturNopen);
-
-  const todayData = await getTodayData(user.id);
-  const availableTake = app.pagesize - todayData.length;
-  if (availableTake <= 0) {
-    return NextResponse.json(
-      {
-        data: [],
-        status: 403,
-        msg: `Data kamu lebih atau sama dengan ${app.pagesize}. mohon hapus sebagian lalu coba lagi!`,
-      },
-      { status: 403 },
-    );
-  }
-  const maxgetCount = await prisma.oTSData.count({
-    where: {
-      userId: user.id,
-      get_date: {
-        gte: moment().startOf("day").toDate(),
-        lte: moment().endOf("day").toDate(),
-      },
-    },
-  });
-
-  if (maxgetCount >= app.max_daily_get) {
-    return NextResponse.json(
-      {
-        data: [],
-        status: 403,
-        msg: `Maksimal Get data sudah tercapai (${app.max_daily_get}x). Coba lagi besok!`,
-      },
-      { status: 403 },
-    );
-  }
-
-  const find = await prisma.debitur.findMany({
-    where: {
-      Dapems: {
-        none: {
-          dropping_status: {
-            in: ["DISETUJUI", "DITOLAK", "DRAFT", "PENDING", "PROSES"],
+  let result: { kind: "capacity" | "daily-limit" | "no-data" } | {
+    kind: "success";
+    count: number;
+  };
+  try {
+    result = await prisma.$transaction(
+      async (tx) => {
+        const findOtsBefore = await tx.oTSDetail.findMany({
+          where: { OTSData: { userId: user.id } },
+          select: { debiturNopen: true },
+        });
+        const debId = findOtsBefore.map((detail) => detail.debiturNopen);
+        const activeCount = await tx.oTSDetail.count({
+          where: {
+            OTSData: { userId: user.id },
+            ots_status: { in: [EOTSStatus.PENDING, EOTSStatus.PROSES] },
           },
-        },
-      },
-      Otsdetails: {
-        none: {},
-      },
-      nopen: { notIn: debId },
-      ...(province && { province }),
-      ...(city && { city }),
-      ...(district && { district }),
-      ...(ward && { ward }),
-      ...(payOfficeId && { payOfficeId }),
-    },
-    take: availableTake,
-    orderBy: [{ end_date: "asc" }, { birthdate: "asc" }],
-  });
+        });
+        const availableTake = app.pagesize - activeCount;
+        if (availableTake <= 0) return { kind: "capacity" as const };
 
-  if (find.length === 0) {
-    return NextResponse.json(
-      {
-        data: [],
-        status: 403,
-        msg: `Tidak ada lagi data di area yg dipilih. mohon pilih area lain!`,
+        const maxgetCount = await tx.oTSData.count({
+          where: {
+            userId: user.id,
+            get_date: {
+              gte: moment().startOf("day").toDate(),
+              lte: moment().endOf("day").toDate(),
+            },
+          },
+        });
+        if (maxgetCount >= app.max_daily_get) {
+          return { kind: "daily-limit" as const };
+        }
+
+        const find = await tx.debitur.findMany({
+          where: {
+            Dapems: {
+              none: {
+                dropping_status: {
+                  in: ["DISETUJUI", "DITOLAK", "DRAFT", "PENDING", "PROSES"],
+                },
+              },
+            },
+            Otsdetails: { none: {} },
+            nopen: { notIn: debId },
+            ...(province && { province }),
+            ...(city && { city }),
+            ...(district && { district }),
+            ...(ward && { ward }),
+            ...(payOfficeId && { payOfficeId }),
+          },
+          take: availableTake,
+          orderBy: [{ end_date: "asc" }, { birthdate: "asc" }],
+        });
+        if (find.length === 0) return { kind: "no-data" as const };
+
+        const dataots = await tx.oTSData.create({
+          data: {
+            get_date: new Date(),
+            ...(province && { province }),
+            ...(city && { city }),
+            ...(district && { district }),
+            ...(ward && { ward }),
+            userId: user.id,
+          },
+        });
+        const savedData = find.map((debitur) => ({
+          ots_status: EOTSStatus.PENDING,
+          reset_count: 0,
+          get_date: new Date(),
+          reset_date: moment().endOf("day").toDate(),
+          oTSDataId: dataots.id,
+          debiturNopen: debitur.nopen,
+        }));
+        await tx.oTSDetail.createMany({ data: savedData });
+        return { kind: "success" as const, count: find.length };
       },
+      {
+        timeout: 10000,
+        isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
+      },
+    );
+  } catch (error) {
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === "P2034"
+    ) {
+      return NextResponse.json(
+        {
+          data: [],
+          status: 409,
+          msg: "Data berubah bersamaan. Silakan coba lagi.",
+        },
+        { status: 409 },
+      );
+    }
+    throw error;
+  }
+
+  if (result.kind !== "success") {
+    const messages = {
+      capacity: `Data kamu lebih atau sama dengan ${app.pagesize}. mohon hapus sebagian lalu coba lagi!`,
+      "daily-limit": `Maksimal Get data sudah tercapai (${app.max_daily_get}x). Coba lagi besok!`,
+      "no-data": "Tidak ada lagi data di area yg dipilih. mohon pilih area lain!",
+    };
+    return NextResponse.json(
+      { data: [], status: 403, msg: messages[result.kind] },
       { status: 403 },
     );
   }
-
-  await prisma.$transaction(
-    async (tx) => {
-      const dataots = await tx.oTSData.create({
-        data: {
-          get_date: new Date(),
-          ...(province && { province }),
-          ...(city && { city }),
-          ...(district && { district }),
-          ...(ward && { ward }),
-          userId: user.id,
-        },
-      });
-      const savedData = find.map((d) => ({
-        ots_status: EOTSStatus.PENDING,
-        reset_count: 0,
-        get_date: new Date(),
-        reset_date: moment().endOf("day").toDate(),
-
-        oTSDataId: dataots.id,
-        debiturNopen: d.nopen,
-      }));
-      await tx.oTSDetail.createMany({ data: savedData });
-      return true;
-    },
-    { timeout: 10000 },
-  );
 
   return NextResponse.json(
-    { status: 200, msg: `Total ${find.length} berhasil di dapatkan` },
+    { status: 200, msg: `Total ${result.count} berhasil di dapatkan` },
     { status: 200 },
   );
 };
 
 export const DELETE = async (req: NextRequest) => {
-  const { id, status } = await req.json();
+  const session = await getSession();
+  if (!session) {
+    return NextResponse.json(
+      { status: 401, msg: "Sesi login tidak valid." },
+      { status: 401 },
+    );
+  }
+  const user = await GetUserSession(session);
+  if (!user) {
+    return NextResponse.json(
+      { status: 401, msg: "Pengguna tidak ditemukan." },
+      { status: 401 },
+    );
+  }
 
-  const find = await prisma.oTSDetail.findFirst({ where: { id } });
+  const body = await readJsonObject(req);
+  if (!body || typeof body.id !== "string" || !body.id.trim()) {
+    return NextResponse.json(
+      { status: 400, msg: "ID data tidak valid." },
+      { status: 400 },
+    );
+  }
+  const requestedStatus = body.status;
+  if (
+    typeof requestedStatus !== "string" ||
+    !isEOTSStatus(requestedStatus) ||
+    (requestedStatus !== EOTSStatus.PROSES &&
+      requestedStatus !== EOTSStatus.HAPUS)
+  ) {
+    return NextResponse.json(
+      { status: 400, msg: "Status perubahan tidak valid." },
+      { status: 400 },
+    );
+  }
+  const id = body.id.trim();
+  const status = requestedStatus;
+
+  const find = await prisma.oTSDetail.findFirst({
+    where: { id, OTSData: { userId: user.id } },
+  });
   if (!find) {
     return NextResponse.json(
       { status: 404, msg: "Data tidak ditemukan" },
@@ -246,7 +342,7 @@ export const DELETE = async (req: NextRequest) => {
   await prisma.oTSDetail.update({
     where: { id },
     data: {
-      ots_status: status as EOTSStatus,
+      ots_status: status,
       reset_date: moment().add(app.reset_day, "day").endOf("day").toDate(),
     },
   });

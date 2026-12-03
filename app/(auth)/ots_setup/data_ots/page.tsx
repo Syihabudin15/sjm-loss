@@ -42,7 +42,7 @@ import {
 } from "antd";
 import { HookAPI } from "antd/lib/modal/useModal";
 import moment from "moment";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { SimulasiAutomation } from "./util";
 
 type LocationField = "province" | "city" | "district" | "ward";
@@ -71,9 +71,11 @@ export default function Page() {
     record: undefined,
     open: false,
   });
+  const dataRequestRef = useRef(0);
   const { modal } = App.useApp();
 
   const getData = useCallback(async () => {
+    const requestId = ++dataRequestRef.current;
     setLoading(true);
     try {
       const params = new URLSearchParams({
@@ -82,19 +84,26 @@ export default function Page() {
 
       const res = await fetch(`/api/ots_setup/data?${params.toString()}`);
       const json = await res.json();
-      setData(datastatus ? json.datastatus : json.today);
+      if (!res.ok) throw new Error(json.msg || "Gagal memuat data OTS.");
+      if (requestId === dataRequestRef.current) {
+        const records = datastatus ? json.datastatus : json.today;
+        setData(Array.isArray(records) ? records : []);
+      }
     } catch (err) {
-      console.error("Gagal memuat data dapem pending:", err);
+      if (requestId === dataRequestRef.current) {
+        console.error("Gagal memuat data OTS:", err);
+        setData([]);
+      }
     } finally {
-      setLoading(false);
+      if (requestId === dataRequestRef.current) setLoading(false);
     }
   }, [datastatus]);
 
   useEffect(() => {
-    (async () => {
+    void (async () => {
       await getData();
     })();
-  }, [datastatus]);
+  }, [getData]);
 
   useEffect(() => {
     (async () => {
@@ -469,16 +478,18 @@ export default function Page() {
                       ]}
                     />
 
-                    {isDailyActivity && (
+                    {(isDailyActivity || record.ots_status === "PROSES") && (
                       <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
-                        <Button
-                          icon={<CalculatorOutlined />}
-                          onClick={() =>
-                            setOpenSimulasi({ record, open: true })
-                          }
-                        >
-                          Simulasi
-                        </Button>
+                        {isDailyActivity && (
+                          <Button
+                            icon={<CalculatorOutlined />}
+                            onClick={() =>
+                              setOpenSimulasi({ record, open: true })
+                            }
+                          >
+                            Simulasi
+                          </Button>
+                        )}
                         {record.ots_status === "PENDING" && (
                           <>
                             <Popover
