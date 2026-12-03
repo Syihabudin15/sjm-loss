@@ -32,9 +32,7 @@ const getTodayData = async (id: string) => {
       Debitur: { include: { PayOffice: { select: { name: true } } } },
       OTSData: true,
     },
-    orderBy: {
-      OTSData: { get_date: "desc" },
-    },
+    orderBy: [{ OTSData: { get_date: "desc" } }],
   });
   return data;
 };
@@ -120,10 +118,10 @@ export const GET = async (req: NextRequest) => {
           Debitur: { include: { PayOffice: { select: { name: true } } } },
           OTSData: true,
         },
-        orderBy: {
-          ots_status: "asc",
-          OTSData: { get_date: "desc" },
-        },
+        orderBy: [
+          { ots_status: "asc" },
+          { OTSData: { get_date: "desc" } },
+        ],
       })
     : [];
 

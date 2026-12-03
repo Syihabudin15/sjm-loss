@@ -569,7 +569,7 @@ export default function Page() {
                                 type="primary"
                                 icon={<CheckCircleOutlined />}
                               >
-                                Perpanjang Reset
+                                Perpanjang
                               </Button>
                             </Popover>
                             <Popover
