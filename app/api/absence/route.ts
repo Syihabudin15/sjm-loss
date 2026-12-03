@@ -303,7 +303,10 @@ export const POST = async (request: NextRequest) => {
     const submittedVector = data.descriptor;
     if (!faceVectorsMatch(faceVector, submittedVector)) {
       return NextResponse.json(
-        { msg: "Wajah tidak cocok. Silakan coba scan kembali." },
+        {
+          code: "FACE_MISMATCH",
+          msg: "Wajah tidak cocok. Arahkan kamera ke wajah yang terdaftar.",
+        },
         { status: 403 },
       );
     }

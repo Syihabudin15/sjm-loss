@@ -1,12 +1,12 @@
 "use client";
 
 import { IUser } from "@/libs/IInterfaces";
+import { faceVectorsMatch } from "@/libs/AbsenceUtils";
 import {
   AlertCircle,
   Camera,
   Check,
   Clock3,
-  LocateFixed,
   Loader2,
   MapPin,
   ScanFace,
@@ -64,7 +64,7 @@ export default function AbsenceLayout({ user }: { user: IUser }) {
   const [cameraReady, setCameraReady] = useState(false);
   const [faceFound, setFaceFound] = useState(false);
   const [faceStable, setFaceStable] = useState(false);
-  const [faceDescriptor, setFaceDescriptor] = useState<number[] | null>(null);
+  const [faceMismatch, setFaceMismatch] = useState(false);
   const [scanError, setScanError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState("");
@@ -74,6 +74,7 @@ export default function AbsenceLayout({ user }: { user: IUser }) {
   const faceApiRef =
     useRef<typeof import("@vladmandic/face-api") | null>(null);
   const autoSubmitRef = useRef(false);
+  const mismatchDescriptorRef = useRef<number[] | null>(null);
   const submitScanRef = useRef<
     ((descriptor: number[]) => Promise<void>) | null
   >(null);
@@ -119,14 +120,16 @@ export default function AbsenceLayout({ user }: { user: IUser }) {
     let detectionTimer: number | undefined;
     let detecting = false;
     let stableFaceDetections = 0;
+    let candidateFaceDescriptor: number[] | null = null;
 
     const startCamera = async () => {
       setCameraReady(false);
       setFaceFound(false);
       setFaceStable(false);
-      setFaceDescriptor(null);
+      setFaceMismatch(false);
       setScanError("");
       autoSubmitRef.current = false;
+      mismatchDescriptorRef.current = null;
 
       if (!navigator.mediaDevices?.getUserMedia) {
         throw new Error(
@@ -192,25 +195,36 @@ export default function AbsenceLayout({ user }: { user: IUser }) {
             .withFaceDescriptor();
           if (!cancelled) {
             if (result) {
-              stableFaceDetections += 1;
               const descriptor = Array.from(result.descriptor);
+              const isSameDetectedFace =
+                candidateFaceDescriptor !== null &&
+                faceVectorsMatch(candidateFaceDescriptor, descriptor);
+              stableFaceDetections = isSameDetectedFace
+                ? stableFaceDetections + 1
+                : 1;
+              candidateFaceDescriptor = descriptor;
               setFaceFound(true);
-              setFaceDescriptor(descriptor);
 
               if (
                 stableFaceDetections >= STABLE_FACE_DETECTIONS_REQUIRED
               ) {
                 setFaceStable(true);
-                if (!autoSubmitRef.current) {
+                const rejectedFace = mismatchDescriptorRef.current;
+                const isNewFace =
+                  rejectedFace === null ||
+                  !faceVectorsMatch(rejectedFace, descriptor);
+                if (!autoSubmitRef.current && isNewFace) {
+                  setFaceMismatch(false);
+                  setScanError("");
                   autoSubmitRef.current = true;
                   void submitScanRef.current?.(descriptor);
                 }
               }
             } else {
               stableFaceDetections = 0;
+              candidateFaceDescriptor = null;
               setFaceFound(false);
               setFaceStable(false);
-              setFaceDescriptor(null);
             }
           }
         } catch (error) {
@@ -251,13 +265,14 @@ export default function AbsenceLayout({ user }: { user: IUser }) {
       setCameraReady(false);
       setFaceFound(false);
       setFaceStable(false);
-      setFaceDescriptor(null);
     };
   }, [open, scanAction]);
 
   const startScan = (action: ScanAction) => {
     setMessage("");
     setScanError("");
+    setFaceMismatch(false);
+    mismatchDescriptorRef.current = null;
     autoSubmitRef.current = false;
     setScanAction(action);
   };
@@ -266,6 +281,8 @@ export default function AbsenceLayout({ user }: { user: IUser }) {
     setScanAction(null);
     setScanError("");
     setFaceStable(false);
+    setFaceMismatch(false);
+    mismatchDescriptorRef.current = null;
     autoSubmitRef.current = false;
   };
 
@@ -322,11 +339,8 @@ export default function AbsenceLayout({ user }: { user: IUser }) {
       );
     });
 
-  const submitScan = async (detectedDescriptor = faceDescriptor) => {
-    if (!scanAction || !detectedDescriptor) {
-      setScanError("Posisikan wajah di dalam bingkai hingga terdeteksi.");
-      return;
-    }
+  const submitScan = async (detectedDescriptor: number[]) => {
+    if (!scanAction) return;
     if (submitting) return;
     autoSubmitRef.current = true;
     setSubmitting(true);
@@ -358,10 +372,17 @@ export default function AbsenceLayout({ user }: { user: IUser }) {
         });
       }
 
-      const result = await response.json();
+      const result: { code?: string; msg?: string } = await response.json();
+      if (result.code === "FACE_MISMATCH") {
+        mismatchDescriptorRef.current = detectedDescriptor;
+        autoSubmitRef.current = false;
+        setFaceMismatch(true);
+        setScanError("");
+        return;
+      }
       if (!response.ok) throw new Error(result.msg || "Absensi gagal diproses");
 
-      setMessage(result.msg);
+      setMessage(result.msg ?? "Absensi berhasil diproses.");
       setMessageError(false);
       setScanAction(null);
       await loadStatus();
@@ -533,11 +554,13 @@ export default function AbsenceLayout({ user }: { user: IUser }) {
                   <div className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-black/55 px-3 py-1.5 text-xs font-medium text-white backdrop-blur">
                     {!cameraReady
                       ? "Menyiapkan kamera..."
-                      : faceStable
-                        ? "Wajah stabil terdeteksi"
-                        : faceFound
-                          ? "Menahan posisi wajah..."
-                          : "Posisikan wajah di dalam bingkai"}
+                      : faceMismatch
+                        ? "Gunakan wajah yang terdaftar"
+                        : faceStable
+                          ? "Wajah stabil terdeteksi"
+                          : faceFound
+                            ? "Menahan posisi wajah..."
+                            : "Posisikan wajah di dalam bingkai"}
                   </div>
                 </div>
 
@@ -575,6 +598,14 @@ export default function AbsenceLayout({ user }: { user: IUser }) {
                         ? "Mendaftarkan wajah otomatis..."
                         : "Memverifikasi wajah dan menyimpan absensi..."}
                     </>
+                  ) : faceMismatch ? (
+                    <>
+                      <AlertCircle
+                        size={18}
+                        className="shrink-0 text-amber-600"
+                      />
+                      Tunjukkan wajah terdaftar. Pemindaian berlanjut otomatis.
+                    </>
                   ) : faceStable ? (
                     <>
                       <Check size={18} className="shrink-0 text-emerald-700" />
@@ -591,21 +622,6 @@ export default function AbsenceLayout({ user }: { user: IUser }) {
                     </>
                   )}
                 </div>
-                {scanError && faceDescriptor && !submitting && (
-                  <button
-                    type="button"
-                    onClick={() => void submitScan()}
-                    disabled={!cameraReady}
-                    className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-700 px-4 py-3.5 text-sm font-bold text-white transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:bg-slate-300"
-                  >
-                    {scanAction === "register" ? (
-                      <ScanFace size={18} />
-                    ) : (
-                      <LocateFixed size={18} />
-                    )}
-                    Coba proses lagi
-                  </button>
-                )}
               </section>
             ) : !status ? (
               <section className="rounded-3xl border border-rose-200 bg-white p-5 text-center shadow-sm">
