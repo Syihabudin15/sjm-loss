@@ -2,6 +2,7 @@
 
 import { useAccess } from "@/libs/Permission";
 import type { Absence, AbsenceDetail } from "@/generated/prisma/client";
+import dynamic from "next/dynamic";
 import {
   Alert,
   App,
@@ -29,6 +30,15 @@ import {
 } from "@ant-design/icons";
 import dayjs, { Dayjs } from "dayjs";
 import { useCallback, useEffect, useRef, useState } from "react";
+
+const VisitMap = dynamic(() => import("./VisitMap"), {
+  ssr: false,
+  loading: () => (
+    <div className="flex h-[360px] items-center justify-center text-sm text-slate-500 sm:h-[480px]">
+      Memuat peta...
+    </div>
+  ),
+});
 
 const MAX_VISIT_PHOTOS = 10;
 
@@ -100,6 +110,9 @@ export default function VisitPage() {
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(false);
+  const [mapOpen, setMapOpen] = useState(false);
+  const [mapRecords, setMapRecords] = useState<VisitAbsence[]>([]);
+  const [mapLoading, setMapLoading] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
   const [description, setDescription] = useState("");
   const [photos, setPhotos] = useState<VisitPhoto[]>([]);
@@ -113,6 +126,7 @@ export default function VisitPage() {
   const streamRef = useRef<MediaStream | null>(null);
   const previewUrlsRef = useRef(new Set<string>());
   const requestIdRef = useRef(0);
+  const mapRequestIdRef = useRef(0);
 
   const getData = useCallback(async () => {
     const requestId = ++requestIdRef.current;
@@ -148,6 +162,46 @@ export default function VisitPage() {
       if (requestId === requestIdRef.current) setLoading(false);
     }
   }, [dateRange, message, page, search]);
+
+  const getMapData = useCallback(async () => {
+    const requestId = ++mapRequestIdRef.current;
+    setMapLoading(true);
+    try {
+      const params = new URLSearchParams({
+        from: dateRange[0].format("YYYY-MM-DD"),
+        to: dateRange[1].format("YYYY-MM-DD"),
+        page: "1",
+        limit: "100",
+        all: "true",
+        ...(search && { search }),
+      });
+      const response = await fetch(`/api/visit?${params.toString()}`, {
+        cache: "no-store",
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(result.msg || "Gagal memuat lokasi visit.");
+      }
+      if (requestId === mapRequestIdRef.current) {
+        setMapRecords(Array.isArray(result.data) ? result.data : []);
+      }
+    } catch (error) {
+      if (requestId === mapRequestIdRef.current) {
+        setMapRecords([]);
+        message.error(
+          error instanceof Error ? error.message : "Gagal memuat lokasi visit.",
+        );
+      }
+    } finally {
+      if (requestId === mapRequestIdRef.current) setMapLoading(false);
+    }
+  }, [dateRange, message, search]);
+
+  useEffect(() => {
+    if (!mapOpen) return;
+    const timeout = window.setTimeout(() => void getMapData(), 0);
+    return () => window.clearTimeout(timeout);
+  }, [getMapData, mapOpen]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => void getData(), 0);
@@ -498,7 +552,30 @@ export default function VisitPage() {
           >
             Muat ulang
           </Button>
+          <Button
+            icon={<EnvironmentOutlined />}
+            className="w-full sm:w-auto"
+            type={mapOpen ? "default" : "primary"}
+            onClick={() => setMapOpen((open) => !open)}
+          >
+            {mapOpen ? "Tutup Peta" : "Lihat Peta Visit"}
+          </Button>
         </div>
+
+        {mapOpen && (
+          <div className="mb-4 overflow-hidden rounded-xl border border-slate-200">
+            <div className="border-b border-slate-200 bg-slate-50 px-4 py-3">
+              <h2 className="font-semibold text-slate-800">Peta Lokasi Visit</h2>
+              <p className="mt-1 text-xs text-slate-500">
+                Menampilkan semua visit pada rentang tanggal dan pencarian yang
+                dipilih. Pilih marker untuk melihat detail.
+              </p>
+            </div>
+            <Spin spinning={mapLoading}>
+              <VisitMap records={mapRecords} />
+            </Spin>
+          </div>
+        )}
 
         <Spin spinning={loading}>
           <div className="space-y-3 lg:hidden">

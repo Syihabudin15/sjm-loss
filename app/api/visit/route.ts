@@ -72,6 +72,7 @@ export const GET = async (request: NextRequest) => {
     100,
     Math.max(1, Number.parseInt(params.get("limit") || "20", 10) || 20),
   );
+  const allRecords = params.get("all") === "true";
   const search = params.get("search")?.trim().slice(0, 100);
   const userWhere: Prisma.UserWhereInput = {
     ...(search && { fullname: { contains: search } }),
@@ -87,36 +88,75 @@ export const GET = async (request: NextRequest) => {
       lt: new Date(dateToStart.getTime() + 24 * 60 * 60 * 1000),
     },
     User: userWhere,
-    AbsenceDetails: { some: {} },
+    AbsenceDetails: {
+      some: allRecords ? { type: EAbsenceTime.VISIT } : {},
+    },
   };
 
   try {
-    const [data, total] = await Promise.all([
-      prisma.absence.findMany({
-        where,
-        skip: (page - 1) * limit,
-        take: limit,
-        orderBy: [{ date: "desc" }, { User: { fullname: "asc" } }],
-        select: {
-          id: true,
-          date: true,
-          userId: true,
-          User: {
-            select: {
-              id: true,
-              fullname: true,
-              username: true,
-              Cabang: {
-                select: {
-                  name: true,
-                  Area: { select: { name: true } },
+    const dataQuery = allRecords
+      ? prisma.absence.findMany({
+          where,
+          orderBy: [{ date: "desc" }, { User: { fullname: "asc" } }],
+          select: {
+            id: true,
+            date: true,
+            userId: true,
+            User: {
+              select: {
+                id: true,
+                fullname: true,
+                username: true,
+                Cabang: {
+                  select: {
+                    name: true,
+                    Area: { select: { name: true } },
+                  },
                 },
               },
             },
+            AbsenceDetails: {
+              where: { type: EAbsenceTime.VISIT },
+              select: {
+                id: true,
+                type: true,
+                time: true,
+                geo_in: true,
+                address_name: true,
+                desc: true,
+                file: true,
+                files: true,
+              },
+            },
           },
-          AbsenceDetails: true,
-        },
-      }),
+        })
+      : prisma.absence.findMany({
+          where,
+          skip: (page - 1) * limit,
+          take: limit,
+          orderBy: [{ date: "desc" }, { User: { fullname: "asc" } }],
+          select: {
+            id: true,
+            date: true,
+            userId: true,
+            User: {
+              select: {
+                id: true,
+                fullname: true,
+                username: true,
+                Cabang: {
+                  select: {
+                    name: true,
+                    Area: { select: { name: true } },
+                  },
+                },
+              },
+            },
+            AbsenceDetails: true,
+          },
+        });
+    const [data, total] = await Promise.all([
+      dataQuery,
       prisma.absence.count({ where }),
     ]);
 
