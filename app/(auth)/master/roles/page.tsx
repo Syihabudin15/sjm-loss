@@ -19,6 +19,7 @@ import {
   Modal,
   Select,
   Space,
+  Switch,
   Table,
   TableProps,
   Tag,
@@ -364,65 +365,139 @@ export function UpsertRole({
       footer={[]}
       open={open}
       onCancel={() => setOpen(false)}
-      width={800}
+      width={900}
       style={{ top: 20 }}
-      title={record ? "Update Role " + record.name : "Add New Role"}
+      title={record ? "Edit Role" : "Tambah Role"}
       destroyOnHidden
     >
-      <div className="p-2">
-        <div className="flex gap-5 my-3 items-center">
-          <p className="w-32">
-            <span className="text-red-500">*</span>Nama Role
-          </p>
-          <Input
-            required
-            value={data.name}
-            onChange={(e) =>
-              setData((prev: Role) => ({ ...prev, name: e.target.value }))
-            }
-          />
-        </div>
-        <div className="flex gap-5 my-3 items-center">
-          <p className="w-32">
-            <span className="text-red-500">*</span>Data Status
-          </p>
-          <Select
-            options={[
-              { label: "SEMUA", value: "SEMUA" },
-              { label: "AREA", value: "AREA" },
-              { label: "CABANG", value: "CABANG" },
-              { label: "USER", value: "USER" },
-            ]}
-            style={{ width: "100%" }}
-            value={data.data_status}
-            onChange={(e) =>
-              setData((prev: Role) => ({
-                ...prev,
-                data_status: e,
-              }))
-            }
-          />
-        </div>
-        <div className="my-2">
-          <p>Role Permissions</p>
-          <Table
-            rowKey={"path"}
-            columns={columns}
-            dataSource={menus}
-            size="small"
-            pagination={false}
-            scroll={{ x: "max-content", y: "45vh" }}
-            loading={loading}
-            bordered
-          />
-        </div>
-        <div className="flex justify-end mt-2">
+      <div className="space-y-5 p-1">
+        <section className="rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+          <div className="mb-4">
+            <h3 className="font-semibold text-slate-800">Informasi Role</h3>
+            <p className="mt-1 text-sm text-slate-500">
+              Atur nama role dan cakupan data yang dapat diakses.
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label
+                htmlFor="role-name"
+                className="mb-1.5 block text-sm font-medium text-slate-700"
+              >
+                Nama Role <span className="text-red-500">*</span>
+              </label>
+              <Input
+                id="role-name"
+                size="large"
+                placeholder="Contoh: Account Officer"
+                value={data.name}
+                onChange={(e) =>
+                  setData((prev: Role) => ({ ...prev, name: e.target.value }))
+                }
+              />
+            </div>
+            <div>
+              <label
+                htmlFor="role-data-status"
+                className="mb-1.5 block text-sm font-medium text-slate-700"
+              >
+                Cakupan Data <span className="text-red-500">*</span>
+              </label>
+              <Select
+                id="role-data-status"
+                size="large"
+                options={[
+                  { label: "Semua data", value: "SEMUA" },
+                  { label: "Area", value: "AREA" },
+                  { label: "Cabang", value: "CABANG" },
+                  { label: "User sendiri", value: "USER" },
+                ]}
+                style={{ width: "100%" }}
+                value={data.data_status}
+                onChange={(value) =>
+                  setData((prev: Role) => ({
+                    ...prev,
+                    data_status: value,
+                  }))
+                }
+              />
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div className="mb-3">
+            <h3 className="font-semibold text-slate-800">Akses Fitur</h3>
+            <p className="mt-1 text-sm text-slate-500">
+              Aktifkan fitur tambahan yang tersedia untuk role ini.
+            </p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 p-4 transition-colors hover:border-blue-300 hover:bg-blue-50/40">
+              <div>
+                <p className="font-medium text-slate-800">Absence</p>
+                <p className="mt-1 text-xs text-slate-500">
+                  Akses ke fitur absensi.
+                </p>
+              </div>
+              <Switch
+                checked={data.absence}
+                aria-label="Aktifkan Absence"
+                onChange={(checked) =>
+                  setData((prev: Role) => ({ ...prev, absence: checked }))
+                }
+              />
+            </div>
+            <div className="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 p-4 transition-colors hover:border-blue-300 hover:bg-blue-50/40">
+              <div>
+                <p className="font-medium text-slate-800">Tracking</p>
+                <p className="mt-1 text-xs text-slate-500">
+                  Akses ke fitur tracking.
+                </p>
+              </div>
+              <Switch
+                checked={data.tracking}
+                aria-label="Aktifkan Tracking"
+                onChange={(checked) =>
+                  setData((prev: Role) => ({ ...prev, tracking: checked }))
+                }
+              />
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div className="mb-3">
+            <h3 className="font-semibold text-slate-800">Hak Akses Menu</h3>
+            <p className="mt-1 text-sm text-slate-500">
+              Pilih tindakan yang boleh dilakukan pada setiap menu.
+            </p>
+          </div>
+          <div className="overflow-hidden rounded-2xl border border-slate-200">
+            <Table
+              rowKey={"path"}
+              columns={columns}
+              dataSource={menus}
+              size="small"
+              pagination={false}
+              scroll={{ x: "max-content", y: "40vh" }}
+              loading={loading}
+              bordered={false}
+            />
+          </div>
+        </section>
+
+        <div className="flex justify-end gap-2 border-t border-slate-100 pt-4">
+          <Button size="large" onClick={() => setOpen(false)} disabled={loading}>
+            Batal
+          </Button>
           <Button
             type="primary"
+            size="large"
             onClick={() => handleSubmit()}
             loading={loading}
           >
-            Submit
+            Simpan Role
           </Button>
         </div>
       </div>

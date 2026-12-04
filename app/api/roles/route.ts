@@ -1,5 +1,6 @@
 import { clearRoleCache } from "@/libs/Auth";
 import prisma from "@/libs/Prisma";
+import { clearUserSessionCache } from "../utils/wheres";
 import { Prisma, Role } from "../../../generated/prisma/client";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -61,7 +62,14 @@ export const PUT = async (request: NextRequest) => {
       where: { id: id },
       data: { ...updated, updated_at: new Date() },
     });
-    clearRoleCache(id);
+    const users = await prisma.user.findMany({
+      where: { roleId: id },
+      select: { id: true },
+    });
+    await Promise.all([
+      clearRoleCache(id),
+      ...users.map((user) => clearUserSessionCache(user.id)),
+    ]);
     return NextResponse.json({
       status: 200,
       message: "Berhasil memperbarui data.",

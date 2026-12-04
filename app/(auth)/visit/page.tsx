@@ -24,6 +24,7 @@ import {
   PlusOutlined,
   ReloadOutlined,
   SearchOutlined,
+  SyncOutlined,
 } from "@ant-design/icons";
 import dayjs, { Dayjs } from "dayjs";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -103,6 +104,9 @@ export default function VisitPage() {
   const [photos, setPhotos] = useState<VisitPhoto[]>([]);
   const [cameraReady, setCameraReady] = useState(false);
   const [cameraError, setCameraError] = useState("");
+  const [cameraFacingMode, setCameraFacingMode] = useState<
+    "user" | "environment"
+  >("environment");
   const [saving, setSaving] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -182,7 +186,7 @@ export default function VisitPage() {
       stream = await navigator.mediaDevices.getUserMedia({
         audio: false,
         video: {
-          facingMode: { ideal: "environment" },
+          facingMode: { ideal: cameraFacingMode },
           width: { ideal: 1280 },
           height: { ideal: 720 },
         },
@@ -217,7 +221,7 @@ export default function VisitPage() {
       if (streamRef.current === stream) streamRef.current = null;
       if (videoRef.current) videoRef.current.srcObject = null;
     };
-  }, [formOpen]);
+  }, [cameraFacingMode, formOpen]);
 
   const releasePhotos = () => {
     previewUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
@@ -554,7 +558,7 @@ export default function VisitPage() {
               autoPlay
               muted
               playsInline
-              className="aspect-video w-full object-cover"
+              className="aspect-[3/2] w-full object-cover"
             />
           </div>
           {cameraError && <Alert type="error" showIcon message={cameraError} />}
@@ -562,14 +566,29 @@ export default function VisitPage() {
             <span className="text-sm text-slate-600">
               {photos.length}/{MAX_VISIT_PHOTOS} foto
             </span>
-            <Button
-              type="primary"
-              icon={<CameraOutlined />}
-              disabled={!cameraReady || photos.length >= MAX_VISIT_PHOTOS}
-              onClick={capturePhoto}
-            >
-              Ambil foto
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              <Button
+                icon={<SyncOutlined />}
+                disabled={saving}
+                onClick={() => {
+                  setCameraReady(false);
+                  setCameraFacingMode((current) =>
+                    current === "environment" ? "user" : "environment",
+                  );
+                }}
+              >
+                Ganti ke kamera{" "}
+                {cameraFacingMode === "environment" ? "depan" : "belakang"}
+              </Button>
+              <Button
+                type="primary"
+                icon={<CameraOutlined />}
+                disabled={!cameraReady || photos.length >= MAX_VISIT_PHOTOS}
+                onClick={capturePhoto}
+              >
+                Ambil foto
+              </Button>
+            </div>
           </div>
           {!!photos.length && (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
