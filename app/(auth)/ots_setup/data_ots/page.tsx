@@ -671,8 +671,10 @@ const GetNewData = ({
     district: "",
     ward: "",
     payOfficeId: "",
+    ages: "",
   });
   const [loading, setLoading] = useState(false);
+  const [ageError, setAgeError] = useState<string | null>(null);
   const [loadingOptions, setLoadingOptions] = useState<LocationField | null>(
     null,
   );
@@ -748,6 +750,18 @@ const GetNewData = ({
   };
 
   const handleOK = async () => {
+    const ages = data.ages.trim();
+    const ageValues = ages.split("-").map(Number);
+    if (
+      ages &&
+      (!/^\d+(?:-\d+)?$/.test(ages) ||
+        (ageValues.length === 2 && ageValues[0] > ageValues[1]))
+    ) {
+      setAgeError("Isi usia dengan satu angka atau rentang, contoh: 80 atau 70-80.");
+      return;
+    }
+
+    setAgeError(null);
     setLoading(true);
 
     const res = await fetch(`/api/ots_setup/data`, {
@@ -758,6 +772,7 @@ const GetNewData = ({
         district: data.district.trim(),
         ward: data.ward.trim(),
         ...(data.payOfficeId && { payOfficeId: data.payOfficeId }),
+        ...(ages && { ages }),
       }),
     });
     const json = await res.json();
@@ -779,7 +794,9 @@ const GetNewData = ({
       district: "",
       ward: "",
       payOfficeId: "",
+      ages: "",
     });
+    setAgeError(null);
     setLocationOptions(emptyLocationOptions);
     setLocationError(null);
   };
@@ -835,6 +852,26 @@ const GetNewData = ({
         )}
 
         <div className="grid gap-4 sm:grid-cols-2">
+          <div className="space-y-1.5 sm:col-span-2">
+            <label
+              htmlFor="ots-ages"
+              className="text-sm font-medium text-slate-700"
+            >
+              Range Usia (opsional)
+            </label>
+            <Input
+              id="ots-ages"
+              value={data.ages}
+              onChange={(event) => {
+                setdata((prev) => ({ ...prev, ages: event.target.value }));
+                setAgeError(null);
+              }}
+              inputMode="numeric"
+              placeholder="Contoh: 80 atau 70-80"
+              status={ageError ? "error" : undefined}
+            />
+            {ageError && <p className="text-xs text-red-600">{ageError}</p>}
+          </div>
           <div className="space-y-1.5 sm:col-span-2">
             <label
               htmlFor="ots-pay-office"

@@ -118,10 +118,7 @@ export const GET = async (req: NextRequest) => {
           Debitur: { include: { PayOffice: { select: { name: true } } } },
           OTSData: true,
         },
-        orderBy: [
-          { ots_status: "asc" },
-          { OTSData: { get_date: "desc" } },
-        ],
+        orderBy: [{ ots_status: "asc" }, { OTSData: { get_date: "desc" } }],
       })
     : [];
 
@@ -153,16 +150,34 @@ export const POST = async (req: NextRequest) => {
     );
   }
 
-  const { province, city, district, ward, payOfficeId } = body;
+  const { province, city, district, ward, payOfficeId, ages } = body;
   if (
     (province !== undefined && typeof province !== "string") ||
     (city !== undefined && typeof city !== "string") ||
     (district !== undefined && typeof district !== "string") ||
     (ward !== undefined && typeof ward !== "string") ||
-    (payOfficeId !== undefined && typeof payOfficeId !== "string")
+    (payOfficeId !== undefined && typeof payOfficeId !== "string") ||
+    (ages !== undefined && typeof ages !== "string")
   ) {
     return NextResponse.json(
-      { msg: "Filter wilayah atau kantor bayar tidak valid." },
+      { msg: "Filter wilayah, kantor bayar, atau usia tidak valid." },
+      { status: 400 },
+    );
+  }
+
+  const normalizedAges = typeof ages === "string" ? ages.trim() : "";
+  if (normalizedAges && !/^\d+(?:-\d+)?$/.test(normalizedAges)) {
+    return NextResponse.json(
+      { msg: "Format usia tidak valid. Gunakan satu angka atau rentang, contoh: 80 atau 70-80." },
+      { status: 400 },
+    );
+  }
+  const ageParse = normalizedAges
+    ? normalizedAges.split("-").map(Number)
+    : null;
+  if (ageParse?.length === 2 && ageParse[0] > ageParse[1]) {
+    return NextResponse.json(
+      { msg: "Rentang usia tidak valid. Usia awal harus lebih kecil atau sama dengan usia akhir." },
       { status: 400 },
     );
   }
@@ -170,10 +185,12 @@ export const POST = async (req: NextRequest) => {
   const findApp = await prisma.oTSDefault.findFirst();
   const app = findApp || defaultApp;
 
-  let result: { kind: "capacity" | "daily-limit" | "no-data" } | {
-    kind: "success";
-    count: number;
-  };
+  let result:
+    | { kind: "capacity" | "daily-limit" | "no-data" }
+    | {
+        kind: "success";
+        count: number;
+      };
   try {
     result = await prisma.$transaction(
       async (tx) => {
@@ -220,6 +237,33 @@ export const POST = async (req: NextRequest) => {
             ...(district && { district }),
             ...(ward && { ward }),
             ...(payOfficeId && { payOfficeId }),
+            ...(ageParse
+              ? ageParse.length === 2
+                ? {
+                    birthdate: {
+                      gte: moment()
+                        .subtract(ageParse[1], "years")
+                        .startOf("year")
+                        .toDate(),
+                      lte: moment()
+                        .subtract(ageParse[0], "years")
+                        .endOf("year")
+                        .toDate(),
+                    },
+                  }
+                : {
+                    birthdate: {
+                      gte: moment()
+                        .subtract(ageParse[0], "years")
+                        .startOf("year")
+                        .toDate(),
+                      lte: moment()
+                        .subtract(ageParse[0], "years")
+                        .endOf("year")
+                        .toDate(),
+                    },
+                  }
+              : {}),
           },
           take: availableTake,
           orderBy: [{ end_date: "asc" }, { birthdate: "asc" }],
@@ -273,7 +317,8 @@ export const POST = async (req: NextRequest) => {
     const messages = {
       capacity: `Data kamu lebih atau sama dengan ${app.pagesize}. mohon hapus sebagian lalu coba lagi!`,
       "daily-limit": `Maksimal Get data sudah tercapai (${app.max_daily_get}x). Coba lagi besok!`,
-      "no-data": "Tidak ada lagi data di area yg dipilih. mohon pilih area lain!",
+      "no-data":
+        "Tidak ada lagi data di area yg dipilih. mohon pilih area lain!",
     };
     return NextResponse.json(
       { data: [], status: 403, msg: messages[result.kind] },
