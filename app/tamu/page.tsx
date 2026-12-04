@@ -44,6 +44,10 @@ export default function GuestSelfRegistrationPage() {
   const [submitted, setSubmitted] = useState(false);
   const [alreadySubmitted, setAlreadySubmitted] = useState(false);
   const [checkingSubmission, setCheckingSubmission] = useState(true);
+  const [successMessage, setSuccessMessage] = useState(
+    "Data kunjungan berhasil dicatat. Silakan lanjutkan ke petugas koperasi.",
+  );
+  const [whatsappSent, setWhatsappSent] = useState(true);
   const [blockedMessage, setBlockedMessage] = useState(
     "Buku tamu sudah diisi dari perangkat ini hari ini.",
   );
@@ -138,6 +142,11 @@ export default function GuestSelfRegistrationPage() {
       }
 
       setForm(emptyForm);
+      setSuccessMessage(
+        result.msg ||
+          "Data kunjungan berhasil dicatat. Konfirmasi WhatsApp telah dikirim.",
+      );
+      setWhatsappSent(result.whatsappNotificationSent === true);
       setSubmitted(true);
     } catch (error) {
       message.error(
@@ -179,9 +188,18 @@ export default function GuestSelfRegistrationPage() {
               </h2>
               <p className="mx-auto mt-2 max-w-md text-sm text-slate-600">
                 {submitted
-                  ? "Data kunjungan berhasil dicatat. Silakan lanjutkan ke petugas koperasi."
+                  ? successMessage
                   : blockedMessage}
               </p>
+              {submitted && !whatsappSent && (
+                <Alert
+                  className="mx-auto mt-4 max-w-md text-left"
+                  showIcon
+                  type="warning"
+                  message="Data tersimpan, tetapi konfirmasi WhatsApp belum berhasil dikirim."
+                  description="Silakan hubungi petugas koperasi untuk memastikan konfirmasi."
+                />
+              )}
               <p className="mt-3 text-xs text-slate-500">
                 Formulir dapat diisi kembali pada hari berikutnya.
               </p>
@@ -383,7 +401,8 @@ export default function GuestSelfRegistrationPage() {
               <p className="text-xs leading-5 text-slate-500">
                 Data kunjungan dicatat untuk keperluan administrasi kantor
                 koperasi. Setiap nomor telepon hanya dapat digunakan satu kali
-                dalam sehari.
+                dalam sehari. Konfirmasi pengisian akan dikirim ke nomor
+                WhatsApp yang Anda masukkan.
               </p>
               <Button
                 block

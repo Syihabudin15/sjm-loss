@@ -4,10 +4,54 @@ import {
   normalizeGuestPhone,
   parseGuestBook,
 } from "@/libs/GuestBookUtils";
+import { sendWaNotification } from "@/libs/whatsapp";
 import { Prisma } from "../../../../generated/prisma/client";
 import { NextRequest, NextResponse } from "next/server";
 
 const SUBMISSION_COOKIE = "guest_book_submitted_today";
+
+function formatMessageValue(value: string | null, maxLength: number) {
+  const formatted = value?.replace(/\s+/g, " ").trim().slice(0, maxLength);
+  return formatted || "-";
+}
+
+function createGuestBookWhatsAppMessage(
+  guest: NonNullable<ReturnType<typeof parseGuestBook>>,
+  companyName: string,
+) {
+  const visitDate = new Intl.DateTimeFormat("id-ID", {
+    timeZone: "Asia/Jakarta",
+    dateStyle: "full",
+    timeStyle: "short",
+  }).format(guest.date_come);
+  const participants = guest.participants.length
+    ? guest.participants
+        .map(
+          (participant, index) =>
+            `${index + 1}. ${formatMessageValue(participant.name, 150)} | ` +
+            `Telepon: ${formatMessageValue(participant.phone, 30)} | ` +
+            `Keterangan: ${formatMessageValue(participant.desc, 200)}`,
+        )
+        .join("\n")
+    : "-";
+
+  return [
+    `Halo ${formatMessageValue(guest.name, 150)},`,
+    `Terima kasih telah mengisi buku tamu ${companyName}.`,
+    "",
+    "Berikut detail kunjungan yang Anda isi:",
+    `Nama: ${formatMessageValue(guest.name, 150)}`,
+    `Nomor telepon: ${formatMessageValue(guest.phone, 30)}`,
+    `Email: ${formatMessageValue(guest.email, 150)}`,
+    `Alamat / instansi: ${formatMessageValue(guest.address, 300)}`,
+    `Tanggal kunjungan: ${visitDate}`,
+    `Keperluan: ${formatMessageValue(guest.desc, 1000)}`,
+    "Peserta lain:",
+    participants,
+    "",
+    "Data kunjungan Anda telah tercatat di buku tamu.",
+  ].join("\n");
+}
 
 const getCookieMaxAge = () => {
   const { end } = getJakartaDay();
@@ -66,6 +110,24 @@ export async function POST(request: NextRequest) {
       { status: 400 },
     );
   }
+  if (
+    parsed.name.length > 150 ||
+    (parsed.email?.length || 0) > 150 ||
+    (parsed.address?.length || 0) > 500 ||
+    (parsed.desc?.length || 0) > 2000 ||
+    parsed.participants.length > 20 ||
+    parsed.participants.some(
+      (participant) =>
+        participant.name.length > 150 ||
+        (participant.phone?.length || 0) > 30 ||
+        (participant.desc?.length || 0) > 500,
+    )
+  ) {
+    return NextResponse.json(
+      { msg: "Ada data yang melebihi batas panjang yang diizinkan." },
+      { status: 400 },
+    );
+  }
 
   const now = new Date();
 
@@ -84,8 +146,33 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const companyName =
+      process.env.NEXT_PUBLIC_APP_FULLNAME ||
+      process.env.NEXT_PUBLIC_APP_SHORTNAME ||
+      "Koperasi Jasa Sena Jaya Mandiri";
+    const whatsappTarget = normalizedPhone.startsWith("0")
+      ? `62${normalizedPhone.slice(1)}`
+      : normalizedPhone;
+    const whatsappNotificationSent = await sendWaNotification(
+      createGuestBookWhatsAppMessage(
+        { ...parsed, date_come: now },
+        companyName,
+      ),
+      whatsappTarget,
+    );
+    if (!whatsappNotificationSent) {
+      console.error(
+        "Data buku tamu tersimpan, tetapi notifikasi WhatsApp gagal dikirim.",
+      );
+    }
+
     const response = NextResponse.json(
-      { msg: "Data kunjungan berhasil dicatat." },
+      {
+        msg: whatsappNotificationSent
+          ? "Data kunjungan berhasil dicatat dan konfirmasi WhatsApp telah dikirim."
+          : "Data kunjungan berhasil dicatat, tetapi konfirmasi WhatsApp gagal dikirim.",
+        whatsappNotificationSent,
+      },
       { status: 201, headers: { "Cache-Control": "no-store" } },
     );
     response.cookies.set(SUBMISSION_COOKIE, "1", {

@@ -27,6 +27,21 @@ export async function sendWaNotification(
       return false;
     }
 
+    const result: unknown = await res.json();
+    if (
+      !result ||
+      typeof result !== "object" ||
+      !("ok" in result) ||
+      typeof result.ok !== "boolean"
+    ) {
+      console.error("[WA] Respons pengiriman WhatsApp tidak valid:", result);
+      return false;
+    }
+    if (!result.ok) {
+      console.error("[WA] Worker gagal mengirim notifikasi:", result);
+      return false;
+    }
+
     return true;
   } catch (error) {
     console.error("[WA] Tidak dapat terhubung ke wa-worker:", error);
