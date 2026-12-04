@@ -26,6 +26,7 @@ export async function GET(req: NextRequest) {
   const salaryInput = req.nextUrl.searchParams.get("salary") || "";
   const payOffice = req.nextUrl.searchParams.get("payoffice")?.trim() || "";
   const sumdanCode = req.nextUrl.searchParams.get("sumdan")?.trim() || "";
+  const fullName = req.nextUrl.searchParams.get("name")?.trim() || "";
   const payoffInput = req.nextUrl.searchParams.get("payoff");
   const salary = Number(salaryInput);
   const payoffAmount =
@@ -53,6 +54,7 @@ export async function GET(req: NextRequest) {
       payOffice,
       payoffAmount,
       sumdanCode,
+      fullName,
     );
     if (!result.ok) {
       return NextResponse.json({ msg: result.msg }, { status: result.status });

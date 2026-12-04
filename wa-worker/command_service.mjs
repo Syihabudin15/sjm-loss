@@ -34,7 +34,12 @@ export async function handleCommandMessage(sock, msg, options = {}) {
 
   const command = parseCommand(text);
   if (!command) return;
-  if (isPrivate && !["@simulasi", "@simulasi_info"].includes(command.name)) {
+  if (
+    isPrivate &&
+    !["@simulasi", "@simulasi_format", "@simulasi_info"].includes(
+      command.name,
+    )
+  ) {
     return;
   }
 

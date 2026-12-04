@@ -31,6 +31,7 @@ type SimulationImageData = {
   calculation: IOutputDapemDetail;
   payOffice: string;
   payoffAmount: number;
+  fullName: string;
 };
 
 const WIDTH = 1200;
@@ -108,6 +109,7 @@ export async function renderSimulationImage(data: SimulationImageData) {
     sumdan,
     payOffice,
     payoffAmount,
+    fullName,
   } = data;
   const payoffDate = moment(simulationDate).add(maxTenor, "month");
   const payoffAge = GetFullAge(birthdate, payoffDate.toDate());
@@ -123,7 +125,7 @@ export async function renderSimulationImage(data: SimulationImageData) {
   ${card(48, 198, 540, 350, "DATA PEMOHON")}
   ${row(76, 268, 484, "Tanggal Simulasi", moment(simulationDate).format("DD/MM/YYYY"))}
   ${row(76, 312, 484, "Nomor Pensiun", "-")}
-  ${row(76, 356, 484, "Nama Lengkap", "-")}
+  ${row(76, 356, 484, "Nama Lengkap", fullName || "-")}
   ${row(76, 400, 484, "Gaji Pensiun", currency(salary))}
   ${row(76, 444, 484, "Tanggal Lahir", moment(birthdate).format("DD/MM/YYYY"))}
   ${row(76, 488, 484, "Usia Pemohon", `${age.year} Thn ${age.month} Bln ${age.day} Hr`)}

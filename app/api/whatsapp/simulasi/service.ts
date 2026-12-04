@@ -16,6 +16,7 @@ export async function createSimulationImage(
   payOfficeQuery = "",
   payoffAmount?: number,
   sumdanCode = "",
+  fullName = "",
 ): Promise<SimulationResult> {
   const takeoverAmount = payoffAmount ?? 0;
   const explicitType = Boolean(
@@ -63,14 +64,6 @@ export async function createSimulationImage(
       };
     }
     payOffice = candidates[0];
-  }
-
-  if (!payOffice && payoffAmount !== undefined && !explicitType) {
-    return {
-      ok: false,
-      status: 400,
-      msg: "Nominal pelunasan memerlukan kantor bayar atau nama jenis pembiayaan.",
-    };
   }
 
   let selectedSumdan: any = null;
@@ -201,6 +194,7 @@ export async function createSimulationImage(
     calculation: simulation.calculation,
     payOffice: payOffice?.name || (explicitType ? payOfficeQuery : ""),
     payoffAmount: takeoverAmount,
+    fullName,
   });
 
   return { ok: true, image };

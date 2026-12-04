@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { parseCommand } from "./index.mjs";
-import { parseSimulationArgs } from "./simulasi.mjs";
+import {
+  parseSimulationArgs,
+  parseSimulationFormatArgs,
+} from "./simulasi.mjs";
 import { showInfo } from "./info.mjs";
 import { handleCommandMessage } from "../command_service.mjs";
 
@@ -11,6 +14,7 @@ test("info command includes both simulation formats", () => {
   assert.match(info, /@simulasi \[tgl lahir\] \[gaji\]/);
   assert.match(info, /@simulasi \[kode Sumdan\] \[tgl lahir\] \[gaji\]/);
   assert.match(info, /@simulasi HM 01\/01\/1955 2500000 Mantap 5000000/);
+  assert.match(info, /@simulasi_format/);
 });
 
 test("parses supported commands without accepting arguments on static commands", () => {
@@ -18,6 +22,10 @@ test("parses supported commands without accepting arguments on static commands",
   assert.equal(parseCommand("@update_report today"), null);
   assert.equal(parseCommand("@unknown"), null);
   assert.equal(parseCommand("@simulasi_info").name, "@simulasi_info");
+  assert.equal(
+    parseCommand("@simulasi_format\nGaji: 1.000.000").name,
+    "@simulasi_format",
+  );
 });
 
 test("requires a complete birth date and a positive salary for simulasi", () => {
@@ -85,8 +93,57 @@ test("requires a complete birth date and a positive salary for simulasi", () => 
       salary: 2500000,
       payOffice: "Mantap",
       payoffAmount: 5000000,
-      sumdanCode: "HM",
+      sumdanCode: "BPR HM",
     },
+  );
+});
+
+test("parses labeled simulation input and adjusts salary when remaining salary is supplied", () => {
+  const parsed = parseSimulationFormatArgs(
+    "Mitra: (optional) HM\n" +
+      "Nama Lengkap: (boleh kosong) examplename\n" +
+      "Tanggal lahir: (required) 11/08/1955\n" +
+      "Gaji: (required) 1.000.000\n" +
+      "Kantor Bayar: (optional) BWS\n" +
+      "Takeover: (optional) 50.000.000\n" +
+      "Sisa Gaji: (optional) 500.000",
+  );
+
+  assert.deepEqual(parsed, {
+    ok: true,
+    birthdate: "1955-08-11",
+    salary: 400000,
+    fullName: "examplename",
+    payOffice: "BWS",
+    payoffAmount: 50000000,
+    sumdanCode: "BPR HM",
+  });
+
+  assert.deepEqual(
+    parseSimulationFormatArgs(
+      "Tanggal lahir: 11/08/1955\nGaji: 1,000,000",
+    ),
+    {
+      ok: true,
+      birthdate: "1955-08-11",
+      salary: 1000000,
+      fullName: "",
+      payOffice: "",
+      payoffAmount: null,
+      sumdanCode: null,
+    },
+  );
+  assert.equal(
+    parseSimulationFormatArgs(
+      "Tanggal lahir: 11/08/1955\nGaji: 1.000.000\nSisa Gaji: 900.000",
+    ).ok,
+    false,
+  );
+  assert.equal(
+    parseSimulationFormatArgs(
+      "Tanggal lahir: 11/08/1955\nGaji: 1.000.000\nKantor Bayar: BWS\nTakeover: invalid",
+    ).ok,
+    false,
   );
 });
 
@@ -139,6 +196,43 @@ test("supports simulation and its help command in private chats only", async () 
     );
     assert.match(requestedUrl.toString(), /\/api\/whatsapp\/simulasi/);
     assert.ok(sentMessages.some(([, message]) => Buffer.isBuffer(message.image)));
+
+    sentMessages.length = 0;
+    await handleCommandMessage(
+      sock,
+      makeMessage(
+        "628444444444@s.whatsapp.net",
+        "@simulasi_format\n" +
+          "Mitra: HM\n" +
+          "Nama Lengkap: examplename\n" +
+          "Tanggal lahir: 11/08/1955\n" +
+          "Gaji: 1.000.000\n" +
+          "Kantor Bayar: BWS\n" +
+          "Takeover: 50.000.000\n" +
+          "Sisa Gaji: 500.000",
+      ),
+      { appPort: 6001, workerSecret: "test-secret" },
+    );
+    const formatUrl = new URL(requestedUrl);
+    assert.equal(formatUrl.searchParams.get("salary"), "400000");
+    assert.equal(formatUrl.searchParams.get("sumdan"), "BPR HM");
+    assert.equal(formatUrl.searchParams.get("name"), "examplename");
+    assert.equal(formatUrl.searchParams.get("payoffice"), "BWS");
+    assert.equal(formatUrl.searchParams.get("payoff"), "50000000");
+    assert.ok(sentMessages.some(([, message]) => Buffer.isBuffer(message.image)));
+
+    sentMessages.length = 0;
+    await handleCommandMessage(
+      sock,
+      makeMessage(
+        "628555555555@s.whatsapp.net",
+        "@simulasi_format\nTanggal lahir: 11/08/1955\nGaji: 1.000.000\nTakeover: 50.000.000",
+      ),
+      { appPort: 6001, workerSecret: "test-secret" },
+    );
+    const optionalOfficeUrl = new URL(requestedUrl);
+    assert.equal(optionalOfficeUrl.searchParams.get("payoffice"), null);
+    assert.equal(optionalOfficeUrl.searchParams.get("payoff"), "50000000");
   } finally {
     globalThis.fetch = originalFetch;
   }

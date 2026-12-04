@@ -98,6 +98,7 @@ test("uses the age-eligible product and renders a PNG simulation", async () => {
     calculation: simulation.calculation,
     payOffice: "Kantor Contoh",
     payoffAmount: 5000000,
+    fullName: "Nama Contoh",
   });
   const metadata = await sharp(image).metadata();
 

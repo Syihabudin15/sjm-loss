@@ -6,6 +6,9 @@ const usageError =
   "Contoh kode: `@simulasi HM 01/01/1955 2500000 Mantap 5000000`";
 const invalidError =
   "⚠️ Tanggal lahir, gaji, atau nominal pelunasan tidak valid.";
+const formatUsageError =
+  "⚠️ Format simulasi berlabel:\n" +
+  "`@simulasi_format\nMitra: HM\nNama Lengkap: examplename\nTanggal lahir: 11/08/1955\nGaji: 1.000.000\nKantor Bayar: BWS\nTakeover: 50.000.000\nSisa Gaji: 500.000`";
 
 function parseBirthDate(value) {
   let year;
@@ -40,6 +43,12 @@ function parseBirthDate(value) {
   }
 
   return `${year}-${month}-${day}`;
+}
+
+function parseAmount(value) {
+  if (!/^\d[\d.,]*$/.test(value)) return null;
+  const amount = Number(value.replace(/[.,]/g, ""));
+  return Number.isSafeInteger(amount) ? amount : null;
 }
 
 export function parseSimulationArgs(args) {
@@ -101,8 +110,77 @@ export function parseSimulationArgs(args) {
   };
 }
 
-export async function simulate(args, { appPort, workerSecret }) {
-  const parsed = parseSimulationArgs(args);
+export function parseSimulationFormatArgs(args) {
+  const fields = new Map();
+  const fieldNames = new Map([
+    ["mitra", "mitra"],
+    ["nama lengkap", "fullName"],
+    ["tanggal lahir", "birthdate"],
+    ["gaji", "salary"],
+    ["kantor bayar", "payOffice"],
+    ["takeover", "payoffAmount"],
+    ["sisa gaji", "remainingSalary"],
+  ]);
+
+  for (const line of args.split(/\r?\n/)) {
+    if (!line.trim()) continue;
+    const match = line.match(/^\s*([^:]+)\s*:\s*(.*?)\s*$/);
+    if (!match) return { ok: false, message: formatUsageError };
+
+    const field = fieldNames.get(match[1].trim().toLowerCase());
+    if (!field || fields.has(field)) {
+      return { ok: false, message: formatUsageError };
+    }
+
+    const value = match[2].replace(
+      /^\((?:optional|required|boleh kosong)\)\s*/i,
+      "",
+    ).trim();
+    fields.set(field, value);
+  }
+
+  const birthdate = parseBirthDate(fields.get("birthdate") || "");
+  const salary = parseAmount(fields.get("salary") || "");
+  const remainingSalaryInput = fields.get("remainingSalary") || undefined;
+  const remainingSalary =
+    remainingSalaryInput === undefined
+      ? undefined
+      : parseAmount(remainingSalaryInput);
+  const payoffInput = fields.get("payoffAmount") || undefined;
+  const payoffAmount = payoffInput ? parseAmount(payoffInput) : null;
+
+  if (
+    !birthdate ||
+    salary === null ||
+    salary <= 0 ||
+    (remainingSalaryInput !== undefined && remainingSalary === null) ||
+    (payoffInput !== undefined && payoffAmount === null)
+  ) {
+    return { ok: false, message: invalidError };
+  }
+
+  const effectiveSalary =
+    remainingSalaryInput === undefined
+      ? salary
+      : salary - remainingSalary - 100000;
+  if (effectiveSalary <= 0) {
+    return { ok: false, message: invalidError };
+  }
+
+  return {
+    ok: true,
+    birthdate,
+    salary: effectiveSalary,
+    fullName: fields.get("fullName") || "",
+    payOffice: fields.get("payOffice") || "",
+    payoffAmount,
+    sumdanCode: fields.get("mitra")
+      ? "BPR " + fields.get("mitra").toUpperCase()
+      : null,
+  };
+}
+
+async function requestSimulation(parsed, { appPort, workerSecret }) {
   if (!parsed.ok) return parsed.message;
 
   const url = new URL("/api/whatsapp/simulasi", `http://127.0.0.1:${appPort}`);
@@ -115,6 +193,7 @@ export async function simulate(args, { appPort, workerSecret }) {
   if (parsed.payoffAmount !== null) {
     url.searchParams.set("payoff", String(parsed.payoffAmount));
   }
+  if (parsed.fullName) url.searchParams.set("name", parsed.fullName);
 
   const response = await fetch(url, {
     headers: { "x-api-key": workerSecret || "" },
@@ -128,4 +207,12 @@ export async function simulate(args, { appPort, workerSecret }) {
 
   const data = await response.json();
   return data.msg || "❌ Simulasi gagal diproses oleh sistem.";
+}
+
+export async function simulate(args, context) {
+  return requestSimulation(parseSimulationArgs(args), context);
+}
+
+export async function simulateFormat(args, context) {
+  return requestSimulation(parseSimulationFormatArgs(args), context);
 }

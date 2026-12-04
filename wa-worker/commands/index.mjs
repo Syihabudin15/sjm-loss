@@ -1,7 +1,7 @@
 import { showInfo } from "./info.mjs";
 import { listCommands } from "./list-command.mjs";
 import { getReport } from "./report.mjs";
-import { simulate } from "./simulasi.mjs";
+import { simulate, simulateFormat } from "./simulasi.mjs";
 
 const commandHandlers = new Map([
   ["@list_command", () => listCommands()],
@@ -9,6 +9,7 @@ const commandHandlers = new Map([
   ["@pending_report", (_, context) => getReport("@pending_report", context)],
   ["@info", () => showInfo()],
   ["@simulasi", (args, context) => simulate(args, context)],
+  ["@simulasi_format", (args, context) => simulateFormat(args, context)],
   ["@simulasi_info", () => showSimulationInfo()],
 ]);
 
@@ -27,6 +28,18 @@ Ada 2 format:
 • Jika tidak ada pelunasan, cukup hilangkan bagian nominal pelunasan.
 • Untuk memilih mitra tertentu, letakkan kode mitra di awal, misalnya \`@simulasi HM 11/11/1955 2500000\`.
 
+Format berlabel juga tersedia melalui \`@simulasi_format\`:
+\`@simulasi_format
+Mitra: HM
+Nama Lengkap: examplename
+Tanggal lahir: 11/08/1955
+Gaji: 1.000.000
+Kantor Bayar: BWS
+Takeover: 50.000.000
+Sisa Gaji: 500.000\`
+
+• Mitra, nama, kantor bayar, takeover, dan sisa gaji bersifat opsional. Jika sisa gaji diisi, gaji simulasi dihitung dari gaji dikurangi sisa gaji dan Rp100.000.
+
 Contoh:
 \`@simulasi 01/01/1955 2500000\`
 \`@simulasi 01/01/1955 2500000 Mantap\`
@@ -44,7 +57,9 @@ export function parseCommand(text) {
   const name = match[1].toLowerCase();
   const handler = commandHandlers.get(name);
   if (!handler) return null;
-  if (name !== "@simulasi" && match[2]) return null;
+  if (!["@simulasi", "@simulasi_format"].includes(name) && match[2]) {
+    return null;
+  }
 
   return { name, args: match[2] || "", handler };
 }
