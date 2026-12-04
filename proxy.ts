@@ -26,5 +26,6 @@ export const config = {
     "/master/:path*",
     "/guest_book",
     "/ots_setup/:path*",
+    "/visit",
   ],
 };

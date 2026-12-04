@@ -87,7 +87,7 @@ export const GET = async (request: NextRequest) => {
       lt: new Date(dateToStart.getTime() + 24 * 60 * 60 * 1000),
     },
     User: userWhere,
-    AbsenceDetails: { some: { type: EAbsenceTime.VISIT } },
+    AbsenceDetails: { some: {} },
   };
 
   try {
