@@ -4,10 +4,13 @@ import { FormInput } from "@/components";
 import { GuestBook, GBookParticipant } from "../../../generated/prisma/client";
 import { useAccess } from "@/libs/Permission";
 import {
+  CopyOutlined,
   DeleteOutlined,
+  DownloadOutlined,
   EditOutlined,
   LinkOutlined,
   PlusOutlined,
+  QrcodeOutlined,
   SaveOutlined,
   UserAddOutlined,
 } from "@ant-design/icons";
@@ -18,6 +21,7 @@ import {
   Input,
   Modal,
   Popconfirm,
+  QRCode,
   Select,
   Space,
   Switch,
@@ -26,7 +30,7 @@ import {
   Tag,
 } from "antd";
 import moment from "moment";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 type GuestBookRecord = GuestBook & {
   GbookParticipants: GBookParticipant[];
@@ -100,6 +104,9 @@ export default function Page() {
   const [formOpen, setFormOpen] = useState(false);
   const [selected, setSelected] = useState<GuestBookRecord>();
   const [form, setForm] = useState<GuestBookForm>({ ...emptyForm });
+  const [qrOpen, setQrOpen] = useState(false);
+  const [guestPageUrl, setGuestPageUrl] = useState("");
+  const qrRef = useRef<HTMLDivElement>(null);
 
   const getData = useCallback(async () => {
     setLoading(true);
@@ -133,6 +140,39 @@ export default function Page() {
     setSelected(record);
     setForm(toForm(record));
     setFormOpen(true);
+  };
+
+  const openGuestQr = () => {
+    setGuestPageUrl(`${window.location.origin}/tamu`);
+    setQrOpen(true);
+  };
+
+  const copyGuestPageUrl = async () => {
+    try {
+      await navigator.clipboard.writeText(guestPageUrl);
+      message.success("Link halaman tamu berhasil disalin.");
+    } catch (error) {
+      console.error("Gagal menyalin link halaman tamu:", error);
+      message.error("Link tidak dapat disalin. Silakan salin link secara manual.");
+    }
+  };
+
+  const downloadGuestQr = () => {
+    const svg = qrRef.current?.querySelector("svg");
+    if (!svg) {
+      message.error("QR belum siap diunduh.");
+      return;
+    }
+    const source = new XMLSerializer().serializeToString(svg);
+    const blob = new Blob([source], {
+      type: "image/svg+xml;charset=utf-8",
+    });
+    const objectUrl = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = objectUrl;
+    link.download = "qr-buku-tamu.svg";
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
   };
 
   const save = async () => {
@@ -305,15 +345,20 @@ export default function Page() {
       styles={{ body: { padding: 8 } }}
     >
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-        {hasAccess("create") && (
-          <Button
-            type="primary"
-            icon={<PlusOutlined />}
-            onClick={() => openForm()}
-          >
-            Tambah Tamu
+        <Space wrap>
+          {hasAccess("create") && (
+            <Button
+              type="primary"
+              icon={<PlusOutlined />}
+              onClick={() => openForm()}
+            >
+              Tambah Tamu
+            </Button>
+          )}
+          <Button icon={<QrcodeOutlined />} onClick={openGuestQr}>
+            QR Buku Tamu
           </Button>
-        )}
+        </Space>
         <Space wrap>
           <Input.Search
             allowClear
@@ -549,6 +594,42 @@ export default function Page() {
               Simpan
             </Button>
           </div>
+        </div>
+      </Modal>
+      <Modal
+        title="QR Halaman Buku Tamu"
+        open={qrOpen}
+        onCancel={() => setQrOpen(false)}
+        footer={[
+          <Button key="close" onClick={() => setQrOpen(false)}>
+            Tutup
+          </Button>,
+          <Button
+            key="copy"
+            icon={<CopyOutlined />}
+            onClick={() => void copyGuestPageUrl()}
+          >
+            Salin Link
+          </Button>,
+          <Button
+            key="download"
+            type="primary"
+            icon={<DownloadOutlined />}
+            onClick={downloadGuestQr}
+          >
+            Unduh QR
+          </Button>,
+        ]}
+        centered
+      >
+        <div className="flex flex-col items-center gap-3 py-3 text-center">
+          <p className="text-sm text-slate-600">
+            Tamu dapat memindai QR ini untuk mengisi buku tamu.
+          </p>
+          <div ref={qrRef} className="rounded-xl border border-slate-200 p-3">
+            <QRCode type="svg" value={guestPageUrl} size={240} />
+          </div>
+          <p className="break-all text-xs text-slate-500">{guestPageUrl}</p>
         </div>
       </Modal>
     </Card>

@@ -1,5 +1,9 @@
 import { getSession } from "@/libs/Auth";
 import { hasAccessForPath, IAccessPermission } from "@/libs/AccessUtils";
+import {
+  createGuestBookOncePerDay,
+  parseGuestBook,
+} from "@/libs/GuestBookUtils";
 import prisma from "@/libs/Prisma";
 import { Prisma } from "../../../generated/prisma/client";
 import { NextRequest, NextResponse } from "next/server";
@@ -45,81 +49,6 @@ async function authorize(action: string) {
   } catch {
     return false;
   }
-}
-
-function nullableText(value: unknown) {
-  return typeof value === "string" && value.trim() ? value.trim() : null;
-}
-
-function isOptionalText(value: unknown) {
-  return value === undefined || value === null || typeof value === "string";
-}
-
-function parseParticipants(value: unknown) {
-  if (value === undefined) return [];
-  if (!Array.isArray(value)) return null;
-
-  const participants = [];
-  for (const participant of value) {
-    if (!participant || typeof participant !== "object") {
-      return null;
-    }
-
-    const item = participant as Record<string, unknown>;
-    if (typeof item.name !== "string" || !item.name.trim()) return null;
-    if (!isOptionalText(item.phone) || !isOptionalText(item.desc)) return null;
-    participants.push({
-      name: item.name.trim(),
-      phone: nullableText(item.phone),
-      desc: nullableText(item.desc),
-    });
-  }
-  return participants;
-}
-
-function parseGuestBook(body: unknown) {
-  if (!body || typeof body !== "object") return null;
-  const data = body as Record<string, unknown>;
-  const name = typeof data.name === "string" ? data.name.trim() : "";
-  const dateCome = new Date(
-    typeof data.date_come === "string" ? data.date_come : "",
-  );
-  const participants = parseParticipants(data.GbookParticipants);
-
-  if (!name || Number.isNaN(dateCome.getTime()) || !participants) return null;
-  if (
-    ![
-      data.phone,
-      data.email,
-      data.address,
-      data.desc,
-      data.result_desc,
-    ].every(isOptionalText)
-  ) {
-    return null;
-  }
-  if (
-    data.status_come !== undefined &&
-    typeof data.status_come !== "boolean"
-  ) {
-    return null;
-  }
-  if (data.file !== undefined && data.file !== null && typeof data.file !== "string") {
-    return null;
-  }
-
-  return {
-    name,
-    phone: nullableText(data.phone),
-    email: nullableText(data.email),
-    address: nullableText(data.address),
-    date_come: dateCome,
-    status_come: data.status_come ?? true,
-    desc: nullableText(data.desc),
-    result_desc: nullableText(data.result_desc),
-    file: nullableText(data.file),
-    participants,
-  };
 }
 
 async function getGuestBooks(request: NextRequest) {
@@ -183,19 +112,30 @@ async function createGuestBook(request: NextRequest) {
     );
   }
 
-  const { participants, ...data } = parsed;
   try {
-    await prisma.guestBook.create({
-      data: {
-        ...data,
-        GbookParticipants: { create: participants },
-      },
-    });
+    const created = await createGuestBookOncePerDay(parsed);
+    if (!created) {
+      return NextResponse.json(
+        {
+          msg: "Nomor telepon ini sudah digunakan untuk mengisi buku tamu pada tanggal tersebut.",
+        },
+        { status: 409 },
+      );
+    }
     return NextResponse.json(
       { msg: "Data buku tamu berhasil ditambahkan." },
       { status: 201 },
     );
   } catch (error) {
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === "P2034"
+    ) {
+      return NextResponse.json(
+        { msg: "Buku tamu sedang diproses. Silakan coba kembali." },
+        { status: 409 },
+      );
+    }
     console.error("Gagal menambahkan data buku tamu:", error);
     return NextResponse.json(
       { msg: "Gagal menambahkan data buku tamu." },
