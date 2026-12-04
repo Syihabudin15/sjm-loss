@@ -96,7 +96,13 @@ export const listMenuUI: IMenuType[] = [
       },
     ],
   },
-
+  {
+    label: "Data Visit",
+    key: "/visit",
+    icon: <EnvironmentOutlined />,
+    needaccess: true,
+    availableAccess: ["read", "write"],
+  },
   {
     label: "Monitoring Pembiayaan",
     key: "/monitoring",
@@ -389,13 +395,6 @@ export const listMenuUI: IMenuType[] = [
         availableAccess: ["read"],
       },
     ],
-  },
-  {
-    label: "Data Visit",
-    key: "/visit",
-    icon: <EnvironmentOutlined />,
-    needaccess: true,
-    availableAccess: ["read", "write"],
   },
   {
     label: "Buku Tamu",

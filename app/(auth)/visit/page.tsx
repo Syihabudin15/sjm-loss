@@ -20,6 +20,7 @@ import {
 import {
   CameraOutlined,
   DeleteOutlined,
+  DownOutlined,
   EnvironmentOutlined,
   PlusOutlined,
   ReloadOutlined,
@@ -371,9 +372,80 @@ export default function VisitPage() {
     },
   ];
 
+  const renderRecordDetails = (record: VisitAbsence) => (
+    <div className="grid gap-3 p-1 sm:grid-cols-2">
+      {[...record.AbsenceDetails]
+        .sort(
+          (left, right) =>
+            new Date(left.time).getTime() - new Date(right.time).getTime(),
+        )
+        .map((detail) => {
+          const photoUrls = getPhotoUrls(detail.files);
+          const title =
+            detail.type === "IN"
+              ? "Absen masuk"
+              : detail.type === "LEAVE"
+                ? "Absen keluar"
+                : "Visit";
+          const location =
+            detail.address_name || detail.geo_in || detail.geo_out;
+          return (
+            <Card
+              key={detail.id}
+              size="small"
+              title={
+                <div className="flex items-center justify-between gap-2">
+                  <span>{title}</span>
+                  <Tag color={detail.type === "VISIT" ? "blue" : "green"}>
+                    {dayjs(detail.time).format("HH:mm")}
+                  </Tag>
+                </div>
+              }
+            >
+              {detail.desc && (
+                <p className="mb-2 whitespace-pre-wrap text-sm text-slate-700">
+                  {detail.desc}
+                </p>
+              )}
+              {location && (
+                <p className="mb-2 flex gap-2 text-xs text-slate-500">
+                  <EnvironmentOutlined className="mt-0.5 shrink-0" />
+                  <span className="break-words">{location}</span>
+                </p>
+              )}
+              <div className="flex flex-wrap gap-2">
+                {detail.file && (
+                  <Image
+                    src={detail.file}
+                    alt={`${title} ${record.User.fullname}`}
+                    width={108}
+                    height={108}
+                    className="rounded-lg object-cover"
+                  />
+                )}
+                {photoUrls.map((url, index) => (
+                  <Image
+                    key={`${detail.id}-${index}`}
+                    src={url}
+                    alt={`Foto ${title.toLowerCase()} ${index + 1}`}
+                    width={108}
+                    height={108}
+                    className="rounded-lg object-cover"
+                  />
+                ))}
+              </div>
+              {!detail.file && !photoUrls.length && (
+                <p className="text-xs text-slate-400">Tidak ada foto.</p>
+              )}
+            </Card>
+          );
+        })}
+    </div>
+  );
+
   return (
     <main className="space-y-4 p-3 sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-3 sm:items-center">
         <div>
           <h1 className="text-xl font-bold text-slate-900">Data Visit</h1>
           <p className="mt-1 text-sm text-slate-500">
@@ -384,6 +456,7 @@ export default function VisitPage() {
           <Button
             type="primary"
             icon={<PlusOutlined />}
+            className="w-full sm:w-auto"
             onClick={() => {
               setDescription("");
               setCameraError("");
@@ -395,12 +468,13 @@ export default function VisitPage() {
         )}
       </div>
 
-      <Card className="rounded-2xl shadow-sm">
-        <div className="mb-4 flex flex-wrap items-center gap-3">
+      <Card className="rounded-2xl shadow-sm" styles={{ body: { padding: 12 } }}>
+        <div className="mb-4 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap sm:items-center">
           <DatePicker.RangePicker
             value={dateRange}
             allowClear={false}
             format="DD/MM/YYYY"
+            className="w-full sm:w-auto"
             onChange={(dates) => {
               if (dates?.[0] && dates[1]) {
                 setDateRange([dates[0], dates[1]]);
@@ -418,6 +492,7 @@ export default function VisitPage() {
           />
           <Button
             icon={<ReloadOutlined />}
+            className="w-full sm:w-auto"
             onClick={() => void getData()}
             loading={loading}
           >
@@ -426,89 +501,71 @@ export default function VisitPage() {
         </div>
 
         <Spin spinning={loading}>
-          <Table<VisitAbsence>
-            rowKey="id"
-            columns={columns}
-            dataSource={records}
-            pagination={false}
-            scroll={{ x: 700 }}
-            locale={{ emptyText: <Empty description="Belum ada data visit." /> }}
-            expandable={{
-              expandedRowRender: (record) => (
-                <div className="grid gap-3 p-1 sm:grid-cols-2">
-                  {[...record.AbsenceDetails]
-                    .sort(
-                      (left, right) =>
-                        new Date(left.time).getTime() -
-                        new Date(right.time).getTime(),
-                    )
-                    .map((detail) => {
-                      const photoUrls = getPhotoUrls(detail.files);
-                      const title =
-                        detail.type === "IN"
-                          ? "Absen masuk"
-                          : detail.type === "LEAVE"
-                            ? "Absen keluar"
-                            : "Visit";
-                      const location =
-                        detail.address_name || detail.geo_in || detail.geo_out;
-                      return (
-                        <Card
-                          key={detail.id}
-                          size="small"
-                          title={
-                            <div className="flex items-center justify-between gap-2">
-                              <span>{title}</span>
-                              <Tag color={detail.type === "VISIT" ? "blue" : "green"}>
-                                {dayjs(detail.time).format("HH:mm")}
-                              </Tag>
-                            </div>
-                          }
-                        >
-                          {detail.desc && (
-                            <p className="mb-2 whitespace-pre-wrap text-sm text-slate-700">
-                              {detail.desc}
-                            </p>
-                          )}
-                          {location && (
-                            <p className="mb-2 flex gap-2 text-xs text-slate-500">
-                              <EnvironmentOutlined className="mt-0.5 shrink-0" />
-                              <span className="break-words">{location}</span>
-                            </p>
-                          )}
-                          <div className="flex flex-wrap gap-2">
-                            {detail.file && (
-                              <Image
-                                src={detail.file}
-                                alt={`${title} ${record.User.fullname}`}
-                                width={108}
-                                height={108}
-                                className="rounded-lg object-cover"
-                              />
-                            )}
-                            {photoUrls.map((url, index) => (
-                              <Image
-                                key={`${detail.id}-${index}`}
-                                src={url}
-                                alt={`Foto ${title.toLowerCase()} ${index + 1}`}
-                                width={108}
-                                height={108}
-                                className="rounded-lg object-cover"
-                              />
-                            ))}
-                          </div>
-                          {!detail.file && !photoUrls.length && (
-                            <p className="text-xs text-slate-400">
-                              Tidak ada foto.
-                            </p>
-                          )}
-                        </Card>
-                      );
-                    })}
-                </div>
-              ),
-            }}
-          />
+          <div className="space-y-3 lg:hidden">
+            {records.length ? (
+              records.map((record) => {
+                const visitCount = record.AbsenceDetails.filter(
+                  (detail) => detail.type === "VISIT",
+                ).length;
+                return (
+                  <details
+                    key={record.id}
+                    className="group overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
+                  >
+                    <summary className="list-none cursor-pointer p-4 [&::-webkit-details-marker]:hidden">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="text-sm font-semibold text-slate-900">
+                            {record.User.fullname}
+                          </p>
+                          <p className="mt-0.5 text-xs text-slate-500">
+                            {record.User.username}
+                          </p>
+                        </div>
+                        <Tag color="blue" className="mr-0 shrink-0">
+                          {visitCount} visit
+                        </Tag>
+                      </div>
+                      <p className="mt-3 text-sm font-medium text-slate-700">
+                        {dayjs(record.date).format("DD/MM/YYYY")}
+                      </p>
+                      <p className="mt-1 flex items-start gap-1.5 text-xs text-slate-500">
+                        <EnvironmentOutlined className="mt-0.5 shrink-0" />
+                        <span className="break-words">
+                          {record.User.Cabang.Area.name} /{" "}
+                          {record.User.Cabang.name}
+                        </span>
+                      </p>
+                      <span className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-medium text-blue-600">
+                        Lihat rincian
+                        <DownOutlined className="transition-transform group-open:rotate-180" />
+                      </span>
+                    </summary>
+                    <div className="border-t border-slate-100 bg-slate-50 p-3">
+                      {renderRecordDetails(record)}
+                    </div>
+                  </details>
+                );
+              })
+            ) : (
+              <Empty description="Belum ada data visit." />
+            )}
+          </div>
+          <div className="hidden lg:block">
+            <Table<VisitAbsence>
+              rowKey="id"
+              columns={columns}
+              dataSource={records}
+              pagination={false}
+              scroll={{ x: 700 }}
+              locale={{
+                emptyText: <Empty description="Belum ada data visit." />,
+              }}
+              expandable={{
+                expandedRowRender: (record) => renderRecordDetails(record),
+              }}
+            />
+          </div>
         </Spin>
 
         {total > 20 && (
