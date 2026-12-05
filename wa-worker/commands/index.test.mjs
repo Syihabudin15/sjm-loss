@@ -100,13 +100,13 @@ test("requires a complete birth date and a positive salary for simulasi", () => 
 
 test("parses labeled simulation input and adjusts salary when remaining salary is supplied", () => {
   const parsed = parseSimulationFormatArgs(
-    "Mitra: (optional) HM\n" +
-      "Nama Lengkap: (boleh kosong) examplename\n" +
+    "Nama Lengkap: (boleh kosong) examplename\n" +
       "Tanggal lahir: (required) 11/08/1955\n" +
       "Gaji: (required) 1.000.000\n" +
       "Kantor Bayar: (optional) BWS\n" +
       "Takeover: (optional) 50.000.000\n" +
-      "Sisa Gaji: (optional) 500.000",
+      "Sisa Gaji: (optional) 500.000\n" +
+      "Mitra: (optional) HM",
   );
 
   assert.deepEqual(parsed, {
@@ -203,13 +203,13 @@ test("supports simulation and its help command in private chats only", async () 
       makeMessage(
         "628444444444@s.whatsapp.net",
         "@simulasi_format\n" +
-          "Mitra: HM\n" +
           "Nama Lengkap: examplename\n" +
           "Tanggal lahir: 11/08/1955\n" +
           "Gaji: 1.000.000\n" +
           "Kantor Bayar: BWS\n" +
           "Takeover: 50.000.000\n" +
-          "Sisa Gaji: 500.000",
+          "Sisa Gaji: 500.000\n" +
+          "Mitra: HM",
       ),
       { appPort: 6001, workerSecret: "test-secret" },
     );

@@ -30,15 +30,15 @@ Ada 2 format:
 
 Format berlabel juga tersedia melalui \`@simulasi_format\`:
 \`@simulasi_format
-Mitra: HM
 Nama Lengkap: examplename
 Tanggal lahir: 11/08/1955
 Gaji: 1.000.000
 Kantor Bayar: BWS
 Takeover: 50.000.000
-Sisa Gaji: 500.000\`
+Sisa Gaji: 500.000
+Mitra: (optional) HM\`
 
-• Mitra, nama, kantor bayar, takeover, dan sisa gaji bersifat opsional. Jika sisa gaji diisi, gaji simulasi dihitung dari gaji dikurangi sisa gaji dan Rp100.000.
+• Mitra (kode mitra), nama, kantor bayar, takeover, dan sisa gaji bersifat opsional. Letakkan Mitra di baris terakhir. Jika sisa gaji diisi, gaji simulasi dihitung dari gaji dikurangi sisa gaji dan Rp100.000.
 
 Contoh:
 \`@simulasi 01/01/1955 2500000\`
