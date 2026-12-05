@@ -14,7 +14,7 @@ test("info command includes both simulation formats", () => {
   assert.match(info, /@simulasi \[tgl lahir\] \[gaji\]/);
   assert.match(info, /@simulasi \[kode Sumdan\] \[tgl lahir\] \[gaji\]/);
   assert.match(info, /@simulasi HM 01\/01\/1955 2500000 Mantap 5000000/);
-  assert.match(info, /@simulasi_format/);
+  assert.match(info, /@format_simulasi/);
 });
 
 test("parses supported commands without accepting arguments on static commands", () => {
@@ -23,9 +23,10 @@ test("parses supported commands without accepting arguments on static commands",
   assert.equal(parseCommand("@unknown"), null);
   assert.equal(parseCommand("@simulasi_info").name, "@simulasi_info");
   assert.equal(
-    parseCommand("@simulasi_format\nGaji: 1.000.000").name,
-    "@simulasi_format",
+    parseCommand("@format_simulasi\nGaji: 1.000.000").name,
+    "@format_simulasi",
   );
+  assert.equal(parseCommand("@simulasi_format\nGaji: 1.000.000"), null);
 });
 
 test("requires a complete birth date and a positive salary for simulasi", () => {
@@ -98,7 +99,7 @@ test("requires a complete birth date and a positive salary for simulasi", () => 
   );
 });
 
-test("parses labeled simulation input and adjusts salary when remaining salary is supplied", () => {
+test("keeps full salary and applies remaining salary to plafond calculations", () => {
   const parsed = parseSimulationFormatArgs(
     "Nama Lengkap: (boleh kosong) examplename\n" +
       "Tanggal lahir: (required) 11/08/1955\n" +
@@ -112,7 +113,8 @@ test("parses labeled simulation input and adjusts salary when remaining salary i
   assert.deepEqual(parsed, {
     ok: true,
     birthdate: "1955-08-11",
-    salary: 400000,
+    salary: 1000000,
+    plafondSalary: 400000,
     fullName: "examplename",
     payOffice: "BWS",
     payoffAmount: 50000000,
@@ -127,6 +129,7 @@ test("parses labeled simulation input and adjusts salary when remaining salary i
       ok: true,
       birthdate: "1955-08-11",
       salary: 1000000,
+      plafondSalary: undefined,
       fullName: "",
       payOffice: "",
       payoffAmount: null,
@@ -202,7 +205,7 @@ test("supports simulation and its help command in private chats only", async () 
       sock,
       makeMessage(
         "628444444444@s.whatsapp.net",
-        "@simulasi_format\n" +
+        "@format_simulasi\n" +
           "Nama Lengkap: examplename\n" +
           "Tanggal lahir: 11/08/1955\n" +
           "Gaji: 1.000.000\n" +
@@ -214,7 +217,8 @@ test("supports simulation and its help command in private chats only", async () 
       { appPort: 6001, workerSecret: "test-secret" },
     );
     const formatUrl = new URL(requestedUrl);
-    assert.equal(formatUrl.searchParams.get("salary"), "400000");
+    assert.equal(formatUrl.searchParams.get("salary"), "1000000");
+    assert.equal(formatUrl.searchParams.get("plafondSalary"), "400000");
     assert.equal(formatUrl.searchParams.get("sumdan"), "BPR HM");
     assert.equal(formatUrl.searchParams.get("name"), "examplename");
     assert.equal(formatUrl.searchParams.get("payoffice"), "BWS");
@@ -226,13 +230,15 @@ test("supports simulation and its help command in private chats only", async () 
       sock,
       makeMessage(
         "628555555555@s.whatsapp.net",
-        "@simulasi_format\nTanggal lahir: 11/08/1955\nGaji: 1.000.000\nTakeover: 50.000.000",
+        "@format_simulasi\nTanggal lahir: 11/08/1955\nGaji: 1.000.000\nTakeover: 50.000.000",
       ),
       { appPort: 6001, workerSecret: "test-secret" },
     );
     const optionalOfficeUrl = new URL(requestedUrl);
     assert.equal(optionalOfficeUrl.searchParams.get("payoffice"), null);
     assert.equal(optionalOfficeUrl.searchParams.get("payoff"), "50000000");
+    assert.equal(optionalOfficeUrl.searchParams.get("salary"), "1000000");
+    assert.equal(optionalOfficeUrl.searchParams.get("plafondSalary"), null);
   } finally {
     globalThis.fetch = originalFetch;
   }

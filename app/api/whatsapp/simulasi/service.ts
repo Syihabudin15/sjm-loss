@@ -13,6 +13,7 @@ type SimulationResult =
 export async function createSimulationImage(
   birthdate: Date,
   salary: number,
+  plafondSalary?: number,
   payOfficeQuery = "",
   payoffAmount?: number,
   sumdanCode = "",
@@ -158,7 +159,7 @@ export async function createSimulationImage(
   const simulation = calculateOtsSimulation({
     birthdate,
     simulationDate,
-    salary,
+    salary: plafondSalary ?? salary,
     sumdan: selectedSumdan,
     jenis: selectedType,
     configuredProduct,

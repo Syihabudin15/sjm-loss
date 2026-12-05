@@ -24,11 +24,14 @@ export async function GET(req: NextRequest) {
 
   const birthdateInput = req.nextUrl.searchParams.get("birthdate") || "";
   const salaryInput = req.nextUrl.searchParams.get("salary") || "";
+  const plafondSalaryInput = req.nextUrl.searchParams.get("plafondSalary");
   const payOffice = req.nextUrl.searchParams.get("payoffice")?.trim() || "";
   const sumdanCode = req.nextUrl.searchParams.get("sumdan")?.trim() || "";
   const fullName = req.nextUrl.searchParams.get("name")?.trim() || "";
   const payoffInput = req.nextUrl.searchParams.get("payoff");
   const salary = Number(salaryInput);
+  const plafondSalary =
+    plafondSalaryInput === null ? undefined : Number(plafondSalaryInput);
   const payoffAmount =
     payoffInput === null ? undefined : Number(payoffInput);
 
@@ -36,6 +39,8 @@ export async function GET(req: NextRequest) {
     !isValidDateOnly(birthdateInput) ||
     !Number.isSafeInteger(salary) ||
     salary <= 0 ||
+    (plafondSalary !== undefined &&
+      (!Number.isSafeInteger(plafondSalary) || plafondSalary <= 0)) ||
     (payoffAmount !== undefined &&
       (!Number.isSafeInteger(payoffAmount) || payoffAmount < 0))
   ) {
@@ -51,6 +56,7 @@ export async function GET(req: NextRequest) {
     const result = await createSimulationImage(
       new Date(`${birthdateInput}T00:00:00.000Z`),
       salary,
+      plafondSalary,
       payOffice,
       payoffAmount,
       sumdanCode,

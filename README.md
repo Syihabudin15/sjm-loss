@@ -48,6 +48,22 @@ field `file` kosong. Foto diambil dari kamera (maksimal 10 foto JPEG per
 kunjungan), diberi watermark nama, waktu, alamat, dan koordinat, lalu disimpan
 di Azure. Kamera serta geolocation memerlukan HTTPS.
 
+## Midtrans (fondasi)
+
+Atur `MIDTRANS_SERVER_KEY` sebagai secret server dan `MIDTRANS_IS_PRODUCTION`
+menjadi `false` untuk Sandbox atau `true` untuk Production. Jangan gunakan
+Server Key di browser. Buat transaksi Snap melalui `POST /api/midtrans/transactions`
+dengan session login dan body JSON `{"amount": 10000}`. API mengembalikan
+`orderId`, `token`, dan `redirect_url`; `amount` adalah nominal rupiah berupa
+bilangan bulat positif.
+
+Daftarkan `https://<domain-aplikasi>/api/midtrans/webhook` sebagai Payment
+Notification URL di dashboard Midtrans. Endpoint ini memverifikasi
+`signature_key` dengan Server Key. Tahap fondasi ini belum menyimpan transaksi
+atau mengaitkan `orderId` dengan user. Notifikasi valid hanya diakui, tanpa
+menambah saldo wallet. Simpan relasi transaksi-user dan proses saldo secara
+idempoten saat model wallet/ledger ditambahkan.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

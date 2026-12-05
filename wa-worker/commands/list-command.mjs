@@ -6,7 +6,7 @@ export function listCommands() {
 \`@pending_report\`: Semua daftar pending;
 \`@info\`: Informasi ringkas tentang bot;
 \`@simulasi [tgl lahir] [gaji] [kantor bayar/jenis?] [pelunasan?]\` atau \`@simulasi [kode Sumdan] [tgl lahir] [gaji] [kantor bayar/jenis?] [pelunasan?]\`: Simulasi pembiayaan;
-\`@simulasi_format\`: Simulasi pembiayaan dengan input berlabel;
+\`@format_simulasi\`: Simulasi pembiayaan dengan input berlabel;
 \`@simulasi_info\`: Panduan simulasi, kantor bayar, dan pelunasan;
 
 > @SJM Notify`;

@@ -8,7 +8,7 @@ const invalidError =
   "⚠️ Tanggal lahir, gaji, atau nominal pelunasan tidak valid.";
 const formatUsageError =
   "⚠️ Format simulasi berlabel:\n" +
-  "`@simulasi_format\nNama Lengkap: examplename\nTanggal lahir: 11/08/1955\nGaji: 1.000.000\nKantor Bayar: BWS\nTakeover: 50.000.000\nSisa Gaji: 500.000\nMitra: (optional) HM`";
+  "`@format_simulasi\nNama Lengkap: examplename\nTanggal lahir: 11/08/1955\nGaji: 1.000.000\nKantor Bayar: BWS\nTakeover: 50.000.000\nSisa Gaji: 500.000\nMitra: (optional) HM`";
 
 function parseBirthDate(value) {
   let year;
@@ -159,18 +159,19 @@ export function parseSimulationFormatArgs(args) {
     return { ok: false, message: invalidError };
   }
 
-  const effectiveSalary =
+  const plafondSalary =
     remainingSalaryInput === undefined
-      ? salary
+      ? undefined
       : salary - remainingSalary - 100000;
-  if (effectiveSalary <= 0) {
+  if (plafondSalary !== undefined && plafondSalary <= 0) {
     return { ok: false, message: invalidError };
   }
 
   return {
     ok: true,
     birthdate,
-    salary: effectiveSalary,
+    salary,
+    plafondSalary,
     fullName: fields.get("fullName") || "",
     payOffice: fields.get("payOffice") || "",
     payoffAmount,
@@ -186,6 +187,9 @@ async function requestSimulation(parsed, { appPort, workerSecret }) {
   const url = new URL("/api/whatsapp/simulasi", `http://127.0.0.1:${appPort}`);
   url.searchParams.set("birthdate", parsed.birthdate);
   url.searchParams.set("salary", String(parsed.salary));
+  if (parsed.plafondSalary !== undefined) {
+    url.searchParams.set("plafondSalary", String(parsed.plafondSalary));
+  }
   if (parsed.sumdanCode) {
     url.searchParams.set("sumdan", parsed.sumdanCode);
   }
