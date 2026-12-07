@@ -13,6 +13,7 @@ type SimulationResult =
 export async function createSimulationImage(
   birthdate: Date,
   salary: number,
+  plafondSalary: number,
   payOfficeQuery = "",
   payoffAmount?: number,
   sumdanCode = "",
@@ -164,6 +165,7 @@ export async function createSimulationImage(
     jenis: selectedType,
     configuredProduct,
     takeoverAmount,
+    remainingSalary: plafondSalary,
   });
 
   if (!simulation.product) {
@@ -212,8 +214,8 @@ function normalizeOfficeQuery(value: string) {
 }
 
 function MappingSumdan(salary: number): string {
-  if (salary < 200000) return "ABS";
-  if (salary > 200000) return "HM";
+  if (salary < 200000) return "BPR ABS";
+  if (salary > 200000) return "BPR HM";
 
-  return "ABS";
+  return "BPR ABS";
 }

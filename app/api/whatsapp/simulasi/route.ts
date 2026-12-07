@@ -52,6 +52,7 @@ export async function GET(req: NextRequest) {
     const result = await createSimulationImage(
       new Date(`${birthdateInput}T00:00:00.000Z`),
       salary,
+      plafondSalary || 0,
       payOffice,
       payoffAmount,
       sumdanCode,

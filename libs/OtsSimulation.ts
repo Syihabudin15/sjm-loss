@@ -60,6 +60,7 @@ export function calculateOtsSimulation({
   jenis,
   configuredProduct,
   takeoverAmount = 0,
+  remainingSalary = 0,
 }: {
   birthdate: Date;
   simulationDate: Date;
@@ -68,6 +69,7 @@ export function calculateOtsSimulation({
   jenis: SimulationJenis | null | undefined;
   configuredProduct: SimulationProduct | null;
   takeoverAmount?: number;
+  remainingSalary?: number;
 }) {
   const age = GetFullAge(birthdate, simulationDate);
   const eligibleProducts = (sumdan?.ProdukPembiayaans || []).filter(
@@ -87,7 +89,7 @@ export function calculateOtsSimulation({
   );
   const maxInstallment = Math.max(
     0,
-    ((salary - 150000) * (sumdan?.dsr || 0)) / 100,
+    ((salary - 150000 - remainingSalary) * (sumdan?.dsr || 0)) / 100,
   );
   const plafond = Math.max(
     0,

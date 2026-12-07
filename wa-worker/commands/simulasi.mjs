@@ -159,9 +159,7 @@ export function parseSimulationFormatArgs(args) {
   }
 
   const plafondSalary =
-    remainingSalaryInput === undefined
-      ? undefined
-      : salary - remainingSalary - 120000;
+    remainingSalaryInput === undefined ? undefined : remainingSalary;
   if (plafondSalary !== undefined && plafondSalary <= 0) {
     return { ok: false, message: invalidError };
   }
