@@ -2584,6 +2584,8 @@ export const SumdanScalarFieldEnum = {
   fronting: 'fronting',
   allow_bot: 'allow_bot',
   group_id: 'group_id',
+  form: 'form',
+  form_example: 'form_example',
   status: 'status',
   created_at: 'created_at',
   updated_at: 'updated_at'
@@ -3259,7 +3261,9 @@ export const SumdanOrderByRelevanceFieldEnum = {
   pic: 'pic',
   file: 'file',
   sk_akad: 'sk_akad',
-  group_id: 'group_id'
+  group_id: 'group_id',
+  form: 'form',
+  form_example: 'form_example'
 } as const
 
 export type SumdanOrderByRelevanceFieldEnum = (typeof SumdanOrderByRelevanceFieldEnum)[keyof typeof SumdanOrderByRelevanceFieldEnum]

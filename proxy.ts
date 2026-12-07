@@ -10,6 +10,7 @@ export const config = {
     "/dashboard",
     "/dashboardbis",
     "/simulasi",
+    "/forms",
     "/monitoring",
     "/proses/:path*",
     "/pencairan/:path*",

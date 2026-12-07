@@ -133,6 +133,8 @@ model Sumdan {
   fronting      Boolean   @default(false)
   allow_bot     Boolean   @default(false)
   group_id      String?
+  form          String?
+  form_example  String?
 
   status               Boolean               @default(true)
   created_at           DateTime              @default(now())
@@ -196,6 +198,9 @@ model User {
   end_pkwt    DateTime?
   nik         String?
   vector      Json      @default("[]")
+  // fee_nominal Int       @default(0)
+  // fee_percent Float     @default(0)
+  // ned         Int       @default(0)
 
   status          Boolean         @default(true)
   created_at      DateTime        @default(now())
@@ -230,6 +235,8 @@ model ProdukPembiayaan {
   name            String
   c_margin        Float
   c_margin_sumdan Float       @default(0)
+  // c_adm           Float       @default(0)
+  // c_adm_sumdan    Float       @default(0)
   c_insurance     Float
   max_tenor       Int
   max_plafond     Int
@@ -237,12 +244,22 @@ model ProdukPembiayaan {
   max_age         Int
   max_paid        Int
   margin_type     EMarginType
-  c_fee_ao        Float       @default(0)
-  c_fee_ao_cabang Float       @default(0)
-  c_fee_ao_area   Float       @default(0)
-  c_fee_central   Float       @default(0)
-  c_fee_app       Float       @default(0)
-  c_fee_salary    Float       @default(0)
+  // c_fee_ao        Float       @default(0)
+  // c_fee_kup       Float       @default(0)
+  // c_fee_coord     Float       @default(0)
+  // c_fee_central   Float       @default(0)
+  // c_fee_app       Float       @default(0)
+  // c_fee_salary    Float       @default(0)
+  // c_fee_fronting  Float       @default(0)
+  // c_ned           Int         @default(0)
+  // c_ao_ned        Int         @default(0)
+  // c_kup_ned       Int         @default(0)
+  // c_area_ned      Int         @default(0)
+  // max_bpp         Int         @default(0)
+  // multiple_bpp    Int         @default(0)
+
+  // min_plafond_fee   Int @default(0)
+  // c_fee_kup_plafond Int @default(0)
 
   status        Boolean        @default(true)
   created_at    DateTime       @default(now())
@@ -262,6 +279,7 @@ model JenisPembiayaan {
   id       String @id
   name     String
   c_blokir Int
+  // c_retensi Int    @default(0)
   c_mutasi Int    @default(0)
 
   status_takeover Boolean        @default(false)
@@ -345,7 +363,16 @@ model Dapem {
   c_infomation   Int
   c_mutasi       Int
   c_blokir       Int
+  // c_retensi         Int         @default(0)
+  // c_fee_ao          Float       @default(0)
+  // c_fee_kup         Float       @default(0)
+  // c_fee_coord       Float       @default(0)
+  // c_fee_central     Float       @default(0)
+  // c_fee_app         Float       @default(0)
+  // c_fee_salary      Float       @default(0)
+  // c_fee_kup_plafond Int         @default(0)
   c_fee_bpp      Int         @default(0)
+  // c_multiple_bpp    Int         @default(0)
   c_fee_fronting Float       @default(0)
   c_ned          Int         @default(0)
   fee_banpot     Float       @default(0)
@@ -356,6 +383,9 @@ model Dapem {
   cost_month     Int         @default(0)
   max_tenor      Int         @default(120)
   max_plafond    Int         @default(250000000)
+  // c_ao_ned       Int         @default(0)
+  // c_kup_ned      Int         @default(0)
+  // c_area_ned     Int         @default(0)
 
   takeover_from String?
   takeover_date DateTime?

@@ -12,6 +12,7 @@ import { useAccess } from "@/libs/Permission";
 import {
   BankOutlined,
   CalendarOutlined,
+  CloudUploadOutlined,
   DeleteOutlined,
   DollarCircleOutlined,
   EditOutlined,
@@ -418,7 +419,22 @@ function UpsertSumdan({
 
   return (
     <Modal
-      title={record ? "Update Mitra " + record.name : "Add New Mitra"}
+      title={
+        <div className="flex items-center gap-3 py-1">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+            <BankOutlined className="text-lg" />
+          </div>
+          <div>
+            <div className="text-base font-semibold text-slate-800">
+              {record ? "Perbarui Mitra" : "Tambah Mitra"}
+              {record && <span className="font-normal"> - {record.name}</span>}
+            </div>
+            <div className="text-xs font-normal text-slate-500">
+              Kelola profil, biaya, dan dokumen mitra pembiayaan
+            </div>
+          </div>
+        </div>
+      }
       open={open}
       onCancel={() => setOpen(false)}
       footer={[]}
@@ -589,6 +605,127 @@ function UpsertSumdan({
                     }}
                   />
                 </div>
+              </div>
+            ),
+          },
+          {
+            key: "dokumen",
+            label: (
+              <>
+                <CloudUploadOutlined /> Dokumen
+              </>
+            ),
+            children: (
+              <div className="space-y-5 py-2">
+                <div className="rounded-xl border border-blue-100 bg-gradient-to-r from-blue-50 to-indigo-50 p-5">
+                  <div className="flex items-start gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white text-blue-600 shadow-sm">
+                      <FileProtectOutlined className="text-lg" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-slate-800">
+                        Dokumen pendukung mitra
+                      </h3>
+                      <p className="mt-1 text-sm text-slate-600">
+                        Unggah form pengajuan dan contoh form yang telah diisi.
+                        File akan tersimpan pada profil mitra ini.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  <Card
+                    size="small"
+                    className="h-full rounded-xl border-slate-200 shadow-sm"
+                  >
+                    <div className="mb-4 flex items-start gap-3">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-sky-600">
+                        <FileTextOutlined className="text-lg" />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold text-slate-800">
+                          Form Pengajuan
+                        </h3>
+                        <p className="mt-1 text-xs text-slate-500">
+                          Form kosong untuk digunakan saat pengajuan
+                        </p>
+                      </div>
+                    </div>
+                    <FormInput
+                      data={{
+                        label: "File form",
+                        mode: "vertical",
+                        type: "upload",
+                        accept: ".pdf,.doc,.docx,.xls,.xlsx",
+                        value: data.form || undefined,
+                        onChange: (e: string | undefined) =>
+                          setData({ ...data, form: e || null }),
+                      }}
+                    />
+                    {data.form ? (
+                      <a
+                        className="mt-3 inline-flex text-sm font-medium text-blue-600 hover:text-blue-700"
+                        href={data.form}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Lihat file form
+                      </a>
+                    ) : (
+                      <p className="mt-3 text-xs text-slate-400">
+                        Belum ada file form yang diunggah
+                      </p>
+                    )}
+                  </Card>
+
+                  <Card
+                    size="small"
+                    className="h-full rounded-xl border-slate-200 shadow-sm"
+                  >
+                    <div className="mb-4 flex items-start gap-3">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
+                        <FileTextOutlined className="text-lg" />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold text-slate-800">
+                          Contoh Form
+                        </h3>
+                        <p className="mt-1 text-xs text-slate-500">
+                          Contoh form yang sudah terisi sebagai panduan
+                        </p>
+                      </div>
+                    </div>
+                    <FormInput
+                      data={{
+                        label: "File contoh form",
+                        mode: "vertical",
+                        type: "upload",
+                        accept: ".pdf,.doc,.docx,.xls,.xlsx",
+                        value: data.form_example || undefined,
+                        onChange: (e: string | undefined) =>
+                          setData({ ...data, form_example: e || null }),
+                      }}
+                    />
+                    {data.form_example ? (
+                      <a
+                        className="mt-3 inline-flex text-sm font-medium text-blue-600 hover:text-blue-700"
+                        href={data.form_example}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Lihat contoh form
+                      </a>
+                    ) : (
+                      <p className="mt-3 text-xs text-slate-400">
+                        Belum ada contoh form yang diunggah
+                      </p>
+                    )}
+                  </Card>
+                </div>
+                <p className="text-xs text-slate-500">
+                  Format yang didukung: PDF, Word, dan Excel.
+                </p>
               </div>
             ),
           },
@@ -862,13 +999,13 @@ function UpsertSumdan({
         ]}
       />
       <div className="flex justify-end gap-4 mt-4">
-        <Button onClick={() => setOpen(false)}>Cancel</Button>
+        <Button onClick={() => setOpen(false)}>Batal</Button>
         <Button
           icon={<SaveOutlined />}
           type="primary"
           onClick={() => handleSave()}
         >
-          Save
+          Simpan Mitra
         </Button>
       </div>
     </Modal>
@@ -1440,6 +1577,8 @@ const defaultSumdan: ISumdan = {
   sk_date: new Date(),
   sk_akad: "",
   limit: BigInt(0),
+  form: null,
+  form_example: null,
 
   fronting: false,
   allow_bot: false,

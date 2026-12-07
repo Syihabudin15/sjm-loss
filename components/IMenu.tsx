@@ -11,6 +11,7 @@ import {
   DatabaseOutlined,
   DiffOutlined,
   DollarCircleOutlined,
+  FileTextOutlined,
   EnvironmentOutlined,
   FileProtectOutlined,
   FolderOpenOutlined,
@@ -72,6 +73,13 @@ export const listMenuUI: IMenuType[] = [
     icon: <CalculatorOutlined />,
     needaccess: true,
     availableAccess: ["read", "update", "showpercent", "update_bop", "deviasi"],
+  },
+  {
+    label: "Download Form Pembiayaan",
+    key: "/forms",
+    icon: <FileTextOutlined />,
+    needaccess: true,
+    availableAccess: ["read"],
   },
   {
     label: "OTS Setup",

@@ -162,6 +162,10 @@ export const listMenuServer: { key: string; needaccess: boolean }[] = [
     needaccess: true,
   },
   {
+    key: "/forms",
+    needaccess: true,
+  },
+  {
     key: "/monitoring",
     needaccess: true,
   },

@@ -1415,6 +1415,8 @@ const defaultSumdan: ISumdan = {
   sk_date: new Date(),
   sk_akad: "",
   limit: BigInt(0),
+  form: null,
+  form_example: null,
 
   fronting: true,
   allow_bot: false,

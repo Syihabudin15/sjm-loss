@@ -103,6 +103,8 @@ export type SumdanMinAggregateOutputType = {
   fronting: boolean | null
   allow_bot: boolean | null
   group_id: string | null
+  form: string | null
+  form_example: string | null
   status: boolean | null
   created_at: Date | null
   updated_at: Date | null
@@ -145,6 +147,8 @@ export type SumdanMaxAggregateOutputType = {
   fronting: boolean | null
   allow_bot: boolean | null
   group_id: string | null
+  form: string | null
+  form_example: string | null
   status: boolean | null
   created_at: Date | null
   updated_at: Date | null
@@ -187,6 +191,8 @@ export type SumdanCountAggregateOutputType = {
   fronting: number
   allow_bot: number
   group_id: number
+  form: number
+  form_example: number
   status: number
   created_at: number
   updated_at: number
@@ -271,6 +277,8 @@ export type SumdanMinAggregateInputType = {
   fronting?: true
   allow_bot?: true
   group_id?: true
+  form?: true
+  form_example?: true
   status?: true
   created_at?: true
   updated_at?: true
@@ -313,6 +321,8 @@ export type SumdanMaxAggregateInputType = {
   fronting?: true
   allow_bot?: true
   group_id?: true
+  form?: true
+  form_example?: true
   status?: true
   created_at?: true
   updated_at?: true
@@ -355,6 +365,8 @@ export type SumdanCountAggregateInputType = {
   fronting?: true
   allow_bot?: true
   group_id?: true
+  form?: true
+  form_example?: true
   status?: true
   created_at?: true
   updated_at?: true
@@ -484,6 +496,8 @@ export type SumdanGroupByOutputType = {
   fronting: boolean
   allow_bot: boolean
   group_id: string | null
+  form: string | null
+  form_example: string | null
   status: boolean
   created_at: Date
   updated_at: Date
@@ -549,6 +563,8 @@ export type SumdanWhereInput = {
   fronting?: Prisma.BoolFilter<"Sumdan"> | boolean
   allow_bot?: Prisma.BoolFilter<"Sumdan"> | boolean
   group_id?: Prisma.StringNullableFilter<"Sumdan"> | string | null
+  form?: Prisma.StringNullableFilter<"Sumdan"> | string | null
+  form_example?: Prisma.StringNullableFilter<"Sumdan"> | string | null
   status?: Prisma.BoolFilter<"Sumdan"> | boolean
   created_at?: Prisma.DateTimeFilter<"Sumdan"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Sumdan"> | Date | string
@@ -598,6 +614,8 @@ export type SumdanOrderByWithRelationInput = {
   fronting?: Prisma.SortOrder
   allow_bot?: Prisma.SortOrder
   group_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  form?: Prisma.SortOrderInput | Prisma.SortOrder
+  form_example?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -651,6 +669,8 @@ export type SumdanWhereUniqueInput = Prisma.AtLeast<{
   fronting?: Prisma.BoolFilter<"Sumdan"> | boolean
   allow_bot?: Prisma.BoolFilter<"Sumdan"> | boolean
   group_id?: Prisma.StringNullableFilter<"Sumdan"> | string | null
+  form?: Prisma.StringNullableFilter<"Sumdan"> | string | null
+  form_example?: Prisma.StringNullableFilter<"Sumdan"> | string | null
   status?: Prisma.BoolFilter<"Sumdan"> | boolean
   created_at?: Prisma.DateTimeFilter<"Sumdan"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Sumdan"> | Date | string
@@ -700,6 +720,8 @@ export type SumdanOrderByWithAggregationInput = {
   fronting?: Prisma.SortOrder
   allow_bot?: Prisma.SortOrder
   group_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  form?: Prisma.SortOrderInput | Prisma.SortOrder
+  form_example?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -750,6 +772,8 @@ export type SumdanScalarWhereWithAggregatesInput = {
   fronting?: Prisma.BoolWithAggregatesFilter<"Sumdan"> | boolean
   allow_bot?: Prisma.BoolWithAggregatesFilter<"Sumdan"> | boolean
   group_id?: Prisma.StringNullableWithAggregatesFilter<"Sumdan"> | string | null
+  form?: Prisma.StringNullableWithAggregatesFilter<"Sumdan"> | string | null
+  form_example?: Prisma.StringNullableWithAggregatesFilter<"Sumdan"> | string | null
   status?: Prisma.BoolWithAggregatesFilter<"Sumdan"> | boolean
   created_at?: Prisma.DateTimeWithAggregatesFilter<"Sumdan"> | Date | string
   updated_at?: Prisma.DateTimeWithAggregatesFilter<"Sumdan"> | Date | string
@@ -792,6 +816,8 @@ export type SumdanCreateInput = {
   fronting?: boolean
   allow_bot?: boolean
   group_id?: string | null
+  form?: string | null
+  form_example?: string | null
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -841,6 +867,8 @@ export type SumdanUncheckedCreateInput = {
   fronting?: boolean
   allow_bot?: boolean
   group_id?: string | null
+  form?: string | null
+  form_example?: string | null
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -890,6 +918,8 @@ export type SumdanUpdateInput = {
   fronting?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allow_bot?: Prisma.BoolFieldUpdateOperationsInput | boolean
   group_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form_example?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -939,6 +969,8 @@ export type SumdanUncheckedUpdateInput = {
   fronting?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allow_bot?: Prisma.BoolFieldUpdateOperationsInput | boolean
   group_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form_example?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -988,6 +1020,8 @@ export type SumdanCreateManyInput = {
   fronting?: boolean
   allow_bot?: boolean
   group_id?: string | null
+  form?: string | null
+  form_example?: string | null
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1030,6 +1064,8 @@ export type SumdanUpdateManyMutationInput = {
   fronting?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allow_bot?: Prisma.BoolFieldUpdateOperationsInput | boolean
   group_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form_example?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1072,6 +1108,8 @@ export type SumdanUncheckedUpdateManyInput = {
   fronting?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allow_bot?: Prisma.BoolFieldUpdateOperationsInput | boolean
   group_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form_example?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1120,6 +1158,8 @@ export type SumdanCountOrderByAggregateInput = {
   fronting?: Prisma.SortOrder
   allow_bot?: Prisma.SortOrder
   group_id?: Prisma.SortOrder
+  form?: Prisma.SortOrder
+  form_example?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -1182,6 +1222,8 @@ export type SumdanMaxOrderByAggregateInput = {
   fronting?: Prisma.SortOrder
   allow_bot?: Prisma.SortOrder
   group_id?: Prisma.SortOrder
+  form?: Prisma.SortOrder
+  form_example?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -1224,6 +1266,8 @@ export type SumdanMinOrderByAggregateInput = {
   fronting?: Prisma.SortOrder
   allow_bot?: Prisma.SortOrder
   group_id?: Prisma.SortOrder
+  form?: Prisma.SortOrder
+  form_example?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -1428,6 +1472,8 @@ export type SumdanCreateWithoutUsersInput = {
   fronting?: boolean
   allow_bot?: boolean
   group_id?: string | null
+  form?: string | null
+  form_example?: string | null
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1476,6 +1522,8 @@ export type SumdanUncheckedCreateWithoutUsersInput = {
   fronting?: boolean
   allow_bot?: boolean
   group_id?: string | null
+  form?: string | null
+  form_example?: string | null
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1540,6 +1588,8 @@ export type SumdanUpdateWithoutUsersInput = {
   fronting?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allow_bot?: Prisma.BoolFieldUpdateOperationsInput | boolean
   group_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form_example?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1588,6 +1638,8 @@ export type SumdanUncheckedUpdateWithoutUsersInput = {
   fronting?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allow_bot?: Prisma.BoolFieldUpdateOperationsInput | boolean
   group_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form_example?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1636,6 +1688,8 @@ export type SumdanCreateWithoutProdukPembiayaansInput = {
   fronting?: boolean
   allow_bot?: boolean
   group_id?: string | null
+  form?: string | null
+  form_example?: string | null
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1684,6 +1738,8 @@ export type SumdanUncheckedCreateWithoutProdukPembiayaansInput = {
   fronting?: boolean
   allow_bot?: boolean
   group_id?: string | null
+  form?: string | null
+  form_example?: string | null
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1748,6 +1804,8 @@ export type SumdanUpdateWithoutProdukPembiayaansInput = {
   fronting?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allow_bot?: Prisma.BoolFieldUpdateOperationsInput | boolean
   group_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form_example?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1796,6 +1854,8 @@ export type SumdanUncheckedUpdateWithoutProdukPembiayaansInput = {
   fronting?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allow_bot?: Prisma.BoolFieldUpdateOperationsInput | boolean
   group_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form_example?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1844,6 +1904,8 @@ export type SumdanCreateWithoutDroppingsInput = {
   fronting?: boolean
   allow_bot?: boolean
   group_id?: string | null
+  form?: string | null
+  form_example?: string | null
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1892,6 +1954,8 @@ export type SumdanUncheckedCreateWithoutDroppingsInput = {
   fronting?: boolean
   allow_bot?: boolean
   group_id?: string | null
+  form?: string | null
+  form_example?: string | null
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1956,6 +2020,8 @@ export type SumdanUpdateWithoutDroppingsInput = {
   fronting?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allow_bot?: Prisma.BoolFieldUpdateOperationsInput | boolean
   group_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form_example?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2004,6 +2070,8 @@ export type SumdanUncheckedUpdateWithoutDroppingsInput = {
   fronting?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allow_bot?: Prisma.BoolFieldUpdateOperationsInput | boolean
   group_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form_example?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2052,6 +2120,8 @@ export type SumdanCreateWithoutBerkassInput = {
   fronting?: boolean
   allow_bot?: boolean
   group_id?: string | null
+  form?: string | null
+  form_example?: string | null
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2100,6 +2170,8 @@ export type SumdanUncheckedCreateWithoutBerkassInput = {
   fronting?: boolean
   allow_bot?: boolean
   group_id?: string | null
+  form?: string | null
+  form_example?: string | null
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2164,6 +2236,8 @@ export type SumdanUpdateWithoutBerkassInput = {
   fronting?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allow_bot?: Prisma.BoolFieldUpdateOperationsInput | boolean
   group_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form_example?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2212,6 +2286,8 @@ export type SumdanUncheckedUpdateWithoutBerkassInput = {
   fronting?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allow_bot?: Prisma.BoolFieldUpdateOperationsInput | boolean
   group_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form_example?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2260,6 +2336,8 @@ export type SumdanCreateWithoutJaminansInput = {
   fronting?: boolean
   allow_bot?: boolean
   group_id?: string | null
+  form?: string | null
+  form_example?: string | null
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2308,6 +2386,8 @@ export type SumdanUncheckedCreateWithoutJaminansInput = {
   fronting?: boolean
   allow_bot?: boolean
   group_id?: string | null
+  form?: string | null
+  form_example?: string | null
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2372,6 +2452,8 @@ export type SumdanUpdateWithoutJaminansInput = {
   fronting?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allow_bot?: Prisma.BoolFieldUpdateOperationsInput | boolean
   group_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form_example?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2420,6 +2502,8 @@ export type SumdanUncheckedUpdateWithoutJaminansInput = {
   fronting?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allow_bot?: Prisma.BoolFieldUpdateOperationsInput | boolean
   group_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form_example?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2468,6 +2552,8 @@ export type SumdanCreateWithoutSumdanAgentFrontingsInput = {
   fronting?: boolean
   allow_bot?: boolean
   group_id?: string | null
+  form?: string | null
+  form_example?: string | null
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2516,6 +2602,8 @@ export type SumdanUncheckedCreateWithoutSumdanAgentFrontingsInput = {
   fronting?: boolean
   allow_bot?: boolean
   group_id?: string | null
+  form?: string | null
+  form_example?: string | null
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2580,6 +2668,8 @@ export type SumdanUpdateWithoutSumdanAgentFrontingsInput = {
   fronting?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allow_bot?: Prisma.BoolFieldUpdateOperationsInput | boolean
   group_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form_example?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2628,6 +2718,8 @@ export type SumdanUncheckedUpdateWithoutSumdanAgentFrontingsInput = {
   fronting?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allow_bot?: Prisma.BoolFieldUpdateOperationsInput | boolean
   group_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form_example?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2676,6 +2768,8 @@ export type SumdanCreateWithoutOtsdefaultsInput = {
   fronting?: boolean
   allow_bot?: boolean
   group_id?: string | null
+  form?: string | null
+  form_example?: string | null
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2724,6 +2818,8 @@ export type SumdanUncheckedCreateWithoutOtsdefaultsInput = {
   fronting?: boolean
   allow_bot?: boolean
   group_id?: string | null
+  form?: string | null
+  form_example?: string | null
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2788,6 +2884,8 @@ export type SumdanUpdateWithoutOtsdefaultsInput = {
   fronting?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allow_bot?: Prisma.BoolFieldUpdateOperationsInput | boolean
   group_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form_example?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2836,6 +2934,8 @@ export type SumdanUncheckedUpdateWithoutOtsdefaultsInput = {
   fronting?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allow_bot?: Prisma.BoolFieldUpdateOperationsInput | boolean
   group_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  form_example?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2969,6 +3069,8 @@ export type SumdanSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   fronting?: boolean
   allow_bot?: boolean
   group_id?: boolean
+  form?: boolean
+  form_example?: boolean
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
@@ -3021,12 +3123,14 @@ export type SumdanSelectScalar = {
   fronting?: boolean
   allow_bot?: boolean
   group_id?: boolean
+  form?: boolean
+  form_example?: boolean
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
 }
 
-export type SumdanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "code" | "description" | "logo" | "address" | "phone" | "email" | "tbo" | "limit" | "c_margin" | "c_adm_sumdan" | "c_account_sumdan" | "c_provisi_sumdan" | "c_adm" | "c_provisi" | "c_gov" | "c_stamps" | "c_flagging" | "c_information" | "c_ned" | "fee_banpot" | "max_bpp" | "rounded" | "dsr" | "contract_no" | "contract_no2" | "contract_date" | "sk_no" | "sk_date" | "pic" | "file" | "sk_akad" | "fronting" | "allow_bot" | "group_id" | "status" | "created_at" | "updated_at", ExtArgs["result"]["sumdan"]>
+export type SumdanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "code" | "description" | "logo" | "address" | "phone" | "email" | "tbo" | "limit" | "c_margin" | "c_adm_sumdan" | "c_account_sumdan" | "c_provisi_sumdan" | "c_adm" | "c_provisi" | "c_gov" | "c_stamps" | "c_flagging" | "c_information" | "c_ned" | "fee_banpot" | "max_bpp" | "rounded" | "dsr" | "contract_no" | "contract_no2" | "contract_date" | "sk_no" | "sk_date" | "pic" | "file" | "sk_akad" | "fronting" | "allow_bot" | "group_id" | "form" | "form_example" | "status" | "created_at" | "updated_at", ExtArgs["result"]["sumdan"]>
 export type SumdanInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Users?: boolean | Prisma.Sumdan$UsersArgs<ExtArgs>
   ProdukPembiayaans?: boolean | Prisma.Sumdan$ProdukPembiayaansArgs<ExtArgs>
@@ -3086,6 +3190,8 @@ export type $SumdanPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     fronting: boolean
     allow_bot: boolean
     group_id: string | null
+    form: string | null
+    form_example: string | null
     status: boolean
     created_at: Date
     updated_at: Date
@@ -3501,6 +3607,8 @@ export interface SumdanFieldRefs {
   readonly fronting: Prisma.FieldRef<"Sumdan", 'Boolean'>
   readonly allow_bot: Prisma.FieldRef<"Sumdan", 'Boolean'>
   readonly group_id: Prisma.FieldRef<"Sumdan", 'String'>
+  readonly form: Prisma.FieldRef<"Sumdan", 'String'>
+  readonly form_example: Prisma.FieldRef<"Sumdan", 'String'>
   readonly status: Prisma.FieldRef<"Sumdan", 'Boolean'>
   readonly created_at: Prisma.FieldRef<"Sumdan", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"Sumdan", 'DateTime'>
