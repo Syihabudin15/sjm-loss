@@ -45,6 +45,7 @@ const generateFormSimulasi = (user?: IUser) => `<!doctype html>
         display: flex;
         flex-direction: column;
         position: relative;
+        padding-bottom: 22mm;
       }
 
       .brand-bar {
@@ -160,7 +161,7 @@ const generateFormSimulasi = (user?: IUser) => `<!doctype html>
       }
 
       .field-row {
-        grid-template-columns: 29mm 3mm 1fr;
+        grid-template-columns: 40mm 3mm 1fr;
         min-height: 9mm;
       }
 
@@ -169,6 +170,7 @@ const generateFormSimulasi = (user?: IUser) => `<!doctype html>
         padding-bottom: 1mm;
         color: #344054;
         font-weight: 700;
+        white-space: nowrap;
       }
 
       .detail-grid {
@@ -202,7 +204,7 @@ const generateFormSimulasi = (user?: IUser) => `<!doctype html>
       }
 
       .detail-card .field-row {
-        grid-template-columns: 32mm 3mm 1fr;
+        grid-template-columns: 38mm 3mm 1fr;
         min-height: 8mm;
       }
 
@@ -210,9 +212,30 @@ const generateFormSimulasi = (user?: IUser) => `<!doctype html>
         margin: 4mm 0 0;
         padding: 3mm 4mm;
         border-left: 4px solid var(--blue);
+        border-radius: 0 6px 6px 0;
         background: #f8fafc;
         color: #475467;
         font-size: 9pt;
+        line-height: 1.5;
+      }
+
+      .monthly-note-title {
+        display: block;
+        margin-bottom: 1.5mm;
+        color: var(--navy);
+      }
+
+      .monthly-note-list {
+        margin: 0;
+        padding-left: 5mm;
+      }
+
+      .monthly-note-list li {
+        padding-left: 1mm;
+      }
+
+      .monthly-note-list li + li {
+        margin-top: 1mm;
       }
 
       .signature-area {
@@ -241,20 +264,27 @@ const generateFormSimulasi = (user?: IUser) => `<!doctype html>
       }
 
       .footer {
-        margin-top: auto;
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
         padding-top: 3mm;
         display: grid;
         grid-template-columns: 1.1fr 1.1fr 1.4fr;
+        grid-template-areas:
+          "phone email website"
+          "address address address";
         gap: 3mm;
         border-top: 3px solid var(--blue);
         color: #475467;
         font-size: 8pt;
-      }
-
-      .footer-item:last-child {
-        grid-column: 1 / -1;
         text-align: center;
       }
+
+      .footer-phone { grid-area: phone; }
+      .footer-email { grid-area: email; }
+      .footer-website { grid-area: website; }
+      .footer-address { grid-area: address; }
 
       @media print {
         html,
@@ -293,11 +323,7 @@ const generateFormSimulasi = (user?: IUser) => `<!doctype html>
           </div>
           <div class="officer-row">
             <span>Tanggal</span><span>:</span>
-            <span class="fill-line">${new Date().toLocaleDateString("id-ID", {
-              day: "2-digit",
-              month: "long",
-              year: "numeric",
-            })}</span>
+            <span class="fill-line"></span>
           </div>
         </div>
       </header>
@@ -335,7 +361,7 @@ const generateFormSimulasi = (user?: IUser) => `<!doctype html>
               <span class="field-label">Angsuran / Bulan</span><span>:</span><span class="fill-line"></span>
             </div>
             <div class="field-row">
-              <span class="field-label">Tanggal Cair</span><span>:</span><span class="fill-line"></span>
+              <span class="field-label">Produk Pembiayaan</span><span>:</span><span class="fill-line"></span>
             </div>
           </div>
           <div class="detail-card">
@@ -344,48 +370,52 @@ const generateFormSimulasi = (user?: IUser) => `<!doctype html>
               <span class="field-label">Administrasi</span><span>:</span><span class="fill-line"></span>
             </div>
             <div class="field-row">
-              <span class="field-label">Provisi</span><span>:</span><span class="fill-line"></span>
-            </div>
-            <div class="field-row">
               <span class="field-label">Asuransi</span><span>:</span><span class="fill-line"></span>
             </div>
             <div class="field-row">
-              <span class="field-label">Potongan Lainnya</span><span>:</span><span class="fill-line"></span>
+              <span class="field-label">Provisi</span><span>:</span><span class="fill-line"></span>
+            </div>
+            <div class="field-row">
+              <span class="field-label">Tatalaksana</span><span>:</span><span class="fill-line"></span>
             </div>
           </div>
         </div>
 
-        <div class="summary-grid" style="margin-top: 4mm;">
+        <div class="detail-card">
           <div class="field-row">
-            <span class="field-label">Dana Diterima</span><span>:</span><span class="fill-line"></span>
+            <span class="field-label">Terima Kotor</span><span>:</span><span class="fill-line"></span>
           </div>
           <div class="field-row">
-            <span class="field-label">Sisa Pembiayaan</span><span>:</span><span class="fill-line"></span>
+            <span class="field-label">Nominal Takeover</span><span>:</span><span class="fill-line"></span>
+          </div>
+          <div class="field-row">
+            <span class="field-label">Blokir Angsuran</span><span>:</span><span class="fill-line"></span>
+          </div>
+          <div class="field-row">
+            <span class="field-label">Retensi Angsuran</span><span>:</span><span class="fill-line"></span>
+          </div>
+          <div class="field-row">
+            <span class="field-label">Terima Bersih</span><span>:</span><span class="fill-line"></span>
           </div>
         </div>
-        <p class="monthly-note">
-          Catatan: Simulasi ini merupakan perkiraan. Besaran plafon, biaya, dan angsuran dapat berubah sesuai hasil verifikasi serta ketentuan pemberi pembiayaan.
-        </p>
+
+        
+        <div class="monthly-note">
+          <strong class="monthly-note-title">Catatan:</strong>
+          <ol class="monthly-note-list">
+            <li>Simulasi ini merupakan perkiraan. Besaran plafon, biaya, dan angsuran dapat berubah karna perbedaan waktu dan sesuai hasil verifikasi pemberi pembiayaan.</li>
+            <li>Blokir Angsuran adalah angsuran yang ditahan pemberi pinjaman diawal masa pinjaman untuk proses takeover dan pemindahan gaji (jika mutasi) pensiun.</li>
+            <li>Retensi angsuran adalah angsuran yang dijadikan Jaminan yang berfungsi serupa untuk menanggung masa pemeliharaan</li>
+          </ol>
+        </div>
       </section>
 
-      <section class="signature-area">
-        <div class="signature-box">
-          <div>Petugas</div>
-          <div class="signature-name"></div>
-          <div class="signature-line">Nama &amp; tanda tangan</div>
-        </div>
-        <div class="signature-box">
-          <div>Pemohon</div>
-          <div class="signature-name"></div>
-          <div class="signature-line">Nama &amp; tanda tangan</div>
-        </div>
-      </section>
 
       <footer class="footer">
-        <div class="footer-item"><strong>Telepon</strong><br />${process.env.NEXT_PUBLIC_APP_COMPANY_PHONE || "-"}</div>
-        <div class="footer-item"><strong>Email</strong><br />${process.env.NEXT_PUBLIC_APP_COMPANY_EMAIL || "-"}</div>
-        <div class="footer-item"><strong>Website</strong><br />www.sjm.biz.id</div>
-        <div class="footer-item"><strong>Alamat:</strong> ${process.env.NEXT_PUBLIC_APP_COMPANY_ADDRESS || "-"}</div>
+        <div class="footer-item footer-phone"><strong>Telepon</strong><br />${process.env.NEXT_PUBLIC_APP_COMPANY_PHONE || "-"}</div>
+        <div class="footer-item footer-email"><strong>Email</strong><br />${process.env.NEXT_PUBLIC_APP_COMPANY_EMAIL || "-"}</div>
+        <div class="footer-item footer-website"><strong>Website</strong><br />www.sjm.biz.id</div>
+        <div class="footer-item footer-address"><strong>Alamat:</strong> ${process.env.NEXT_PUBLIC_APP_COMPANY_ADDRESS || "-"}</div>
       </footer>
     </main>
   </body>
@@ -393,7 +423,7 @@ const generateFormSimulasi = (user?: IUser) => `<!doctype html>
 
 export const printFormSimulasi = (user?: IUser) => {
   const htmlContent = generateFormSimulasi(user);
-  const printWindow = window.open("", "_blank", "noopener,noreferrer");
+  const printWindow = window.open("", "_blank");
 
   if (!printWindow) {
     alert("Popup diblokir. Mohon izinkan popup dari situs ini.");
