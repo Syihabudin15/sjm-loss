@@ -237,6 +237,12 @@ model ProdukPembiayaan {
   max_age         Int
   max_paid        Int
   margin_type     EMarginType
+  c_fee_ao        Float       @default(0)
+  c_fee_ao_cabang Float       @default(0)
+  c_fee_ao_area   Float       @default(0)
+  c_fee_central   Float       @default(0)
+  c_fee_app       Float       @default(0)
+  c_fee_salary    Float       @default(0)
 
   status        Boolean        @default(true)
   created_at    DateTime       @default(now())

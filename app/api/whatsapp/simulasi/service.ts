@@ -13,7 +13,6 @@ type SimulationResult =
 export async function createSimulationImage(
   birthdate: Date,
   salary: number,
-  plafondSalary?: number,
   payOfficeQuery = "",
   payoffAmount?: number,
   sumdanCode = "",
@@ -74,12 +73,13 @@ export async function createSimulationImage(
     const sumdanMatches = await prisma.sumdan.findFirst({
       where: {
         status: true,
-        code: sumdanCode,
+        code: sumdanCode ? sumdanCode : MappingSumdan(salary),
         // OR: [
         //   { code: { contains: sumdanCode } },
         //   { code: { contains: sumdanCode.toUpperCase() } },
         //   { code: { contains: sumdanCode.toLowerCase() } },
         // ],
+        fronting: false,
       },
       include: {
         ProdukPembiayaans: {
@@ -159,7 +159,7 @@ export async function createSimulationImage(
   const simulation = calculateOtsSimulation({
     birthdate,
     simulationDate,
-    salary: plafondSalary ?? salary,
+    salary: salary,
     sumdan: selectedSumdan,
     jenis: selectedType,
     configuredProduct,
@@ -209,4 +209,11 @@ function normalizeOfficeQuery(value: string) {
     .replace(/[^a-z0-9]+/g, " ")
     .trim()
     .replace(/\s+/g, " ");
+}
+
+function MappingSumdan(salary: number): string {
+  if (salary < 200000) return "ABS";
+  if (salary > 200000) return "HM";
+
+  return "ABS";
 }

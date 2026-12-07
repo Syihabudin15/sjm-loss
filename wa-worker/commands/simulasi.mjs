@@ -132,10 +132,9 @@ export function parseSimulationFormatArgs(args) {
       return { ok: false, message: formatUsageError };
     }
 
-    const value = match[2].replace(
-      /^\((?:optional|required|boleh kosong)\)\s*/i,
-      "",
-    ).trim();
+    const value = match[2]
+      .replace(/^\((?:optional|required|boleh kosong)\)\s*/i, "")
+      .trim();
     fields.set(field, value);
   }
 
@@ -162,7 +161,7 @@ export function parseSimulationFormatArgs(args) {
   const plafondSalary =
     remainingSalaryInput === undefined
       ? undefined
-      : salary - remainingSalary - 100000;
+      : salary - remainingSalary - 120000;
   if (plafondSalary !== undefined && plafondSalary <= 0) {
     return { ok: false, message: invalidError };
   }

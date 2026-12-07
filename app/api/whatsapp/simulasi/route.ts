@@ -16,10 +16,7 @@ function isValidDateOnly(value: string) {
 export async function GET(req: NextRequest) {
   const workerSecret = process.env.WA_WORKER_SECRET;
   if (!workerSecret || req.headers.get("x-api-key") !== workerSecret) {
-    return NextResponse.json(
-      { msg: "Unauthorized" },
-      { status: 401 },
-    );
+    return NextResponse.json({ msg: "Unauthorized" }, { status: 401 });
   }
 
   const birthdateInput = req.nextUrl.searchParams.get("birthdate") || "";
@@ -32,8 +29,7 @@ export async function GET(req: NextRequest) {
   const salary = Number(salaryInput);
   const plafondSalary =
     plafondSalaryInput === null ? undefined : Number(plafondSalaryInput);
-  const payoffAmount =
-    payoffInput === null ? undefined : Number(payoffInput);
+  const payoffAmount = payoffInput === null ? undefined : Number(payoffInput);
 
   if (
     !isValidDateOnly(birthdateInput) ||
@@ -56,7 +52,6 @@ export async function GET(req: NextRequest) {
     const result = await createSimulationImage(
       new Date(`${birthdateInput}T00:00:00.000Z`),
       salary,
-      plafondSalary,
       payOffice,
       payoffAmount,
       sumdanCode,
