@@ -1,4 +1,5 @@
-import { callApi } from "@/libs/wallets/TXBRI";
+import { CheckAccount } from "@/libs/wallets/bri";
+// import { callApi } from "@/libs/wallets/TXBRI";
 import { NextResponse } from "next/server";
 
 export async function POST(req: Request) {
@@ -6,7 +7,7 @@ export async function POST(req: Request) {
     const body = await req.json();
     const { account_no } = body;
     // const externalId = `${Date.now()}${Math.floor(Math.random() * 1000)}`;
-    const relativePath = "/intrabank/snap/v2.0/account-inquiry-internal";
+    // const relativePath = "/intrabank/snap/v2.0/account-inquiry-internal";
 
     if (!account_no)
       return NextResponse.json(
@@ -14,9 +15,14 @@ export async function POST(req: Request) {
         { status: 400 },
       );
 
-    const result = await callApi("POST", relativePath, {
+    // const result = await callApi("POST", relativePath, {
+    //   beneficiaryBankCode: "002",
+    //   beneficiaryAccountNo: account_no,
+    // });
+    const result = await CheckAccount({
       beneficiaryBankCode: "002",
-      beneficiaryAccountNo: account_no,
+      account_no: account_no,
+      external_id: "12345678901234567890",
     });
 
     return NextResponse.json(

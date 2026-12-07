@@ -1,3 +1,4 @@
+import moment from "moment";
 import crypto from "node:crypto";
 
 export function getSnapTimestamp(date = new Date()): string {
@@ -10,14 +11,16 @@ export async function getSnapToken(
   BASEURL: string,
   PRIVATE_KEY: string,
   CLIENT_ID: string,
-  timestamp: string,
+  times: Date,
   endpoint?: string,
 ) {
+  const timestamp = moment(times).format("YYYY-MM-DDTHH:mm:ss.SSSZ");
   const stringToSign = `${CLIENT_ID}|${timestamp}`;
-  const signature = crypto
-    .createSign("RSA-SHA256")
-    .update(stringToSign, "utf8")
-    .sign(PRIVATE_KEY, "base64");
+  const sign = crypto.createSign("RSA-SHA256");
+  sign.update(stringToSign, "utf8");
+  sign.end();
+
+  const signature = sign.sign(PRIVATE_KEY, "base64");
   const url = `${BASEURL.replace(/\/+$/, "")}${endpoint ? endpoint : "/snap/v1.0/access-token/b2b"}`;
 
   const res = await fetch(url, {
