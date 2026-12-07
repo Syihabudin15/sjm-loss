@@ -41,8 +41,6 @@ function createGuestBookWhatsAppMessage(
     "Berikut detail kunjungan yang Anda isi:",
     `Nama: ${formatMessageValue(guest.name, 150)}`,
     `Nomor telepon: ${formatMessageValue(guest.phone, 30)}`,
-    `Email: ${formatMessageValue(guest.email, 150)}`,
-    `Alamat: ${formatMessageValue(guest.address, 300)}`,
     `Tanggal: ${visitDate}`,
     `Keperluan: ${formatMessageValue(guest.desc, 1000)}`,
     "Peserta:",

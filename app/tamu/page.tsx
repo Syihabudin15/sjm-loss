@@ -265,44 +265,6 @@ export default function GuestSelfRegistrationPage() {
                 </div>
                 <div className="sm:col-span-2">
                   <label
-                    htmlFor="guest-email"
-                    className="mb-1.5 block text-sm font-medium text-slate-700"
-                  >
-                    Email
-                  </label>
-                  <Input
-                    id="guest-email"
-                    size="large"
-                    type="email"
-                    autoComplete="email"
-                    maxLength={150}
-                    placeholder="nama@email.com"
-                    value={form.email}
-                    onChange={(event) =>
-                      setForm({ ...form, email: event.target.value })
-                    }
-                  />
-                </div>
-                <div className="sm:col-span-2">
-                  <label
-                    htmlFor="guest-address"
-                    className="mb-1.5 block text-sm font-medium text-slate-700"
-                  >
-                    Alamat
-                  </label>
-                  <Input.TextArea
-                    id="guest-address"
-                    rows={2}
-                    maxLength={500}
-                    placeholder="Masukkan alamat"
-                    value={form.address}
-                    onChange={(event) =>
-                      setForm({ ...form, address: event.target.value })
-                    }
-                  />
-                </div>
-                <div className="sm:col-span-2">
-                  <label
                     htmlFor="guest-purpose"
                     className="mb-1.5 block text-sm font-medium text-slate-700"
                   >
@@ -367,16 +329,6 @@ export default function GuestSelfRegistrationPage() {
                         value={participant.phone}
                         onChange={(event) =>
                           updateParticipant(index, "phone", event.target.value)
-                        }
-                      />
-                      <Input
-                        aria-label={`Keterangan peserta ${index + 1}`}
-                        className="sm:col-span-2"
-                        placeholder="Keterangan/Jabatan (opsional)"
-                        maxLength={500}
-                        value={participant.desc}
-                        onChange={(event) =>
-                          updateParticipant(index, "desc", event.target.value)
                         }
                       />
                       <Button
