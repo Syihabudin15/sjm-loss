@@ -29,8 +29,7 @@ function createGuestBookWhatsAppMessage(
         .map(
           (participant, index) =>
             `${index + 1}. ${formatMessageValue(participant.name, 150)} | ` +
-            `Telepon: ${formatMessageValue(participant.phone, 30)} | ` +
-            `Keterangan: ${formatMessageValue(participant.desc, 200)}`,
+            `Telepon: ${formatMessageValue(participant.phone, 30)} | `,
         )
         .join("\n")
     : "-";
@@ -43,10 +42,10 @@ function createGuestBookWhatsAppMessage(
     `Nama: ${formatMessageValue(guest.name, 150)}`,
     `Nomor telepon: ${formatMessageValue(guest.phone, 30)}`,
     `Email: ${formatMessageValue(guest.email, 150)}`,
-    `Alamat / instansi: ${formatMessageValue(guest.address, 300)}`,
-    `Tanggal kunjungan: ${visitDate}`,
+    `Alamat: ${formatMessageValue(guest.address, 300)}`,
+    `Tanggal: ${visitDate}`,
     `Keperluan: ${formatMessageValue(guest.desc, 1000)}`,
-    "Peserta lain:",
+    "Peserta:",
     participants,
     "",
     "Data kunjungan Anda telah tercatat di buku tamu.",
@@ -74,8 +73,7 @@ function lockedResponse(message: string) {
 export async function GET(request: NextRequest) {
   return NextResponse.json(
     {
-      alreadySubmitted:
-        request.cookies.get(SUBMISSION_COOKIE)?.value === "1",
+      alreadySubmitted: request.cookies.get(SUBMISSION_COOKIE)?.value === "1",
     },
     { headers: { "Cache-Control": "no-store" } },
   );

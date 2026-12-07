@@ -167,14 +167,17 @@ export default function GuestSelfRegistrationPage() {
             <EnvironmentOutlined className="text-2xl" />
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-            Buku Tamu Koperasi
+            Buku Tamu {process.env.NEXT_PUBLIC_APP_FULLNAME}
           </h1>
           <p className="mt-2 text-sm text-slate-600">
-            Silakan isi data kunjungan Anda saat berada di kantor koperasi.
+            Silakan isi data kunjungan Anda.
           </p>
         </div>
 
-        <Card className="rounded-2xl shadow-sm" styles={{ body: { padding: 20 } }}>
+        <Card
+          className="rounded-2xl shadow-sm"
+          styles={{ body: { padding: 20 } }}
+        >
           {checkingSubmission ? (
             <div className="flex items-center justify-center gap-3 py-12 text-sm text-slate-500">
               <Spin />
@@ -184,12 +187,12 @@ export default function GuestSelfRegistrationPage() {
             <div className="py-8 text-center">
               <CheckCircleOutlined className="text-5xl text-emerald-500" />
               <h2 className="mt-4 text-xl font-semibold text-slate-900">
-                {submitted ? "Terima kasih!" : "Pengisian hari ini sudah tercatat"}
+                {submitted
+                  ? "Terima kasih!"
+                  : "Pengisian hari ini sudah tercatat"}
               </h2>
               <p className="mx-auto mt-2 max-w-md text-sm text-slate-600">
-                {submitted
-                  ? successMessage
-                  : blockedMessage}
+                {submitted ? successMessage : blockedMessage}
               </p>
               {submitted && !whatsappSent && (
                 <Alert
@@ -223,14 +226,15 @@ export default function GuestSelfRegistrationPage() {
                     htmlFor="guest-name"
                     className="mb-1.5 block text-sm font-medium text-slate-700"
                   >
-                    Nama lengkap <span className="text-red-500">*</span>
+                    Nama lengkap/Instansi{" "}
+                    <span className="text-red-500">*</span>
                   </label>
                   <Input
                     id="guest-name"
                     size="large"
                     autoComplete="name"
                     maxLength={150}
-                    placeholder="Masukkan nama lengkap"
+                    placeholder="Masukkan nama lengkap pribadi / instansi"
                     value={form.name}
                     onChange={(event) =>
                       setForm({ ...form, name: event.target.value })
@@ -284,13 +288,13 @@ export default function GuestSelfRegistrationPage() {
                     htmlFor="guest-address"
                     className="mb-1.5 block text-sm font-medium text-slate-700"
                   >
-                    Alamat / instansi
+                    Alamat
                   </label>
                   <Input.TextArea
                     id="guest-address"
                     rows={2}
                     maxLength={500}
-                    placeholder="Masukkan alamat atau nama instansi"
+                    placeholder="Masukkan alamat"
                     value={form.address}
                     onChange={(event) =>
                       setForm({ ...form, address: event.target.value })
@@ -302,8 +306,7 @@ export default function GuestSelfRegistrationPage() {
                     htmlFor="guest-purpose"
                     className="mb-1.5 block text-sm font-medium text-slate-700"
                   >
-                    Keperluan kunjungan{" "}
-                    <span className="text-red-500">*</span>
+                    Keperluan kunjungan <span className="text-red-500">*</span>
                   </label>
                   <Input.TextArea
                     id="guest-purpose"
@@ -322,9 +325,7 @@ export default function GuestSelfRegistrationPage() {
               <section className="rounded-xl border border-slate-200 p-3 sm:p-4">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h2 className="font-semibold text-slate-800">
-                      Peserta lain
-                    </h2>
+                    <h2 className="font-semibold text-slate-800">Peserta</h2>
                     <p className="text-xs text-slate-500">Opsional</p>
                   </div>
                   <Button
@@ -371,7 +372,7 @@ export default function GuestSelfRegistrationPage() {
                       <Input
                         aria-label={`Keterangan peserta ${index + 1}`}
                         className="sm:col-span-2"
-                        placeholder="Keterangan (opsional)"
+                        placeholder="Keterangan/Jabatan (opsional)"
                         maxLength={500}
                         value={participant.desc}
                         onChange={(event) =>
@@ -386,7 +387,8 @@ export default function GuestSelfRegistrationPage() {
                           setForm({
                             ...form,
                             participants: form.participants.filter(
-                              (_, participantIndex) => participantIndex !== index,
+                              (_, participantIndex) =>
+                                participantIndex !== index,
                             ),
                           })
                         }

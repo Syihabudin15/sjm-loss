@@ -48,6 +48,17 @@ field `file` kosong. Foto diambil dari kamera (maksimal 10 foto JPEG per
 kunjungan), diberi watermark nama, waktu, alamat, dan koordinat, lalu disimpan
 di Azure. Kamera serta geolocation memerlukan HTTPS.
 
+## BRIAPI transfer
+
+Atur `TX_MODE=sandbox`, `TX_BASE_URL=https://sandbox.partner.api.bri.co.id`,
+`TX_CLIENT_ID`, dan `TX_CLIENT_SECRET` di environment server. Pastikan host
+`TX_BASE_URL` cocok dengan `TX_MODE`; aplikasi menolak konfigurasi yang
+berbeda. Transfer dilakukan melalui halaman `/transfer` dan endpoint
+`POST /api/transfer`. Kredensial BRIAPI hanya digunakan di server.
+Untuk permintaan SNAP, atur juga `TX_SECRET_KEY` sebagai private key RSA PEM
+yang public key-nya terdaftar untuk `TX_CLIENT_ID`, serta `TX_PARTNER_ID` dan
+`TX_CHANNEL_ID`.
+
 ## Midtrans (fondasi)
 
 Atur `MIDTRANS_SERVER_KEY` sebagai secret server dan `MIDTRANS_IS_PRODUCTION`
