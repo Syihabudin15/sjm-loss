@@ -174,7 +174,7 @@ export default function Page() {
               <Button
                 className="!h-11 !border-0 !font-semibold !text-blue-700 shadow-lg"
                 icon={<DownloadOutlined />}
-                onClick={printFormSimulasi}
+                onClick={() => printFormSimulasi()}
                 size="large"
               >
                 Download Form Simulasi

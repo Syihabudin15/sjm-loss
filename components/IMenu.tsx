@@ -75,7 +75,7 @@ export const listMenuUI: IMenuType[] = [
     availableAccess: ["read", "update", "showpercent", "update_bop", "deviasi"],
   },
   {
-    label: "Download Form Pembiayaan",
+    label: "Download Forms",
     key: "/forms",
     icon: <FileTextOutlined />,
     needaccess: true,
