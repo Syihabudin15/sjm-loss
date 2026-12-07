@@ -18,6 +18,7 @@ import {
   EnvironmentOutlined,
   InfoCircleOutlined,
   PlusCircleOutlined,
+  PrinterOutlined,
   SearchOutlined,
   UserOutlined,
 } from "@ant-design/icons";
@@ -43,6 +44,8 @@ import {
 import { HookAPI } from "antd/lib/modal/useModal";
 import moment from "moment";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useUser } from "@/components/UserContext";
+import { printFormSimulasi } from "@/components/pdfutils/etc/printFormSimulasi";
 import { SimulasiAutomation } from "./util";
 
 type LocationField = "province" | "city" | "district" | "ward";
@@ -73,6 +76,7 @@ export default function Page() {
   });
   const dataRequestRef = useRef(0);
   const { modal } = App.useApp();
+  const currentUser = useUser();
 
   const getData = useCallback(async () => {
     const requestId = ++dataRequestRef.current;
@@ -478,8 +482,23 @@ export default function Page() {
                       ]}
                     />
 
+                    <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
+                      <Button
+                        icon={<PrinterOutlined />}
+                        onClick={() =>
+                          printFormSimulasi(currentUser, {
+                            fullname: record.Debitur.fullname,
+                            nopen: record.debiturNopen,
+                            birthdate: record.Debitur.birthdate,
+                            salary: record.Debitur.salary,
+                          })
+                        }
+                      >
+                        Cetak Form Simulasi
+                      </Button>
+
                     {(isDailyActivity || record.ots_status === "PROSES") && (
-                      <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
+                      <>
                         {isDailyActivity && (
                           <Button
                             icon={<CalculatorOutlined />}
@@ -600,8 +619,9 @@ export default function Page() {
                             </Popover>
                           </>
                         )}
-                      </div>
+                      </>
                     )}
+                    </div>
                   </Card>
                 ))}
               </div>

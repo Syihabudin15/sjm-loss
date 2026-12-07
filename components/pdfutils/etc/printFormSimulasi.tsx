@@ -2,7 +2,46 @@
 
 import { IUser } from "@/libs/IInterfaces";
 
-const generateFormSimulasi = (user?: IUser) => `<!doctype html>
+export interface FormSimulasiApplicant {
+  fullname?: string | null;
+  nopen?: string | null;
+  birthdate?: Date | string | null;
+  salary?: number | null;
+}
+
+const escapeHtml = (value: string) => {
+  const characters: Record<string, string> = {
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  };
+
+  return value.replace(/[&<>"']/g, (character) => characters[character]);
+};
+
+const generateFormSimulasi = (
+  user?: Pick<IUser, "fullname" | "phone">,
+  applicant?: FormSimulasiApplicant,
+) => {
+  const birthdate = applicant?.birthdate
+    ? new Date(applicant.birthdate).toLocaleDateString("id-ID", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+      })
+    : "";
+  const salary =
+    applicant?.salary == null
+      ? ""
+      : new Intl.NumberFormat("id-ID", {
+          style: "currency",
+          currency: "IDR",
+          maximumFractionDigits: 0,
+        }).format(applicant.salary);
+
+  return `<!doctype html>
 <html lang="id">
   <head>
     <meta charset="utf-8" />
@@ -316,11 +355,11 @@ const generateFormSimulasi = (user?: IUser) => `<!doctype html>
         <div class="officer-card">
           <div class="officer-row">
             <span>Nama Petugas</span><span>:</span>
-            <span class="fill-line">${user?.fullname || ""}</span>
+            <span class="fill-line">${escapeHtml(user?.fullname || "")}</span>
           </div>
           <div class="officer-row">
             <span>No. Telepon</span><span>:</span>
-            <span class="fill-line">${user?.phone || ""}</span>
+            <span class="fill-line">${escapeHtml(user?.phone || "")}</span>
           </div>
           <div class="officer-row">
             <span>Tanggal</span><span>:</span>
@@ -333,16 +372,16 @@ const generateFormSimulasi = (user?: IUser) => `<!doctype html>
         <h2 class="section-title">Data Pemohon</h2>
         <div class="applicant-grid">
           <div class="field-row">
-            <span class="field-label">Nama Pemohon</span><span>:</span><span class="fill-line"></span>
+            <span class="field-label">Nama Pemohon</span><span>:</span><span class="fill-line">${escapeHtml(applicant?.fullname || "")}</span>
           </div>
           <div class="field-row">
-            <span class="field-label">Tanggal Lahir</span><span>:</span><span class="fill-line"></span>
+            <span class="field-label">Tanggal Lahir</span><span>:</span><span class="fill-line">${escapeHtml(birthdate)}</span>
           </div>
           <div class="field-row">
-            <span class="field-label">Nomor Pensiun</span><span>:</span><span class="fill-line"></span>
+            <span class="field-label">Nomor Pensiun</span><span>:</span><span class="fill-line">${escapeHtml(applicant?.nopen || "")}</span>
           </div>
           <div class="field-row">
-            <span class="field-label">Gaji / Penghasilan</span><span>:</span><span class="fill-line"></span>
+            <span class="field-label">Gaji / Penghasilan</span><span>:</span><span class="fill-line">${escapeHtml(salary)}</span>
           </div>
         </div>
       </section>
@@ -421,9 +460,13 @@ const generateFormSimulasi = (user?: IUser) => `<!doctype html>
     </main>
   </body>
 </html>`;
+};
 
-export const printFormSimulasi = (user?: IUser) => {
-  const htmlContent = generateFormSimulasi(user);
+export const printFormSimulasi = (
+  user?: Pick<IUser, "fullname" | "phone">,
+  applicant?: FormSimulasiApplicant,
+) => {
+  const htmlContent = generateFormSimulasi(user, applicant);
   const printWindow = window.open("", "_blank");
 
   if (!printWindow) {
