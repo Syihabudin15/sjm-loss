@@ -270,10 +270,10 @@ const generateFormSimulasi = (user?: IUser) => `<!doctype html>
         left: 0;
         padding-top: 3mm;
         display: grid;
-        grid-template-columns: 1.1fr 1.1fr 1.4fr;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         grid-template-areas:
-          "phone email website"
-          "address address address";
+          "phone whatsapp email website"
+          "address address address address";
         gap: 3mm;
         border-top: 3px solid var(--blue);
         color: #475467;
@@ -282,6 +282,7 @@ const generateFormSimulasi = (user?: IUser) => `<!doctype html>
       }
 
       .footer-phone { grid-area: phone; }
+      .footer-whatsapp { grid-area: whatsapp; }
       .footer-email { grid-area: email; }
       .footer-website { grid-area: website; }
       .footer-address { grid-area: address; }
@@ -405,7 +406,6 @@ const generateFormSimulasi = (user?: IUser) => `<!doctype html>
           <ol class="monthly-note-list">
             <li>Simulasi ini merupakan perkiraan. Besaran plafon, biaya, dan angsuran dapat berubah karna perbedaan waktu dan sesuai hasil verifikasi pemberi pembiayaan.</li>
             <li>Blokir Angsuran adalah angsuran yang ditahan pemberi pinjaman diawal masa pinjaman untuk proses takeover dan pemindahan gaji (jika mutasi) pensiun.</li>
-            <li>Retensi angsuran adalah angsuran yang dijadikan Jaminan yang berfungsi serupa untuk menanggung masa pemeliharaan</li>
           </ol>
         </div>
       </section>
@@ -413,6 +413,7 @@ const generateFormSimulasi = (user?: IUser) => `<!doctype html>
 
       <footer class="footer">
         <div class="footer-item footer-phone"><strong>Telepon</strong><br />${process.env.NEXT_PUBLIC_APP_COMPANY_PHONE || "-"}</div>
+        <div class="footer-item footer-whatsapp"><strong>Whatsapp</strong><br />${process.env.NEXT_PUBLIC_APP_COMPANY_WHATSAPP || "0813-1329-3991"}</div>
         <div class="footer-item footer-email"><strong>Email</strong><br />${process.env.NEXT_PUBLIC_APP_COMPANY_EMAIL || "-"}</div>
         <div class="footer-item footer-website"><strong>Website</strong><br />www.sjm.biz.id</div>
         <div class="footer-item footer-address"><strong>Alamat:</strong> ${process.env.NEXT_PUBLIC_APP_COMPANY_ADDRESS || "-"}</div>
