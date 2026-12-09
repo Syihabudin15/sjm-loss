@@ -2,16 +2,16 @@
 
 import { FormInput } from "@/components";
 import {
-  GetSisaPokokMargin,
   IDRFormat,
   IDRToNumber,
   serializeForApi,
 } from "@/components/utils/PembiayaanUtil";
-import { IActionTable, IDapem, IPageProps, ISumdan } from "@/libs/IInterfaces";
+import { IActionTable, IPageProps, ISumdan } from "@/libs/IInterfaces";
 import { useAccess } from "@/libs/Permission";
 import {
   BankOutlined,
   CalendarOutlined,
+  CloudUploadOutlined,
   DeleteOutlined,
   DollarCircleOutlined,
   EditOutlined,
@@ -33,7 +33,6 @@ import {
   Divider,
   Input,
   Modal,
-  Progress,
   Table,
   TableProps,
   Tabs,
@@ -580,6 +579,17 @@ function UpsertSumdan({
                   />
                   <FormInput
                     data={{
+                      label: "Dokumen SK Akad",
+                      mode: "horizontal",
+                      type: "upload",
+                      accept: ".pdf,.doc,.docx",
+                      value: data.sk_akad || undefined,
+                      onChange: (e: string | undefined) =>
+                        setData({ ...data, sk_akad: e || "" }),
+                    }}
+                  />
+                  <FormInput
+                    data={{
                       label: "PIC",
                       mode: "horizontal",
                       required: true,
@@ -589,6 +599,85 @@ function UpsertSumdan({
                     }}
                   />
                 </div>
+              </div>
+            ),
+          },
+          {
+            key: "dokumen",
+            label: (
+              <>
+                <CloudUploadOutlined /> Dokumen
+              </>
+            ),
+            children: (
+              <div className="space-y-4 py-2">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  <Card size="small" className="h-full rounded-xl">
+                    <div className="mb-3">
+                      <h3 className="font-semibold text-slate-800">
+                        Form Pengajuan
+                      </h3>
+                      <p className="text-xs text-slate-500">
+                        Form kosong untuk digunakan saat pengajuan
+                      </p>
+                    </div>
+                    <FormInput
+                      data={{
+                        label: "File form",
+                        mode: "vertical",
+                        type: "upload",
+                        accept: ".pdf,.doc,.docx,.xls,.xlsx",
+                        value: data.form || undefined,
+                        onChange: (e: string | undefined) =>
+                          setData({ ...data, form: e || null }),
+                      }}
+                    />
+                    {data.form && (
+                      <a
+                        className="mt-3 inline-flex text-sm font-medium text-blue-600 hover:text-blue-700"
+                        href={data.form}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Lihat file form
+                      </a>
+                    )}
+                  </Card>
+                  <Card size="small" className="h-full rounded-xl">
+                    <div className="mb-3">
+                      <h3 className="font-semibold text-slate-800">
+                        Contoh Form
+                      </h3>
+                      <p className="text-xs text-slate-500">
+                        Contoh form yang sudah terisi sebagai panduan
+                      </p>
+                    </div>
+                    <FormInput
+                      data={{
+                        label: "File contoh form",
+                        mode: "vertical",
+                        type: "upload",
+                        accept: ".pdf,.doc,.docx,.xls,.xlsx",
+                        value: data.form_example || undefined,
+                        onChange: (e: string | undefined) =>
+                          setData({ ...data, form_example: e || null }),
+                      }}
+                    />
+                    {data.form_example && (
+                      <a
+                        className="mt-3 inline-flex text-sm font-medium text-blue-600 hover:text-blue-700"
+                        href={data.form_example}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Lihat contoh form
+                      </a>
+                    )}
+                  </Card>
+                </div>
+                <p className="text-xs text-slate-500">
+                  Format yang didukung: PDF, Word, dan Excel.
+                </p>
               </div>
             ),
           },
@@ -623,7 +712,7 @@ function UpsertSumdan({
                         setData({ ...data, c_account_sumdan: IDRToNumber(e) }),
                     }}
                   />
-                  {/* <FormInput
+                  <FormInput
                     data={{
                       label: "Provisi %",
                       mode: "horizontal",
@@ -635,7 +724,7 @@ function UpsertSumdan({
                           c_provisi_sumdan: parseFloat(e || "0"),
                         }),
                     }}
-                  /> */}
+                  />
                   <FormInput
                     data={{
                       label: "DSR/DBR %",
@@ -692,7 +781,7 @@ function UpsertSumdan({
                         setData({ ...data, c_adm: parseFloat(e) }),
                     }}
                   />
-                  {/* <FormInput
+                  <FormInput
                     data={{
                       label: "Provisi",
                       mode: "horizontal",
@@ -701,7 +790,7 @@ function UpsertSumdan({
                       onChange: (e: any) =>
                         setData({ ...data, c_provisi: IDRToNumber(e) }),
                     }}
-                  /> */}
+                  />
                   <FormInput
                     data={{
                       label: "Tatalaksana",
@@ -732,7 +821,7 @@ function UpsertSumdan({
                         setData({ ...data, c_information: IDRToNumber(e) }),
                     }}
                   />
-                  {/* <FormInput
+                  <FormInput
                     data={{
                       label: "Materai",
                       mode: "horizontal",
@@ -741,7 +830,7 @@ function UpsertSumdan({
                       onChange: (e: any) =>
                         setData({ ...data, c_stamps: IDRToNumber(e) }),
                     }}
-                  /> */}
+                  />
                   <FormInput
                     data={{
                       label: "Maks Tatalaksana",
@@ -780,6 +869,44 @@ function UpsertSumdan({
                       value: IDRFormat(data.rounded || 0),
                       onChange: (e: any) =>
                         setData({ ...data, rounded: IDRToNumber(e || "0") }),
+                    }}
+                  />
+                  <FormInput
+                    data={{
+                      label: "Izinkan SJM Notify",
+                      mode: "horizontal",
+                      type: "select",
+                      value: data.allow_bot,
+                      options: [
+                        { label: "Ya", value: true },
+                        { label: "Tidak", value: false },
+                      ],
+                      onChange: (e: boolean) =>
+                        setData({ ...data, allow_bot: e }),
+                    }}
+                  />
+                  <FormInput
+                    data={{
+                      label: "ID Grup Notifikasi",
+                      mode: "horizontal",
+                      hidden: !data.allow_bot,
+                      type: "text",
+                      value: data.group_id,
+                      onChange: (e: string | null) =>
+                        setData({ ...data, group_id: e || null }),
+                    }}
+                  />
+                  <FormInput
+                    data={{
+                      label: "Status",
+                      mode: "horizontal",
+                      type: "select",
+                      value: data.status,
+                      options: [
+                        { label: "Aktif", value: true },
+                        { label: "Nonaktif", value: false },
+                      ],
+                      onChange: (e: boolean) => setData({ ...data, status: e }),
                     }}
                   />
                 </div>
@@ -1101,9 +1228,6 @@ function UpsertProduk({
 
   const handleSave = async () => {
     setLoading(true);
-    if ("Dapem" in data) {
-      delete data.Dapem;
-    }
     await fetch("/api/produk", {
       method: record ? "PUT" : "POST",
       body: JSON.stringify({ ...data, sumdanId: sumdan.id }),
@@ -1148,136 +1272,422 @@ function UpsertProduk({
       style={{ top: 20 }}
       destroyOnHidden
     >
-      <div className="flex flex-col sm:flex-row gap-8">
-        <div className="flex-1 flex flex-col gap-1">
-          <div className="hidden">
-            <FormInput
-              data={{
-                label: "ID",
-                mode: "horizontal",
-                type: "text",
-                value: data.id,
-                onChange: (e: string) => setData({ ...data, id: e }),
-              }}
-            />
-          </div>
-          <FormInput
-            data={{
-              label: "Produk Pembiayaan",
-              mode: "horizontal",
-              required: true,
-              type: "text",
-              value: data.name,
-              onChange: (e: string) => setData({ ...data, name: e }),
-            }}
-          />
-          <FormInput
-            data={{
-              label: "Min Usia",
-              mode: "horizontal",
-              required: true,
-              type: "number",
-              value: data.min_age,
-              onChange: (e: any) =>
-                setData({ ...data, min_age: parseInt(e || "0") }),
-            }}
-          />
-          <FormInput
-            data={{
-              label: "Maks Usia",
-              mode: "horizontal",
-              required: true,
-              type: "number",
-              value: data.max_age,
-              onChange: (e: any) =>
-                setData({ ...data, max_age: parseInt(e || "0") }),
-            }}
-          />
-          <FormInput
-            data={{
-              label: "Usia Lunas",
-              mode: "horizontal",
-              required: true,
-              type: "number",
-              value: data.max_paid,
-              onChange: (e: any) =>
-                setData({ ...data, max_paid: parseInt(e || "0") }),
-            }}
-          />
-          <FormInput
-            data={{
-              label: "Max Tenor",
-              mode: "horizontal",
-              required: true,
-              type: "number",
-              value: data.max_tenor,
-              onChange: (e: any) =>
-                setData({ ...data, max_tenor: parseInt(e || "0") }),
-            }}
-          />
-          <FormInput
-            data={{
-              label: "Max Plafond",
-              mode: "horizontal",
-              required: true,
-              type: "text",
-              value: IDRFormat(data.max_plafond),
-              onChange: (e: any) =>
-                setData({ ...data, max_plafond: IDRToNumber(e || "0") }),
-            }}
-          />
-        </div>
-        <div className="flex-1 flex flex-col gap-1">
-          <FormInput
-            data={{
-              label: "Margin Mitra",
-              mode: "horizontal",
-              type: "number",
-              required: true,
-              value: data.c_margin_sumdan,
-              onChange: (e: any) =>
-                setData({ ...data, c_margin_sumdan: parseFloat(e || "0") }),
-            }}
-          />
-          <FormInput
-            data={{
-              label: "Margin",
-              mode: "horizontal",
-              type: "number",
-              required: true,
-              value: data.c_margin,
-              suffix: `${data.c_margin_sumdan + data.c_margin}%`,
-              onChange: (e: any) =>
-                setData({ ...data, c_margin: parseFloat(e || "0") }),
-            }}
-          />
-          <FormInput
-            data={{
-              label: "Asuransi",
-              mode: "horizontal",
-              type: "number",
-              required: true,
-              value: data.c_insurance,
-              onChange: (e: any) =>
-                setData({ ...data, c_insurance: parseFloat(e || "0") }),
-            }}
-          />
-          <FormInput
-            data={{
-              label: "Jenis Margin",
-              mode: "horizontal",
-              type: "select",
-              required: true,
-              options: [
-                { label: "FLAT", value: "FLAT" },
-                { label: "ANUITAS", value: "ANUITAS" },
-              ],
-              value: data.margin_type,
-              onChange: (e: any) => setData({ ...data, margin_type: e }),
-            }}
-          />
-        </div>
-      </div>
+      <Tabs
+        defaultActiveKey="produk"
+        items={[
+          {
+            key: "produk",
+            label: "Data Produk",
+            children: (
+              <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
+                <div className="hidden">
+                  <FormInput
+                    data={{
+                      label: "ID",
+                      mode: "horizontal",
+                      type: "text",
+                      value: data.id,
+                      onChange: (e: string) => setData({ ...data, id: e }),
+                    }}
+                  />
+                </div>
+                <FormInput
+                  data={{
+                    label: "Produk Pembiayaan",
+                    mode: "horizontal",
+                    required: true,
+                    type: "text",
+                    value: data.name,
+                    onChange: (e: string) => setData({ ...data, name: e }),
+                  }}
+                />
+                <FormInput
+                  data={{
+                    label: "Min Usia",
+                    mode: "horizontal",
+                    required: true,
+                    type: "number",
+                    value: data.min_age,
+                    onChange: (e: any) =>
+                      setData({ ...data, min_age: parseInt(e || "0") }),
+                  }}
+                />
+                <FormInput
+                  data={{
+                    label: "Maks Usia",
+                    mode: "horizontal",
+                    required: true,
+                    type: "number",
+                    value: data.max_age,
+                    onChange: (e: any) =>
+                      setData({ ...data, max_age: parseInt(e || "0") }),
+                  }}
+                />
+                <FormInput
+                  data={{
+                    label: "Usia Lunas",
+                    mode: "horizontal",
+                    required: true,
+                    type: "number",
+                    value: data.max_paid,
+                    onChange: (e: any) =>
+                      setData({ ...data, max_paid: parseInt(e || "0") }),
+                  }}
+                />
+                <FormInput
+                  data={{
+                    label: "Max Tenor",
+                    mode: "horizontal",
+                    required: true,
+                    type: "number",
+                    value: data.max_tenor,
+                    onChange: (e: any) =>
+                      setData({ ...data, max_tenor: parseInt(e || "0") }),
+                  }}
+                />
+                <FormInput
+                  data={{
+                    label: "Max Plafond",
+                    mode: "horizontal",
+                    required: true,
+                    type: "text",
+                    value: IDRFormat(data.max_plafond),
+                    onChange: (e: any) =>
+                      setData({ ...data, max_plafond: IDRToNumber(e || "0") }),
+                  }}
+                />
+                <FormInput
+                  data={{
+                    label: "Status",
+                    mode: "horizontal",
+                    type: "select",
+                    value: data.status,
+                    options: [
+                      { label: "Aktif", value: true },
+                      { label: "Nonaktif", value: false },
+                    ],
+                    onChange: (e: boolean) => setData({ ...data, status: e }),
+                  }}
+                />
+              </div>
+            ),
+          },
+          {
+            key: "biaya",
+            label: "Margin & Biaya",
+            children: (
+              <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
+                <FormInput
+                  data={{
+                    label: "Margin Mitra",
+                    mode: "horizontal",
+                    type: "number",
+                    required: true,
+                    value: data.c_margin_sumdan,
+                    onChange: (e: any) =>
+                      setData({
+                        ...data,
+                        c_margin_sumdan: parseFloat(e || "0"),
+                      }),
+                  }}
+                />
+                <FormInput
+                  data={{
+                    label: "Margin",
+                    mode: "horizontal",
+                    type: "number",
+                    required: true,
+                    value: data.c_margin,
+                    suffix: `${data.c_margin_sumdan + data.c_margin}%`,
+                    onChange: (e: any) =>
+                      setData({ ...data, c_margin: parseFloat(e || "0") }),
+                  }}
+                />
+                <FormInput
+                  data={{
+                    label: "Adm Mitra",
+                    mode: "horizontal",
+                    type: "number",
+                    required: true,
+                    value: data.c_adm_sumdan,
+                    onChange: (e: any) =>
+                      setData({ ...data, c_adm_sumdan: parseFloat(e || "0") }),
+                  }}
+                />
+                <FormInput
+                  data={{
+                    label: "Adm Koperasi",
+                    mode: "horizontal",
+                    type: "number",
+                    required: true,
+                    value: data.c_adm,
+                    onChange: (e: any) =>
+                      setData({ ...data, c_adm: parseFloat(e || "0") }),
+                  }}
+                />
+                <FormInput
+                  data={{
+                    label: "Provisi Mitra",
+                    mode: "horizontal",
+                    type: "number",
+                    required: true,
+                    value: data.c_provisi,
+                    suffix: `${data.c_adm_sumdan + data.c_adm + data.c_provisi}%`,
+                    onChange: (e: any) =>
+                      setData({ ...data, c_provisi: parseFloat(e || "0") }),
+                  }}
+                />
+                <FormInput
+                  data={{
+                    label: "Asuransi",
+                    mode: "horizontal",
+                    type: "number",
+                    required: true,
+                    value: data.c_insurance,
+                    onChange: (e: any) =>
+                      setData({ ...data, c_insurance: parseFloat(e || "0") }),
+                  }}
+                />
+                <FormInput
+                  data={{
+                    label: "Buka Rekening",
+                    mode: "horizontal",
+                    type: "text",
+                    value: IDRFormat(data.c_account),
+                    onChange: (e: string) =>
+                      setData({ ...data, c_account: IDRToNumber(e || "0") }),
+                  }}
+                />
+                <FormInput
+                  data={{
+                    label: "Tatalaksana",
+                    mode: "horizontal",
+                    type: "text",
+                    value: IDRFormat(data.c_gov),
+                    onChange: (e: string) =>
+                      setData({ ...data, c_gov: IDRToNumber(e || "0") }),
+                  }}
+                />
+                <FormInput
+                  data={{
+                    label: "Data Informasi",
+                    mode: "horizontal",
+                    type: "text",
+                    value: IDRFormat(data.c_information),
+                    onChange: (e: string) =>
+                      setData({
+                        ...data,
+                        c_information: IDRToNumber(e || "0"),
+                      }),
+                  }}
+                />
+                <FormInput
+                  data={{
+                    label: "Inject Asuransi",
+                    mode: "horizontal",
+                    type: "text",
+                    value: IDRFormat(data.c_inj_ass),
+                    onChange: (e: string) =>
+                      setData({ ...data, c_inj_ass: IDRToNumber(e || "0") }),
+                  }}
+                />
+                <FormInput
+                  data={{
+                    label: "Jenis Margin",
+                    mode: "horizontal",
+                    type: "select",
+                    required: true,
+                    options: [
+                      { label: "FLAT", value: "FLAT" },
+                      { label: "ANUITAS", value: "ANUITAS" },
+                    ],
+                    value: data.margin_type,
+                    onChange: (e: typeof data.margin_type) =>
+                      setData({ ...data, margin_type: e }),
+                  }}
+                />
+              </div>
+            ),
+          },
+          {
+            key: "fee",
+            label: "Fee & NED",
+            children: (
+              <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
+                <FormInput
+                  data={{
+                    label: "Fee AO %",
+                    mode: "horizontal",
+                    type: "number",
+                    value: data.c_fee_ao,
+                    onChange: (e: string) =>
+                      setData({ ...data, c_fee_ao: parseFloat(e || "0") }),
+                  }}
+                />
+                <FormInput
+                  data={{
+                    label: "Fee KUP %",
+                    mode: "horizontal",
+                    type: "number",
+                    value: data.c_fee_kup,
+                    onChange: (e: string) =>
+                      setData({ ...data, c_fee_kup: parseFloat(e || "0") }),
+                  }}
+                />
+                <FormInput
+                  data={{
+                    label: "Fee Koordinator %",
+                    mode: "horizontal",
+                    type: "number",
+                    value: data.c_fee_coord,
+                    onChange: (e: string) =>
+                      setData({ ...data, c_fee_coord: parseFloat(e || "0") }),
+                  }}
+                />
+                <FormInput
+                  data={{
+                    label: "Fee Pusat %",
+                    mode: "horizontal",
+                    type: "number",
+                    value: data.c_fee_central,
+                    onChange: (e: string) =>
+                      setData({ ...data, c_fee_central: parseFloat(e || "0") }),
+                  }}
+                />
+                <FormInput
+                  data={{
+                    label: "Fee Aplikasi %",
+                    mode: "horizontal",
+                    type: "number",
+                    value: data.c_fee_app,
+                    onChange: (e: string) =>
+                      setData({ ...data, c_fee_app: parseFloat(e || "0") }),
+                  }}
+                />
+                <FormInput
+                  data={{
+                    label: "Fee Gaji %",
+                    mode: "horizontal",
+                    type: "number",
+                    value: data.c_fee_salary,
+                    onChange: (e: string) =>
+                      setData({ ...data, c_fee_salary: parseFloat(e || "0") }),
+                  }}
+                />
+                <FormInput
+                  data={{
+                    label: "Fee Fronting %",
+                    mode: "horizontal",
+                    type: "number",
+                    value: data.c_fee_fronting,
+                    onChange: (e: string) =>
+                      setData({
+                        ...data,
+                        c_fee_fronting: parseFloat(e || "0"),
+                      }),
+                  }}
+                />
+                <FormInput
+                  data={{
+                    label: "NED",
+                    mode: "horizontal",
+                    type: "text",
+                    value: IDRFormat(data.c_ned),
+                    onChange: (e: string) =>
+                      setData({ ...data, c_ned: IDRToNumber(e || "0") }),
+                  }}
+                />
+                <FormInput
+                  data={{
+                    label: "NED AO",
+                    mode: "horizontal",
+                    type: "text",
+                    value: IDRFormat(data.c_ned_ao),
+                    onChange: (e: string) =>
+                      setData({ ...data, c_ned_ao: IDRToNumber(e || "0") }),
+                  }}
+                />
+                <FormInput
+                  data={{
+                    label: "NED KUP",
+                    mode: "horizontal",
+                    type: "text",
+                    value: IDRFormat(data.c_ned_kup),
+                    onChange: (e: string) =>
+                      setData({ ...data, c_ned_kup: IDRToNumber(e || "0") }),
+                  }}
+                />
+                <FormInput
+                  data={{
+                    label: "NED Koordinator",
+                    mode: "horizontal",
+                    type: "text",
+                    value: IDRFormat(data.c_ned_coord),
+                    onChange: (e: string) =>
+                      setData({ ...data, c_ned_coord: IDRToNumber(e || "0") }),
+                  }}
+                />
+                <FormInput
+                  data={{
+                    label: "Maks Bpp",
+                    mode: "horizontal",
+                    type: "text",
+                    value: IDRFormat(data.max_bpp),
+                    onChange: (e: string) =>
+                      setData({ ...data, max_bpp: IDRToNumber(e || "0") }),
+                  }}
+                />
+                <FormInput
+                  data={{
+                    label: "Kelipatan Bpp",
+                    mode: "horizontal",
+                    type: "number",
+                    value: data.multiple_bpp,
+                    onChange: (e: string) =>
+                      setData({ ...data, multiple_bpp: parseInt(e || "0") }),
+                  }}
+                />
+                <FormInput
+                  data={{
+                    label: "Minimal Plafond Fee",
+                    mode: "horizontal",
+                    type: "text",
+                    value: IDRFormat(data.min_plafond_fee),
+                    onChange: (e: string) =>
+                      setData({
+                        ...data,
+                        min_plafond_fee: IDRToNumber(e || "0"),
+                      }),
+                  }}
+                />
+                <FormInput
+                  data={{
+                    label: "Fee Koordinator Plafond",
+                    mode: "horizontal",
+                    type: "text",
+                    value: IDRFormat(data.c_fee_coord_plafond),
+                    onChange: (e: string) =>
+                      setData({
+                        ...data,
+                        c_fee_coord_plafond: IDRToNumber(e || "0"),
+                      }),
+                  }}
+                />
+                <FormInput
+                  data={{
+                    label: "Fee Banpot %",
+                    mode: "horizontal",
+                    type: "number",
+                    value: data.c_fee_banpot,
+                    onChange: (e: string) =>
+                      setData({ ...data, c_fee_banpot: parseFloat(e || "0") }),
+                  }}
+                />
+              </div>
+            ),
+          },
+        ]}
+      />
       <div className="flex justify-end gap-4 mt-2">
         <Button onClick={() => setOpen(false)}>Cancel</Button>
         <Button
@@ -1366,13 +1776,36 @@ const defaultProduk: ProdukPembiayaan = {
   name: "",
   c_margin: 0,
   c_margin_sumdan: 0,
+  c_adm: 0,
+  c_adm_sumdan: 0,
+  c_provisi: 0,
+  c_insurance: 0,
+  c_inj_ass: 0,
+  c_account: 0,
+  c_gov: 0,
+  c_information: 0,
   min_age: 0,
   max_age: 0,
   max_paid: 0,
-  c_insurance: 0,
   max_tenor: 0,
   max_plafond: 0,
   margin_type: "ANUITAS",
+  c_fee_ao: 0,
+  c_fee_kup: 0,
+  c_fee_coord: 0,
+  c_fee_central: 0,
+  c_fee_app: 0,
+  c_fee_salary: 0,
+  c_fee_fronting: 0,
+  c_ned: 0,
+  c_ned_ao: 0,
+  c_ned_kup: 0,
+  c_ned_coord: 0,
+  c_fee_coord_plafond: 0,
+  min_plafond_fee: 0,
+  max_bpp: 0,
+  multiple_bpp: 0,
+  c_fee_banpot: 0,
 
   status: true,
   created_at: new Date(),

@@ -21,6 +21,7 @@ import {
   PrinterOutlined,
   SearchOutlined,
   UserOutlined,
+  HistoryOutlined,
 } from "@ant-design/icons";
 import {
   Alert,
@@ -484,6 +485,68 @@ export default function Page() {
 
                     <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
                       <Button
+                        icon={<CalculatorOutlined />}
+                        onClick={() => setOpenSimulasi({ record, open: true })}
+                      ></Button>
+                      {isDailyActivity && (
+                        <>
+                          {record.ots_status === "PENDING" && (
+                            <>
+                              <Popover
+                                title="Konfirmasi proses data ini?"
+                                trigger="click"
+                                placement="topRight"
+                                content={
+                                  <div className="flex justify-end">
+                                    <Button
+                                      size="small"
+                                      type="primary"
+                                      onClick={() =>
+                                        handleUpdate(record.id, "PROSES")
+                                      }
+                                    >
+                                      Ya, proses
+                                    </Button>
+                                  </div>
+                                }
+                              >
+                                <Button
+                                  type="primary"
+                                  icon={<CheckCircleOutlined />}
+                                ></Button>
+                              </Popover>
+                            </>
+                          )}
+                        </>
+                      )}
+                      {record.ots_status === "PROSES" && datastatus && (
+                        <>
+                          <Popover
+                            title="Konfirmasi perpanjangan waktu reset?"
+                            trigger="click"
+                            placement="topRight"
+                            content={
+                              <div className="flex justify-end">
+                                <Button
+                                  size="small"
+                                  type="primary"
+                                  onClick={() =>
+                                    handleUpdate(record.id, "PROSES")
+                                  }
+                                >
+                                  Ya, Perpanjang
+                                </Button>
+                              </div>
+                            }
+                          >
+                            <Button
+                              type="primary"
+                              icon={<HistoryOutlined />}
+                            ></Button>
+                          </Popover>
+                        </>
+                      )}
+                      <Button
                         icon={<PrinterOutlined />}
                         onClick={() =>
                           printFormSimulasi(currentUser, {
@@ -494,133 +557,33 @@ export default function Page() {
                           })
                         }
                       >
-                        Cetak Form Simulasi
+                        Form
                       </Button>
-
-                    {(isDailyActivity || record.ots_status === "PROSES") && (
-                      <>
-                        {isDailyActivity && (
-                          <Button
-                            icon={<CalculatorOutlined />}
-                            onClick={() =>
-                              setOpenSimulasi({ record, open: true })
-                            }
-                          >
-                            Simulasi
-                          </Button>
-                        )}
-                        {record.ots_status === "PENDING" && (
-                          <>
-                            <Popover
-                              title="Konfirmasi proses data ini?"
-                              trigger="click"
-                              placement="topRight"
-                              content={
-                                <div className="flex justify-end">
-                                  <Button
-                                    size="small"
-                                    type="primary"
-                                    onClick={() =>
-                                      handleUpdate(record.id, "PROSES")
-                                    }
-                                  >
-                                    Ya, proses
-                                  </Button>
-                                </div>
-                              }
+                      <Popover
+                        title="Konfirmasi hapus data ini?"
+                        trigger="click"
+                        placement="topRight"
+                        content={
+                          <div className="flex justify-end">
+                            <Button
+                              size="small"
+                              danger
+                              onClick={() => handleUpdate(record.id, "HAPUS")}
                             >
-                              <Button
-                                type="primary"
-                                icon={<CheckCircleOutlined />}
-                              >
-                                Proses
-                              </Button>
-                            </Popover>
-                            <Popover
-                              title="Konfirmasi hapus data ini?"
-                              trigger="click"
-                              placement="topRight"
-                              content={
-                                <div className="flex justify-end">
-                                  <Button
-                                    size="small"
-                                    danger
-                                    onClick={() =>
-                                      handleUpdate(record.id, "HAPUS")
-                                    }
-                                  >
-                                    Ya, hapus
-                                  </Button>
-                                </div>
-                              }
-                            >
-                              <Button
-                                danger
-                                icon={<DeleteOutlined />}
-                                className="ml-auto"
-                              >
-                                Hapus
-                              </Button>
-                            </Popover>
-                          </>
-                        )}
-                        {record.ots_status === "PROSES" && (
-                          <>
-                            <Popover
-                              title="Konfirmasi perpanjangan waktu reset?"
-                              trigger="click"
-                              placement="topRight"
-                              content={
-                                <div className="flex justify-end">
-                                  <Button
-                                    size="small"
-                                    type="primary"
-                                    onClick={() =>
-                                      handleUpdate(record.id, "PROSES")
-                                    }
-                                  >
-                                    Ya, Perpanjang
-                                  </Button>
-                                </div>
-                              }
-                            >
-                              <Button
-                                type="primary"
-                                icon={<CheckCircleOutlined />}
-                              >
-                                Perpanjang
-                              </Button>
-                            </Popover>
-                            <Popover
-                              title="Konfirmasi hapus data ini?"
-                              trigger="click"
-                              placement="topRight"
-                              content={
-                                <div className="flex justify-end">
-                                  <Button
-                                    size="small"
-                                    danger
-                                    onClick={() =>
-                                      handleUpdate(record.id, "HAPUS")
-                                    }
-                                  >
-                                    Ya, hapus
-                                  </Button>
-                                </div>
-                              }
-                            >
-                              <Button
-                                danger
-                                icon={<DeleteOutlined />}
-                                className="ml-auto"
-                              >
-                                Hapus
-                              </Button>
-                            </Popover>
-                          </>
-                        )}
-                      </>
-                    )}
+                              Ya, hapus
+                            </Button>
+                          </div>
+                        }
+                      >
+                        <Button
+                          danger
+                          icon={<DeleteOutlined />}
+                          className="ml-auto"
+                          hidden={["AKTIF", "INREVIEW", "LUNAS"].includes(
+                            record.ots_status,
+                          )}
+                        ></Button>
+                      </Popover>
                     </div>
                   </Card>
                 ))}
@@ -777,7 +740,9 @@ const GetNewData = ({
       (!/^\d+(?:-\d+)?$/.test(ages) ||
         (ageValues.length === 2 && ageValues[0] > ageValues[1]))
     ) {
-      setAgeError("Isi usia dengan satu angka atau rentang, contoh: 80 atau 70-80.");
+      setAgeError(
+        "Isi usia dengan satu angka atau rentang, contoh: 80 atau 70-80.",
+      );
       return;
     }
 

@@ -874,6 +874,13 @@ const defaultUser: User = {
   nik: null,
   agentFrontingId: null,
   vector: "[]",
+  c_salary: 0,
+  c_ned: 0,
+  c_fee_percent: 0,
+  c_fee_nominal: 0,
+  file_ktp: null,
+  file_cv: null,
+  approv_status: false,
 
   status: true,
   created_at: new Date(),

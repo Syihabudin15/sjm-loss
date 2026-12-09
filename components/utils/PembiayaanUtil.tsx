@@ -160,43 +160,81 @@ type IDapemCalculationInput = Pick<
   | "fee_banpot"
   | "c_takeover"
   | "c_blokir"
+  | "c_fee_ao"
+  | "c_fee_kup"
+  | "c_fee_coord"
+  | "c_fee_fronting"
+  | "c_fee_central"
+  | "c_fee_app"
+  | "c_fee_salary"
+  | "c_fee_bpp"
+  | "c_inj_ass"
+  | "c_multiple_bpp"
+  | "c_fee_coord_plafond"
+  | "c_ned_ao"
+  | "c_ned_kup"
+  | "c_ned_coord"
+  | "min_plafond_fee"
 >;
 
 export const GetDetailDapem = (
   dapem: IDapemCalculationInput,
 ): IOutputDapemDetail => {
-  const adm_sumdan = dapem.plafond * (dapem.c_adm_sumdan / 100);
-  const provisi_sumdan = dapem.plafond * (dapem.c_provisi_sumdan / 100);
-  const asuransi = dapem.plafond * (dapem.c_insurance / 100) + dapem.c_flagging;
-  const adm = dapem.plafond * (dapem.c_adm / 100);
-  const provisi = dapem.plafond * (dapem.c_provisi / 100);
-
-  const lainlain =
-    dapem.c_infomation + dapem.c_stamp + dapem.c_mutasi + dapem.c_fee_bpp;
   const angsuran = ValidateAngsuran(dapem);
   const angsuran_sumdan = ValidateAngsuran(dapem, true);
+  const adm_sumdan = dapem.plafond * (dapem.c_adm_sumdan / 100);
+  const adm = dapem.plafond * (dapem.c_adm / 100);
+  const provisi_sumdan = dapem.plafond * (dapem.c_provisi_sumdan / 100);
+  const asuransi = dapem.plafond * (dapem.c_insurance / 100) + dapem.c_inj_ass;
+  const fee_ao = dapem.plafond * (dapem.c_fee_ao / 100);
+  const fee_kup = dapem.plafond * (dapem.c_fee_kup / 100);
+  const fee_coord = dapem.plafond * (dapem.c_fee_coord / 100);
+  const fee_fronting = dapem.plafond * (dapem.c_fee_fronting / 100);
+  const fee_central = dapem.plafond * (dapem.c_fee_central / 100);
+  const fee_app = dapem.plafond * (dapem.c_fee_app / 100);
+  const fee_salary = dapem.plafond * (dapem.c_fee_salary / 100);
+  const multiple_bpp = dapem.c_fee_bpp
+    ? dapem.c_fee_bpp * dapem.c_multiple_bpp
+    : 0;
+  const fee_by_plafond =
+    dapem.plafond > dapem.min_plafond_fee ? dapem.c_fee_coord_plafond : 0;
+  const provisi =
+    fee_ao +
+    fee_kup +
+    fee_coord +
+    fee_fronting +
+    fee_central +
+    fee_app +
+    fee_salary +
+    dapem.c_fee_bpp +
+    multiple_bpp +
+    fee_by_plafond;
+
+  const lainlain =
+    dapem.c_infomation + dapem.c_stamp + dapem.c_mutasi + provisi;
   const biaya =
     adm +
     +adm_sumdan +
-    provisi +
     provisi_sumdan +
     dapem.c_account_sumdan +
     asuransi +
     dapem.c_gov +
     lainlain;
-  const biayakop = adm + provisi + dapem.c_gov + asuransi + lainlain;
+  const biayakop = adm + dapem.c_gov + asuransi + lainlain;
   const angs = dapem.rounded
     ? Math.ceil(angsuran / dapem.rounded) * dapem.rounded
     : Math.round(angsuran);
   const feebanpot = angs * (dapem.fee_banpot / 100);
-  const angsurantotal = angs + dapem.c_ned + feebanpot;
+  const ned =
+    dapem.c_ned + dapem.c_ned_ao + dapem.c_ned_kup + dapem.c_ned_coord;
+  const angsurantotal = angs + ned + feebanpot;
 
   return {
     detail: {
-      adm_sumdan,
-      provisi_sumdan,
-      asuransi,
       adm,
+      adm_sumdan,
+      asuransi,
+      provisi_sumdan,
       provisi,
       angsuran,
       angsuran_sumdan,
@@ -206,7 +244,7 @@ export const GetDetailDapem = (
     },
     angsuran: angsurantotal,
     administrasi: adm + adm_sumdan,
-    provisi: provisi + provisi_sumdan,
+    provisi: provisi_sumdan,
     asuransi,
     by_sumdan: adm_sumdan + provisi_sumdan + dapem.c_account_sumdan,
     biaya,
@@ -218,19 +256,13 @@ export const GetDetailDapem = (
   };
 };
 
-const ValidateAngsuran = (
-  dapem: IDapemCalculationInput,
-  sumdan?: boolean,
-) => {
+const ValidateAngsuran = (dapem: IDapemCalculationInput, sumdan?: boolean) => {
   if (dapem.margin_type === "ANUITAS") return AngsuranAnuitas(dapem, sumdan);
   if (dapem.margin_type === "FLAT") return AngsuranFlat(dapem, sumdan);
   return AngsuranAnuitas(dapem);
 };
 
-const AngsuranAnuitas = (
-  dapem: IDapemCalculationInput,
-  sumdan?: boolean,
-) => {
+const AngsuranAnuitas = (dapem: IDapemCalculationInput, sumdan?: boolean) => {
   const rate = sumdan
     ? dapem.c_margin_sumdan
     : dapem.c_margin + dapem.c_margin_sumdan;

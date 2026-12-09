@@ -190,12 +190,8 @@ export const SimulasiAutomation = ({
                     <span>{IDRFormat(sumdan.c_gov)}</span>
                   </div>
                   <div className="flex justify-between gap-2 border-b border-dashed">
-                    <span>Data Informasi</span>
-                    <span>{IDRFormat(sumdan.c_information)}</span>
-                  </div>
-                  <div className="flex justify-between gap-2 border-b border-dashed">
-                    <span>Mutasi &amp; Flagging</span>
-                    <span>{IDRFormat(jenis.c_mutasi)}</span>
+                    <span>Provisi</span>
+                    <span>{IDRFormat(calculation.detail.provisi)}</span>
                   </div>
                   <div className="flex justify-between gap-2 font-bold text-red-500 border-t mt-2">
                     <span>TOTAL BIAYA</span>
@@ -207,16 +203,6 @@ export const SimulasiAutomation = ({
                 <div className="italic mb-1 border-b rounded p-1">
                   <div className="flex justify-between border-b border-dashed">
                     <div>Angsuran</div>
-                    <div>{IDRFormat(calculation.detail.angsuranrounded)}</div>
-                  </div>
-                  <div className="flex justify-between border-b border-dashed">
-                    <div>NED+Fee</div>
-                    <div>
-                      {IDRFormat(calculation.detail.fee_banpot + sumdan.c_ned)}
-                    </div>
-                  </div>
-                  <div className="flex justify-between border-b border-dashed">
-                    <div>Total Angsuran</div>
                     <div>{IDRFormat(calculation.angsuran)}</div>
                   </div>
                   <div className="flex justify-between border-b border-dashed">

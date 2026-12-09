@@ -23,6 +23,29 @@ type SimulationProduct = Pick<
   | "c_margin_sumdan"
   | "margin_type"
   | "c_insurance"
+  | "c_adm"
+  | "c_adm_sumdan"
+  | "c_provisi"
+  | "c_account"
+  | "c_gov"
+  | "c_information"
+  | "c_inj_ass"
+  | "c_fee_ao"
+  | "c_fee_kup"
+  | "c_fee_coord"
+  | "c_fee_fronting"
+  | "c_fee_central"
+  | "c_fee_app"
+  | "c_fee_salary"
+  | "c_fee_banpot"
+  | "c_fee_coord_plafond"
+  | "max_bpp"
+  | "multiple_bpp"
+  | "min_plafond_fee"
+  | "c_ned"
+  | "c_ned_ao"
+  | "c_ned_kup"
+  | "c_ned_coord"
 >;
 
 type SimulationSumdan = Pick<
@@ -89,7 +112,7 @@ export function calculateOtsSimulation({
   );
   const maxInstallment = Math.max(
     0,
-    ((salary - 150000 - remainingSalary) * (sumdan?.dsr || 0)) / 100,
+    ((salary - 110000 - remainingSalary) * (sumdan?.dsr || 0)) / 100,
   );
   const plafond = Math.max(
     0,
@@ -131,6 +154,20 @@ export function calculateOtsSimulation({
           fee_banpot: sumdan.fee_banpot,
           c_takeover: takeoverAmount,
           c_blokir: jenis.c_blokir,
+          c_fee_ao: product.c_fee_ao,
+          c_fee_kup: product.c_fee_kup,
+          c_fee_coord: product.c_fee_coord,
+          c_fee_fronting: product.c_fee_fronting,
+          c_fee_central: product.c_fee_central,
+          c_fee_app: product.c_fee_app,
+          c_fee_salary: product.c_fee_salary,
+          c_inj_ass: product.c_inj_ass,
+          c_fee_coord_plafond: product.c_fee_coord_plafond,
+          c_multiple_bpp: product.multiple_bpp,
+          c_ned_ao: product.c_ned_ao,
+          c_ned_kup: product.c_ned_kup,
+          c_ned_coord: product.c_ned_coord,
+          min_plafond_fee: product.min_plafond_fee,
         })
       : null;
 

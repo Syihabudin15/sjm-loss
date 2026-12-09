@@ -29,23 +29,69 @@ export type AggregateProdukPembiayaan = {
 export type ProdukPembiayaanAvgAggregateOutputType = {
   c_margin: number | null
   c_margin_sumdan: number | null
+  c_adm: number | null
+  c_adm_sumdan: number | null
+  c_provisi: number | null
   c_insurance: number | null
+  c_gov: number | null
+  c_account: number | null
+  c_information: number | null
+  c_inj_ass: number | null
   max_tenor: number | null
   max_plafond: number | null
   min_age: number | null
   max_age: number | null
   max_paid: number | null
+  c_fee_ao: number | null
+  c_fee_kup: number | null
+  c_fee_coord: number | null
+  c_fee_central: number | null
+  c_fee_app: number | null
+  c_fee_salary: number | null
+  c_fee_fronting: number | null
+  c_ned: number | null
+  c_ned_ao: number | null
+  c_ned_kup: number | null
+  c_ned_coord: number | null
+  max_bpp: number | null
+  multiple_bpp: number | null
+  min_plafond_fee: number | null
+  c_fee_coord_plafond: number | null
+  c_fee_banpot: number | null
 }
 
 export type ProdukPembiayaanSumAggregateOutputType = {
   c_margin: number | null
   c_margin_sumdan: number | null
+  c_adm: number | null
+  c_adm_sumdan: number | null
+  c_provisi: number | null
   c_insurance: number | null
+  c_gov: number | null
+  c_account: number | null
+  c_information: number | null
+  c_inj_ass: number | null
   max_tenor: number | null
   max_plafond: number | null
   min_age: number | null
   max_age: number | null
   max_paid: number | null
+  c_fee_ao: number | null
+  c_fee_kup: number | null
+  c_fee_coord: number | null
+  c_fee_central: number | null
+  c_fee_app: number | null
+  c_fee_salary: number | null
+  c_fee_fronting: number | null
+  c_ned: number | null
+  c_ned_ao: number | null
+  c_ned_kup: number | null
+  c_ned_coord: number | null
+  max_bpp: number | null
+  multiple_bpp: number | null
+  min_plafond_fee: number | null
+  c_fee_coord_plafond: number | null
+  c_fee_banpot: number | null
 }
 
 export type ProdukPembiayaanMinAggregateOutputType = {
@@ -53,13 +99,36 @@ export type ProdukPembiayaanMinAggregateOutputType = {
   name: string | null
   c_margin: number | null
   c_margin_sumdan: number | null
+  c_adm: number | null
+  c_adm_sumdan: number | null
+  c_provisi: number | null
   c_insurance: number | null
+  c_gov: number | null
+  c_account: number | null
+  c_information: number | null
+  c_inj_ass: number | null
   max_tenor: number | null
   max_plafond: number | null
   min_age: number | null
   max_age: number | null
   max_paid: number | null
   margin_type: $Enums.EMarginType | null
+  c_fee_ao: number | null
+  c_fee_kup: number | null
+  c_fee_coord: number | null
+  c_fee_central: number | null
+  c_fee_app: number | null
+  c_fee_salary: number | null
+  c_fee_fronting: number | null
+  c_ned: number | null
+  c_ned_ao: number | null
+  c_ned_kup: number | null
+  c_ned_coord: number | null
+  max_bpp: number | null
+  multiple_bpp: number | null
+  min_plafond_fee: number | null
+  c_fee_coord_plafond: number | null
+  c_fee_banpot: number | null
   status: boolean | null
   created_at: Date | null
   updated_at: Date | null
@@ -71,13 +140,36 @@ export type ProdukPembiayaanMaxAggregateOutputType = {
   name: string | null
   c_margin: number | null
   c_margin_sumdan: number | null
+  c_adm: number | null
+  c_adm_sumdan: number | null
+  c_provisi: number | null
   c_insurance: number | null
+  c_gov: number | null
+  c_account: number | null
+  c_information: number | null
+  c_inj_ass: number | null
   max_tenor: number | null
   max_plafond: number | null
   min_age: number | null
   max_age: number | null
   max_paid: number | null
   margin_type: $Enums.EMarginType | null
+  c_fee_ao: number | null
+  c_fee_kup: number | null
+  c_fee_coord: number | null
+  c_fee_central: number | null
+  c_fee_app: number | null
+  c_fee_salary: number | null
+  c_fee_fronting: number | null
+  c_ned: number | null
+  c_ned_ao: number | null
+  c_ned_kup: number | null
+  c_ned_coord: number | null
+  max_bpp: number | null
+  multiple_bpp: number | null
+  min_plafond_fee: number | null
+  c_fee_coord_plafond: number | null
+  c_fee_banpot: number | null
   status: boolean | null
   created_at: Date | null
   updated_at: Date | null
@@ -89,13 +181,36 @@ export type ProdukPembiayaanCountAggregateOutputType = {
   name: number
   c_margin: number
   c_margin_sumdan: number
+  c_adm: number
+  c_adm_sumdan: number
+  c_provisi: number
   c_insurance: number
+  c_gov: number
+  c_account: number
+  c_information: number
+  c_inj_ass: number
   max_tenor: number
   max_plafond: number
   min_age: number
   max_age: number
   max_paid: number
   margin_type: number
+  c_fee_ao: number
+  c_fee_kup: number
+  c_fee_coord: number
+  c_fee_central: number
+  c_fee_app: number
+  c_fee_salary: number
+  c_fee_fronting: number
+  c_ned: number
+  c_ned_ao: number
+  c_ned_kup: number
+  c_ned_coord: number
+  max_bpp: number
+  multiple_bpp: number
+  min_plafond_fee: number
+  c_fee_coord_plafond: number
+  c_fee_banpot: number
   status: number
   created_at: number
   updated_at: number
@@ -107,23 +222,69 @@ export type ProdukPembiayaanCountAggregateOutputType = {
 export type ProdukPembiayaanAvgAggregateInputType = {
   c_margin?: true
   c_margin_sumdan?: true
+  c_adm?: true
+  c_adm_sumdan?: true
+  c_provisi?: true
   c_insurance?: true
+  c_gov?: true
+  c_account?: true
+  c_information?: true
+  c_inj_ass?: true
   max_tenor?: true
   max_plafond?: true
   min_age?: true
   max_age?: true
   max_paid?: true
+  c_fee_ao?: true
+  c_fee_kup?: true
+  c_fee_coord?: true
+  c_fee_central?: true
+  c_fee_app?: true
+  c_fee_salary?: true
+  c_fee_fronting?: true
+  c_ned?: true
+  c_ned_ao?: true
+  c_ned_kup?: true
+  c_ned_coord?: true
+  max_bpp?: true
+  multiple_bpp?: true
+  min_plafond_fee?: true
+  c_fee_coord_plafond?: true
+  c_fee_banpot?: true
 }
 
 export type ProdukPembiayaanSumAggregateInputType = {
   c_margin?: true
   c_margin_sumdan?: true
+  c_adm?: true
+  c_adm_sumdan?: true
+  c_provisi?: true
   c_insurance?: true
+  c_gov?: true
+  c_account?: true
+  c_information?: true
+  c_inj_ass?: true
   max_tenor?: true
   max_plafond?: true
   min_age?: true
   max_age?: true
   max_paid?: true
+  c_fee_ao?: true
+  c_fee_kup?: true
+  c_fee_coord?: true
+  c_fee_central?: true
+  c_fee_app?: true
+  c_fee_salary?: true
+  c_fee_fronting?: true
+  c_ned?: true
+  c_ned_ao?: true
+  c_ned_kup?: true
+  c_ned_coord?: true
+  max_bpp?: true
+  multiple_bpp?: true
+  min_plafond_fee?: true
+  c_fee_coord_plafond?: true
+  c_fee_banpot?: true
 }
 
 export type ProdukPembiayaanMinAggregateInputType = {
@@ -131,13 +292,36 @@ export type ProdukPembiayaanMinAggregateInputType = {
   name?: true
   c_margin?: true
   c_margin_sumdan?: true
+  c_adm?: true
+  c_adm_sumdan?: true
+  c_provisi?: true
   c_insurance?: true
+  c_gov?: true
+  c_account?: true
+  c_information?: true
+  c_inj_ass?: true
   max_tenor?: true
   max_plafond?: true
   min_age?: true
   max_age?: true
   max_paid?: true
   margin_type?: true
+  c_fee_ao?: true
+  c_fee_kup?: true
+  c_fee_coord?: true
+  c_fee_central?: true
+  c_fee_app?: true
+  c_fee_salary?: true
+  c_fee_fronting?: true
+  c_ned?: true
+  c_ned_ao?: true
+  c_ned_kup?: true
+  c_ned_coord?: true
+  max_bpp?: true
+  multiple_bpp?: true
+  min_plafond_fee?: true
+  c_fee_coord_plafond?: true
+  c_fee_banpot?: true
   status?: true
   created_at?: true
   updated_at?: true
@@ -149,13 +333,36 @@ export type ProdukPembiayaanMaxAggregateInputType = {
   name?: true
   c_margin?: true
   c_margin_sumdan?: true
+  c_adm?: true
+  c_adm_sumdan?: true
+  c_provisi?: true
   c_insurance?: true
+  c_gov?: true
+  c_account?: true
+  c_information?: true
+  c_inj_ass?: true
   max_tenor?: true
   max_plafond?: true
   min_age?: true
   max_age?: true
   max_paid?: true
   margin_type?: true
+  c_fee_ao?: true
+  c_fee_kup?: true
+  c_fee_coord?: true
+  c_fee_central?: true
+  c_fee_app?: true
+  c_fee_salary?: true
+  c_fee_fronting?: true
+  c_ned?: true
+  c_ned_ao?: true
+  c_ned_kup?: true
+  c_ned_coord?: true
+  max_bpp?: true
+  multiple_bpp?: true
+  min_plafond_fee?: true
+  c_fee_coord_plafond?: true
+  c_fee_banpot?: true
   status?: true
   created_at?: true
   updated_at?: true
@@ -167,13 +374,36 @@ export type ProdukPembiayaanCountAggregateInputType = {
   name?: true
   c_margin?: true
   c_margin_sumdan?: true
+  c_adm?: true
+  c_adm_sumdan?: true
+  c_provisi?: true
   c_insurance?: true
+  c_gov?: true
+  c_account?: true
+  c_information?: true
+  c_inj_ass?: true
   max_tenor?: true
   max_plafond?: true
   min_age?: true
   max_age?: true
   max_paid?: true
   margin_type?: true
+  c_fee_ao?: true
+  c_fee_kup?: true
+  c_fee_coord?: true
+  c_fee_central?: true
+  c_fee_app?: true
+  c_fee_salary?: true
+  c_fee_fronting?: true
+  c_ned?: true
+  c_ned_ao?: true
+  c_ned_kup?: true
+  c_ned_coord?: true
+  max_bpp?: true
+  multiple_bpp?: true
+  min_plafond_fee?: true
+  c_fee_coord_plafond?: true
+  c_fee_banpot?: true
   status?: true
   created_at?: true
   updated_at?: true
@@ -272,13 +502,36 @@ export type ProdukPembiayaanGroupByOutputType = {
   name: string
   c_margin: number
   c_margin_sumdan: number
+  c_adm: number
+  c_adm_sumdan: number
+  c_provisi: number
   c_insurance: number
+  c_gov: number
+  c_account: number
+  c_information: number
+  c_inj_ass: number
   max_tenor: number
   max_plafond: number
   min_age: number
   max_age: number
   max_paid: number
   margin_type: $Enums.EMarginType
+  c_fee_ao: number
+  c_fee_kup: number
+  c_fee_coord: number
+  c_fee_central: number
+  c_fee_app: number
+  c_fee_salary: number
+  c_fee_fronting: number
+  c_ned: number
+  c_ned_ao: number
+  c_ned_kup: number
+  c_ned_coord: number
+  max_bpp: number
+  multiple_bpp: number
+  min_plafond_fee: number
+  c_fee_coord_plafond: number
+  c_fee_banpot: number
   status: boolean
   created_at: Date
   updated_at: Date
@@ -313,13 +566,36 @@ export type ProdukPembiayaanWhereInput = {
   name?: Prisma.StringFilter<"ProdukPembiayaan"> | string
   c_margin?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
   c_margin_sumdan?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_adm?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_adm_sumdan?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_provisi?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
   c_insurance?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_gov?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  c_account?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  c_information?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  c_inj_ass?: Prisma.IntFilter<"ProdukPembiayaan"> | number
   max_tenor?: Prisma.IntFilter<"ProdukPembiayaan"> | number
   max_plafond?: Prisma.IntFilter<"ProdukPembiayaan"> | number
   min_age?: Prisma.IntFilter<"ProdukPembiayaan"> | number
   max_age?: Prisma.IntFilter<"ProdukPembiayaan"> | number
   max_paid?: Prisma.IntFilter<"ProdukPembiayaan"> | number
   margin_type?: Prisma.EnumEMarginTypeFilter<"ProdukPembiayaan"> | $Enums.EMarginType
+  c_fee_ao?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_fee_kup?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_fee_coord?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_fee_central?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_fee_app?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_fee_salary?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_fee_fronting?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_ned?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  c_ned_ao?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  c_ned_kup?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  c_ned_coord?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  max_bpp?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  multiple_bpp?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  min_plafond_fee?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  c_fee_coord_plafond?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  c_fee_banpot?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
   status?: Prisma.BoolFilter<"ProdukPembiayaan"> | boolean
   created_at?: Prisma.DateTimeFilter<"ProdukPembiayaan"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"ProdukPembiayaan"> | Date | string
@@ -335,13 +611,36 @@ export type ProdukPembiayaanOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   c_margin?: Prisma.SortOrder
   c_margin_sumdan?: Prisma.SortOrder
+  c_adm?: Prisma.SortOrder
+  c_adm_sumdan?: Prisma.SortOrder
+  c_provisi?: Prisma.SortOrder
   c_insurance?: Prisma.SortOrder
+  c_gov?: Prisma.SortOrder
+  c_account?: Prisma.SortOrder
+  c_information?: Prisma.SortOrder
+  c_inj_ass?: Prisma.SortOrder
   max_tenor?: Prisma.SortOrder
   max_plafond?: Prisma.SortOrder
   min_age?: Prisma.SortOrder
   max_age?: Prisma.SortOrder
   max_paid?: Prisma.SortOrder
   margin_type?: Prisma.SortOrder
+  c_fee_ao?: Prisma.SortOrder
+  c_fee_kup?: Prisma.SortOrder
+  c_fee_coord?: Prisma.SortOrder
+  c_fee_central?: Prisma.SortOrder
+  c_fee_app?: Prisma.SortOrder
+  c_fee_salary?: Prisma.SortOrder
+  c_fee_fronting?: Prisma.SortOrder
+  c_ned?: Prisma.SortOrder
+  c_ned_ao?: Prisma.SortOrder
+  c_ned_kup?: Prisma.SortOrder
+  c_ned_coord?: Prisma.SortOrder
+  max_bpp?: Prisma.SortOrder
+  multiple_bpp?: Prisma.SortOrder
+  min_plafond_fee?: Prisma.SortOrder
+  c_fee_coord_plafond?: Prisma.SortOrder
+  c_fee_banpot?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -361,13 +660,36 @@ export type ProdukPembiayaanWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"ProdukPembiayaan"> | string
   c_margin?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
   c_margin_sumdan?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_adm?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_adm_sumdan?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_provisi?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
   c_insurance?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_gov?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  c_account?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  c_information?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  c_inj_ass?: Prisma.IntFilter<"ProdukPembiayaan"> | number
   max_tenor?: Prisma.IntFilter<"ProdukPembiayaan"> | number
   max_plafond?: Prisma.IntFilter<"ProdukPembiayaan"> | number
   min_age?: Prisma.IntFilter<"ProdukPembiayaan"> | number
   max_age?: Prisma.IntFilter<"ProdukPembiayaan"> | number
   max_paid?: Prisma.IntFilter<"ProdukPembiayaan"> | number
   margin_type?: Prisma.EnumEMarginTypeFilter<"ProdukPembiayaan"> | $Enums.EMarginType
+  c_fee_ao?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_fee_kup?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_fee_coord?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_fee_central?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_fee_app?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_fee_salary?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_fee_fronting?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_ned?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  c_ned_ao?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  c_ned_kup?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  c_ned_coord?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  max_bpp?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  multiple_bpp?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  min_plafond_fee?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  c_fee_coord_plafond?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  c_fee_banpot?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
   status?: Prisma.BoolFilter<"ProdukPembiayaan"> | boolean
   created_at?: Prisma.DateTimeFilter<"ProdukPembiayaan"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"ProdukPembiayaan"> | Date | string
@@ -383,13 +705,36 @@ export type ProdukPembiayaanOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   c_margin?: Prisma.SortOrder
   c_margin_sumdan?: Prisma.SortOrder
+  c_adm?: Prisma.SortOrder
+  c_adm_sumdan?: Prisma.SortOrder
+  c_provisi?: Prisma.SortOrder
   c_insurance?: Prisma.SortOrder
+  c_gov?: Prisma.SortOrder
+  c_account?: Prisma.SortOrder
+  c_information?: Prisma.SortOrder
+  c_inj_ass?: Prisma.SortOrder
   max_tenor?: Prisma.SortOrder
   max_plafond?: Prisma.SortOrder
   min_age?: Prisma.SortOrder
   max_age?: Prisma.SortOrder
   max_paid?: Prisma.SortOrder
   margin_type?: Prisma.SortOrder
+  c_fee_ao?: Prisma.SortOrder
+  c_fee_kup?: Prisma.SortOrder
+  c_fee_coord?: Prisma.SortOrder
+  c_fee_central?: Prisma.SortOrder
+  c_fee_app?: Prisma.SortOrder
+  c_fee_salary?: Prisma.SortOrder
+  c_fee_fronting?: Prisma.SortOrder
+  c_ned?: Prisma.SortOrder
+  c_ned_ao?: Prisma.SortOrder
+  c_ned_kup?: Prisma.SortOrder
+  c_ned_coord?: Prisma.SortOrder
+  max_bpp?: Prisma.SortOrder
+  multiple_bpp?: Prisma.SortOrder
+  min_plafond_fee?: Prisma.SortOrder
+  c_fee_coord_plafond?: Prisma.SortOrder
+  c_fee_banpot?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -409,13 +754,36 @@ export type ProdukPembiayaanScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"ProdukPembiayaan"> | string
   c_margin?: Prisma.FloatWithAggregatesFilter<"ProdukPembiayaan"> | number
   c_margin_sumdan?: Prisma.FloatWithAggregatesFilter<"ProdukPembiayaan"> | number
+  c_adm?: Prisma.FloatWithAggregatesFilter<"ProdukPembiayaan"> | number
+  c_adm_sumdan?: Prisma.FloatWithAggregatesFilter<"ProdukPembiayaan"> | number
+  c_provisi?: Prisma.FloatWithAggregatesFilter<"ProdukPembiayaan"> | number
   c_insurance?: Prisma.FloatWithAggregatesFilter<"ProdukPembiayaan"> | number
+  c_gov?: Prisma.IntWithAggregatesFilter<"ProdukPembiayaan"> | number
+  c_account?: Prisma.IntWithAggregatesFilter<"ProdukPembiayaan"> | number
+  c_information?: Prisma.IntWithAggregatesFilter<"ProdukPembiayaan"> | number
+  c_inj_ass?: Prisma.IntWithAggregatesFilter<"ProdukPembiayaan"> | number
   max_tenor?: Prisma.IntWithAggregatesFilter<"ProdukPembiayaan"> | number
   max_plafond?: Prisma.IntWithAggregatesFilter<"ProdukPembiayaan"> | number
   min_age?: Prisma.IntWithAggregatesFilter<"ProdukPembiayaan"> | number
   max_age?: Prisma.IntWithAggregatesFilter<"ProdukPembiayaan"> | number
   max_paid?: Prisma.IntWithAggregatesFilter<"ProdukPembiayaan"> | number
   margin_type?: Prisma.EnumEMarginTypeWithAggregatesFilter<"ProdukPembiayaan"> | $Enums.EMarginType
+  c_fee_ao?: Prisma.FloatWithAggregatesFilter<"ProdukPembiayaan"> | number
+  c_fee_kup?: Prisma.FloatWithAggregatesFilter<"ProdukPembiayaan"> | number
+  c_fee_coord?: Prisma.FloatWithAggregatesFilter<"ProdukPembiayaan"> | number
+  c_fee_central?: Prisma.FloatWithAggregatesFilter<"ProdukPembiayaan"> | number
+  c_fee_app?: Prisma.FloatWithAggregatesFilter<"ProdukPembiayaan"> | number
+  c_fee_salary?: Prisma.FloatWithAggregatesFilter<"ProdukPembiayaan"> | number
+  c_fee_fronting?: Prisma.FloatWithAggregatesFilter<"ProdukPembiayaan"> | number
+  c_ned?: Prisma.IntWithAggregatesFilter<"ProdukPembiayaan"> | number
+  c_ned_ao?: Prisma.IntWithAggregatesFilter<"ProdukPembiayaan"> | number
+  c_ned_kup?: Prisma.IntWithAggregatesFilter<"ProdukPembiayaan"> | number
+  c_ned_coord?: Prisma.IntWithAggregatesFilter<"ProdukPembiayaan"> | number
+  max_bpp?: Prisma.IntWithAggregatesFilter<"ProdukPembiayaan"> | number
+  multiple_bpp?: Prisma.IntWithAggregatesFilter<"ProdukPembiayaan"> | number
+  min_plafond_fee?: Prisma.IntWithAggregatesFilter<"ProdukPembiayaan"> | number
+  c_fee_coord_plafond?: Prisma.IntWithAggregatesFilter<"ProdukPembiayaan"> | number
+  c_fee_banpot?: Prisma.FloatWithAggregatesFilter<"ProdukPembiayaan"> | number
   status?: Prisma.BoolWithAggregatesFilter<"ProdukPembiayaan"> | boolean
   created_at?: Prisma.DateTimeWithAggregatesFilter<"ProdukPembiayaan"> | Date | string
   updated_at?: Prisma.DateTimeWithAggregatesFilter<"ProdukPembiayaan"> | Date | string
@@ -427,13 +795,36 @@ export type ProdukPembiayaanCreateInput = {
   name: string
   c_margin: number
   c_margin_sumdan?: number
-  c_insurance: number
+  c_adm?: number
+  c_adm_sumdan?: number
+  c_provisi?: number
+  c_insurance?: number
+  c_gov?: number
+  c_account?: number
+  c_information?: number
+  c_inj_ass?: number
   max_tenor: number
   max_plafond: number
   min_age: number
   max_age: number
   max_paid: number
   margin_type: $Enums.EMarginType
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
+  c_fee_fronting?: number
+  c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
+  max_bpp?: number
+  multiple_bpp?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_fee_banpot?: number
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -448,13 +839,36 @@ export type ProdukPembiayaanUncheckedCreateInput = {
   name: string
   c_margin: number
   c_margin_sumdan?: number
-  c_insurance: number
+  c_adm?: number
+  c_adm_sumdan?: number
+  c_provisi?: number
+  c_insurance?: number
+  c_gov?: number
+  c_account?: number
+  c_information?: number
+  c_inj_ass?: number
   max_tenor: number
   max_plafond: number
   min_age: number
   max_age: number
   max_paid: number
   margin_type: $Enums.EMarginType
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
+  c_fee_fronting?: number
+  c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
+  max_bpp?: number
+  multiple_bpp?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_fee_banpot?: number
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -469,13 +883,36 @@ export type ProdukPembiayaanUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   c_margin?: Prisma.FloatFieldUpdateOperationsInput | number
   c_margin_sumdan?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_adm?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_adm_sumdan?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_provisi?: Prisma.FloatFieldUpdateOperationsInput | number
   c_insurance?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_gov?: Prisma.IntFieldUpdateOperationsInput | number
+  c_account?: Prisma.IntFieldUpdateOperationsInput | number
+  c_information?: Prisma.IntFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
   min_age?: Prisma.IntFieldUpdateOperationsInput | number
   max_age?: Prisma.IntFieldUpdateOperationsInput | number
   max_paid?: Prisma.IntFieldUpdateOperationsInput | number
   margin_type?: Prisma.EnumEMarginTypeFieldUpdateOperationsInput | $Enums.EMarginType
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
+  max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
+  multiple_bpp?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -490,13 +927,36 @@ export type ProdukPembiayaanUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   c_margin?: Prisma.FloatFieldUpdateOperationsInput | number
   c_margin_sumdan?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_adm?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_adm_sumdan?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_provisi?: Prisma.FloatFieldUpdateOperationsInput | number
   c_insurance?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_gov?: Prisma.IntFieldUpdateOperationsInput | number
+  c_account?: Prisma.IntFieldUpdateOperationsInput | number
+  c_information?: Prisma.IntFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
   min_age?: Prisma.IntFieldUpdateOperationsInput | number
   max_age?: Prisma.IntFieldUpdateOperationsInput | number
   max_paid?: Prisma.IntFieldUpdateOperationsInput | number
   margin_type?: Prisma.EnumEMarginTypeFieldUpdateOperationsInput | $Enums.EMarginType
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
+  max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
+  multiple_bpp?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -511,13 +971,36 @@ export type ProdukPembiayaanCreateManyInput = {
   name: string
   c_margin: number
   c_margin_sumdan?: number
-  c_insurance: number
+  c_adm?: number
+  c_adm_sumdan?: number
+  c_provisi?: number
+  c_insurance?: number
+  c_gov?: number
+  c_account?: number
+  c_information?: number
+  c_inj_ass?: number
   max_tenor: number
   max_plafond: number
   min_age: number
   max_age: number
   max_paid: number
   margin_type: $Enums.EMarginType
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
+  c_fee_fronting?: number
+  c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
+  max_bpp?: number
+  multiple_bpp?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_fee_banpot?: number
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -529,13 +1012,36 @@ export type ProdukPembiayaanUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   c_margin?: Prisma.FloatFieldUpdateOperationsInput | number
   c_margin_sumdan?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_adm?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_adm_sumdan?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_provisi?: Prisma.FloatFieldUpdateOperationsInput | number
   c_insurance?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_gov?: Prisma.IntFieldUpdateOperationsInput | number
+  c_account?: Prisma.IntFieldUpdateOperationsInput | number
+  c_information?: Prisma.IntFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
   min_age?: Prisma.IntFieldUpdateOperationsInput | number
   max_age?: Prisma.IntFieldUpdateOperationsInput | number
   max_paid?: Prisma.IntFieldUpdateOperationsInput | number
   margin_type?: Prisma.EnumEMarginTypeFieldUpdateOperationsInput | $Enums.EMarginType
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
+  max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
+  multiple_bpp?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -546,13 +1052,36 @@ export type ProdukPembiayaanUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   c_margin?: Prisma.FloatFieldUpdateOperationsInput | number
   c_margin_sumdan?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_adm?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_adm_sumdan?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_provisi?: Prisma.FloatFieldUpdateOperationsInput | number
   c_insurance?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_gov?: Prisma.IntFieldUpdateOperationsInput | number
+  c_account?: Prisma.IntFieldUpdateOperationsInput | number
+  c_information?: Prisma.IntFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
   min_age?: Prisma.IntFieldUpdateOperationsInput | number
   max_age?: Prisma.IntFieldUpdateOperationsInput | number
   max_paid?: Prisma.IntFieldUpdateOperationsInput | number
   margin_type?: Prisma.EnumEMarginTypeFieldUpdateOperationsInput | $Enums.EMarginType
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
+  max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
+  multiple_bpp?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -580,13 +1109,36 @@ export type ProdukPembiayaanCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   c_margin?: Prisma.SortOrder
   c_margin_sumdan?: Prisma.SortOrder
+  c_adm?: Prisma.SortOrder
+  c_adm_sumdan?: Prisma.SortOrder
+  c_provisi?: Prisma.SortOrder
   c_insurance?: Prisma.SortOrder
+  c_gov?: Prisma.SortOrder
+  c_account?: Prisma.SortOrder
+  c_information?: Prisma.SortOrder
+  c_inj_ass?: Prisma.SortOrder
   max_tenor?: Prisma.SortOrder
   max_plafond?: Prisma.SortOrder
   min_age?: Prisma.SortOrder
   max_age?: Prisma.SortOrder
   max_paid?: Prisma.SortOrder
   margin_type?: Prisma.SortOrder
+  c_fee_ao?: Prisma.SortOrder
+  c_fee_kup?: Prisma.SortOrder
+  c_fee_coord?: Prisma.SortOrder
+  c_fee_central?: Prisma.SortOrder
+  c_fee_app?: Prisma.SortOrder
+  c_fee_salary?: Prisma.SortOrder
+  c_fee_fronting?: Prisma.SortOrder
+  c_ned?: Prisma.SortOrder
+  c_ned_ao?: Prisma.SortOrder
+  c_ned_kup?: Prisma.SortOrder
+  c_ned_coord?: Prisma.SortOrder
+  max_bpp?: Prisma.SortOrder
+  multiple_bpp?: Prisma.SortOrder
+  min_plafond_fee?: Prisma.SortOrder
+  c_fee_coord_plafond?: Prisma.SortOrder
+  c_fee_banpot?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -596,12 +1148,35 @@ export type ProdukPembiayaanCountOrderByAggregateInput = {
 export type ProdukPembiayaanAvgOrderByAggregateInput = {
   c_margin?: Prisma.SortOrder
   c_margin_sumdan?: Prisma.SortOrder
+  c_adm?: Prisma.SortOrder
+  c_adm_sumdan?: Prisma.SortOrder
+  c_provisi?: Prisma.SortOrder
   c_insurance?: Prisma.SortOrder
+  c_gov?: Prisma.SortOrder
+  c_account?: Prisma.SortOrder
+  c_information?: Prisma.SortOrder
+  c_inj_ass?: Prisma.SortOrder
   max_tenor?: Prisma.SortOrder
   max_plafond?: Prisma.SortOrder
   min_age?: Prisma.SortOrder
   max_age?: Prisma.SortOrder
   max_paid?: Prisma.SortOrder
+  c_fee_ao?: Prisma.SortOrder
+  c_fee_kup?: Prisma.SortOrder
+  c_fee_coord?: Prisma.SortOrder
+  c_fee_central?: Prisma.SortOrder
+  c_fee_app?: Prisma.SortOrder
+  c_fee_salary?: Prisma.SortOrder
+  c_fee_fronting?: Prisma.SortOrder
+  c_ned?: Prisma.SortOrder
+  c_ned_ao?: Prisma.SortOrder
+  c_ned_kup?: Prisma.SortOrder
+  c_ned_coord?: Prisma.SortOrder
+  max_bpp?: Prisma.SortOrder
+  multiple_bpp?: Prisma.SortOrder
+  min_plafond_fee?: Prisma.SortOrder
+  c_fee_coord_plafond?: Prisma.SortOrder
+  c_fee_banpot?: Prisma.SortOrder
 }
 
 export type ProdukPembiayaanMaxOrderByAggregateInput = {
@@ -609,13 +1184,36 @@ export type ProdukPembiayaanMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   c_margin?: Prisma.SortOrder
   c_margin_sumdan?: Prisma.SortOrder
+  c_adm?: Prisma.SortOrder
+  c_adm_sumdan?: Prisma.SortOrder
+  c_provisi?: Prisma.SortOrder
   c_insurance?: Prisma.SortOrder
+  c_gov?: Prisma.SortOrder
+  c_account?: Prisma.SortOrder
+  c_information?: Prisma.SortOrder
+  c_inj_ass?: Prisma.SortOrder
   max_tenor?: Prisma.SortOrder
   max_plafond?: Prisma.SortOrder
   min_age?: Prisma.SortOrder
   max_age?: Prisma.SortOrder
   max_paid?: Prisma.SortOrder
   margin_type?: Prisma.SortOrder
+  c_fee_ao?: Prisma.SortOrder
+  c_fee_kup?: Prisma.SortOrder
+  c_fee_coord?: Prisma.SortOrder
+  c_fee_central?: Prisma.SortOrder
+  c_fee_app?: Prisma.SortOrder
+  c_fee_salary?: Prisma.SortOrder
+  c_fee_fronting?: Prisma.SortOrder
+  c_ned?: Prisma.SortOrder
+  c_ned_ao?: Prisma.SortOrder
+  c_ned_kup?: Prisma.SortOrder
+  c_ned_coord?: Prisma.SortOrder
+  max_bpp?: Prisma.SortOrder
+  multiple_bpp?: Prisma.SortOrder
+  min_plafond_fee?: Prisma.SortOrder
+  c_fee_coord_plafond?: Prisma.SortOrder
+  c_fee_banpot?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -627,13 +1225,36 @@ export type ProdukPembiayaanMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   c_margin?: Prisma.SortOrder
   c_margin_sumdan?: Prisma.SortOrder
+  c_adm?: Prisma.SortOrder
+  c_adm_sumdan?: Prisma.SortOrder
+  c_provisi?: Prisma.SortOrder
   c_insurance?: Prisma.SortOrder
+  c_gov?: Prisma.SortOrder
+  c_account?: Prisma.SortOrder
+  c_information?: Prisma.SortOrder
+  c_inj_ass?: Prisma.SortOrder
   max_tenor?: Prisma.SortOrder
   max_plafond?: Prisma.SortOrder
   min_age?: Prisma.SortOrder
   max_age?: Prisma.SortOrder
   max_paid?: Prisma.SortOrder
   margin_type?: Prisma.SortOrder
+  c_fee_ao?: Prisma.SortOrder
+  c_fee_kup?: Prisma.SortOrder
+  c_fee_coord?: Prisma.SortOrder
+  c_fee_central?: Prisma.SortOrder
+  c_fee_app?: Prisma.SortOrder
+  c_fee_salary?: Prisma.SortOrder
+  c_fee_fronting?: Prisma.SortOrder
+  c_ned?: Prisma.SortOrder
+  c_ned_ao?: Prisma.SortOrder
+  c_ned_kup?: Prisma.SortOrder
+  c_ned_coord?: Prisma.SortOrder
+  max_bpp?: Prisma.SortOrder
+  multiple_bpp?: Prisma.SortOrder
+  min_plafond_fee?: Prisma.SortOrder
+  c_fee_coord_plafond?: Prisma.SortOrder
+  c_fee_banpot?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -643,12 +1264,35 @@ export type ProdukPembiayaanMinOrderByAggregateInput = {
 export type ProdukPembiayaanSumOrderByAggregateInput = {
   c_margin?: Prisma.SortOrder
   c_margin_sumdan?: Prisma.SortOrder
+  c_adm?: Prisma.SortOrder
+  c_adm_sumdan?: Prisma.SortOrder
+  c_provisi?: Prisma.SortOrder
   c_insurance?: Prisma.SortOrder
+  c_gov?: Prisma.SortOrder
+  c_account?: Prisma.SortOrder
+  c_information?: Prisma.SortOrder
+  c_inj_ass?: Prisma.SortOrder
   max_tenor?: Prisma.SortOrder
   max_plafond?: Prisma.SortOrder
   min_age?: Prisma.SortOrder
   max_age?: Prisma.SortOrder
   max_paid?: Prisma.SortOrder
+  c_fee_ao?: Prisma.SortOrder
+  c_fee_kup?: Prisma.SortOrder
+  c_fee_coord?: Prisma.SortOrder
+  c_fee_central?: Prisma.SortOrder
+  c_fee_app?: Prisma.SortOrder
+  c_fee_salary?: Prisma.SortOrder
+  c_fee_fronting?: Prisma.SortOrder
+  c_ned?: Prisma.SortOrder
+  c_ned_ao?: Prisma.SortOrder
+  c_ned_kup?: Prisma.SortOrder
+  c_ned_coord?: Prisma.SortOrder
+  max_bpp?: Prisma.SortOrder
+  multiple_bpp?: Prisma.SortOrder
+  min_plafond_fee?: Prisma.SortOrder
+  c_fee_coord_plafond?: Prisma.SortOrder
+  c_fee_banpot?: Prisma.SortOrder
 }
 
 export type ProdukPembiayaanScalarRelationFilter = {
@@ -756,13 +1400,36 @@ export type ProdukPembiayaanCreateWithoutSumdanInput = {
   name: string
   c_margin: number
   c_margin_sumdan?: number
-  c_insurance: number
+  c_adm?: number
+  c_adm_sumdan?: number
+  c_provisi?: number
+  c_insurance?: number
+  c_gov?: number
+  c_account?: number
+  c_information?: number
+  c_inj_ass?: number
   max_tenor: number
   max_plafond: number
   min_age: number
   max_age: number
   max_paid: number
   margin_type: $Enums.EMarginType
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
+  c_fee_fronting?: number
+  c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
+  max_bpp?: number
+  multiple_bpp?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_fee_banpot?: number
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -776,13 +1443,36 @@ export type ProdukPembiayaanUncheckedCreateWithoutSumdanInput = {
   name: string
   c_margin: number
   c_margin_sumdan?: number
-  c_insurance: number
+  c_adm?: number
+  c_adm_sumdan?: number
+  c_provisi?: number
+  c_insurance?: number
+  c_gov?: number
+  c_account?: number
+  c_information?: number
+  c_inj_ass?: number
   max_tenor: number
   max_plafond: number
   min_age: number
   max_age: number
   max_paid: number
   margin_type: $Enums.EMarginType
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
+  c_fee_fronting?: number
+  c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
+  max_bpp?: number
+  multiple_bpp?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_fee_banpot?: number
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -825,13 +1515,36 @@ export type ProdukPembiayaanScalarWhereInput = {
   name?: Prisma.StringFilter<"ProdukPembiayaan"> | string
   c_margin?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
   c_margin_sumdan?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_adm?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_adm_sumdan?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_provisi?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
   c_insurance?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_gov?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  c_account?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  c_information?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  c_inj_ass?: Prisma.IntFilter<"ProdukPembiayaan"> | number
   max_tenor?: Prisma.IntFilter<"ProdukPembiayaan"> | number
   max_plafond?: Prisma.IntFilter<"ProdukPembiayaan"> | number
   min_age?: Prisma.IntFilter<"ProdukPembiayaan"> | number
   max_age?: Prisma.IntFilter<"ProdukPembiayaan"> | number
   max_paid?: Prisma.IntFilter<"ProdukPembiayaan"> | number
   margin_type?: Prisma.EnumEMarginTypeFilter<"ProdukPembiayaan"> | $Enums.EMarginType
+  c_fee_ao?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_fee_kup?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_fee_coord?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_fee_central?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_fee_app?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_fee_salary?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_fee_fronting?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  c_ned?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  c_ned_ao?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  c_ned_kup?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  c_ned_coord?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  max_bpp?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  multiple_bpp?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  min_plafond_fee?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  c_fee_coord_plafond?: Prisma.IntFilter<"ProdukPembiayaan"> | number
+  c_fee_banpot?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
   status?: Prisma.BoolFilter<"ProdukPembiayaan"> | boolean
   created_at?: Prisma.DateTimeFilter<"ProdukPembiayaan"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"ProdukPembiayaan"> | Date | string
@@ -843,13 +1556,36 @@ export type ProdukPembiayaanCreateWithoutDapemsInput = {
   name: string
   c_margin: number
   c_margin_sumdan?: number
-  c_insurance: number
+  c_adm?: number
+  c_adm_sumdan?: number
+  c_provisi?: number
+  c_insurance?: number
+  c_gov?: number
+  c_account?: number
+  c_information?: number
+  c_inj_ass?: number
   max_tenor: number
   max_plafond: number
   min_age: number
   max_age: number
   max_paid: number
   margin_type: $Enums.EMarginType
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
+  c_fee_fronting?: number
+  c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
+  max_bpp?: number
+  multiple_bpp?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_fee_banpot?: number
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -863,13 +1599,36 @@ export type ProdukPembiayaanUncheckedCreateWithoutDapemsInput = {
   name: string
   c_margin: number
   c_margin_sumdan?: number
-  c_insurance: number
+  c_adm?: number
+  c_adm_sumdan?: number
+  c_provisi?: number
+  c_insurance?: number
+  c_gov?: number
+  c_account?: number
+  c_information?: number
+  c_inj_ass?: number
   max_tenor: number
   max_plafond: number
   min_age: number
   max_age: number
   max_paid: number
   margin_type: $Enums.EMarginType
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
+  c_fee_fronting?: number
+  c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
+  max_bpp?: number
+  multiple_bpp?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_fee_banpot?: number
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -899,13 +1658,36 @@ export type ProdukPembiayaanUpdateWithoutDapemsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   c_margin?: Prisma.FloatFieldUpdateOperationsInput | number
   c_margin_sumdan?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_adm?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_adm_sumdan?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_provisi?: Prisma.FloatFieldUpdateOperationsInput | number
   c_insurance?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_gov?: Prisma.IntFieldUpdateOperationsInput | number
+  c_account?: Prisma.IntFieldUpdateOperationsInput | number
+  c_information?: Prisma.IntFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
   min_age?: Prisma.IntFieldUpdateOperationsInput | number
   max_age?: Prisma.IntFieldUpdateOperationsInput | number
   max_paid?: Prisma.IntFieldUpdateOperationsInput | number
   margin_type?: Prisma.EnumEMarginTypeFieldUpdateOperationsInput | $Enums.EMarginType
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
+  max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
+  multiple_bpp?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -919,13 +1701,36 @@ export type ProdukPembiayaanUncheckedUpdateWithoutDapemsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   c_margin?: Prisma.FloatFieldUpdateOperationsInput | number
   c_margin_sumdan?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_adm?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_adm_sumdan?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_provisi?: Prisma.FloatFieldUpdateOperationsInput | number
   c_insurance?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_gov?: Prisma.IntFieldUpdateOperationsInput | number
+  c_account?: Prisma.IntFieldUpdateOperationsInput | number
+  c_information?: Prisma.IntFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
   min_age?: Prisma.IntFieldUpdateOperationsInput | number
   max_age?: Prisma.IntFieldUpdateOperationsInput | number
   max_paid?: Prisma.IntFieldUpdateOperationsInput | number
   margin_type?: Prisma.EnumEMarginTypeFieldUpdateOperationsInput | $Enums.EMarginType
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
+  max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
+  multiple_bpp?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -939,13 +1744,36 @@ export type ProdukPembiayaanCreateWithoutDataSimulasisInput = {
   name: string
   c_margin: number
   c_margin_sumdan?: number
-  c_insurance: number
+  c_adm?: number
+  c_adm_sumdan?: number
+  c_provisi?: number
+  c_insurance?: number
+  c_gov?: number
+  c_account?: number
+  c_information?: number
+  c_inj_ass?: number
   max_tenor: number
   max_plafond: number
   min_age: number
   max_age: number
   max_paid: number
   margin_type: $Enums.EMarginType
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
+  c_fee_fronting?: number
+  c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
+  max_bpp?: number
+  multiple_bpp?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_fee_banpot?: number
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -959,13 +1787,36 @@ export type ProdukPembiayaanUncheckedCreateWithoutDataSimulasisInput = {
   name: string
   c_margin: number
   c_margin_sumdan?: number
-  c_insurance: number
+  c_adm?: number
+  c_adm_sumdan?: number
+  c_provisi?: number
+  c_insurance?: number
+  c_gov?: number
+  c_account?: number
+  c_information?: number
+  c_inj_ass?: number
   max_tenor: number
   max_plafond: number
   min_age: number
   max_age: number
   max_paid: number
   margin_type: $Enums.EMarginType
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
+  c_fee_fronting?: number
+  c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
+  max_bpp?: number
+  multiple_bpp?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_fee_banpot?: number
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -995,13 +1846,36 @@ export type ProdukPembiayaanUpdateWithoutDataSimulasisInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   c_margin?: Prisma.FloatFieldUpdateOperationsInput | number
   c_margin_sumdan?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_adm?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_adm_sumdan?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_provisi?: Prisma.FloatFieldUpdateOperationsInput | number
   c_insurance?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_gov?: Prisma.IntFieldUpdateOperationsInput | number
+  c_account?: Prisma.IntFieldUpdateOperationsInput | number
+  c_information?: Prisma.IntFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
   min_age?: Prisma.IntFieldUpdateOperationsInput | number
   max_age?: Prisma.IntFieldUpdateOperationsInput | number
   max_paid?: Prisma.IntFieldUpdateOperationsInput | number
   margin_type?: Prisma.EnumEMarginTypeFieldUpdateOperationsInput | $Enums.EMarginType
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
+  max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
+  multiple_bpp?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1015,13 +1889,36 @@ export type ProdukPembiayaanUncheckedUpdateWithoutDataSimulasisInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   c_margin?: Prisma.FloatFieldUpdateOperationsInput | number
   c_margin_sumdan?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_adm?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_adm_sumdan?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_provisi?: Prisma.FloatFieldUpdateOperationsInput | number
   c_insurance?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_gov?: Prisma.IntFieldUpdateOperationsInput | number
+  c_account?: Prisma.IntFieldUpdateOperationsInput | number
+  c_information?: Prisma.IntFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
   min_age?: Prisma.IntFieldUpdateOperationsInput | number
   max_age?: Prisma.IntFieldUpdateOperationsInput | number
   max_paid?: Prisma.IntFieldUpdateOperationsInput | number
   margin_type?: Prisma.EnumEMarginTypeFieldUpdateOperationsInput | $Enums.EMarginType
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
+  max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
+  multiple_bpp?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1035,13 +1932,36 @@ export type ProdukPembiayaanCreateWithoutOtsdefaultsInput = {
   name: string
   c_margin: number
   c_margin_sumdan?: number
-  c_insurance: number
+  c_adm?: number
+  c_adm_sumdan?: number
+  c_provisi?: number
+  c_insurance?: number
+  c_gov?: number
+  c_account?: number
+  c_information?: number
+  c_inj_ass?: number
   max_tenor: number
   max_plafond: number
   min_age: number
   max_age: number
   max_paid: number
   margin_type: $Enums.EMarginType
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
+  c_fee_fronting?: number
+  c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
+  max_bpp?: number
+  multiple_bpp?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_fee_banpot?: number
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1055,13 +1975,36 @@ export type ProdukPembiayaanUncheckedCreateWithoutOtsdefaultsInput = {
   name: string
   c_margin: number
   c_margin_sumdan?: number
-  c_insurance: number
+  c_adm?: number
+  c_adm_sumdan?: number
+  c_provisi?: number
+  c_insurance?: number
+  c_gov?: number
+  c_account?: number
+  c_information?: number
+  c_inj_ass?: number
   max_tenor: number
   max_plafond: number
   min_age: number
   max_age: number
   max_paid: number
   margin_type: $Enums.EMarginType
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
+  c_fee_fronting?: number
+  c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
+  max_bpp?: number
+  multiple_bpp?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_fee_banpot?: number
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1091,13 +2034,36 @@ export type ProdukPembiayaanUpdateWithoutOtsdefaultsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   c_margin?: Prisma.FloatFieldUpdateOperationsInput | number
   c_margin_sumdan?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_adm?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_adm_sumdan?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_provisi?: Prisma.FloatFieldUpdateOperationsInput | number
   c_insurance?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_gov?: Prisma.IntFieldUpdateOperationsInput | number
+  c_account?: Prisma.IntFieldUpdateOperationsInput | number
+  c_information?: Prisma.IntFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
   min_age?: Prisma.IntFieldUpdateOperationsInput | number
   max_age?: Prisma.IntFieldUpdateOperationsInput | number
   max_paid?: Prisma.IntFieldUpdateOperationsInput | number
   margin_type?: Prisma.EnumEMarginTypeFieldUpdateOperationsInput | $Enums.EMarginType
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
+  max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
+  multiple_bpp?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1111,13 +2077,36 @@ export type ProdukPembiayaanUncheckedUpdateWithoutOtsdefaultsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   c_margin?: Prisma.FloatFieldUpdateOperationsInput | number
   c_margin_sumdan?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_adm?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_adm_sumdan?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_provisi?: Prisma.FloatFieldUpdateOperationsInput | number
   c_insurance?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_gov?: Prisma.IntFieldUpdateOperationsInput | number
+  c_account?: Prisma.IntFieldUpdateOperationsInput | number
+  c_information?: Prisma.IntFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
   min_age?: Prisma.IntFieldUpdateOperationsInput | number
   max_age?: Prisma.IntFieldUpdateOperationsInput | number
   max_paid?: Prisma.IntFieldUpdateOperationsInput | number
   margin_type?: Prisma.EnumEMarginTypeFieldUpdateOperationsInput | $Enums.EMarginType
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
+  max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
+  multiple_bpp?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1131,13 +2120,36 @@ export type ProdukPembiayaanCreateManySumdanInput = {
   name: string
   c_margin: number
   c_margin_sumdan?: number
-  c_insurance: number
+  c_adm?: number
+  c_adm_sumdan?: number
+  c_provisi?: number
+  c_insurance?: number
+  c_gov?: number
+  c_account?: number
+  c_information?: number
+  c_inj_ass?: number
   max_tenor: number
   max_plafond: number
   min_age: number
   max_age: number
   max_paid: number
   margin_type: $Enums.EMarginType
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
+  c_fee_fronting?: number
+  c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
+  max_bpp?: number
+  multiple_bpp?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_fee_banpot?: number
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1148,13 +2160,36 @@ export type ProdukPembiayaanUpdateWithoutSumdanInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   c_margin?: Prisma.FloatFieldUpdateOperationsInput | number
   c_margin_sumdan?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_adm?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_adm_sumdan?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_provisi?: Prisma.FloatFieldUpdateOperationsInput | number
   c_insurance?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_gov?: Prisma.IntFieldUpdateOperationsInput | number
+  c_account?: Prisma.IntFieldUpdateOperationsInput | number
+  c_information?: Prisma.IntFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
   min_age?: Prisma.IntFieldUpdateOperationsInput | number
   max_age?: Prisma.IntFieldUpdateOperationsInput | number
   max_paid?: Prisma.IntFieldUpdateOperationsInput | number
   margin_type?: Prisma.EnumEMarginTypeFieldUpdateOperationsInput | $Enums.EMarginType
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
+  max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
+  multiple_bpp?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1168,13 +2203,36 @@ export type ProdukPembiayaanUncheckedUpdateWithoutSumdanInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   c_margin?: Prisma.FloatFieldUpdateOperationsInput | number
   c_margin_sumdan?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_adm?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_adm_sumdan?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_provisi?: Prisma.FloatFieldUpdateOperationsInput | number
   c_insurance?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_gov?: Prisma.IntFieldUpdateOperationsInput | number
+  c_account?: Prisma.IntFieldUpdateOperationsInput | number
+  c_information?: Prisma.IntFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
   min_age?: Prisma.IntFieldUpdateOperationsInput | number
   max_age?: Prisma.IntFieldUpdateOperationsInput | number
   max_paid?: Prisma.IntFieldUpdateOperationsInput | number
   margin_type?: Prisma.EnumEMarginTypeFieldUpdateOperationsInput | $Enums.EMarginType
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
+  max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
+  multiple_bpp?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1188,13 +2246,36 @@ export type ProdukPembiayaanUncheckedUpdateManyWithoutSumdanInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   c_margin?: Prisma.FloatFieldUpdateOperationsInput | number
   c_margin_sumdan?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_adm?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_adm_sumdan?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_provisi?: Prisma.FloatFieldUpdateOperationsInput | number
   c_insurance?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_gov?: Prisma.IntFieldUpdateOperationsInput | number
+  c_account?: Prisma.IntFieldUpdateOperationsInput | number
+  c_information?: Prisma.IntFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
   min_age?: Prisma.IntFieldUpdateOperationsInput | number
   max_age?: Prisma.IntFieldUpdateOperationsInput | number
   max_paid?: Prisma.IntFieldUpdateOperationsInput | number
   margin_type?: Prisma.EnumEMarginTypeFieldUpdateOperationsInput | $Enums.EMarginType
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
+  max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
+  multiple_bpp?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1254,13 +2335,36 @@ export type ProdukPembiayaanSelect<ExtArgs extends runtime.Types.Extensions.Inte
   name?: boolean
   c_margin?: boolean
   c_margin_sumdan?: boolean
+  c_adm?: boolean
+  c_adm_sumdan?: boolean
+  c_provisi?: boolean
   c_insurance?: boolean
+  c_gov?: boolean
+  c_account?: boolean
+  c_information?: boolean
+  c_inj_ass?: boolean
   max_tenor?: boolean
   max_plafond?: boolean
   min_age?: boolean
   max_age?: boolean
   max_paid?: boolean
   margin_type?: boolean
+  c_fee_ao?: boolean
+  c_fee_kup?: boolean
+  c_fee_coord?: boolean
+  c_fee_central?: boolean
+  c_fee_app?: boolean
+  c_fee_salary?: boolean
+  c_fee_fronting?: boolean
+  c_ned?: boolean
+  c_ned_ao?: boolean
+  c_ned_kup?: boolean
+  c_ned_coord?: boolean
+  max_bpp?: boolean
+  multiple_bpp?: boolean
+  min_plafond_fee?: boolean
+  c_fee_coord_plafond?: boolean
+  c_fee_banpot?: boolean
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
@@ -1279,20 +2383,43 @@ export type ProdukPembiayaanSelectScalar = {
   name?: boolean
   c_margin?: boolean
   c_margin_sumdan?: boolean
+  c_adm?: boolean
+  c_adm_sumdan?: boolean
+  c_provisi?: boolean
   c_insurance?: boolean
+  c_gov?: boolean
+  c_account?: boolean
+  c_information?: boolean
+  c_inj_ass?: boolean
   max_tenor?: boolean
   max_plafond?: boolean
   min_age?: boolean
   max_age?: boolean
   max_paid?: boolean
   margin_type?: boolean
+  c_fee_ao?: boolean
+  c_fee_kup?: boolean
+  c_fee_coord?: boolean
+  c_fee_central?: boolean
+  c_fee_app?: boolean
+  c_fee_salary?: boolean
+  c_fee_fronting?: boolean
+  c_ned?: boolean
+  c_ned_ao?: boolean
+  c_ned_kup?: boolean
+  c_ned_coord?: boolean
+  max_bpp?: boolean
+  multiple_bpp?: boolean
+  min_plafond_fee?: boolean
+  c_fee_coord_plafond?: boolean
+  c_fee_banpot?: boolean
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
   sumdanId?: boolean
 }
 
-export type ProdukPembiayaanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "c_margin" | "c_margin_sumdan" | "c_insurance" | "max_tenor" | "max_plafond" | "min_age" | "max_age" | "max_paid" | "margin_type" | "status" | "created_at" | "updated_at" | "sumdanId", ExtArgs["result"]["produkPembiayaan"]>
+export type ProdukPembiayaanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "c_margin" | "c_margin_sumdan" | "c_adm" | "c_adm_sumdan" | "c_provisi" | "c_insurance" | "c_gov" | "c_account" | "c_information" | "c_inj_ass" | "max_tenor" | "max_plafond" | "min_age" | "max_age" | "max_paid" | "margin_type" | "c_fee_ao" | "c_fee_kup" | "c_fee_coord" | "c_fee_central" | "c_fee_app" | "c_fee_salary" | "c_fee_fronting" | "c_ned" | "c_ned_ao" | "c_ned_kup" | "c_ned_coord" | "max_bpp" | "multiple_bpp" | "min_plafond_fee" | "c_fee_coord_plafond" | "c_fee_banpot" | "status" | "created_at" | "updated_at" | "sumdanId", ExtArgs["result"]["produkPembiayaan"]>
 export type ProdukPembiayaanInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Sumdan?: boolean | Prisma.SumdanDefaultArgs<ExtArgs>
   Dapems?: boolean | Prisma.ProdukPembiayaan$DapemsArgs<ExtArgs>
@@ -1314,13 +2441,36 @@ export type $ProdukPembiayaanPayload<ExtArgs extends runtime.Types.Extensions.In
     name: string
     c_margin: number
     c_margin_sumdan: number
+    c_adm: number
+    c_adm_sumdan: number
+    c_provisi: number
     c_insurance: number
+    c_gov: number
+    c_account: number
+    c_information: number
+    c_inj_ass: number
     max_tenor: number
     max_plafond: number
     min_age: number
     max_age: number
     max_paid: number
     margin_type: $Enums.EMarginType
+    c_fee_ao: number
+    c_fee_kup: number
+    c_fee_coord: number
+    c_fee_central: number
+    c_fee_app: number
+    c_fee_salary: number
+    c_fee_fronting: number
+    c_ned: number
+    c_ned_ao: number
+    c_ned_kup: number
+    c_ned_coord: number
+    max_bpp: number
+    multiple_bpp: number
+    min_plafond_fee: number
+    c_fee_coord_plafond: number
+    c_fee_banpot: number
     status: boolean
     created_at: Date
     updated_at: Date
@@ -1702,13 +2852,36 @@ export interface ProdukPembiayaanFieldRefs {
   readonly name: Prisma.FieldRef<"ProdukPembiayaan", 'String'>
   readonly c_margin: Prisma.FieldRef<"ProdukPembiayaan", 'Float'>
   readonly c_margin_sumdan: Prisma.FieldRef<"ProdukPembiayaan", 'Float'>
+  readonly c_adm: Prisma.FieldRef<"ProdukPembiayaan", 'Float'>
+  readonly c_adm_sumdan: Prisma.FieldRef<"ProdukPembiayaan", 'Float'>
+  readonly c_provisi: Prisma.FieldRef<"ProdukPembiayaan", 'Float'>
   readonly c_insurance: Prisma.FieldRef<"ProdukPembiayaan", 'Float'>
+  readonly c_gov: Prisma.FieldRef<"ProdukPembiayaan", 'Int'>
+  readonly c_account: Prisma.FieldRef<"ProdukPembiayaan", 'Int'>
+  readonly c_information: Prisma.FieldRef<"ProdukPembiayaan", 'Int'>
+  readonly c_inj_ass: Prisma.FieldRef<"ProdukPembiayaan", 'Int'>
   readonly max_tenor: Prisma.FieldRef<"ProdukPembiayaan", 'Int'>
   readonly max_plafond: Prisma.FieldRef<"ProdukPembiayaan", 'Int'>
   readonly min_age: Prisma.FieldRef<"ProdukPembiayaan", 'Int'>
   readonly max_age: Prisma.FieldRef<"ProdukPembiayaan", 'Int'>
   readonly max_paid: Prisma.FieldRef<"ProdukPembiayaan", 'Int'>
   readonly margin_type: Prisma.FieldRef<"ProdukPembiayaan", 'EMarginType'>
+  readonly c_fee_ao: Prisma.FieldRef<"ProdukPembiayaan", 'Float'>
+  readonly c_fee_kup: Prisma.FieldRef<"ProdukPembiayaan", 'Float'>
+  readonly c_fee_coord: Prisma.FieldRef<"ProdukPembiayaan", 'Float'>
+  readonly c_fee_central: Prisma.FieldRef<"ProdukPembiayaan", 'Float'>
+  readonly c_fee_app: Prisma.FieldRef<"ProdukPembiayaan", 'Float'>
+  readonly c_fee_salary: Prisma.FieldRef<"ProdukPembiayaan", 'Float'>
+  readonly c_fee_fronting: Prisma.FieldRef<"ProdukPembiayaan", 'Float'>
+  readonly c_ned: Prisma.FieldRef<"ProdukPembiayaan", 'Int'>
+  readonly c_ned_ao: Prisma.FieldRef<"ProdukPembiayaan", 'Int'>
+  readonly c_ned_kup: Prisma.FieldRef<"ProdukPembiayaan", 'Int'>
+  readonly c_ned_coord: Prisma.FieldRef<"ProdukPembiayaan", 'Int'>
+  readonly max_bpp: Prisma.FieldRef<"ProdukPembiayaan", 'Int'>
+  readonly multiple_bpp: Prisma.FieldRef<"ProdukPembiayaan", 'Int'>
+  readonly min_plafond_fee: Prisma.FieldRef<"ProdukPembiayaan", 'Int'>
+  readonly c_fee_coord_plafond: Prisma.FieldRef<"ProdukPembiayaan", 'Int'>
+  readonly c_fee_banpot: Prisma.FieldRef<"ProdukPembiayaan", 'Float'>
   readonly status: Prisma.FieldRef<"ProdukPembiayaan", 'Boolean'>
   readonly created_at: Prisma.FieldRef<"ProdukPembiayaan", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"ProdukPembiayaan", 'DateTime'>

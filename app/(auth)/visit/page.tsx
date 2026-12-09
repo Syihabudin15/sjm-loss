@@ -103,10 +103,10 @@ export default function VisitPage() {
   const [records, setRecords] = useState<VisitAbsence[]>([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
-  const [dateRange, setDateRange] = useState<[Dayjs, Dayjs]>([
-    dayjs().startOf("month"),
-    dayjs(),
-  ]);
+  const [dateRange, setDateRange] = useState<[Dayjs, Dayjs]>(() => {
+    const today = dayjs();
+    return [today, today];
+  });
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(false);

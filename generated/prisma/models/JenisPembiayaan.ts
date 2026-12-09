@@ -28,11 +28,13 @@ export type AggregateJenisPembiayaan = {
 
 export type JenisPembiayaanAvgAggregateOutputType = {
   c_blokir: number | null
+  c_retensi: number | null
   c_mutasi: number | null
 }
 
 export type JenisPembiayaanSumAggregateOutputType = {
   c_blokir: number | null
+  c_retensi: number | null
   c_mutasi: number | null
 }
 
@@ -40,6 +42,7 @@ export type JenisPembiayaanMinAggregateOutputType = {
   id: string | null
   name: string | null
   c_blokir: number | null
+  c_retensi: number | null
   c_mutasi: number | null
   status_takeover: boolean | null
   status_mutasi: boolean | null
@@ -52,6 +55,7 @@ export type JenisPembiayaanMaxAggregateOutputType = {
   id: string | null
   name: string | null
   c_blokir: number | null
+  c_retensi: number | null
   c_mutasi: number | null
   status_takeover: boolean | null
   status_mutasi: boolean | null
@@ -64,6 +68,7 @@ export type JenisPembiayaanCountAggregateOutputType = {
   id: number
   name: number
   c_blokir: number
+  c_retensi: number
   c_mutasi: number
   status_takeover: number
   status_mutasi: number
@@ -76,11 +81,13 @@ export type JenisPembiayaanCountAggregateOutputType = {
 
 export type JenisPembiayaanAvgAggregateInputType = {
   c_blokir?: true
+  c_retensi?: true
   c_mutasi?: true
 }
 
 export type JenisPembiayaanSumAggregateInputType = {
   c_blokir?: true
+  c_retensi?: true
   c_mutasi?: true
 }
 
@@ -88,6 +95,7 @@ export type JenisPembiayaanMinAggregateInputType = {
   id?: true
   name?: true
   c_blokir?: true
+  c_retensi?: true
   c_mutasi?: true
   status_takeover?: true
   status_mutasi?: true
@@ -100,6 +108,7 @@ export type JenisPembiayaanMaxAggregateInputType = {
   id?: true
   name?: true
   c_blokir?: true
+  c_retensi?: true
   c_mutasi?: true
   status_takeover?: true
   status_mutasi?: true
@@ -112,6 +121,7 @@ export type JenisPembiayaanCountAggregateInputType = {
   id?: true
   name?: true
   c_blokir?: true
+  c_retensi?: true
   c_mutasi?: true
   status_takeover?: true
   status_mutasi?: true
@@ -211,6 +221,7 @@ export type JenisPembiayaanGroupByOutputType = {
   id: string
   name: string
   c_blokir: number
+  c_retensi: number
   c_mutasi: number
   status_takeover: boolean
   status_mutasi: boolean
@@ -246,6 +257,7 @@ export type JenisPembiayaanWhereInput = {
   id?: Prisma.StringFilter<"JenisPembiayaan"> | string
   name?: Prisma.StringFilter<"JenisPembiayaan"> | string
   c_blokir?: Prisma.IntFilter<"JenisPembiayaan"> | number
+  c_retensi?: Prisma.IntFilter<"JenisPembiayaan"> | number
   c_mutasi?: Prisma.IntFilter<"JenisPembiayaan"> | number
   status_takeover?: Prisma.BoolFilter<"JenisPembiayaan"> | boolean
   status_mutasi?: Prisma.BoolFilter<"JenisPembiayaan"> | boolean
@@ -261,6 +273,7 @@ export type JenisPembiayaanOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   c_blokir?: Prisma.SortOrder
+  c_retensi?: Prisma.SortOrder
   c_mutasi?: Prisma.SortOrder
   status_takeover?: Prisma.SortOrder
   status_mutasi?: Prisma.SortOrder
@@ -280,6 +293,7 @@ export type JenisPembiayaanWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.JenisPembiayaanWhereInput | Prisma.JenisPembiayaanWhereInput[]
   name?: Prisma.StringFilter<"JenisPembiayaan"> | string
   c_blokir?: Prisma.IntFilter<"JenisPembiayaan"> | number
+  c_retensi?: Prisma.IntFilter<"JenisPembiayaan"> | number
   c_mutasi?: Prisma.IntFilter<"JenisPembiayaan"> | number
   status_takeover?: Prisma.BoolFilter<"JenisPembiayaan"> | boolean
   status_mutasi?: Prisma.BoolFilter<"JenisPembiayaan"> | boolean
@@ -295,6 +309,7 @@ export type JenisPembiayaanOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   c_blokir?: Prisma.SortOrder
+  c_retensi?: Prisma.SortOrder
   c_mutasi?: Prisma.SortOrder
   status_takeover?: Prisma.SortOrder
   status_mutasi?: Prisma.SortOrder
@@ -315,6 +330,7 @@ export type JenisPembiayaanScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"JenisPembiayaan"> | string
   name?: Prisma.StringWithAggregatesFilter<"JenisPembiayaan"> | string
   c_blokir?: Prisma.IntWithAggregatesFilter<"JenisPembiayaan"> | number
+  c_retensi?: Prisma.IntWithAggregatesFilter<"JenisPembiayaan"> | number
   c_mutasi?: Prisma.IntWithAggregatesFilter<"JenisPembiayaan"> | number
   status_takeover?: Prisma.BoolWithAggregatesFilter<"JenisPembiayaan"> | boolean
   status_mutasi?: Prisma.BoolWithAggregatesFilter<"JenisPembiayaan"> | boolean
@@ -327,6 +343,7 @@ export type JenisPembiayaanCreateInput = {
   id: string
   name: string
   c_blokir: number
+  c_retensi?: number
   c_mutasi?: number
   status_takeover?: boolean
   status_mutasi?: boolean
@@ -342,6 +359,7 @@ export type JenisPembiayaanUncheckedCreateInput = {
   id: string
   name: string
   c_blokir: number
+  c_retensi?: number
   c_mutasi?: number
   status_takeover?: boolean
   status_mutasi?: boolean
@@ -357,6 +375,7 @@ export type JenisPembiayaanUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   status_takeover?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status_mutasi?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -372,6 +391,7 @@ export type JenisPembiayaanUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   status_takeover?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status_mutasi?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -387,6 +407,7 @@ export type JenisPembiayaanCreateManyInput = {
   id: string
   name: string
   c_blokir: number
+  c_retensi?: number
   c_mutasi?: number
   status_takeover?: boolean
   status_mutasi?: boolean
@@ -399,6 +420,7 @@ export type JenisPembiayaanUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   status_takeover?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status_mutasi?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -411,6 +433,7 @@ export type JenisPembiayaanUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   status_takeover?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status_mutasi?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -429,6 +452,7 @@ export type JenisPembiayaanCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   c_blokir?: Prisma.SortOrder
+  c_retensi?: Prisma.SortOrder
   c_mutasi?: Prisma.SortOrder
   status_takeover?: Prisma.SortOrder
   status_mutasi?: Prisma.SortOrder
@@ -439,6 +463,7 @@ export type JenisPembiayaanCountOrderByAggregateInput = {
 
 export type JenisPembiayaanAvgOrderByAggregateInput = {
   c_blokir?: Prisma.SortOrder
+  c_retensi?: Prisma.SortOrder
   c_mutasi?: Prisma.SortOrder
 }
 
@@ -446,6 +471,7 @@ export type JenisPembiayaanMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   c_blokir?: Prisma.SortOrder
+  c_retensi?: Prisma.SortOrder
   c_mutasi?: Prisma.SortOrder
   status_takeover?: Prisma.SortOrder
   status_mutasi?: Prisma.SortOrder
@@ -458,6 +484,7 @@ export type JenisPembiayaanMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   c_blokir?: Prisma.SortOrder
+  c_retensi?: Prisma.SortOrder
   c_mutasi?: Prisma.SortOrder
   status_takeover?: Prisma.SortOrder
   status_mutasi?: Prisma.SortOrder
@@ -468,6 +495,7 @@ export type JenisPembiayaanMinOrderByAggregateInput = {
 
 export type JenisPembiayaanSumOrderByAggregateInput = {
   c_blokir?: Prisma.SortOrder
+  c_retensi?: Prisma.SortOrder
   c_mutasi?: Prisma.SortOrder
 }
 
@@ -522,6 +550,7 @@ export type JenisPembiayaanCreateWithoutDapemsInput = {
   id: string
   name: string
   c_blokir: number
+  c_retensi?: number
   c_mutasi?: number
   status_takeover?: boolean
   status_mutasi?: boolean
@@ -536,6 +565,7 @@ export type JenisPembiayaanUncheckedCreateWithoutDapemsInput = {
   id: string
   name: string
   c_blokir: number
+  c_retensi?: number
   c_mutasi?: number
   status_takeover?: boolean
   status_mutasi?: boolean
@@ -566,6 +596,7 @@ export type JenisPembiayaanUpdateWithoutDapemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   status_takeover?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status_mutasi?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -580,6 +611,7 @@ export type JenisPembiayaanUncheckedUpdateWithoutDapemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   status_takeover?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status_mutasi?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -594,6 +626,7 @@ export type JenisPembiayaanCreateWithoutDataSimulasisInput = {
   id: string
   name: string
   c_blokir: number
+  c_retensi?: number
   c_mutasi?: number
   status_takeover?: boolean
   status_mutasi?: boolean
@@ -608,6 +641,7 @@ export type JenisPembiayaanUncheckedCreateWithoutDataSimulasisInput = {
   id: string
   name: string
   c_blokir: number
+  c_retensi?: number
   c_mutasi?: number
   status_takeover?: boolean
   status_mutasi?: boolean
@@ -638,6 +672,7 @@ export type JenisPembiayaanUpdateWithoutDataSimulasisInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   status_takeover?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status_mutasi?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -652,6 +687,7 @@ export type JenisPembiayaanUncheckedUpdateWithoutDataSimulasisInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   status_takeover?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status_mutasi?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -666,6 +702,7 @@ export type JenisPembiayaanCreateWithoutOtsdefaultsInput = {
   id: string
   name: string
   c_blokir: number
+  c_retensi?: number
   c_mutasi?: number
   status_takeover?: boolean
   status_mutasi?: boolean
@@ -680,6 +717,7 @@ export type JenisPembiayaanUncheckedCreateWithoutOtsdefaultsInput = {
   id: string
   name: string
   c_blokir: number
+  c_retensi?: number
   c_mutasi?: number
   status_takeover?: boolean
   status_mutasi?: boolean
@@ -710,6 +748,7 @@ export type JenisPembiayaanUpdateWithoutOtsdefaultsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   status_takeover?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status_mutasi?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -724,6 +763,7 @@ export type JenisPembiayaanUncheckedUpdateWithoutOtsdefaultsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   status_takeover?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status_mutasi?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -787,6 +827,7 @@ export type JenisPembiayaanSelect<ExtArgs extends runtime.Types.Extensions.Inter
   id?: boolean
   name?: boolean
   c_blokir?: boolean
+  c_retensi?: boolean
   c_mutasi?: boolean
   status_takeover?: boolean
   status_mutasi?: boolean
@@ -805,6 +846,7 @@ export type JenisPembiayaanSelectScalar = {
   id?: boolean
   name?: boolean
   c_blokir?: boolean
+  c_retensi?: boolean
   c_mutasi?: boolean
   status_takeover?: boolean
   status_mutasi?: boolean
@@ -813,7 +855,7 @@ export type JenisPembiayaanSelectScalar = {
   updated_at?: boolean
 }
 
-export type JenisPembiayaanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "c_blokir" | "c_mutasi" | "status_takeover" | "status_mutasi" | "status" | "created_at" | "updated_at", ExtArgs["result"]["jenisPembiayaan"]>
+export type JenisPembiayaanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "c_blokir" | "c_retensi" | "c_mutasi" | "status_takeover" | "status_mutasi" | "status" | "created_at" | "updated_at", ExtArgs["result"]["jenisPembiayaan"]>
 export type JenisPembiayaanInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Dapems?: boolean | Prisma.JenisPembiayaan$DapemsArgs<ExtArgs>
   dataSimulasis?: boolean | Prisma.JenisPembiayaan$dataSimulasisArgs<ExtArgs>
@@ -832,6 +874,7 @@ export type $JenisPembiayaanPayload<ExtArgs extends runtime.Types.Extensions.Int
     id: string
     name: string
     c_blokir: number
+    c_retensi: number
     c_mutasi: number
     status_takeover: boolean
     status_mutasi: boolean
@@ -1213,6 +1256,7 @@ export interface JenisPembiayaanFieldRefs {
   readonly id: Prisma.FieldRef<"JenisPembiayaan", 'String'>
   readonly name: Prisma.FieldRef<"JenisPembiayaan", 'String'>
   readonly c_blokir: Prisma.FieldRef<"JenisPembiayaan", 'Int'>
+  readonly c_retensi: Prisma.FieldRef<"JenisPembiayaan", 'Int'>
   readonly c_mutasi: Prisma.FieldRef<"JenisPembiayaan", 'Int'>
   readonly status_takeover: Prisma.FieldRef<"JenisPembiayaan", 'Boolean'>
   readonly status_mutasi: Prisma.FieldRef<"JenisPembiayaan", 'Boolean'>

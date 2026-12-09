@@ -38,13 +38,20 @@ export const UserProvider = ({ children }: { children: React.ReactNode }) => {
             end_pkwt: res.data.end_pkwt,
             pkwt_status: res.data.pkwt_status,
             nik: res.data.nik,
+            c_fee_nominal: res.data.c_fee_nominal,
+            c_fee_percent: res.data.c_fee_percent,
+            c_ned: res.data.c_ned,
+            c_salary: res.data.c_salary,
+            file_ktp: res.data.file_ktp,
+            file_cv: res.data.file_cv,
+            approv_status: res.data.approv_status,
             agentFrontingId: res.data.agentFrontingId,
           });
           if (pathname === "/") {
             window && window.location.replace("/dashboard");
           }
         } else {
-          if (pathname !== "/") {
+          if (pathname !== "/" && pathname !== "/tamu") {
             window && window.location.replace("/");
           }
         }

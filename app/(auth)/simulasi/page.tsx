@@ -113,7 +113,22 @@ export default function Page() {
         c_infomation: findSumdan.c_information,
         rounded: findSumdan.rounded,
         fee_banpot: findSumdan.fee_banpot,
-        c_ned: findSumdan.c_ned,
+        c_fee_ao: find.c_fee_ao,
+        c_fee_kup: find.c_fee_kup,
+        c_fee_coord: find.c_fee_coord,
+        c_fee_fronting: find.c_fee_fronting,
+        c_fee_central: find.c_fee_central,
+        c_fee_app: find.c_fee_app,
+        c_fee_salary: find.c_fee_salary,
+        c_ned: find.c_ned,
+        c_ned_ao: find.c_ned_ao,
+        c_ned_kup: find.c_ned_kup,
+        c_ned_coord: find.c_ned_coord,
+        c_max_bpp: find.max_bpp,
+        c_multiple_bpp: find.multiple_bpp,
+        min_plafond_fee: find.min_plafond_fee,
+        c_fee_coord_plafond: find.c_fee_coord_plafond,
+        c_inj_ass: find.c_inj_ass,
       }));
     }
     const maxTenn = GetMaxTenor(data.ProdukPembiayaan.max_paid, year, month);
@@ -182,6 +197,14 @@ export default function Page() {
     data.fee_banpot,
     data.c_takeover,
     data.c_ned,
+    data.c_fee_ao,
+    data.c_fee_kup,
+    data.c_fee_coord,
+    data.c_fee_fronting,
+    data.c_fee_central,
+    data.c_fee_app,
+    data.c_fee_salary,
+    data.c_inj_ass,
   ]);
 
   useEffect(() => {
@@ -422,8 +445,23 @@ export default function Page() {
                       c_infomation: findSumdan.c_information,
                       c_insurance: find.c_insurance,
                       rounded: findSumdan.rounded,
-                      c_ned: findSumdan.c_ned,
-                      fee_banpot: findSumdan.fee_banpot,
+                      fee_banpot: find.c_fee_banpot,
+                      c_fee_ao: find.c_fee_ao,
+                      c_fee_kup: find.c_fee_kup,
+                      c_fee_coord: find.c_fee_coord,
+                      c_fee_fronting: find.c_fee_fronting,
+                      c_fee_central: find.c_fee_central,
+                      c_fee_app: find.c_fee_app,
+                      c_fee_salary: find.c_fee_salary,
+                      c_ned: find.c_ned,
+                      c_ned_ao: find.c_ned_ao,
+                      c_ned_kup: find.c_ned_kup,
+                      c_ned_coord: find.c_ned_coord,
+                      c_max_bpp: find.max_bpp,
+                      c_multiple_bpp: find.multiple_bpp,
+                      min_plafond_fee: find.min_plafond_fee,
+                      c_fee_coord_plafond: find.c_fee_coord_plafond,
+                      c_inj_ass: find.c_inj_ass,
                     });
                   }
                 }
@@ -623,24 +661,10 @@ export default function Page() {
                     }
                   />
                 </Tooltip>
-                <Tooltip title="Provisi Kop">
-                  <Input
-                    size="small"
-                    style={{ flex: 1, minWidth: 50 }}
-                    value={data.c_provisi}
-                    type={"number"}
-                    onChange={(e) =>
-                      setData((prev) => ({
-                        ...prev,
-                        c_provisi: parseFloat(e.target.value || "0"),
-                      }))
-                    }
-                  />
-                </Tooltip>
                 <Input
                   size="small"
                   disabled
-                  value={IDRFormat(details.detail.adm + details.detail.provisi)}
+                  value={IDRFormat(details.detail.adm)}
                   style={{ textAlign: "right", color: "black", width: 130 }}
                 />
               </div>
@@ -663,11 +687,11 @@ export default function Page() {
                 <Input
                   size="small"
                   style={{ flex: 1, minWidth: 50 }}
-                  value={IDRFormat(data.c_flagging || 0)}
+                  value={IDRFormat(data.c_inj_ass || 0)}
                   onChange={(e) =>
                     setData((prev) => ({
                       ...prev,
-                      c_flagging: IDRToNumber(e.target.value || "0"),
+                      c_inj_ass: IDRToNumber(e.target.value || "0"),
                     }))
                   }
                 />
@@ -689,10 +713,7 @@ export default function Page() {
                   onChange={(e) =>
                     setData((prev) => ({
                       ...prev,
-                      c_gov:
-                        IDRToNumber(e.target.value || "0") > data.Sumdan.max_bpp
-                          ? data.Sumdan.max_bpp
-                          : IDRToNumber(e.target.value || "0"),
+                      c_gov: IDRToNumber(e.target.value || "0"),
                     }))
                   }
                 />
@@ -714,22 +735,6 @@ export default function Page() {
                 />
               </div>
             </div>
-            {/* <div className="flex gap-2 justify-between items-center py-1 border-b border-dashed flex-wrap">
-              <div className="w-[150]">Materai</div>
-              <div className="flex-1 flex gap-2 justify-end">
-                <Input
-                  size="small"
-                  value={IDRFormat(data.c_stamp)}
-                  style={{ textAlign: "right", color: "black", width: 130 }}
-                  onChange={(e) =>
-                    setData((prev) => ({
-                      ...prev,
-                      c_stamp: IDRToNumber(e.target.value || "0"),
-                    }))
-                  }
-                />
-              </div>
-            </div> */}
             <div className="flex gap-2 justify-between items-center py-1 border-b border-dashed flex-wrap">
               <div className="w-[150]">Mutasi & Flagging</div>
               <div className="flex-1 flex gap-2 justify-end">
@@ -770,7 +775,9 @@ export default function Page() {
                 <Input
                   size="small"
                   disabled
-                  value={IDRFormat(details.administrasi + details.provisi)}
+                  value={IDRFormat(
+                    details.administrasi + details.detail.provisi_sumdan,
+                  )}
                   style={{ textAlign: "right", color: "black" }}
                 />
               </div>
@@ -796,7 +803,7 @@ export default function Page() {
                 <Input
                   size="small"
                   disabled
-                  value={IDRFormat(details.asuransi)}
+                  value={IDRFormat(details.asuransi + details.detail.provisi)}
                   style={{ textAlign: "right", color: "black" }}
                 />
               </div>
@@ -855,26 +862,6 @@ export default function Page() {
                 />
               </div>
             </div>
-            {/* <div
-              className="flex gap-2 justify-between items-center my-1 border-b border-dashed"
-              hidden
-            >
-              <div className="flex-1">Biaya Metarai</div>
-              <div className="flex gap-2 flex-2">
-                <Input
-                  size="small"
-                  disabled={!hasAccess("update")}
-                  value={IDRFormat(data.c_stamp)}
-                  style={{ textAlign: "right", color: "black" }}
-                  onChange={(e) =>
-                    setData((prev) => ({
-                      ...prev,
-                      c_stamp: IDRToNumber(e.target.value || "0"),
-                    }))
-                  }
-                />
-              </div>
-            </div> */}
             <div className="flex gap-2 justify-between items-center my-1 border-b border-dashed">
               <div className="flex-1">Biaya Mutasi</div>
               <div className="flex gap-2 flex-2">
@@ -957,7 +944,15 @@ export default function Page() {
           </div>
           <div className="flex justify-between border-b border-dashed">
             <div>NED+Fee</div>
-            <div>{IDRFormat(details.detail.fee_banpot + data.c_ned)}</div>
+            <div>
+              {IDRFormat(
+                details.detail.fee_banpot +
+                  data.c_ned +
+                  data.c_ned_ao +
+                  data.c_ned_kup +
+                  data.c_ned_coord,
+              )}
+            </div>
           </div>
           <div className="flex justify-between border-b border-dashed">
             <div>Total angsuran</div>
@@ -1162,7 +1157,9 @@ const ModalDetailPembiayaan = ({
               </div>
               <div className="flex justify-between gap-2 border-b border-dashed">
                 <span>Asuransi</span>
-                <span>{IDRFormat(detail.asuransi)}</span>
+                <span>
+                  {IDRFormat(detail.asuransi + detail.detail.provisi)}
+                </span>
               </div>
               <div className="flex justify-between gap-2 border-b border-dashed">
                 <span>Buka Rekening</span>
@@ -1198,7 +1195,15 @@ const ModalDetailPembiayaan = ({
               </div>
               <div className="flex justify-between border-b border-dashed">
                 <div>NED+Fee</div>
-                <div>{IDRFormat(detail.detail.fee_banpot + data.c_ned)}</div>
+                <div>
+                  {IDRFormat(
+                    detail.detail.fee_banpot +
+                      data.c_ned +
+                      data.c_ned_ao +
+                      data.c_ned_kup +
+                      data.c_ned_coord,
+                  )}
+                </div>
               </div>
               <div className="flex justify-between border-b border-dashed">
                 <div>Total Angsuran</div>
@@ -1303,7 +1308,22 @@ const defaultData: IDapemSimulasi = {
   max_plafond: 0,
   max_tenor: 0,
   c_fee_bpp: 0,
+  c_fee_ao: 0,
+  c_fee_kup: 0,
+  c_fee_coord: 0,
+  c_fee_fronting: 0,
+  c_fee_central: 0,
+  c_fee_app: 0,
+  c_fee_salary: 0,
   c_ned: 0,
+  c_ned_ao: 0,
+  c_ned_kup: 0,
+  c_ned_coord: 0,
+  c_max_bpp: 0,
+  multiple_bpp: 0,
+  min_plafond_fee: 0,
+  c_fee_coord_plafond: 0,
+  c_inj_ass: 0,
   salary: 0,
   fee_banpot: 0,
   margin_type: "ANUITAS",

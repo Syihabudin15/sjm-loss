@@ -52,8 +52,10 @@ export const GET = async (request: NextRequest) => {
   const params = request.nextUrl.searchParams;
   const dateFromValue = params.get("from") || "";
   const dateToValue = params.get("to") || "";
-  const dateFrom = parseDateStart(dateFromValue);
-  const dateToStart = parseDateStart(dateToValue);
+  const hasDateFilter = params.has("from") || params.has("to");
+  const today = getJakartaDay().start;
+  const dateFrom = hasDateFilter ? parseDateStart(dateFromValue) : today;
+  const dateToStart = hasDateFilter ? parseDateStart(dateToValue) : today;
   if (!dateFrom || !dateToStart) {
     return NextResponse.json(
       { msg: "Rentang tanggal tidak valid." },

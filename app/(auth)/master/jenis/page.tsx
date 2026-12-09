@@ -100,6 +100,7 @@ export default function Page() {
         return (
           <div className="">
             <p>Blokir : {record.c_blokir}x</p>
+            <p>Retensi : {record.c_retensi}x</p>
             <p>Biaya Mutasi : {IDRFormat(record.c_mutasi)}</p>
           </div>
         );
@@ -341,6 +342,16 @@ function UpsertJenis({
         />
         <FormInput
           data={{
+            label: "Retensi Angsuran",
+            mode: "horizontal",
+            required: true,
+            type: "number",
+            value: data.c_retensi,
+            onChange: (e: any) => setData({ ...data, c_retensi: parseInt(e) }),
+          }}
+        />
+        <FormInput
+          data={{
             label: "Biaya Mutasi",
             mode: "horizontal",
             required: true,
@@ -454,6 +465,7 @@ const defaultJenis: JenisPembiayaan = {
   id: "",
   name: "",
   c_blokir: 0,
+  c_retensi: 0,
   c_mutasi: 0,
   status_takeover: false,
   status_mutasi: false,

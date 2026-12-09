@@ -184,23 +184,27 @@ model Cabang {
 }
 
 model User {
-  id          String    @id @default(uuid())
-  nip         String?
-  fullname    String
-  username    String    @unique
-  password    String
-  email       String?
-  phone       String?
-  target      Int       @default(0)
-  position    String?
-  pkwt_status String?
-  start_pkwt  DateTime?
-  end_pkwt    DateTime?
-  nik         String?
-  vector      Json      @default("[]")
-  // fee_nominal Int       @default(0)
-  // fee_percent Float     @default(0)
-  // ned         Int       @default(0)
+  id            String    @id @default(uuid())
+  nip           String?
+  fullname      String
+  username      String    @unique
+  password      String
+  email         String?
+  phone         String?
+  target        Int       @default(0)
+  position      String?
+  pkwt_status   String?
+  start_pkwt    DateTime?
+  end_pkwt      DateTime?
+  nik           String?
+  vector        Json      @default("[]")
+  c_fee_nominal Int       @default(0)
+  c_fee_percent Float     @default(0)
+  c_ned         Int       @default(0)
+  c_salary      Int       @default(0)
+  file_ktp      String?
+  file_cv       String?
+  approv_status Boolean   @default(false)
 
   status          Boolean         @default(true)
   created_at      DateTime        @default(now())
@@ -221,6 +225,9 @@ model User {
   DataSimulasi    DataSimulasi[]
   Otsdata         OTSData[]
   Absences        Absence[]
+  // PayOffice       PayOffice?      @relation(fields: [payOfficeId], references: [id])
+  // payOfficeId     String?
+  // Debiturs        Debitur[]
 
   @@index([status, fullname])
   @@index([status, cabangId, fullname])
@@ -235,31 +242,37 @@ model ProdukPembiayaan {
   name            String
   c_margin        Float
   c_margin_sumdan Float       @default(0)
-  // c_adm           Float       @default(0)
-  // c_adm_sumdan    Float       @default(0)
-  c_insurance     Float
+  c_adm           Float       @default(0)
+  c_adm_sumdan    Float       @default(0)
+  c_provisi       Float       @default(0)
+  c_insurance     Float       @default(0)
+  c_gov           Int         @default(0)
+  c_account       Int         @default(0)
+  c_information   Int         @default(0)
+  c_inj_ass       Int         @default(0)
   max_tenor       Int
   max_plafond     Int
   min_age         Int
   max_age         Int
   max_paid        Int
   margin_type     EMarginType
-  // c_fee_ao        Float       @default(0)
-  // c_fee_kup       Float       @default(0)
-  // c_fee_coord     Float       @default(0)
-  // c_fee_central   Float       @default(0)
-  // c_fee_app       Float       @default(0)
-  // c_fee_salary    Float       @default(0)
-  // c_fee_fronting  Float       @default(0)
-  // c_ned           Int         @default(0)
-  // c_ao_ned        Int         @default(0)
-  // c_kup_ned       Int         @default(0)
-  // c_area_ned      Int         @default(0)
-  // max_bpp         Int         @default(0)
-  // multiple_bpp    Int         @default(0)
+  c_fee_ao        Float       @default(0)
+  c_fee_kup       Float       @default(0)
+  c_fee_coord     Float       @default(0)
+  c_fee_central   Float       @default(0)
+  c_fee_app       Float       @default(0)
+  c_fee_salary    Float       @default(0)
+  c_fee_fronting  Float       @default(0)
+  c_ned           Int         @default(0)
+  c_ned_ao        Int         @default(0)
+  c_ned_kup       Int         @default(0)
+  c_ned_coord     Int         @default(0)
+  max_bpp         Int         @default(0)
+  multiple_bpp    Int         @default(0)
 
-  // min_plafond_fee   Int @default(0)
-  // c_fee_kup_plafond Int @default(0)
+  min_plafond_fee     Int   @default(0)
+  c_fee_coord_plafond Int   @default(0)
+  c_fee_banpot        Float @default(0)
 
   status        Boolean        @default(true)
   created_at    DateTime       @default(now())
@@ -276,11 +289,11 @@ model ProdukPembiayaan {
 }
 
 model JenisPembiayaan {
-  id       String @id
-  name     String
-  c_blokir Int
-  // c_retensi Int    @default(0)
-  c_mutasi Int    @default(0)
+  id        String @id
+  name      String
+  c_blokir  Int
+  c_retensi Int    @default(0)
+  c_mutasi  Int    @default(0)
 
   status_takeover Boolean        @default(false)
   status_mutasi   Boolean        @default(false)
@@ -337,6 +350,8 @@ model Debitur {
   PayOffice      PayOffice?  @relation(fields: [payOfficeId], references: [id])
   payOfficeId    String?
   Otsdetails     OTSDetail[]
+  // User           User?       @relation(fields: [userId], references: [id])
+  // userId         String?
 
   @@index([group_skep])
   @@index([payOfficeId])
@@ -353,39 +368,42 @@ model Dapem {
   c_adm_sumdan     Float
   c_provisi_sumdan Float  @default(0)
 
-  c_margin       Float
-  c_adm          Float
-  c_insurance    Float
-  c_provisi      Float
-  c_gov          Int
-  c_stamp        Int
-  c_flagging     Int
-  c_infomation   Int
-  c_mutasi       Int
-  c_blokir       Int
-  // c_retensi         Int         @default(0)
-  // c_fee_ao          Float       @default(0)
-  // c_fee_kup         Float       @default(0)
-  // c_fee_coord       Float       @default(0)
-  // c_fee_central     Float       @default(0)
-  // c_fee_app         Float       @default(0)
-  // c_fee_salary      Float       @default(0)
-  // c_fee_kup_plafond Int         @default(0)
-  c_fee_bpp      Int         @default(0)
-  // c_multiple_bpp    Int         @default(0)
-  c_fee_fronting Float       @default(0)
-  c_ned          Int         @default(0)
-  fee_banpot     Float       @default(0)
-  c_takeover     Int
-  tbo            Int
-  rounded        Int
-  margin_type    EMarginType
-  cost_month     Int         @default(0)
-  max_tenor      Int         @default(120)
-  max_plafond    Int         @default(250000000)
-  // c_ao_ned       Int         @default(0)
-  // c_kup_ned      Int         @default(0)
-  // c_area_ned     Int         @default(0)
+  c_margin            Float
+  c_adm               Float
+  c_insurance         Float
+  c_provisi           Float
+  c_gov               Int
+  c_stamp             Int
+  c_flagging          Int
+  c_infomation        Int
+  c_mutasi            Int
+  c_blokir            Int
+  c_retensi           Int         @default(0)
+  c_fee_ao            Float       @default(0)
+  c_fee_kup           Float       @default(0)
+  c_fee_coord         Float       @default(0)
+  c_fee_central       Float       @default(0)
+  c_fee_app           Float       @default(0)
+  c_fee_salary        Float       @default(0)
+  c_fee_bpp           Int         @default(0)
+  c_fee_fronting      Float       @default(0)
+  c_ned               Int         @default(0)
+  c_ned_ao            Int         @default(0)
+  c_ned_kup           Int         @default(0)
+  c_ned_coord         Int         @default(0)
+  fee_banpot          Float       @default(0)
+  c_takeover          Int
+  tbo                 Int
+  rounded             Int
+  margin_type         EMarginType
+  cost_month          Int         @default(0)
+  max_tenor           Int         @default(120)
+  max_plafond         Int         @default(250000000)
+  min_plafond_fee     Int         @default(0)
+  c_fee_coord_plafond Int         @default(0)
+  c_multiple_bpp      Float       @default(0)
+  c_inj_ass           Int         @default(0)
+  c_max_bpp           Int         @default(0)
 
   takeover_from String?
   takeover_date DateTime?
@@ -589,8 +607,9 @@ model PayOffice {
   Dapems         Dapem[]
   PrevPayOffices Dapem[]        @relation("PrevPayOffice")
   Debiturs       Debitur[]
-  dataSimulasis  DataSimulasi[]
-  otsdefaults    OTSDefault[]
+  DataSimulasis  DataSimulasi[]
+  Otsdefaults    OTSDefault[]
+  // Users          User[]
 
   @@index([status, name, code])
   @@map("payoffice")
@@ -937,6 +956,7 @@ model OTSDetail {
   Debitur      Debitur @relation(fields: [debiturNopen], references: [nopen])
   oTSDataId    String
   debiturNopen String
+  // AbsenceDetails AbsenceDetail[]
 
   @@index([ots_status])
   @@index([reset_date])
@@ -963,7 +983,9 @@ model AbsenceDetail {
   desc         String?      @db.Text
   file         String?
   files        Json         @default("[]")
+  // OTSDetail    OTSDetail?   @relation(fields: [oTSDetailId], references: [id])
 
   Absence   Absence @relation(fields: [absenceId], references: [id])
   absenceId String
+  // oTSDetailId String?
 }

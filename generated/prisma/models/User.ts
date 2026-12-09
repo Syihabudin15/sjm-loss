@@ -28,10 +28,18 @@ export type AggregateUser = {
 
 export type UserAvgAggregateOutputType = {
   target: number | null
+  c_fee_nominal: number | null
+  c_fee_percent: number | null
+  c_ned: number | null
+  c_salary: number | null
 }
 
 export type UserSumAggregateOutputType = {
   target: number | null
+  c_fee_nominal: number | null
+  c_fee_percent: number | null
+  c_ned: number | null
+  c_salary: number | null
 }
 
 export type UserMinAggregateOutputType = {
@@ -48,6 +56,13 @@ export type UserMinAggregateOutputType = {
   start_pkwt: Date | null
   end_pkwt: Date | null
   nik: string | null
+  c_fee_nominal: number | null
+  c_fee_percent: number | null
+  c_ned: number | null
+  c_salary: number | null
+  file_ktp: string | null
+  file_cv: string | null
+  approv_status: boolean | null
   status: boolean | null
   created_at: Date | null
   updated_at: Date | null
@@ -71,6 +86,13 @@ export type UserMaxAggregateOutputType = {
   start_pkwt: Date | null
   end_pkwt: Date | null
   nik: string | null
+  c_fee_nominal: number | null
+  c_fee_percent: number | null
+  c_ned: number | null
+  c_salary: number | null
+  file_ktp: string | null
+  file_cv: string | null
+  approv_status: boolean | null
   status: boolean | null
   created_at: Date | null
   updated_at: Date | null
@@ -95,6 +117,13 @@ export type UserCountAggregateOutputType = {
   end_pkwt: number
   nik: number
   vector: number
+  c_fee_nominal: number
+  c_fee_percent: number
+  c_ned: number
+  c_salary: number
+  file_ktp: number
+  file_cv: number
+  approv_status: number
   status: number
   created_at: number
   updated_at: number
@@ -108,10 +137,18 @@ export type UserCountAggregateOutputType = {
 
 export type UserAvgAggregateInputType = {
   target?: true
+  c_fee_nominal?: true
+  c_fee_percent?: true
+  c_ned?: true
+  c_salary?: true
 }
 
 export type UserSumAggregateInputType = {
   target?: true
+  c_fee_nominal?: true
+  c_fee_percent?: true
+  c_ned?: true
+  c_salary?: true
 }
 
 export type UserMinAggregateInputType = {
@@ -128,6 +165,13 @@ export type UserMinAggregateInputType = {
   start_pkwt?: true
   end_pkwt?: true
   nik?: true
+  c_fee_nominal?: true
+  c_fee_percent?: true
+  c_ned?: true
+  c_salary?: true
+  file_ktp?: true
+  file_cv?: true
+  approv_status?: true
   status?: true
   created_at?: true
   updated_at?: true
@@ -151,6 +195,13 @@ export type UserMaxAggregateInputType = {
   start_pkwt?: true
   end_pkwt?: true
   nik?: true
+  c_fee_nominal?: true
+  c_fee_percent?: true
+  c_ned?: true
+  c_salary?: true
+  file_ktp?: true
+  file_cv?: true
+  approv_status?: true
   status?: true
   created_at?: true
   updated_at?: true
@@ -175,6 +226,13 @@ export type UserCountAggregateInputType = {
   end_pkwt?: true
   nik?: true
   vector?: true
+  c_fee_nominal?: true
+  c_fee_percent?: true
+  c_ned?: true
+  c_salary?: true
+  file_ktp?: true
+  file_cv?: true
+  approv_status?: true
   status?: true
   created_at?: true
   updated_at?: true
@@ -286,6 +344,13 @@ export type UserGroupByOutputType = {
   end_pkwt: Date | null
   nik: string | null
   vector: runtime.JsonValue
+  c_fee_nominal: number
+  c_fee_percent: number
+  c_ned: number
+  c_salary: number
+  file_ktp: string | null
+  file_cv: string | null
+  approv_status: boolean
   status: boolean
   created_at: Date
   updated_at: Date
@@ -333,6 +398,13 @@ export type UserWhereInput = {
   end_pkwt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   nik?: Prisma.StringNullableFilter<"User"> | string | null
   vector?: Prisma.JsonFilter<"User">
+  c_fee_nominal?: Prisma.IntFilter<"User"> | number
+  c_fee_percent?: Prisma.FloatFilter<"User"> | number
+  c_ned?: Prisma.IntFilter<"User"> | number
+  c_salary?: Prisma.IntFilter<"User"> | number
+  file_ktp?: Prisma.StringNullableFilter<"User"> | string | null
+  file_cv?: Prisma.StringNullableFilter<"User"> | string | null
+  approv_status?: Prisma.BoolFilter<"User"> | boolean
   status?: Prisma.BoolFilter<"User"> | boolean
   created_at?: Prisma.DateTimeFilter<"User"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -369,6 +441,13 @@ export type UserOrderByWithRelationInput = {
   end_pkwt?: Prisma.SortOrderInput | Prisma.SortOrder
   nik?: Prisma.SortOrderInput | Prisma.SortOrder
   vector?: Prisma.SortOrder
+  c_fee_nominal?: Prisma.SortOrder
+  c_fee_percent?: Prisma.SortOrder
+  c_ned?: Prisma.SortOrder
+  c_salary?: Prisma.SortOrder
+  file_ktp?: Prisma.SortOrderInput | Prisma.SortOrder
+  file_cv?: Prisma.SortOrderInput | Prisma.SortOrder
+  approv_status?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -409,6 +488,13 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   end_pkwt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   nik?: Prisma.StringNullableFilter<"User"> | string | null
   vector?: Prisma.JsonFilter<"User">
+  c_fee_nominal?: Prisma.IntFilter<"User"> | number
+  c_fee_percent?: Prisma.FloatFilter<"User"> | number
+  c_ned?: Prisma.IntFilter<"User"> | number
+  c_salary?: Prisma.IntFilter<"User"> | number
+  file_ktp?: Prisma.StringNullableFilter<"User"> | string | null
+  file_cv?: Prisma.StringNullableFilter<"User"> | string | null
+  approv_status?: Prisma.BoolFilter<"User"> | boolean
   status?: Prisma.BoolFilter<"User"> | boolean
   created_at?: Prisma.DateTimeFilter<"User"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -445,6 +531,13 @@ export type UserOrderByWithAggregationInput = {
   end_pkwt?: Prisma.SortOrderInput | Prisma.SortOrder
   nik?: Prisma.SortOrderInput | Prisma.SortOrder
   vector?: Prisma.SortOrder
+  c_fee_nominal?: Prisma.SortOrder
+  c_fee_percent?: Prisma.SortOrder
+  c_ned?: Prisma.SortOrder
+  c_salary?: Prisma.SortOrder
+  file_ktp?: Prisma.SortOrderInput | Prisma.SortOrder
+  file_cv?: Prisma.SortOrderInput | Prisma.SortOrder
+  approv_status?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -477,6 +570,13 @@ export type UserScalarWhereWithAggregatesInput = {
   end_pkwt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   nik?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   vector?: Prisma.JsonWithAggregatesFilter<"User">
+  c_fee_nominal?: Prisma.IntWithAggregatesFilter<"User"> | number
+  c_fee_percent?: Prisma.FloatWithAggregatesFilter<"User"> | number
+  c_ned?: Prisma.IntWithAggregatesFilter<"User"> | number
+  c_salary?: Prisma.IntWithAggregatesFilter<"User"> | number
+  file_ktp?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  file_cv?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  approv_status?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   status?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   created_at?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updated_at?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -501,6 +601,13 @@ export type UserCreateInput = {
   end_pkwt?: Date | string | null
   nik?: string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -533,6 +640,13 @@ export type UserUncheckedCreateInput = {
   end_pkwt?: Date | string | null
   nik?: string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -565,6 +679,13 @@ export type UserUpdateInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -597,6 +718,13 @@ export type UserUncheckedUpdateInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -629,6 +757,13 @@ export type UserCreateManyInput = {
   end_pkwt?: Date | string | null
   nik?: string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -653,6 +788,13 @@ export type UserUpdateManyMutationInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -673,6 +815,13 @@ export type UserUncheckedUpdateManyInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -713,6 +862,13 @@ export type UserCountOrderByAggregateInput = {
   end_pkwt?: Prisma.SortOrder
   nik?: Prisma.SortOrder
   vector?: Prisma.SortOrder
+  c_fee_nominal?: Prisma.SortOrder
+  c_fee_percent?: Prisma.SortOrder
+  c_ned?: Prisma.SortOrder
+  c_salary?: Prisma.SortOrder
+  file_ktp?: Prisma.SortOrder
+  file_cv?: Prisma.SortOrder
+  approv_status?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -724,6 +880,10 @@ export type UserCountOrderByAggregateInput = {
 
 export type UserAvgOrderByAggregateInput = {
   target?: Prisma.SortOrder
+  c_fee_nominal?: Prisma.SortOrder
+  c_fee_percent?: Prisma.SortOrder
+  c_ned?: Prisma.SortOrder
+  c_salary?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -740,6 +900,13 @@ export type UserMaxOrderByAggregateInput = {
   start_pkwt?: Prisma.SortOrder
   end_pkwt?: Prisma.SortOrder
   nik?: Prisma.SortOrder
+  c_fee_nominal?: Prisma.SortOrder
+  c_fee_percent?: Prisma.SortOrder
+  c_ned?: Prisma.SortOrder
+  c_salary?: Prisma.SortOrder
+  file_ktp?: Prisma.SortOrder
+  file_cv?: Prisma.SortOrder
+  approv_status?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -763,6 +930,13 @@ export type UserMinOrderByAggregateInput = {
   start_pkwt?: Prisma.SortOrder
   end_pkwt?: Prisma.SortOrder
   nik?: Prisma.SortOrder
+  c_fee_nominal?: Prisma.SortOrder
+  c_fee_percent?: Prisma.SortOrder
+  c_ned?: Prisma.SortOrder
+  c_salary?: Prisma.SortOrder
+  file_ktp?: Prisma.SortOrder
+  file_cv?: Prisma.SortOrder
+  approv_status?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -774,6 +948,10 @@ export type UserMinOrderByAggregateInput = {
 
 export type UserSumOrderByAggregateInput = {
   target?: Prisma.SortOrder
+  c_fee_nominal?: Prisma.SortOrder
+  c_fee_percent?: Prisma.SortOrder
+  c_ned?: Prisma.SortOrder
+  c_salary?: Prisma.SortOrder
 }
 
 export type UserNullableScalarRelationFilter = {
@@ -1089,6 +1267,13 @@ export type UserCreateWithoutRoleInput = {
   end_pkwt?: Date | string | null
   nik?: string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1120,6 +1305,13 @@ export type UserUncheckedCreateWithoutRoleInput = {
   end_pkwt?: Date | string | null
   nik?: string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1180,6 +1372,13 @@ export type UserScalarWhereInput = {
   end_pkwt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   nik?: Prisma.StringNullableFilter<"User"> | string | null
   vector?: Prisma.JsonFilter<"User">
+  c_fee_nominal?: Prisma.IntFilter<"User"> | number
+  c_fee_percent?: Prisma.FloatFilter<"User"> | number
+  c_ned?: Prisma.IntFilter<"User"> | number
+  c_salary?: Prisma.IntFilter<"User"> | number
+  file_ktp?: Prisma.StringNullableFilter<"User"> | string | null
+  file_cv?: Prisma.StringNullableFilter<"User"> | string | null
+  approv_status?: Prisma.BoolFilter<"User"> | boolean
   status?: Prisma.BoolFilter<"User"> | boolean
   created_at?: Prisma.DateTimeFilter<"User"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -1204,6 +1403,13 @@ export type UserCreateWithoutSumdanInput = {
   end_pkwt?: Date | string | null
   nik?: string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1235,6 +1441,13 @@ export type UserUncheckedCreateWithoutSumdanInput = {
   end_pkwt?: Date | string | null
   nik?: string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1292,6 +1505,13 @@ export type UserCreateWithoutCabangInput = {
   end_pkwt?: Date | string | null
   nik?: string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1323,6 +1543,13 @@ export type UserUncheckedCreateWithoutCabangInput = {
   end_pkwt?: Date | string | null
   nik?: string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1380,6 +1607,13 @@ export type UserCreateWithoutAOsInput = {
   end_pkwt?: Date | string | null
   nik?: string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1411,6 +1645,13 @@ export type UserUncheckedCreateWithoutAOsInput = {
   end_pkwt?: Date | string | null
   nik?: string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1447,6 +1688,13 @@ export type UserCreateWithoutAOCabangsInput = {
   end_pkwt?: Date | string | null
   nik?: string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1478,6 +1726,13 @@ export type UserUncheckedCreateWithoutAOCabangsInput = {
   end_pkwt?: Date | string | null
   nik?: string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1514,6 +1769,13 @@ export type UserCreateWithoutAOAreasInput = {
   end_pkwt?: Date | string | null
   nik?: string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1545,6 +1807,13 @@ export type UserUncheckedCreateWithoutAOAreasInput = {
   end_pkwt?: Date | string | null
   nik?: string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1581,6 +1850,13 @@ export type UserCreateWithoutDapemsInput = {
   end_pkwt?: Date | string | null
   nik?: string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1612,6 +1888,13 @@ export type UserUncheckedCreateWithoutDapemsInput = {
   end_pkwt?: Date | string | null
   nik?: string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1659,6 +1942,13 @@ export type UserUpdateWithoutAOsInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1690,6 +1980,13 @@ export type UserUncheckedUpdateWithoutAOsInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1732,6 +2029,13 @@ export type UserUpdateWithoutAOCabangsInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1763,6 +2067,13 @@ export type UserUncheckedUpdateWithoutAOCabangsInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1805,6 +2116,13 @@ export type UserUpdateWithoutAOAreasInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1836,6 +2154,13 @@ export type UserUncheckedUpdateWithoutAOAreasInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1878,6 +2203,13 @@ export type UserUpdateWithoutDapemsInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1909,6 +2241,13 @@ export type UserUncheckedUpdateWithoutDapemsInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1940,6 +2279,13 @@ export type UserCreateWithoutJournalDetailsInput = {
   end_pkwt?: Date | string | null
   nik?: string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1971,6 +2317,13 @@ export type UserUncheckedCreateWithoutJournalDetailsInput = {
   end_pkwt?: Date | string | null
   nik?: string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2018,6 +2371,13 @@ export type UserUpdateWithoutJournalDetailsInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2049,6 +2409,13 @@ export type UserUncheckedUpdateWithoutJournalDetailsInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2080,6 +2447,13 @@ export type UserCreateWithoutAgentFrontingInput = {
   end_pkwt?: Date | string | null
   nik?: string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2111,6 +2485,13 @@ export type UserUncheckedCreateWithoutAgentFrontingInput = {
   end_pkwt?: Date | string | null
   nik?: string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2168,6 +2549,13 @@ export type UserCreateWithoutDataSimulasiInput = {
   end_pkwt?: Date | string | null
   nik?: string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2199,6 +2587,13 @@ export type UserUncheckedCreateWithoutDataSimulasiInput = {
   end_pkwt?: Date | string | null
   nik?: string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2246,6 +2641,13 @@ export type UserUpdateWithoutDataSimulasiInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2277,6 +2679,13 @@ export type UserUncheckedUpdateWithoutDataSimulasiInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2308,6 +2717,13 @@ export type UserCreateWithoutOtsdataInput = {
   end_pkwt?: Date | string | null
   nik?: string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2339,6 +2755,13 @@ export type UserUncheckedCreateWithoutOtsdataInput = {
   end_pkwt?: Date | string | null
   nik?: string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2386,6 +2809,13 @@ export type UserUpdateWithoutOtsdataInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2417,6 +2847,13 @@ export type UserUncheckedUpdateWithoutOtsdataInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2448,6 +2885,13 @@ export type UserCreateWithoutAbsencesInput = {
   end_pkwt?: Date | string | null
   nik?: string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2479,6 +2923,13 @@ export type UserUncheckedCreateWithoutAbsencesInput = {
   end_pkwt?: Date | string | null
   nik?: string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2526,6 +2977,13 @@ export type UserUpdateWithoutAbsencesInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2557,6 +3015,13 @@ export type UserUncheckedUpdateWithoutAbsencesInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2588,6 +3053,13 @@ export type UserCreateManyRoleInput = {
   end_pkwt?: Date | string | null
   nik?: string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2611,6 +3083,13 @@ export type UserUpdateWithoutRoleInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2642,6 +3121,13 @@ export type UserUncheckedUpdateWithoutRoleInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2673,6 +3159,13 @@ export type UserUncheckedUpdateManyWithoutRoleInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2696,6 +3189,13 @@ export type UserCreateManySumdanInput = {
   end_pkwt?: Date | string | null
   nik?: string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2719,6 +3219,13 @@ export type UserUpdateWithoutSumdanInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2750,6 +3257,13 @@ export type UserUncheckedUpdateWithoutSumdanInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2781,6 +3295,13 @@ export type UserUncheckedUpdateManyWithoutSumdanInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2804,6 +3325,13 @@ export type UserCreateManyCabangInput = {
   end_pkwt?: Date | string | null
   nik?: string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2827,6 +3355,13 @@ export type UserUpdateWithoutCabangInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2858,6 +3393,13 @@ export type UserUncheckedUpdateWithoutCabangInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2889,6 +3431,13 @@ export type UserUncheckedUpdateManyWithoutCabangInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2912,6 +3461,13 @@ export type UserCreateManyAgentFrontingInput = {
   end_pkwt?: Date | string | null
   nik?: string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2935,6 +3491,13 @@ export type UserUpdateWithoutAgentFrontingInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2966,6 +3529,13 @@ export type UserUncheckedUpdateWithoutAgentFrontingInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2997,6 +3567,13 @@ export type UserUncheckedUpdateManyWithoutAgentFrontingInput = {
   end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3114,6 +3691,13 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   end_pkwt?: boolean
   nik?: boolean
   vector?: boolean
+  c_fee_nominal?: boolean
+  c_fee_percent?: boolean
+  c_ned?: boolean
+  c_salary?: boolean
+  file_ktp?: boolean
+  file_cv?: boolean
+  approv_status?: boolean
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
@@ -3153,6 +3737,13 @@ export type UserSelectScalar = {
   end_pkwt?: boolean
   nik?: boolean
   vector?: boolean
+  c_fee_nominal?: boolean
+  c_fee_percent?: boolean
+  c_ned?: boolean
+  c_salary?: boolean
+  file_ktp?: boolean
+  file_cv?: boolean
+  approv_status?: boolean
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
@@ -3162,7 +3753,7 @@ export type UserSelectScalar = {
   agentFrontingId?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nip" | "fullname" | "username" | "password" | "email" | "phone" | "target" | "position" | "pkwt_status" | "start_pkwt" | "end_pkwt" | "nik" | "vector" | "status" | "created_at" | "updated_at" | "roleId" | "cabangId" | "sumdanId" | "agentFrontingId", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nip" | "fullname" | "username" | "password" | "email" | "phone" | "target" | "position" | "pkwt_status" | "start_pkwt" | "end_pkwt" | "nik" | "vector" | "c_fee_nominal" | "c_fee_percent" | "c_ned" | "c_salary" | "file_ktp" | "file_cv" | "approv_status" | "status" | "created_at" | "updated_at" | "roleId" | "cabangId" | "sumdanId" | "agentFrontingId", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
   Cabang?: boolean | Prisma.CabangDefaultArgs<ExtArgs>
@@ -3210,6 +3801,13 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     end_pkwt: Date | null
     nik: string | null
     vector: runtime.JsonValue
+    c_fee_nominal: number
+    c_fee_percent: number
+    c_ned: number
+    c_salary: number
+    file_ktp: string | null
+    file_cv: string | null
+    approv_status: boolean
     status: boolean
     created_at: Date
     updated_at: Date
@@ -3612,6 +4210,13 @@ export interface UserFieldRefs {
   readonly end_pkwt: Prisma.FieldRef<"User", 'DateTime'>
   readonly nik: Prisma.FieldRef<"User", 'String'>
   readonly vector: Prisma.FieldRef<"User", 'Json'>
+  readonly c_fee_nominal: Prisma.FieldRef<"User", 'Int'>
+  readonly c_fee_percent: Prisma.FieldRef<"User", 'Float'>
+  readonly c_ned: Prisma.FieldRef<"User", 'Int'>
+  readonly c_salary: Prisma.FieldRef<"User", 'Int'>
+  readonly file_ktp: Prisma.FieldRef<"User", 'String'>
+  readonly file_cv: Prisma.FieldRef<"User", 'String'>
+  readonly approv_status: Prisma.FieldRef<"User", 'Boolean'>
   readonly status: Prisma.FieldRef<"User", 'Boolean'>
   readonly created_at: Prisma.FieldRef<"User", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"User", 'DateTime'>

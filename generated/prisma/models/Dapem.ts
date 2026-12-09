@@ -44,9 +44,19 @@ export type DapemAvgAggregateOutputType = {
   c_infomation: number | null
   c_mutasi: number | null
   c_blokir: number | null
+  c_retensi: number | null
+  c_fee_ao: number | null
+  c_fee_kup: number | null
+  c_fee_coord: number | null
+  c_fee_central: number | null
+  c_fee_app: number | null
+  c_fee_salary: number | null
   c_fee_bpp: number | null
   c_fee_fronting: number | null
   c_ned: number | null
+  c_ned_ao: number | null
+  c_ned_kup: number | null
+  c_ned_coord: number | null
   fee_banpot: number | null
   c_takeover: number | null
   tbo: number | null
@@ -54,6 +64,11 @@ export type DapemAvgAggregateOutputType = {
   cost_month: number | null
   max_tenor: number | null
   max_plafond: number | null
+  min_plafond_fee: number | null
+  c_fee_coord_plafond: number | null
+  c_multiple_bpp: number | null
+  c_inj_ass: number | null
+  c_max_bpp: number | null
 }
 
 export type DapemSumAggregateOutputType = {
@@ -74,9 +89,19 @@ export type DapemSumAggregateOutputType = {
   c_infomation: number | null
   c_mutasi: number | null
   c_blokir: number | null
+  c_retensi: number | null
+  c_fee_ao: number | null
+  c_fee_kup: number | null
+  c_fee_coord: number | null
+  c_fee_central: number | null
+  c_fee_app: number | null
+  c_fee_salary: number | null
   c_fee_bpp: number | null
   c_fee_fronting: number | null
   c_ned: number | null
+  c_ned_ao: number | null
+  c_ned_kup: number | null
+  c_ned_coord: number | null
   fee_banpot: number | null
   c_takeover: number | null
   tbo: number | null
@@ -84,6 +109,11 @@ export type DapemSumAggregateOutputType = {
   cost_month: number | null
   max_tenor: number | null
   max_plafond: number | null
+  min_plafond_fee: number | null
+  c_fee_coord_plafond: number | null
+  c_multiple_bpp: number | null
+  c_inj_ass: number | null
+  c_max_bpp: number | null
 }
 
 export type DapemMinAggregateOutputType = {
@@ -105,9 +135,19 @@ export type DapemMinAggregateOutputType = {
   c_infomation: number | null
   c_mutasi: number | null
   c_blokir: number | null
+  c_retensi: number | null
+  c_fee_ao: number | null
+  c_fee_kup: number | null
+  c_fee_coord: number | null
+  c_fee_central: number | null
+  c_fee_app: number | null
+  c_fee_salary: number | null
   c_fee_bpp: number | null
   c_fee_fronting: number | null
   c_ned: number | null
+  c_ned_ao: number | null
+  c_ned_kup: number | null
+  c_ned_coord: number | null
   fee_banpot: number | null
   c_takeover: number | null
   tbo: number | null
@@ -116,6 +156,11 @@ export type DapemMinAggregateOutputType = {
   cost_month: number | null
   max_tenor: number | null
   max_plafond: number | null
+  min_plafond_fee: number | null
+  c_fee_coord_plafond: number | null
+  c_multiple_bpp: number | null
+  c_inj_ass: number | null
+  c_max_bpp: number | null
   takeover_from: string | null
   takeover_date: Date | null
   dom_status: boolean | null
@@ -252,9 +297,19 @@ export type DapemMaxAggregateOutputType = {
   c_infomation: number | null
   c_mutasi: number | null
   c_blokir: number | null
+  c_retensi: number | null
+  c_fee_ao: number | null
+  c_fee_kup: number | null
+  c_fee_coord: number | null
+  c_fee_central: number | null
+  c_fee_app: number | null
+  c_fee_salary: number | null
   c_fee_bpp: number | null
   c_fee_fronting: number | null
   c_ned: number | null
+  c_ned_ao: number | null
+  c_ned_kup: number | null
+  c_ned_coord: number | null
   fee_banpot: number | null
   c_takeover: number | null
   tbo: number | null
@@ -263,6 +318,11 @@ export type DapemMaxAggregateOutputType = {
   cost_month: number | null
   max_tenor: number | null
   max_plafond: number | null
+  min_plafond_fee: number | null
+  c_fee_coord_plafond: number | null
+  c_multiple_bpp: number | null
+  c_inj_ass: number | null
+  c_max_bpp: number | null
   takeover_from: string | null
   takeover_date: Date | null
   dom_status: boolean | null
@@ -399,9 +459,19 @@ export type DapemCountAggregateOutputType = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi: number
+  c_fee_ao: number
+  c_fee_kup: number
+  c_fee_coord: number
+  c_fee_central: number
+  c_fee_app: number
+  c_fee_salary: number
   c_fee_bpp: number
   c_fee_fronting: number
   c_ned: number
+  c_ned_ao: number
+  c_ned_kup: number
+  c_ned_coord: number
   fee_banpot: number
   c_takeover: number
   tbo: number
@@ -410,6 +480,11 @@ export type DapemCountAggregateOutputType = {
   cost_month: number
   max_tenor: number
   max_plafond: number
+  min_plafond_fee: number
+  c_fee_coord_plafond: number
+  c_multiple_bpp: number
+  c_inj_ass: number
+  c_max_bpp: number
   takeover_from: number
   takeover_date: number
   dom_status: number
@@ -547,9 +622,19 @@ export type DapemAvgAggregateInputType = {
   c_infomation?: true
   c_mutasi?: true
   c_blokir?: true
+  c_retensi?: true
+  c_fee_ao?: true
+  c_fee_kup?: true
+  c_fee_coord?: true
+  c_fee_central?: true
+  c_fee_app?: true
+  c_fee_salary?: true
   c_fee_bpp?: true
   c_fee_fronting?: true
   c_ned?: true
+  c_ned_ao?: true
+  c_ned_kup?: true
+  c_ned_coord?: true
   fee_banpot?: true
   c_takeover?: true
   tbo?: true
@@ -557,6 +642,11 @@ export type DapemAvgAggregateInputType = {
   cost_month?: true
   max_tenor?: true
   max_plafond?: true
+  min_plafond_fee?: true
+  c_fee_coord_plafond?: true
+  c_multiple_bpp?: true
+  c_inj_ass?: true
+  c_max_bpp?: true
 }
 
 export type DapemSumAggregateInputType = {
@@ -577,9 +667,19 @@ export type DapemSumAggregateInputType = {
   c_infomation?: true
   c_mutasi?: true
   c_blokir?: true
+  c_retensi?: true
+  c_fee_ao?: true
+  c_fee_kup?: true
+  c_fee_coord?: true
+  c_fee_central?: true
+  c_fee_app?: true
+  c_fee_salary?: true
   c_fee_bpp?: true
   c_fee_fronting?: true
   c_ned?: true
+  c_ned_ao?: true
+  c_ned_kup?: true
+  c_ned_coord?: true
   fee_banpot?: true
   c_takeover?: true
   tbo?: true
@@ -587,6 +687,11 @@ export type DapemSumAggregateInputType = {
   cost_month?: true
   max_tenor?: true
   max_plafond?: true
+  min_plafond_fee?: true
+  c_fee_coord_plafond?: true
+  c_multiple_bpp?: true
+  c_inj_ass?: true
+  c_max_bpp?: true
 }
 
 export type DapemMinAggregateInputType = {
@@ -608,9 +713,19 @@ export type DapemMinAggregateInputType = {
   c_infomation?: true
   c_mutasi?: true
   c_blokir?: true
+  c_retensi?: true
+  c_fee_ao?: true
+  c_fee_kup?: true
+  c_fee_coord?: true
+  c_fee_central?: true
+  c_fee_app?: true
+  c_fee_salary?: true
   c_fee_bpp?: true
   c_fee_fronting?: true
   c_ned?: true
+  c_ned_ao?: true
+  c_ned_kup?: true
+  c_ned_coord?: true
   fee_banpot?: true
   c_takeover?: true
   tbo?: true
@@ -619,6 +734,11 @@ export type DapemMinAggregateInputType = {
   cost_month?: true
   max_tenor?: true
   max_plafond?: true
+  min_plafond_fee?: true
+  c_fee_coord_plafond?: true
+  c_multiple_bpp?: true
+  c_inj_ass?: true
+  c_max_bpp?: true
   takeover_from?: true
   takeover_date?: true
   dom_status?: true
@@ -755,9 +875,19 @@ export type DapemMaxAggregateInputType = {
   c_infomation?: true
   c_mutasi?: true
   c_blokir?: true
+  c_retensi?: true
+  c_fee_ao?: true
+  c_fee_kup?: true
+  c_fee_coord?: true
+  c_fee_central?: true
+  c_fee_app?: true
+  c_fee_salary?: true
   c_fee_bpp?: true
   c_fee_fronting?: true
   c_ned?: true
+  c_ned_ao?: true
+  c_ned_kup?: true
+  c_ned_coord?: true
   fee_banpot?: true
   c_takeover?: true
   tbo?: true
@@ -766,6 +896,11 @@ export type DapemMaxAggregateInputType = {
   cost_month?: true
   max_tenor?: true
   max_plafond?: true
+  min_plafond_fee?: true
+  c_fee_coord_plafond?: true
+  c_multiple_bpp?: true
+  c_inj_ass?: true
+  c_max_bpp?: true
   takeover_from?: true
   takeover_date?: true
   dom_status?: true
@@ -902,9 +1037,19 @@ export type DapemCountAggregateInputType = {
   c_infomation?: true
   c_mutasi?: true
   c_blokir?: true
+  c_retensi?: true
+  c_fee_ao?: true
+  c_fee_kup?: true
+  c_fee_coord?: true
+  c_fee_central?: true
+  c_fee_app?: true
+  c_fee_salary?: true
   c_fee_bpp?: true
   c_fee_fronting?: true
   c_ned?: true
+  c_ned_ao?: true
+  c_ned_kup?: true
+  c_ned_coord?: true
   fee_banpot?: true
   c_takeover?: true
   tbo?: true
@@ -913,6 +1058,11 @@ export type DapemCountAggregateInputType = {
   cost_month?: true
   max_tenor?: true
   max_plafond?: true
+  min_plafond_fee?: true
+  c_fee_coord_plafond?: true
+  c_multiple_bpp?: true
+  c_inj_ass?: true
+  c_max_bpp?: true
   takeover_from?: true
   takeover_date?: true
   dom_status?: true
@@ -1136,9 +1286,19 @@ export type DapemGroupByOutputType = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi: number
+  c_fee_ao: number
+  c_fee_kup: number
+  c_fee_coord: number
+  c_fee_central: number
+  c_fee_app: number
+  c_fee_salary: number
   c_fee_bpp: number
   c_fee_fronting: number
   c_ned: number
+  c_ned_ao: number
+  c_ned_kup: number
+  c_ned_coord: number
   fee_banpot: number
   c_takeover: number
   tbo: number
@@ -1147,6 +1307,11 @@ export type DapemGroupByOutputType = {
   cost_month: number
   max_tenor: number
   max_plafond: number
+  min_plafond_fee: number
+  c_fee_coord_plafond: number
+  c_multiple_bpp: number
+  c_inj_ass: number
+  c_max_bpp: number
   takeover_from: string | null
   takeover_date: Date | null
   dom_status: boolean
@@ -1306,9 +1471,19 @@ export type DapemWhereInput = {
   c_infomation?: Prisma.IntFilter<"Dapem"> | number
   c_mutasi?: Prisma.IntFilter<"Dapem"> | number
   c_blokir?: Prisma.IntFilter<"Dapem"> | number
+  c_retensi?: Prisma.IntFilter<"Dapem"> | number
+  c_fee_ao?: Prisma.FloatFilter<"Dapem"> | number
+  c_fee_kup?: Prisma.FloatFilter<"Dapem"> | number
+  c_fee_coord?: Prisma.FloatFilter<"Dapem"> | number
+  c_fee_central?: Prisma.FloatFilter<"Dapem"> | number
+  c_fee_app?: Prisma.FloatFilter<"Dapem"> | number
+  c_fee_salary?: Prisma.FloatFilter<"Dapem"> | number
   c_fee_bpp?: Prisma.IntFilter<"Dapem"> | number
   c_fee_fronting?: Prisma.FloatFilter<"Dapem"> | number
   c_ned?: Prisma.IntFilter<"Dapem"> | number
+  c_ned_ao?: Prisma.IntFilter<"Dapem"> | number
+  c_ned_kup?: Prisma.IntFilter<"Dapem"> | number
+  c_ned_coord?: Prisma.IntFilter<"Dapem"> | number
   fee_banpot?: Prisma.FloatFilter<"Dapem"> | number
   c_takeover?: Prisma.IntFilter<"Dapem"> | number
   tbo?: Prisma.IntFilter<"Dapem"> | number
@@ -1317,6 +1492,11 @@ export type DapemWhereInput = {
   cost_month?: Prisma.IntFilter<"Dapem"> | number
   max_tenor?: Prisma.IntFilter<"Dapem"> | number
   max_plafond?: Prisma.IntFilter<"Dapem"> | number
+  min_plafond_fee?: Prisma.IntFilter<"Dapem"> | number
+  c_fee_coord_plafond?: Prisma.IntFilter<"Dapem"> | number
+  c_multiple_bpp?: Prisma.FloatFilter<"Dapem"> | number
+  c_inj_ass?: Prisma.IntFilter<"Dapem"> | number
+  c_max_bpp?: Prisma.IntFilter<"Dapem"> | number
   takeover_from?: Prisma.StringNullableFilter<"Dapem"> | string | null
   takeover_date?: Prisma.DateTimeNullableFilter<"Dapem"> | Date | string | null
   dom_status?: Prisma.BoolFilter<"Dapem"> | boolean
@@ -1471,9 +1651,19 @@ export type DapemOrderByWithRelationInput = {
   c_infomation?: Prisma.SortOrder
   c_mutasi?: Prisma.SortOrder
   c_blokir?: Prisma.SortOrder
+  c_retensi?: Prisma.SortOrder
+  c_fee_ao?: Prisma.SortOrder
+  c_fee_kup?: Prisma.SortOrder
+  c_fee_coord?: Prisma.SortOrder
+  c_fee_central?: Prisma.SortOrder
+  c_fee_app?: Prisma.SortOrder
+  c_fee_salary?: Prisma.SortOrder
   c_fee_bpp?: Prisma.SortOrder
   c_fee_fronting?: Prisma.SortOrder
   c_ned?: Prisma.SortOrder
+  c_ned_ao?: Prisma.SortOrder
+  c_ned_kup?: Prisma.SortOrder
+  c_ned_coord?: Prisma.SortOrder
   fee_banpot?: Prisma.SortOrder
   c_takeover?: Prisma.SortOrder
   tbo?: Prisma.SortOrder
@@ -1482,6 +1672,11 @@ export type DapemOrderByWithRelationInput = {
   cost_month?: Prisma.SortOrder
   max_tenor?: Prisma.SortOrder
   max_plafond?: Prisma.SortOrder
+  min_plafond_fee?: Prisma.SortOrder
+  c_fee_coord_plafond?: Prisma.SortOrder
+  c_multiple_bpp?: Prisma.SortOrder
+  c_inj_ass?: Prisma.SortOrder
+  c_max_bpp?: Prisma.SortOrder
   takeover_from?: Prisma.SortOrderInput | Prisma.SortOrder
   takeover_date?: Prisma.SortOrderInput | Prisma.SortOrder
   dom_status?: Prisma.SortOrder
@@ -1640,9 +1835,19 @@ export type DapemWhereUniqueInput = Prisma.AtLeast<{
   c_infomation?: Prisma.IntFilter<"Dapem"> | number
   c_mutasi?: Prisma.IntFilter<"Dapem"> | number
   c_blokir?: Prisma.IntFilter<"Dapem"> | number
+  c_retensi?: Prisma.IntFilter<"Dapem"> | number
+  c_fee_ao?: Prisma.FloatFilter<"Dapem"> | number
+  c_fee_kup?: Prisma.FloatFilter<"Dapem"> | number
+  c_fee_coord?: Prisma.FloatFilter<"Dapem"> | number
+  c_fee_central?: Prisma.FloatFilter<"Dapem"> | number
+  c_fee_app?: Prisma.FloatFilter<"Dapem"> | number
+  c_fee_salary?: Prisma.FloatFilter<"Dapem"> | number
   c_fee_bpp?: Prisma.IntFilter<"Dapem"> | number
   c_fee_fronting?: Prisma.FloatFilter<"Dapem"> | number
   c_ned?: Prisma.IntFilter<"Dapem"> | number
+  c_ned_ao?: Prisma.IntFilter<"Dapem"> | number
+  c_ned_kup?: Prisma.IntFilter<"Dapem"> | number
+  c_ned_coord?: Prisma.IntFilter<"Dapem"> | number
   fee_banpot?: Prisma.FloatFilter<"Dapem"> | number
   c_takeover?: Prisma.IntFilter<"Dapem"> | number
   tbo?: Prisma.IntFilter<"Dapem"> | number
@@ -1651,6 +1856,11 @@ export type DapemWhereUniqueInput = Prisma.AtLeast<{
   cost_month?: Prisma.IntFilter<"Dapem"> | number
   max_tenor?: Prisma.IntFilter<"Dapem"> | number
   max_plafond?: Prisma.IntFilter<"Dapem"> | number
+  min_plafond_fee?: Prisma.IntFilter<"Dapem"> | number
+  c_fee_coord_plafond?: Prisma.IntFilter<"Dapem"> | number
+  c_multiple_bpp?: Prisma.FloatFilter<"Dapem"> | number
+  c_inj_ass?: Prisma.IntFilter<"Dapem"> | number
+  c_max_bpp?: Prisma.IntFilter<"Dapem"> | number
   takeover_from?: Prisma.StringNullableFilter<"Dapem"> | string | null
   takeover_date?: Prisma.DateTimeNullableFilter<"Dapem"> | Date | string | null
   dom_status?: Prisma.BoolFilter<"Dapem"> | boolean
@@ -1805,9 +2015,19 @@ export type DapemOrderByWithAggregationInput = {
   c_infomation?: Prisma.SortOrder
   c_mutasi?: Prisma.SortOrder
   c_blokir?: Prisma.SortOrder
+  c_retensi?: Prisma.SortOrder
+  c_fee_ao?: Prisma.SortOrder
+  c_fee_kup?: Prisma.SortOrder
+  c_fee_coord?: Prisma.SortOrder
+  c_fee_central?: Prisma.SortOrder
+  c_fee_app?: Prisma.SortOrder
+  c_fee_salary?: Prisma.SortOrder
   c_fee_bpp?: Prisma.SortOrder
   c_fee_fronting?: Prisma.SortOrder
   c_ned?: Prisma.SortOrder
+  c_ned_ao?: Prisma.SortOrder
+  c_ned_kup?: Prisma.SortOrder
+  c_ned_coord?: Prisma.SortOrder
   fee_banpot?: Prisma.SortOrder
   c_takeover?: Prisma.SortOrder
   tbo?: Prisma.SortOrder
@@ -1816,6 +2036,11 @@ export type DapemOrderByWithAggregationInput = {
   cost_month?: Prisma.SortOrder
   max_tenor?: Prisma.SortOrder
   max_plafond?: Prisma.SortOrder
+  min_plafond_fee?: Prisma.SortOrder
+  c_fee_coord_plafond?: Prisma.SortOrder
+  c_multiple_bpp?: Prisma.SortOrder
+  c_inj_ass?: Prisma.SortOrder
+  c_max_bpp?: Prisma.SortOrder
   takeover_from?: Prisma.SortOrderInput | Prisma.SortOrder
   takeover_date?: Prisma.SortOrderInput | Prisma.SortOrder
   dom_status?: Prisma.SortOrder
@@ -1960,9 +2185,19 @@ export type DapemScalarWhereWithAggregatesInput = {
   c_infomation?: Prisma.IntWithAggregatesFilter<"Dapem"> | number
   c_mutasi?: Prisma.IntWithAggregatesFilter<"Dapem"> | number
   c_blokir?: Prisma.IntWithAggregatesFilter<"Dapem"> | number
+  c_retensi?: Prisma.IntWithAggregatesFilter<"Dapem"> | number
+  c_fee_ao?: Prisma.FloatWithAggregatesFilter<"Dapem"> | number
+  c_fee_kup?: Prisma.FloatWithAggregatesFilter<"Dapem"> | number
+  c_fee_coord?: Prisma.FloatWithAggregatesFilter<"Dapem"> | number
+  c_fee_central?: Prisma.FloatWithAggregatesFilter<"Dapem"> | number
+  c_fee_app?: Prisma.FloatWithAggregatesFilter<"Dapem"> | number
+  c_fee_salary?: Prisma.FloatWithAggregatesFilter<"Dapem"> | number
   c_fee_bpp?: Prisma.IntWithAggregatesFilter<"Dapem"> | number
   c_fee_fronting?: Prisma.FloatWithAggregatesFilter<"Dapem"> | number
   c_ned?: Prisma.IntWithAggregatesFilter<"Dapem"> | number
+  c_ned_ao?: Prisma.IntWithAggregatesFilter<"Dapem"> | number
+  c_ned_kup?: Prisma.IntWithAggregatesFilter<"Dapem"> | number
+  c_ned_coord?: Prisma.IntWithAggregatesFilter<"Dapem"> | number
   fee_banpot?: Prisma.FloatWithAggregatesFilter<"Dapem"> | number
   c_takeover?: Prisma.IntWithAggregatesFilter<"Dapem"> | number
   tbo?: Prisma.IntWithAggregatesFilter<"Dapem"> | number
@@ -1971,6 +2206,11 @@ export type DapemScalarWhereWithAggregatesInput = {
   cost_month?: Prisma.IntWithAggregatesFilter<"Dapem"> | number
   max_tenor?: Prisma.IntWithAggregatesFilter<"Dapem"> | number
   max_plafond?: Prisma.IntWithAggregatesFilter<"Dapem"> | number
+  min_plafond_fee?: Prisma.IntWithAggregatesFilter<"Dapem"> | number
+  c_fee_coord_plafond?: Prisma.IntWithAggregatesFilter<"Dapem"> | number
+  c_multiple_bpp?: Prisma.FloatWithAggregatesFilter<"Dapem"> | number
+  c_inj_ass?: Prisma.IntWithAggregatesFilter<"Dapem"> | number
+  c_max_bpp?: Prisma.IntWithAggregatesFilter<"Dapem"> | number
   takeover_from?: Prisma.StringNullableWithAggregatesFilter<"Dapem"> | string | null
   takeover_date?: Prisma.DateTimeNullableWithAggregatesFilter<"Dapem"> | Date | string | null
   dom_status?: Prisma.BoolWithAggregatesFilter<"Dapem"> | boolean
@@ -2107,9 +2347,19 @@ export type DapemCreateInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -2118,6 +2368,11 @@ export type DapemCreateInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -2257,9 +2512,19 @@ export type DapemUncheckedCreateInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -2268,6 +2533,11 @@ export type DapemUncheckedCreateInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -2407,9 +2677,19 @@ export type DapemUpdateInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2418,6 +2698,11 @@ export type DapemUpdateInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2557,9 +2842,19 @@ export type DapemUncheckedUpdateInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2568,6 +2863,11 @@ export type DapemUncheckedUpdateInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2707,9 +3007,19 @@ export type DapemCreateManyInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -2718,6 +3028,11 @@ export type DapemCreateManyInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -2854,9 +3169,19 @@ export type DapemUpdateManyMutationInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2865,6 +3190,11 @@ export type DapemUpdateManyMutationInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2986,9 +3316,19 @@ export type DapemUncheckedUpdateManyInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2997,6 +3337,11 @@ export type DapemUncheckedUpdateManyInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3149,9 +3494,19 @@ export type DapemCountOrderByAggregateInput = {
   c_infomation?: Prisma.SortOrder
   c_mutasi?: Prisma.SortOrder
   c_blokir?: Prisma.SortOrder
+  c_retensi?: Prisma.SortOrder
+  c_fee_ao?: Prisma.SortOrder
+  c_fee_kup?: Prisma.SortOrder
+  c_fee_coord?: Prisma.SortOrder
+  c_fee_central?: Prisma.SortOrder
+  c_fee_app?: Prisma.SortOrder
+  c_fee_salary?: Prisma.SortOrder
   c_fee_bpp?: Prisma.SortOrder
   c_fee_fronting?: Prisma.SortOrder
   c_ned?: Prisma.SortOrder
+  c_ned_ao?: Prisma.SortOrder
+  c_ned_kup?: Prisma.SortOrder
+  c_ned_coord?: Prisma.SortOrder
   fee_banpot?: Prisma.SortOrder
   c_takeover?: Prisma.SortOrder
   tbo?: Prisma.SortOrder
@@ -3160,6 +3515,11 @@ export type DapemCountOrderByAggregateInput = {
   cost_month?: Prisma.SortOrder
   max_tenor?: Prisma.SortOrder
   max_plafond?: Prisma.SortOrder
+  min_plafond_fee?: Prisma.SortOrder
+  c_fee_coord_plafond?: Prisma.SortOrder
+  c_multiple_bpp?: Prisma.SortOrder
+  c_inj_ass?: Prisma.SortOrder
+  c_max_bpp?: Prisma.SortOrder
   takeover_from?: Prisma.SortOrder
   takeover_date?: Prisma.SortOrder
   dom_status?: Prisma.SortOrder
@@ -3295,9 +3655,19 @@ export type DapemAvgOrderByAggregateInput = {
   c_infomation?: Prisma.SortOrder
   c_mutasi?: Prisma.SortOrder
   c_blokir?: Prisma.SortOrder
+  c_retensi?: Prisma.SortOrder
+  c_fee_ao?: Prisma.SortOrder
+  c_fee_kup?: Prisma.SortOrder
+  c_fee_coord?: Prisma.SortOrder
+  c_fee_central?: Prisma.SortOrder
+  c_fee_app?: Prisma.SortOrder
+  c_fee_salary?: Prisma.SortOrder
   c_fee_bpp?: Prisma.SortOrder
   c_fee_fronting?: Prisma.SortOrder
   c_ned?: Prisma.SortOrder
+  c_ned_ao?: Prisma.SortOrder
+  c_ned_kup?: Prisma.SortOrder
+  c_ned_coord?: Prisma.SortOrder
   fee_banpot?: Prisma.SortOrder
   c_takeover?: Prisma.SortOrder
   tbo?: Prisma.SortOrder
@@ -3305,6 +3675,11 @@ export type DapemAvgOrderByAggregateInput = {
   cost_month?: Prisma.SortOrder
   max_tenor?: Prisma.SortOrder
   max_plafond?: Prisma.SortOrder
+  min_plafond_fee?: Prisma.SortOrder
+  c_fee_coord_plafond?: Prisma.SortOrder
+  c_multiple_bpp?: Prisma.SortOrder
+  c_inj_ass?: Prisma.SortOrder
+  c_max_bpp?: Prisma.SortOrder
 }
 
 export type DapemMaxOrderByAggregateInput = {
@@ -3326,9 +3701,19 @@ export type DapemMaxOrderByAggregateInput = {
   c_infomation?: Prisma.SortOrder
   c_mutasi?: Prisma.SortOrder
   c_blokir?: Prisma.SortOrder
+  c_retensi?: Prisma.SortOrder
+  c_fee_ao?: Prisma.SortOrder
+  c_fee_kup?: Prisma.SortOrder
+  c_fee_coord?: Prisma.SortOrder
+  c_fee_central?: Prisma.SortOrder
+  c_fee_app?: Prisma.SortOrder
+  c_fee_salary?: Prisma.SortOrder
   c_fee_bpp?: Prisma.SortOrder
   c_fee_fronting?: Prisma.SortOrder
   c_ned?: Prisma.SortOrder
+  c_ned_ao?: Prisma.SortOrder
+  c_ned_kup?: Prisma.SortOrder
+  c_ned_coord?: Prisma.SortOrder
   fee_banpot?: Prisma.SortOrder
   c_takeover?: Prisma.SortOrder
   tbo?: Prisma.SortOrder
@@ -3337,6 +3722,11 @@ export type DapemMaxOrderByAggregateInput = {
   cost_month?: Prisma.SortOrder
   max_tenor?: Prisma.SortOrder
   max_plafond?: Prisma.SortOrder
+  min_plafond_fee?: Prisma.SortOrder
+  c_fee_coord_plafond?: Prisma.SortOrder
+  c_multiple_bpp?: Prisma.SortOrder
+  c_inj_ass?: Prisma.SortOrder
+  c_max_bpp?: Prisma.SortOrder
   takeover_from?: Prisma.SortOrder
   takeover_date?: Prisma.SortOrder
   dom_status?: Prisma.SortOrder
@@ -3473,9 +3863,19 @@ export type DapemMinOrderByAggregateInput = {
   c_infomation?: Prisma.SortOrder
   c_mutasi?: Prisma.SortOrder
   c_blokir?: Prisma.SortOrder
+  c_retensi?: Prisma.SortOrder
+  c_fee_ao?: Prisma.SortOrder
+  c_fee_kup?: Prisma.SortOrder
+  c_fee_coord?: Prisma.SortOrder
+  c_fee_central?: Prisma.SortOrder
+  c_fee_app?: Prisma.SortOrder
+  c_fee_salary?: Prisma.SortOrder
   c_fee_bpp?: Prisma.SortOrder
   c_fee_fronting?: Prisma.SortOrder
   c_ned?: Prisma.SortOrder
+  c_ned_ao?: Prisma.SortOrder
+  c_ned_kup?: Prisma.SortOrder
+  c_ned_coord?: Prisma.SortOrder
   fee_banpot?: Prisma.SortOrder
   c_takeover?: Prisma.SortOrder
   tbo?: Prisma.SortOrder
@@ -3484,6 +3884,11 @@ export type DapemMinOrderByAggregateInput = {
   cost_month?: Prisma.SortOrder
   max_tenor?: Prisma.SortOrder
   max_plafond?: Prisma.SortOrder
+  min_plafond_fee?: Prisma.SortOrder
+  c_fee_coord_plafond?: Prisma.SortOrder
+  c_multiple_bpp?: Prisma.SortOrder
+  c_inj_ass?: Prisma.SortOrder
+  c_max_bpp?: Prisma.SortOrder
   takeover_from?: Prisma.SortOrder
   takeover_date?: Prisma.SortOrder
   dom_status?: Prisma.SortOrder
@@ -3619,9 +4024,19 @@ export type DapemSumOrderByAggregateInput = {
   c_infomation?: Prisma.SortOrder
   c_mutasi?: Prisma.SortOrder
   c_blokir?: Prisma.SortOrder
+  c_retensi?: Prisma.SortOrder
+  c_fee_ao?: Prisma.SortOrder
+  c_fee_kup?: Prisma.SortOrder
+  c_fee_coord?: Prisma.SortOrder
+  c_fee_central?: Prisma.SortOrder
+  c_fee_app?: Prisma.SortOrder
+  c_fee_salary?: Prisma.SortOrder
   c_fee_bpp?: Prisma.SortOrder
   c_fee_fronting?: Prisma.SortOrder
   c_ned?: Prisma.SortOrder
+  c_ned_ao?: Prisma.SortOrder
+  c_ned_kup?: Prisma.SortOrder
+  c_ned_coord?: Prisma.SortOrder
   fee_banpot?: Prisma.SortOrder
   c_takeover?: Prisma.SortOrder
   tbo?: Prisma.SortOrder
@@ -3629,6 +4044,11 @@ export type DapemSumOrderByAggregateInput = {
   cost_month?: Prisma.SortOrder
   max_tenor?: Prisma.SortOrder
   max_plafond?: Prisma.SortOrder
+  min_plafond_fee?: Prisma.SortOrder
+  c_fee_coord_plafond?: Prisma.SortOrder
+  c_multiple_bpp?: Prisma.SortOrder
+  c_inj_ass?: Prisma.SortOrder
+  c_max_bpp?: Prisma.SortOrder
 }
 
 export type DapemScalarRelationFilter = {
@@ -4343,9 +4763,19 @@ export type DapemCreateWithoutAOInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -4354,6 +4784,11 @@ export type DapemCreateWithoutAOInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -4492,9 +4927,19 @@ export type DapemUncheckedCreateWithoutAOInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -4503,6 +4948,11 @@ export type DapemUncheckedCreateWithoutAOInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -4651,9 +5101,19 @@ export type DapemCreateWithoutAOCabangInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -4662,6 +5122,11 @@ export type DapemCreateWithoutAOCabangInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -4800,9 +5265,19 @@ export type DapemUncheckedCreateWithoutAOCabangInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -4811,6 +5286,11 @@ export type DapemUncheckedCreateWithoutAOCabangInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -4959,9 +5439,19 @@ export type DapemCreateWithoutAOAreaInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -4970,6 +5460,11 @@ export type DapemCreateWithoutAOAreaInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -5108,9 +5603,19 @@ export type DapemUncheckedCreateWithoutAOAreaInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -5119,6 +5624,11 @@ export type DapemUncheckedCreateWithoutAOAreaInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -5267,9 +5777,19 @@ export type DapemCreateWithoutUserInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -5278,6 +5798,11 @@ export type DapemCreateWithoutUserInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -5416,9 +5941,19 @@ export type DapemUncheckedCreateWithoutUserInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -5427,6 +5962,11 @@ export type DapemUncheckedCreateWithoutUserInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -5594,9 +6134,19 @@ export type DapemScalarWhereInput = {
   c_infomation?: Prisma.IntFilter<"Dapem"> | number
   c_mutasi?: Prisma.IntFilter<"Dapem"> | number
   c_blokir?: Prisma.IntFilter<"Dapem"> | number
+  c_retensi?: Prisma.IntFilter<"Dapem"> | number
+  c_fee_ao?: Prisma.FloatFilter<"Dapem"> | number
+  c_fee_kup?: Prisma.FloatFilter<"Dapem"> | number
+  c_fee_coord?: Prisma.FloatFilter<"Dapem"> | number
+  c_fee_central?: Prisma.FloatFilter<"Dapem"> | number
+  c_fee_app?: Prisma.FloatFilter<"Dapem"> | number
+  c_fee_salary?: Prisma.FloatFilter<"Dapem"> | number
   c_fee_bpp?: Prisma.IntFilter<"Dapem"> | number
   c_fee_fronting?: Prisma.FloatFilter<"Dapem"> | number
   c_ned?: Prisma.IntFilter<"Dapem"> | number
+  c_ned_ao?: Prisma.IntFilter<"Dapem"> | number
+  c_ned_kup?: Prisma.IntFilter<"Dapem"> | number
+  c_ned_coord?: Prisma.IntFilter<"Dapem"> | number
   fee_banpot?: Prisma.FloatFilter<"Dapem"> | number
   c_takeover?: Prisma.IntFilter<"Dapem"> | number
   tbo?: Prisma.IntFilter<"Dapem"> | number
@@ -5605,6 +6155,11 @@ export type DapemScalarWhereInput = {
   cost_month?: Prisma.IntFilter<"Dapem"> | number
   max_tenor?: Prisma.IntFilter<"Dapem"> | number
   max_plafond?: Prisma.IntFilter<"Dapem"> | number
+  min_plafond_fee?: Prisma.IntFilter<"Dapem"> | number
+  c_fee_coord_plafond?: Prisma.IntFilter<"Dapem"> | number
+  c_multiple_bpp?: Prisma.FloatFilter<"Dapem"> | number
+  c_inj_ass?: Prisma.IntFilter<"Dapem"> | number
+  c_max_bpp?: Prisma.IntFilter<"Dapem"> | number
   takeover_from?: Prisma.StringNullableFilter<"Dapem"> | string | null
   takeover_date?: Prisma.DateTimeNullableFilter<"Dapem"> | Date | string | null
   dom_status?: Prisma.BoolFilter<"Dapem"> | boolean
@@ -5789,9 +6344,19 @@ export type DapemCreateWithoutProdukPembiayaanInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -5800,6 +6365,11 @@ export type DapemCreateWithoutProdukPembiayaanInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -5938,9 +6508,19 @@ export type DapemUncheckedCreateWithoutProdukPembiayaanInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -5949,6 +6529,11 @@ export type DapemUncheckedCreateWithoutProdukPembiayaanInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -6113,9 +6698,19 @@ export type DapemCreateWithoutJenisPembiayaanInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -6124,6 +6719,11 @@ export type DapemCreateWithoutJenisPembiayaanInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -6262,9 +6862,19 @@ export type DapemUncheckedCreateWithoutJenisPembiayaanInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -6273,6 +6883,11 @@ export type DapemUncheckedCreateWithoutJenisPembiayaanInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -6437,9 +7052,19 @@ export type DapemCreateWithoutDebiturInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -6448,6 +7073,11 @@ export type DapemCreateWithoutDebiturInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -6586,9 +7216,19 @@ export type DapemUncheckedCreateWithoutDebiturInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -6597,6 +7237,11 @@ export type DapemUncheckedCreateWithoutDebiturInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -6761,9 +7406,19 @@ export type DapemCreateWithoutAianalysesInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -6772,6 +7427,11 @@ export type DapemCreateWithoutAianalysesInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -6910,9 +7570,19 @@ export type DapemUncheckedCreateWithoutAianalysesInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -6921,6 +7591,11 @@ export type DapemUncheckedCreateWithoutAianalysesInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -7075,9 +7750,19 @@ export type DapemUpdateWithoutAianalysesInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -7086,6 +7771,11 @@ export type DapemUpdateWithoutAianalysesInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -7224,9 +7914,19 @@ export type DapemUncheckedUpdateWithoutAianalysesInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -7235,6 +7935,11 @@ export type DapemUncheckedUpdateWithoutAianalysesInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -7373,9 +8078,19 @@ export type DapemCreateWithoutPayOfficeInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -7384,6 +8099,11 @@ export type DapemCreateWithoutPayOfficeInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -7522,9 +8242,19 @@ export type DapemUncheckedCreateWithoutPayOfficeInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -7533,6 +8263,11 @@ export type DapemUncheckedCreateWithoutPayOfficeInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -7681,9 +8416,19 @@ export type DapemCreateWithoutPrevPayOfficeInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -7692,6 +8437,11 @@ export type DapemCreateWithoutPrevPayOfficeInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -7830,9 +8580,19 @@ export type DapemUncheckedCreateWithoutPrevPayOfficeInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -7841,6 +8601,11 @@ export type DapemUncheckedCreateWithoutPrevPayOfficeInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -8021,9 +8786,19 @@ export type DapemCreateWithoutInsuranceInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -8032,6 +8807,11 @@ export type DapemCreateWithoutInsuranceInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -8170,9 +8950,19 @@ export type DapemUncheckedCreateWithoutInsuranceInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -8181,6 +8971,11 @@ export type DapemUncheckedCreateWithoutInsuranceInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -8345,9 +9140,19 @@ export type DapemCreateWithoutDroppingInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -8356,6 +9161,11 @@ export type DapemCreateWithoutDroppingInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -8494,9 +9304,19 @@ export type DapemUncheckedCreateWithoutDroppingInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -8505,6 +9325,11 @@ export type DapemUncheckedCreateWithoutDroppingInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -8669,9 +9494,19 @@ export type DapemCreateWithoutBerkasInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -8680,6 +9515,11 @@ export type DapemCreateWithoutBerkasInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -8818,9 +9658,19 @@ export type DapemUncheckedCreateWithoutBerkasInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -8829,6 +9679,11 @@ export type DapemUncheckedCreateWithoutBerkasInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -8993,9 +9848,19 @@ export type DapemCreateWithoutJaminanInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -9004,6 +9869,11 @@ export type DapemCreateWithoutJaminanInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -9142,9 +10012,19 @@ export type DapemUncheckedCreateWithoutJaminanInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -9153,6 +10033,11 @@ export type DapemUncheckedCreateWithoutJaminanInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -9317,9 +10202,19 @@ export type DapemCreateWithoutPelunasanInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -9328,6 +10223,11 @@ export type DapemCreateWithoutPelunasanInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -9466,9 +10366,19 @@ export type DapemUncheckedCreateWithoutPelunasanInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -9477,6 +10387,11 @@ export type DapemUncheckedCreateWithoutPelunasanInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -9631,9 +10546,19 @@ export type DapemUpdateWithoutPelunasanInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -9642,6 +10567,11 @@ export type DapemUpdateWithoutPelunasanInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -9780,9 +10710,19 @@ export type DapemUncheckedUpdateWithoutPelunasanInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -9791,6 +10731,11 @@ export type DapemUncheckedUpdateWithoutPelunasanInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -9929,9 +10874,19 @@ export type DapemCreateWithoutAngsuransInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -9940,6 +10895,11 @@ export type DapemCreateWithoutAngsuransInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -10078,9 +11038,19 @@ export type DapemUncheckedCreateWithoutAngsuransInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -10089,6 +11059,11 @@ export type DapemUncheckedCreateWithoutAngsuransInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -10243,9 +11218,19 @@ export type DapemUpdateWithoutAngsuransInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -10254,6 +11239,11 @@ export type DapemUpdateWithoutAngsuransInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -10392,9 +11382,19 @@ export type DapemUncheckedUpdateWithoutAngsuransInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -10403,6 +11403,11 @@ export type DapemUncheckedUpdateWithoutAngsuransInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -10541,9 +11546,19 @@ export type DapemCreateWithoutAgentFrontingInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -10552,6 +11567,11 @@ export type DapemCreateWithoutAgentFrontingInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -10690,9 +11710,19 @@ export type DapemUncheckedCreateWithoutAgentFrontingInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -10701,6 +11731,11 @@ export type DapemUncheckedCreateWithoutAgentFrontingInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -10865,9 +11900,19 @@ export type DapemCreateWithoutDPKStatusInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -10876,6 +11921,11 @@ export type DapemCreateWithoutDPKStatusInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -11014,9 +12064,19 @@ export type DapemUncheckedCreateWithoutDPKStatusInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -11025,6 +12085,11 @@ export type DapemUncheckedCreateWithoutDPKStatusInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -11189,9 +12254,19 @@ export type DapemCreateManyAOInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -11200,6 +12275,11 @@ export type DapemCreateManyAOInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -11335,9 +12415,19 @@ export type DapemCreateManyAOCabangInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -11346,6 +12436,11 @@ export type DapemCreateManyAOCabangInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -11481,9 +12576,19 @@ export type DapemCreateManyAOAreaInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -11492,6 +12597,11 @@ export type DapemCreateManyAOAreaInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -11627,9 +12737,19 @@ export type DapemCreateManyUserInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -11638,6 +12758,11 @@ export type DapemCreateManyUserInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -11773,9 +12898,19 @@ export type DapemUpdateWithoutAOInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -11784,6 +12919,11 @@ export type DapemUpdateWithoutAOInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -11922,9 +13062,19 @@ export type DapemUncheckedUpdateWithoutAOInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -11933,6 +13083,11 @@ export type DapemUncheckedUpdateWithoutAOInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -12071,9 +13226,19 @@ export type DapemUncheckedUpdateManyWithoutAOInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -12082,6 +13247,11 @@ export type DapemUncheckedUpdateManyWithoutAOInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -12217,9 +13387,19 @@ export type DapemUpdateWithoutAOCabangInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -12228,6 +13408,11 @@ export type DapemUpdateWithoutAOCabangInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -12366,9 +13551,19 @@ export type DapemUncheckedUpdateWithoutAOCabangInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -12377,6 +13572,11 @@ export type DapemUncheckedUpdateWithoutAOCabangInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -12515,9 +13715,19 @@ export type DapemUncheckedUpdateManyWithoutAOCabangInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -12526,6 +13736,11 @@ export type DapemUncheckedUpdateManyWithoutAOCabangInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -12661,9 +13876,19 @@ export type DapemUpdateWithoutAOAreaInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -12672,6 +13897,11 @@ export type DapemUpdateWithoutAOAreaInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -12810,9 +14040,19 @@ export type DapemUncheckedUpdateWithoutAOAreaInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -12821,6 +14061,11 @@ export type DapemUncheckedUpdateWithoutAOAreaInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -12959,9 +14204,19 @@ export type DapemUncheckedUpdateManyWithoutAOAreaInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -12970,6 +14225,11 @@ export type DapemUncheckedUpdateManyWithoutAOAreaInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -13105,9 +14365,19 @@ export type DapemUpdateWithoutUserInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -13116,6 +14386,11 @@ export type DapemUpdateWithoutUserInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -13254,9 +14529,19 @@ export type DapemUncheckedUpdateWithoutUserInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -13265,6 +14550,11 @@ export type DapemUncheckedUpdateWithoutUserInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -13403,9 +14693,19 @@ export type DapemUncheckedUpdateManyWithoutUserInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -13414,6 +14714,11 @@ export type DapemUncheckedUpdateManyWithoutUserInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -13549,9 +14854,19 @@ export type DapemCreateManyProdukPembiayaanInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -13560,6 +14875,11 @@ export type DapemCreateManyProdukPembiayaanInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -13695,9 +15015,19 @@ export type DapemUpdateWithoutProdukPembiayaanInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -13706,6 +15036,11 @@ export type DapemUpdateWithoutProdukPembiayaanInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -13844,9 +15179,19 @@ export type DapemUncheckedUpdateWithoutProdukPembiayaanInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -13855,6 +15200,11 @@ export type DapemUncheckedUpdateWithoutProdukPembiayaanInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -13993,9 +15343,19 @@ export type DapemUncheckedUpdateManyWithoutProdukPembiayaanInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -14004,6 +15364,11 @@ export type DapemUncheckedUpdateManyWithoutProdukPembiayaanInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -14139,9 +15504,19 @@ export type DapemCreateManyJenisPembiayaanInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -14150,6 +15525,11 @@ export type DapemCreateManyJenisPembiayaanInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -14285,9 +15665,19 @@ export type DapemUpdateWithoutJenisPembiayaanInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -14296,6 +15686,11 @@ export type DapemUpdateWithoutJenisPembiayaanInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -14434,9 +15829,19 @@ export type DapemUncheckedUpdateWithoutJenisPembiayaanInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -14445,6 +15850,11 @@ export type DapemUncheckedUpdateWithoutJenisPembiayaanInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -14583,9 +15993,19 @@ export type DapemUncheckedUpdateManyWithoutJenisPembiayaanInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -14594,6 +16014,11 @@ export type DapemUncheckedUpdateManyWithoutJenisPembiayaanInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -14729,9 +16154,19 @@ export type DapemCreateManyDebiturInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -14740,6 +16175,11 @@ export type DapemCreateManyDebiturInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -14875,9 +16315,19 @@ export type DapemUpdateWithoutDebiturInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -14886,6 +16336,11 @@ export type DapemUpdateWithoutDebiturInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -15024,9 +16479,19 @@ export type DapemUncheckedUpdateWithoutDebiturInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -15035,6 +16500,11 @@ export type DapemUncheckedUpdateWithoutDebiturInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -15173,9 +16643,19 @@ export type DapemUncheckedUpdateManyWithoutDebiturInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -15184,6 +16664,11 @@ export type DapemUncheckedUpdateManyWithoutDebiturInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -15319,9 +16804,19 @@ export type DapemCreateManyPayOfficeInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -15330,6 +16825,11 @@ export type DapemCreateManyPayOfficeInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -15465,9 +16965,19 @@ export type DapemCreateManyPrevPayOfficeInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -15476,6 +16986,11 @@ export type DapemCreateManyPrevPayOfficeInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -15611,9 +17126,19 @@ export type DapemUpdateWithoutPayOfficeInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -15622,6 +17147,11 @@ export type DapemUpdateWithoutPayOfficeInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -15760,9 +17290,19 @@ export type DapemUncheckedUpdateWithoutPayOfficeInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -15771,6 +17311,11 @@ export type DapemUncheckedUpdateWithoutPayOfficeInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -15909,9 +17454,19 @@ export type DapemUncheckedUpdateManyWithoutPayOfficeInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -15920,6 +17475,11 @@ export type DapemUncheckedUpdateManyWithoutPayOfficeInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -16055,9 +17615,19 @@ export type DapemUpdateWithoutPrevPayOfficeInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -16066,6 +17636,11 @@ export type DapemUpdateWithoutPrevPayOfficeInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -16204,9 +17779,19 @@ export type DapemUncheckedUpdateWithoutPrevPayOfficeInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -16215,6 +17800,11 @@ export type DapemUncheckedUpdateWithoutPrevPayOfficeInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -16353,9 +17943,19 @@ export type DapemUncheckedUpdateManyWithoutPrevPayOfficeInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -16364,6 +17964,11 @@ export type DapemUncheckedUpdateManyWithoutPrevPayOfficeInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -16499,9 +18104,19 @@ export type DapemCreateManyInsuranceInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -16510,6 +18125,11 @@ export type DapemCreateManyInsuranceInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -16645,9 +18265,19 @@ export type DapemUpdateWithoutInsuranceInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -16656,6 +18286,11 @@ export type DapemUpdateWithoutInsuranceInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -16794,9 +18429,19 @@ export type DapemUncheckedUpdateWithoutInsuranceInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -16805,6 +18450,11 @@ export type DapemUncheckedUpdateWithoutInsuranceInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -16943,9 +18593,19 @@ export type DapemUncheckedUpdateManyWithoutInsuranceInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -16954,6 +18614,11 @@ export type DapemUncheckedUpdateManyWithoutInsuranceInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -17089,9 +18754,19 @@ export type DapemCreateManyDroppingInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -17100,6 +18775,11 @@ export type DapemCreateManyDroppingInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -17235,9 +18915,19 @@ export type DapemUpdateWithoutDroppingInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -17246,6 +18936,11 @@ export type DapemUpdateWithoutDroppingInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -17384,9 +19079,19 @@ export type DapemUncheckedUpdateWithoutDroppingInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -17395,6 +19100,11 @@ export type DapemUncheckedUpdateWithoutDroppingInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -17533,9 +19243,19 @@ export type DapemUncheckedUpdateManyWithoutDroppingInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -17544,6 +19264,11 @@ export type DapemUncheckedUpdateManyWithoutDroppingInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -17679,9 +19404,19 @@ export type DapemCreateManyBerkasInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -17690,6 +19425,11 @@ export type DapemCreateManyBerkasInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -17825,9 +19565,19 @@ export type DapemUpdateWithoutBerkasInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -17836,6 +19586,11 @@ export type DapemUpdateWithoutBerkasInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -17974,9 +19729,19 @@ export type DapemUncheckedUpdateWithoutBerkasInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -17985,6 +19750,11 @@ export type DapemUncheckedUpdateWithoutBerkasInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -18123,9 +19893,19 @@ export type DapemUncheckedUpdateManyWithoutBerkasInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -18134,6 +19914,11 @@ export type DapemUncheckedUpdateManyWithoutBerkasInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -18269,9 +20054,19 @@ export type DapemCreateManyJaminanInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -18280,6 +20075,11 @@ export type DapemCreateManyJaminanInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -18415,9 +20215,19 @@ export type DapemUpdateWithoutJaminanInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -18426,6 +20236,11 @@ export type DapemUpdateWithoutJaminanInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -18564,9 +20379,19 @@ export type DapemUncheckedUpdateWithoutJaminanInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -18575,6 +20400,11 @@ export type DapemUncheckedUpdateWithoutJaminanInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -18713,9 +20543,19 @@ export type DapemUncheckedUpdateManyWithoutJaminanInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -18724,6 +20564,11 @@ export type DapemUncheckedUpdateManyWithoutJaminanInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -18859,9 +20704,19 @@ export type DapemCreateManyAgentFrontingInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -18870,6 +20725,11 @@ export type DapemCreateManyAgentFrontingInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -19005,9 +20865,19 @@ export type DapemUpdateWithoutAgentFrontingInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -19016,6 +20886,11 @@ export type DapemUpdateWithoutAgentFrontingInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -19154,9 +21029,19 @@ export type DapemUncheckedUpdateWithoutAgentFrontingInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -19165,6 +21050,11 @@ export type DapemUncheckedUpdateWithoutAgentFrontingInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -19303,9 +21193,19 @@ export type DapemUncheckedUpdateManyWithoutAgentFrontingInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -19314,6 +21214,11 @@ export type DapemUncheckedUpdateManyWithoutAgentFrontingInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -19449,9 +21354,19 @@ export type DapemCreateManyDPKStatusInput = {
   c_infomation: number
   c_mutasi: number
   c_blokir: number
+  c_retensi?: number
+  c_fee_ao?: number
+  c_fee_kup?: number
+  c_fee_coord?: number
+  c_fee_central?: number
+  c_fee_app?: number
+  c_fee_salary?: number
   c_fee_bpp?: number
   c_fee_fronting?: number
   c_ned?: number
+  c_ned_ao?: number
+  c_ned_kup?: number
+  c_ned_coord?: number
   fee_banpot?: number
   c_takeover: number
   tbo: number
@@ -19460,6 +21375,11 @@ export type DapemCreateManyDPKStatusInput = {
   cost_month?: number
   max_tenor?: number
   max_plafond?: number
+  min_plafond_fee?: number
+  c_fee_coord_plafond?: number
+  c_multiple_bpp?: number
+  c_inj_ass?: number
+  c_max_bpp?: number
   takeover_from?: string | null
   takeover_date?: Date | string | null
   dom_status: boolean
@@ -19595,9 +21515,19 @@ export type DapemUpdateWithoutDPKStatusInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -19606,6 +21536,11 @@ export type DapemUpdateWithoutDPKStatusInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -19744,9 +21679,19 @@ export type DapemUncheckedUpdateWithoutDPKStatusInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -19755,6 +21700,11 @@ export type DapemUncheckedUpdateWithoutDPKStatusInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -19893,9 +21843,19 @@ export type DapemUncheckedUpdateManyWithoutDPKStatusInput = {
   c_infomation?: Prisma.IntFieldUpdateOperationsInput | number
   c_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   c_blokir?: Prisma.IntFieldUpdateOperationsInput | number
+  c_retensi?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_ao?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_kup?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_coord?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_central?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_app?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_fee_salary?: Prisma.FloatFieldUpdateOperationsInput | number
   c_fee_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_fronting?: Prisma.FloatFieldUpdateOperationsInput | number
   c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_ao?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_kup?: Prisma.IntFieldUpdateOperationsInput | number
+  c_ned_coord?: Prisma.IntFieldUpdateOperationsInput | number
   fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
   c_takeover?: Prisma.IntFieldUpdateOperationsInput | number
   tbo?: Prisma.IntFieldUpdateOperationsInput | number
@@ -19904,6 +21864,11 @@ export type DapemUncheckedUpdateManyWithoutDPKStatusInput = {
   cost_month?: Prisma.IntFieldUpdateOperationsInput | number
   max_tenor?: Prisma.IntFieldUpdateOperationsInput | number
   max_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  c_multiple_bpp?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_inj_ass?: Prisma.IntFieldUpdateOperationsInput | number
+  c_max_bpp?: Prisma.IntFieldUpdateOperationsInput | number
   takeover_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   takeover_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dom_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -20079,9 +22044,19 @@ export type DapemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   c_infomation?: boolean
   c_mutasi?: boolean
   c_blokir?: boolean
+  c_retensi?: boolean
+  c_fee_ao?: boolean
+  c_fee_kup?: boolean
+  c_fee_coord?: boolean
+  c_fee_central?: boolean
+  c_fee_app?: boolean
+  c_fee_salary?: boolean
   c_fee_bpp?: boolean
   c_fee_fronting?: boolean
   c_ned?: boolean
+  c_ned_ao?: boolean
+  c_ned_kup?: boolean
+  c_ned_coord?: boolean
   fee_banpot?: boolean
   c_takeover?: boolean
   tbo?: boolean
@@ -20090,6 +22065,11 @@ export type DapemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   cost_month?: boolean
   max_tenor?: boolean
   max_plafond?: boolean
+  min_plafond_fee?: boolean
+  c_fee_coord_plafond?: boolean
+  c_multiple_bpp?: boolean
+  c_inj_ass?: boolean
+  c_max_bpp?: boolean
   takeover_from?: boolean
   takeover_date?: boolean
   dom_status?: boolean
@@ -20247,9 +22227,19 @@ export type DapemSelectScalar = {
   c_infomation?: boolean
   c_mutasi?: boolean
   c_blokir?: boolean
+  c_retensi?: boolean
+  c_fee_ao?: boolean
+  c_fee_kup?: boolean
+  c_fee_coord?: boolean
+  c_fee_central?: boolean
+  c_fee_app?: boolean
+  c_fee_salary?: boolean
   c_fee_bpp?: boolean
   c_fee_fronting?: boolean
   c_ned?: boolean
+  c_ned_ao?: boolean
+  c_ned_kup?: boolean
+  c_ned_coord?: boolean
   fee_banpot?: boolean
   c_takeover?: boolean
   tbo?: boolean
@@ -20258,6 +22248,11 @@ export type DapemSelectScalar = {
   cost_month?: boolean
   max_tenor?: boolean
   max_plafond?: boolean
+  min_plafond_fee?: boolean
+  c_fee_coord_plafond?: boolean
+  c_multiple_bpp?: boolean
+  c_inj_ass?: boolean
+  c_max_bpp?: boolean
   takeover_from?: boolean
   takeover_date?: boolean
   dom_status?: boolean
@@ -20375,7 +22370,7 @@ export type DapemSelectScalar = {
   file_spd?: boolean
 }
 
-export type DapemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenor" | "plafond" | "salary" | "c_margin_sumdan" | "c_account_sumdan" | "c_adm_sumdan" | "c_provisi_sumdan" | "c_margin" | "c_adm" | "c_insurance" | "c_provisi" | "c_gov" | "c_stamp" | "c_flagging" | "c_infomation" | "c_mutasi" | "c_blokir" | "c_fee_bpp" | "c_fee_fronting" | "c_ned" | "fee_banpot" | "c_takeover" | "tbo" | "rounded" | "margin_type" | "cost_month" | "max_tenor" | "max_plafond" | "takeover_from" | "takeover_date" | "dom_status" | "address" | "ward" | "district" | "city" | "province" | "pos_code" | "geolocation" | "house_status" | "house_year" | "job" | "job_address" | "business" | "marriage_status" | "aw_name" | "aw_nik" | "aw_birthdate" | "aw_birthplace" | "aw_job" | "aw_address" | "aw_relate" | "aw_phone" | "aw_rt" | "aw_rw" | "aw_ward" | "aw_district" | "aw_city" | "aw_province" | "aw_pos_code" | "aw_education" | "f_name" | "f_relate" | "f_phone" | "f_address" | "f_rt" | "f_rw" | "f_ward" | "f_district" | "f_city" | "f_province" | "f_pos_code" | "dropping_status" | "verif_status" | "verif_desc" | "slik_status" | "slik_desc" | "approv_status" | "approv_desc" | "takeover_status" | "takeover_desc" | "takeover_date_exc" | "mutasi_status" | "mutasi_desc" | "mutasi_date_exc" | "flagging_status" | "flagging_desc" | "flagging_date_exc" | "cash_status" | "cash_desc" | "document_status" | "document_desc" | "guarantee_status" | "guarantee_desc" | "ao_fee_status" | "ao_fee_desc" | "dev_status" | "deviasi_note" | "note" | "audit_status" | "audit_desc" | "audit_name" | "audit_date" | "kc_pay_office" | "kcprev_pay_office" | "used_for" | "no_contract" | "date_contract" | "date_end" | "tbo_date" | "file_slik" | "file_proses" | "file_submission" | "video_interview" | "video_insurance" | "video_contract" | "file_contract" | "file_takeover" | "file_mutasi" | "file_flagging" | "file_skep" | "status" | "created_at" | "updated_at" | "prevPayOfficeId" | "nopen" | "produkPembiayaanId" | "jenisPembiayaanId" | "aoId" | "aoCabangId" | "aoAreaId" | "droppingId" | "berkasId" | "jaminanId" | "agentFrontingId" | "payOfficeId" | "insuranceId" | "userId" | "dPKStatusId" | "file_account" | "file_skp" | "add_mitra" | "file_idpb" | "file_spd", ExtArgs["result"]["dapem"]>
+export type DapemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenor" | "plafond" | "salary" | "c_margin_sumdan" | "c_account_sumdan" | "c_adm_sumdan" | "c_provisi_sumdan" | "c_margin" | "c_adm" | "c_insurance" | "c_provisi" | "c_gov" | "c_stamp" | "c_flagging" | "c_infomation" | "c_mutasi" | "c_blokir" | "c_retensi" | "c_fee_ao" | "c_fee_kup" | "c_fee_coord" | "c_fee_central" | "c_fee_app" | "c_fee_salary" | "c_fee_bpp" | "c_fee_fronting" | "c_ned" | "c_ned_ao" | "c_ned_kup" | "c_ned_coord" | "fee_banpot" | "c_takeover" | "tbo" | "rounded" | "margin_type" | "cost_month" | "max_tenor" | "max_plafond" | "min_plafond_fee" | "c_fee_coord_plafond" | "c_multiple_bpp" | "c_inj_ass" | "c_max_bpp" | "takeover_from" | "takeover_date" | "dom_status" | "address" | "ward" | "district" | "city" | "province" | "pos_code" | "geolocation" | "house_status" | "house_year" | "job" | "job_address" | "business" | "marriage_status" | "aw_name" | "aw_nik" | "aw_birthdate" | "aw_birthplace" | "aw_job" | "aw_address" | "aw_relate" | "aw_phone" | "aw_rt" | "aw_rw" | "aw_ward" | "aw_district" | "aw_city" | "aw_province" | "aw_pos_code" | "aw_education" | "f_name" | "f_relate" | "f_phone" | "f_address" | "f_rt" | "f_rw" | "f_ward" | "f_district" | "f_city" | "f_province" | "f_pos_code" | "dropping_status" | "verif_status" | "verif_desc" | "slik_status" | "slik_desc" | "approv_status" | "approv_desc" | "takeover_status" | "takeover_desc" | "takeover_date_exc" | "mutasi_status" | "mutasi_desc" | "mutasi_date_exc" | "flagging_status" | "flagging_desc" | "flagging_date_exc" | "cash_status" | "cash_desc" | "document_status" | "document_desc" | "guarantee_status" | "guarantee_desc" | "ao_fee_status" | "ao_fee_desc" | "dev_status" | "deviasi_note" | "note" | "audit_status" | "audit_desc" | "audit_name" | "audit_date" | "kc_pay_office" | "kcprev_pay_office" | "used_for" | "no_contract" | "date_contract" | "date_end" | "tbo_date" | "file_slik" | "file_proses" | "file_submission" | "video_interview" | "video_insurance" | "video_contract" | "file_contract" | "file_takeover" | "file_mutasi" | "file_flagging" | "file_skep" | "status" | "created_at" | "updated_at" | "prevPayOfficeId" | "nopen" | "produkPembiayaanId" | "jenisPembiayaanId" | "aoId" | "aoCabangId" | "aoAreaId" | "droppingId" | "berkasId" | "jaminanId" | "agentFrontingId" | "payOfficeId" | "insuranceId" | "userId" | "dPKStatusId" | "file_account" | "file_skp" | "add_mitra" | "file_idpb" | "file_spd", ExtArgs["result"]["dapem"]>
 export type DapemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Debitur?: boolean | Prisma.DebiturDefaultArgs<ExtArgs>
   ProdukPembiayaan?: boolean | Prisma.ProdukPembiayaanDefaultArgs<ExtArgs>
@@ -20439,9 +22434,19 @@ export type $DapemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     c_infomation: number
     c_mutasi: number
     c_blokir: number
+    c_retensi: number
+    c_fee_ao: number
+    c_fee_kup: number
+    c_fee_coord: number
+    c_fee_central: number
+    c_fee_app: number
+    c_fee_salary: number
     c_fee_bpp: number
     c_fee_fronting: number
     c_ned: number
+    c_ned_ao: number
+    c_ned_kup: number
+    c_ned_coord: number
     fee_banpot: number
     c_takeover: number
     tbo: number
@@ -20450,6 +22455,11 @@ export type $DapemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     cost_month: number
     max_tenor: number
     max_plafond: number
+    min_plafond_fee: number
+    c_fee_coord_plafond: number
+    c_multiple_bpp: number
+    c_inj_ass: number
+    c_max_bpp: number
     takeover_from: string | null
     takeover_date: Date | null
     dom_status: boolean
@@ -20970,9 +22980,19 @@ export interface DapemFieldRefs {
   readonly c_infomation: Prisma.FieldRef<"Dapem", 'Int'>
   readonly c_mutasi: Prisma.FieldRef<"Dapem", 'Int'>
   readonly c_blokir: Prisma.FieldRef<"Dapem", 'Int'>
+  readonly c_retensi: Prisma.FieldRef<"Dapem", 'Int'>
+  readonly c_fee_ao: Prisma.FieldRef<"Dapem", 'Float'>
+  readonly c_fee_kup: Prisma.FieldRef<"Dapem", 'Float'>
+  readonly c_fee_coord: Prisma.FieldRef<"Dapem", 'Float'>
+  readonly c_fee_central: Prisma.FieldRef<"Dapem", 'Float'>
+  readonly c_fee_app: Prisma.FieldRef<"Dapem", 'Float'>
+  readonly c_fee_salary: Prisma.FieldRef<"Dapem", 'Float'>
   readonly c_fee_bpp: Prisma.FieldRef<"Dapem", 'Int'>
   readonly c_fee_fronting: Prisma.FieldRef<"Dapem", 'Float'>
   readonly c_ned: Prisma.FieldRef<"Dapem", 'Int'>
+  readonly c_ned_ao: Prisma.FieldRef<"Dapem", 'Int'>
+  readonly c_ned_kup: Prisma.FieldRef<"Dapem", 'Int'>
+  readonly c_ned_coord: Prisma.FieldRef<"Dapem", 'Int'>
   readonly fee_banpot: Prisma.FieldRef<"Dapem", 'Float'>
   readonly c_takeover: Prisma.FieldRef<"Dapem", 'Int'>
   readonly tbo: Prisma.FieldRef<"Dapem", 'Int'>
@@ -20981,6 +23001,11 @@ export interface DapemFieldRefs {
   readonly cost_month: Prisma.FieldRef<"Dapem", 'Int'>
   readonly max_tenor: Prisma.FieldRef<"Dapem", 'Int'>
   readonly max_plafond: Prisma.FieldRef<"Dapem", 'Int'>
+  readonly min_plafond_fee: Prisma.FieldRef<"Dapem", 'Int'>
+  readonly c_fee_coord_plafond: Prisma.FieldRef<"Dapem", 'Int'>
+  readonly c_multiple_bpp: Prisma.FieldRef<"Dapem", 'Float'>
+  readonly c_inj_ass: Prisma.FieldRef<"Dapem", 'Int'>
+  readonly c_max_bpp: Prisma.FieldRef<"Dapem", 'Int'>
   readonly takeover_from: Prisma.FieldRef<"Dapem", 'String'>
   readonly takeover_date: Prisma.FieldRef<"Dapem", 'DateTime'>
   readonly dom_status: Prisma.FieldRef<"Dapem", 'Boolean'>
