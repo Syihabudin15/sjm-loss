@@ -222,6 +222,7 @@ export interface IOutputDapemDetail {
   asuransi: number;
   by_sumdan: number;
   biaya: number;
+  lainlain: number;
   tk: number;
   tb: number;
   biayakop: number;

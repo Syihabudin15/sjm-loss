@@ -194,10 +194,9 @@ export const GetDetailDapem = (
   const fee_app = dapem.plafond * (dapem.c_fee_app / 100);
   const fee_salary = dapem.plafond * (dapem.c_fee_salary / 100);
   const multiple_bpp = dapem.c_fee_bpp
-    ? dapem.c_fee_bpp * dapem.c_multiple_bpp
+    ? dapem.c_fee_bpp * (dapem.c_multiple_bpp / 100)
     : 0;
-  const fee_by_plafond =
-    dapem.plafond > dapem.min_plafond_fee ? dapem.c_fee_coord_plafond : 0;
+
   const provisi =
     fee_ao +
     fee_kup +
@@ -208,7 +207,7 @@ export const GetDetailDapem = (
     fee_salary +
     dapem.c_fee_bpp +
     multiple_bpp +
-    fee_by_plafond;
+    dapem.c_fee_coord_plafond;
 
   const lainlain =
     dapem.c_infomation + dapem.c_stamp + dapem.c_mutasi + provisi;
@@ -247,6 +246,7 @@ export const GetDetailDapem = (
     provisi: provisi_sumdan,
     asuransi,
     by_sumdan: adm_sumdan + provisi_sumdan + dapem.c_account_sumdan,
+    lainlain,
     biaya,
     biayakop,
     tk: dapem.plafond - biaya,
@@ -371,6 +371,7 @@ export const getInitialDapemDetail = (): IOutputDapemDetail => ({
   asuransi: 0,
   by_sumdan: 0,
   biaya: 0,
+  lainlain: 0,
   biayakop: 0,
   tk: 0,
   tb: 0,

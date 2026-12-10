@@ -72,7 +72,15 @@ export const listMenuUI: IMenuType[] = [
     key: "/simulasi",
     icon: <CalculatorOutlined />,
     needaccess: true,
-    availableAccess: ["read", "update", "showpercent", "update_bop", "deviasi"],
+    availableAccess: [
+      "read",
+      "update",
+      "showpercent",
+      "update_bpp",
+      "fee_plafond",
+      "deviasi",
+      "input",
+    ],
   },
   {
     label: "Download Forms",

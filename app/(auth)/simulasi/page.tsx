@@ -56,6 +56,7 @@ export default function Page() {
   );
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
+  const [foruse, setForuse] = useState<"simulasi" | "input">("simulasi");
   const pathname = usePathname();
   const { hasAccess } = useAccess(pathname || "/simulasi");
   const { message } = App.useApp();
@@ -205,6 +206,8 @@ export default function Page() {
     data.c_fee_app,
     data.c_fee_salary,
     data.c_inj_ass,
+    data.c_fee_coord_plafond,
+    data.c_multiple_bpp,
   ]);
 
   useEffect(() => {
@@ -261,13 +264,43 @@ export default function Page() {
           body: { margin: 12, padding: 0 },
         }}
       >
+        {(hasAccess("input") || hasAccess("deviasi")) && (
+          <div className="flex-1 flex flex-col gap-2">
+            <div className="font-medium">Kebutuhan Simulasi</div>
+
+            <div className="flex gap-3 justify-between items-center mb-2">
+              <label className="flex items-center gap-2 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={foruse === "simulasi"}
+                  onChange={(e) =>
+                    setForuse(e.target.checked ? "simulasi" : "input")
+                  }
+                  className="w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                />
+                <span className="text-xs">Simulasi</span>
+              </label>
+              <label className="flex items-center gap-2 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={foruse === "input"}
+                  onChange={(e) =>
+                    setForuse(e.target.checked ? "input" : "simulasi")
+                  }
+                  className="w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                />
+                <span className="text-xs">Input</span>
+              </label>
+            </div>
+          </div>
+        )}
         <FormInput
           data={{
             label: "Tanggal Simulasi",
             type: "date",
             mode: "vertical",
             class: "flex-1",
-            disabled: !hasAccess("update"),
+            disabled: !hasAccess("update") || !hasAccess("deviasi"),
             value: moment(data.created_at).format("YYYY-MM-DD"),
             onChange: (e: string) =>
               setData({ ...data, created_at: new Date(e) }),
@@ -543,12 +576,19 @@ export default function Page() {
               <div>Plafond</div>
               <Input
                 value={IDRFormat(data.plafond || 0)}
-                onChange={(e) =>
+                onChange={(e) => {
+                  const plafond = IDRToNumber(e.target.value || "0");
                   setData({
                     ...data,
-                    plafond: IDRToNumber(e.target.value || "0"),
-                  })
-                }
+                    plafond,
+                    c_fee_coord_plafond:
+                      plafond > data.min_plafond_fee
+                        ? data.c_fee_coord_plafond ||
+                          data.ProdukPembiayaan.c_fee_coord_plafond ||
+                          0
+                        : 0,
+                  });
+                }}
               />
             </div>
             <div className="flex-1">
@@ -751,6 +791,142 @@ export default function Page() {
                 />
               </div>
             </div>
+            <div className="flex gap-2 justify-between items-center py-1 border-b border-dashed flex-wrap">
+              <div className="w-[150]">Fee AO & KUP</div>
+              <div className="flex-1 flex gap-2 justify-end">
+                <Tooltip title="AO">
+                  <Input
+                    size="small"
+                    style={{ flex: 1, minWidth: 50 }}
+                    value={data.c_fee_ao}
+                    type={"number"}
+                    onChange={(e) =>
+                      setData((prev) => ({
+                        ...prev,
+                        c_fee_ao: parseFloat(e.target.value || "0"),
+                      }))
+                    }
+                  />
+                </Tooltip>
+                <Tooltip title="KUP">
+                  <Input
+                    size="small"
+                    style={{ flex: 1, minWidth: 50 }}
+                    value={data.c_fee_kup}
+                    type={"number"}
+                    onChange={(e) =>
+                      setData((prev) => ({
+                        ...prev,
+                        c_fee_kup: parseFloat(e.target.value || "0"),
+                      }))
+                    }
+                  />
+                </Tooltip>
+                <Input
+                  size="small"
+                  disabled
+                  value={`${(data.c_fee_ao + data.c_fee_kup).toFixed(2)}%`}
+                  style={{ textAlign: "right", color: "black", width: 130 }}
+                />
+              </div>
+            </div>
+            <div className="flex gap-2 justify-between items-center py-1 border-b border-dashed flex-wrap">
+              <div className="w-[150]">Fee Coord & Fronting</div>
+              <div className="flex-1 flex gap-2 justify-end">
+                <Tooltip title="Koordinator">
+                  <Input
+                    size="small"
+                    style={{ flex: 1, minWidth: 50 }}
+                    value={data.c_fee_coord}
+                    type={"number"}
+                    onChange={(e) =>
+                      setData((prev) => ({
+                        ...prev,
+                        c_fee_coord: parseFloat(e.target.value || "0"),
+                      }))
+                    }
+                  />
+                </Tooltip>
+                <Tooltip title="Fronting">
+                  <Input
+                    size="small"
+                    style={{ flex: 1, minWidth: 50 }}
+                    value={data.c_fee_fronting}
+                    type={"number"}
+                    onChange={(e) =>
+                      setData((prev) => ({
+                        ...prev,
+                        c_fee_fronting: parseFloat(e.target.value || "0"),
+                      }))
+                    }
+                  />
+                </Tooltip>
+                <Input
+                  size="small"
+                  disabled
+                  value={`${(data.c_fee_coord + data.c_fee_fronting).toFixed(2)}%`}
+                  style={{ textAlign: "right", color: "black", width: 130 }}
+                />
+              </div>
+            </div>
+            <div className="flex gap-2 justify-between items-center py-1 border-b border-dashed flex-wrap">
+              <div className="w-[150]">Fee Pusat & App</div>
+              <div className="flex-1 flex gap-2 justify-end">
+                <Tooltip title="Pusat">
+                  <Input
+                    size="small"
+                    style={{ flex: 1, minWidth: 50 }}
+                    value={data.c_fee_central}
+                    type={"number"}
+                    onChange={(e) =>
+                      setData((prev) => ({
+                        ...prev,
+                        c_fee_central: parseFloat(e.target.value || "0"),
+                      }))
+                    }
+                  />
+                </Tooltip>
+                <Tooltip title="Aplikasi">
+                  <Input
+                    size="small"
+                    style={{ flex: 1, minWidth: 50 }}
+                    value={data.c_fee_app}
+                    type={"number"}
+                    onChange={(e) =>
+                      setData((prev) => ({
+                        ...prev,
+                        c_fee_app: parseFloat(e.target.value || "0"),
+                      }))
+                    }
+                  />
+                </Tooltip>
+                <Input
+                  size="small"
+                  disabled
+                  value={`${(data.c_fee_central + data.c_fee_app).toFixed(2)}%`}
+                  style={{ textAlign: "right", color: "black", width: 130 }}
+                />
+              </div>
+            </div>
+            <div className="flex gap-2 justify-between items-center py-1 border-b border-dashed flex-wrap">
+              <div className="w-[150]">Fee Gaji</div>
+              <div className="flex-1 flex gap-2 justify-end">
+                <Tooltip title="Gaji">
+                  <Input
+                    size="small"
+                    style={{ flex: 1, minWidth: 50 }}
+                    value={data.c_fee_central}
+                    type={"number"}
+                    onChange={(e) =>
+                      setData((prev) => ({
+                        ...prev,
+                        c_fee_central: parseFloat(e.target.value || "0"),
+                      }))
+                    }
+                  />
+                </Tooltip>
+              </div>
+            </div>
           </>
         ) : (
           <>
@@ -762,12 +938,7 @@ export default function Page() {
                   style={{ width: 80 }}
                   disabled
                   suffix={<span className="text-xs italic opacity-70">%</span>}
-                  value={
-                    data.c_adm +
-                    data.c_adm_sumdan +
-                    data.c_provisi_sumdan +
-                    data.c_provisi
-                  }
+                  value={data.c_adm + data.c_adm_sumdan + data.c_provisi_sumdan}
                   type={"number"}
                   // hidden={!hasAccess("showpercent")}
                   hidden={true}
@@ -881,6 +1052,83 @@ export default function Page() {
             </div>
           </>
         )}
+        <div className="flex gap-2 justify-between items-center py-1 border-b border-dashed flex-wrap">
+          <div className="w-[150]">Fee Plafond</div>
+          <div className="flex-1 flex gap-2 justify-end">
+            <Input
+              size="small"
+              value={IDRFormat(data.c_fee_coord_plafond || 0)}
+              style={{ textAlign: "right", color: "black", width: 130 }}
+              disabled={!hasAccess("fee_plafond") && !hasAccess("deviasi")}
+              onChange={(e) =>
+                setData((prev) => ({
+                  ...prev,
+                  c_fee_coord_plafond: IDRToNumber(e.target.value || "0"),
+                }))
+              }
+            />
+          </div>
+        </div>
+        <div className="flex gap-2 justify-between items-center py-1 border-b border-dashed flex-wrap">
+          <div className="w-[150]">Biaya Bpp</div>
+          <div className="flex-1 flex gap-2 justify-end">
+            <Tooltip title="Bpp">
+              <Input
+                size="small"
+                style={{ flex: 1, minWidth: 100 }}
+                value={data.c_fee_bpp}
+                hidden={
+                  !hasAccess("deviasi") &&
+                  !hasAccess("update_bpp") &&
+                  !hasAccess("fee_plafond")
+                }
+                type={"number"}
+                onChange={(e) =>
+                  setData((prev) => ({
+                    ...prev,
+                    c_fee_bpp:
+                      parseFloat(e.target.value || "0") > data.c_max_bpp
+                        ? data.c_max_bpp
+                        : parseFloat(e.target.value || "0"),
+                  }))
+                }
+              />
+            </Tooltip>
+            <Tooltip title="Pengalian">
+              <Input
+                size="small"
+                style={{ flex: 1, minWidth: 50 }}
+                value={data.c_multiple_bpp}
+                hidden={!hasAccess("deviasi")}
+                type={"number"}
+                onChange={(e) =>
+                  setData((prev) => ({
+                    ...prev,
+                    c_multiple_bpp: parseFloat(e.target.value || "0"),
+                  }))
+                }
+              />
+            </Tooltip>
+            <Input
+              size="small"
+              disabled
+              value={IDRFormat(data.c_fee_bpp * (data.c_multiple_bpp / 100))}
+              style={{ textAlign: "right", color: "black", width: 130 }}
+            />
+          </div>
+        </div>
+        <div className="flex gap-2 justify-between items-center py-1 border-b border-dashed flex-wrap">
+          <div className="w-[150]">Total Provisi</div>
+          <div className="flex-1 flex gap-2 justify-end">
+            <Input
+              size="small"
+              disabled
+              value={IDRFormat(details.lainlain)}
+              style={{ textAlign: "right", color: "black", width: 130 }}
+            />
+          </div>
+        </div>
+
         <div className="flex gap-2 justify-between items-center my-1 font-bold text-red-500 border-t mt-2">
           <div className="flex-1">Total Biaya</div>
           <div className="text-right">{IDRFormat(details.biaya)}</div>
@@ -994,6 +1242,7 @@ export default function Page() {
         setOpen={setOpen}
         open={open}
         detail={details}
+        foruse={foruse}
       />
     </div>
   );
@@ -1004,11 +1253,13 @@ const ModalDetailPembiayaan = ({
   open,
   setOpen,
   detail,
+  foruse,
 }: {
   data: IDapemSimulasi;
   open: boolean;
   setOpen: Function;
   detail: IOutputDapemDetail;
+  foruse: "simulasi" | "input";
 }) => {
   const printRef = useRef<HTMLDivElement>(null);
 
@@ -1158,7 +1409,11 @@ const ModalDetailPembiayaan = ({
               <div className="flex justify-between gap-2 border-b border-dashed">
                 <span>Asuransi</span>
                 <span>
-                  {IDRFormat(detail.asuransi + detail.detail.provisi)}
+                  {IDRFormat(
+                    foruse === "simulasi"
+                      ? detail.asuransi
+                      : detail.asuransi + detail.lainlain,
+                  )}
                 </span>
               </div>
               <div className="flex justify-between gap-2 border-b border-dashed">
@@ -1169,18 +1424,19 @@ const ModalDetailPembiayaan = ({
                 <span>Tatalaksana</span>
                 <span>{IDRFormat(data.c_gov)}</span>
               </div>
-              <div className="flex justify-between gap-2 border-b border-dashed">
-                <span>Data Informasi</span>
-                <span>{IDRFormat(data.c_infomation)}</span>
-              </div>
-              {/* <div className="flex justify-between gap-2 border-b border-dashed">
-                <span>Materai</span>
-                <span>{IDRFormat(data.c_stamp)}</span>
-              </div> */}
-              <div className="flex justify-between gap-2 border-b border-dashed">
-                <span>Mutasi & Flagging</span>
-                <span>{IDRFormat(data.c_mutasi)}</span>
-              </div>
+              {foruse === "input" && (
+                <>
+                  <div className="flex justify-between gap-2 border-b border-dashed">
+                    <span>Data Informasi</span>
+                    <span>{IDRFormat(data.c_infomation)}</span>
+                  </div>
+                  <div className="flex justify-between gap-2 border-b border-dashed">
+                    <span>Mutasi & Flagging</span>
+                    <span>{IDRFormat(data.c_mutasi)}</span>
+                  </div>
+                </>
+              )}
+
               <div className="flex justify-between gap-2 font-bold text-red-500 border-t mt-2">
                 <span>TOTAL BIAYA</span>
                 <span>{IDRFormat(detail.biaya)}</span>
@@ -1189,22 +1445,26 @@ const ModalDetailPembiayaan = ({
           </div>
           <div className="flex-1">
             <div className="italic mb-1 border-b rounded p-1">
-              <div className="flex justify-between border-b border-dashed">
-                <div>Angsuran</div>
-                <div>{IDRFormat(detail.detail.angsuranrounded)}</div>
-              </div>
-              <div className="flex justify-between border-b border-dashed">
-                <div>NED+Fee</div>
-                <div>
-                  {IDRFormat(
-                    detail.detail.fee_banpot +
-                      data.c_ned +
-                      data.c_ned_ao +
-                      data.c_ned_kup +
-                      data.c_ned_coord,
-                  )}
-                </div>
-              </div>
+              {foruse === "input" && (
+                <>
+                  <div className="flex justify-between border-b border-dashed">
+                    <div>Angsuran</div>
+                    <div>{IDRFormat(detail.detail.angsuranrounded)}</div>
+                  </div>
+                  <div className="flex justify-between border-b border-dashed">
+                    <div>NED+Fee</div>
+                    <div>
+                      {IDRFormat(
+                        detail.detail.fee_banpot +
+                          data.c_ned +
+                          data.c_ned_ao +
+                          data.c_ned_kup +
+                          data.c_ned_coord,
+                      )}
+                    </div>
+                  </div>
+                </>
+              )}
               <div className="flex justify-between border-b border-dashed">
                 <div>Total Angsuran</div>
                 <div>{IDRFormat(detail.angsuran)}</div>
