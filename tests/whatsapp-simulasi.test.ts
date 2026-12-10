@@ -60,6 +60,7 @@ test("uses the age-eligible product and renders a PNG simulation", async () => {
         c_ned_ao: 0,
         c_ned_kup: 0,
         c_ned_coord: 0,
+        def_mutasi: 0,
       },
     ],
   };

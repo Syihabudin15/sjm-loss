@@ -8,7 +8,7 @@ const invalidError =
   "⚠️ Tanggal lahir, gaji, nominal pelunasan, sisa gaji, atau BPP tidak valid.";
 const formatUsageError =
   "⚠️ Format simulasi berlabel:\n" +
-  "`@format_simulasi\nNama Lengkap: examplename\nTanggal lahir: 11/08/1955\nGaji: 1.000.000\nKantor Bayar: BWS\nTakeover: 50.000.000\nSisa Gaji: 500.000\nMitra: (optional) HM`";
+  "`@format_simulasi\nNama: examplename\nTanggal lahir: 11/08/1955\nGaji: 1.000.000\nBank: BWS\nTakeover: 50.000.000\nSisa Gaji: 500.000\nMitra: (optional) HM`";
 
 function parseBirthDate(value) {
   let year;
@@ -114,9 +114,11 @@ export function parseSimulationFormatArgs(args) {
   const fields = new Map();
   const fieldNames = new Map([
     ["mitra", "mitra"],
+    ["nama", "fullName"],
     ["nama lengkap", "fullName"],
     ["tanggal lahir", "birthdate"],
     ["gaji", "salary"],
+    ["bank", "payOffice"],
     ["kantor bayar", "payOffice"],
     ["takeover", "payoffAmount"],
     ["sisa gaji", "remainingSalary"],

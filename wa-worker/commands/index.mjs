@@ -30,10 +30,10 @@ Ada 2 format:
 
 Format berlabel juga tersedia melalui \`@format_simulasi\`:
 \`@format_simulasi
-Nama Lengkap: examplename
+Nama: examplename
 Tanggal lahir: 11/08/1955
 Gaji: 1.000.000
-Kantor Bayar: BWS
+Bank: BWS
 Takeover: 50.000.000
 Sisa Gaji: 500.000
 BPP: (optional) 100.000

@@ -100,12 +100,34 @@ test("requires a complete birth date and a positive salary for simulasi", () => 
   );
 });
 
+test("accepts the concise Nama and Bank labels for format simulasi", () => {
+  assert.deepEqual(
+    parseSimulationFormatArgs(
+      "Nama: examplename\n" +
+        "Tanggal lahir: 11/08/1955\n" +
+        "Gaji: 1.000.000\n" +
+        "Bank: BWS",
+    ),
+    {
+      ok: true,
+      birthdate: "1955-08-11",
+      salary: 1000000,
+      plafondSalary: undefined,
+      fullName: "examplename",
+      payOffice: "BWS",
+      payoffAmount: null,
+      bpp: 0,
+      sumdanCode: null,
+    },
+  );
+});
+
 test("keeps full salary and applies remaining salary to plafond calculations", () => {
   const parsed = parseSimulationFormatArgs(
-    "Nama Lengkap: (boleh kosong) examplename\n" +
+    "Nama: (boleh kosong) examplename\n" +
       "Tanggal lahir: (required) 11/08/1955\n" +
       "Gaji: (required) 1.000.000\n" +
-      "Kantor Bayar: (optional) BWS\n" +
+      "Bank: (optional) BWS\n" +
       "Takeover: (optional) 50.000.000\n" +
       "Sisa Gaji: (optional) 500.000\n" +
       "BPP: (optional) 125.000\n" +
@@ -135,6 +157,25 @@ test("keeps full salary and applies remaining salary to plafond calculations", (
       plafondSalary: undefined,
       fullName: "",
       payOffice: "",
+      payoffAmount: null,
+      bpp: 0,
+      sumdanCode: null,
+    },
+  );
+  assert.deepEqual(
+    parseSimulationFormatArgs(
+      "Nama Lengkap: examplename\n" +
+        "Tanggal lahir: 11/08/1955\n" +
+        "Gaji: 1.000.000\n" +
+        "Kantor Bayar: BWS",
+    ),
+    {
+      ok: true,
+      birthdate: "1955-08-11",
+      salary: 1000000,
+      plafondSalary: undefined,
+      fullName: "examplename",
+      payOffice: "BWS",
       payoffAmount: null,
       bpp: 0,
       sumdanCode: null,
@@ -265,10 +306,10 @@ test("supports simulation and its help command in private chats only", async () 
       makeMessage(
         "628444444444@s.whatsapp.net",
         "@format_simulasi\n" +
-          "Nama Lengkap: examplename\n" +
+          "Nama: examplename\n" +
           "Tanggal lahir: 11/08/1955\n" +
           "Gaji: 1.000.000\n" +
-          "Kantor Bayar: BWS\n" +
+          "Bank: BWS\n" +
           "Takeover: 50.000.000\n" +
           "Sisa Gaji: 500.000\n" +
           "BPP: 125.000\n" +

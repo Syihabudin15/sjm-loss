@@ -68,10 +68,12 @@ export async function createSimulationImage(
     payOffice = candidates[0];
   }
 
+  const selectedSumdanCode =
+    sumdanCode.trim() || MappingSumdan(salary, birthdate);
   const selectedSumdan = await prisma.sumdan.findFirst({
     where: {
       status: true,
-      code: sumdanCode ? sumdanCode : MappingSumdan(salary, birthdate),
+      code: selectedSumdanCode,
       // OR: [
       //   { code: { contains: sumdanCode } },
       //   { code: { contains: sumdanCode.toUpperCase() } },
@@ -91,7 +93,7 @@ export async function createSimulationImage(
     return {
       ok: false,
       status: 404,
-      msg: `Sumdan dengan kode "${sumdanCode}" tidak ditemukan atau tidak aktif.`,
+      msg: `Sumdan dengan kode "${selectedSumdanCode}" tidak ditemukan atau tidak aktif.`,
     };
   }
   // const configuredProduct = selectedSumdan.ProdukPembiayaans.find(p => p.min_age > );
@@ -244,9 +246,9 @@ function MappingSumdan(salary: number, birthdate: Date): string {
   if (salary < 2500000) {
     const year = new Date().getFullYear() - new Date(birthdate).getFullYear();
     const tenor = 85 - year;
+    if (tenor > 10) return "BPR BSY";
     if (tenor > 7) return "BPR ABS";
     if (tenor < 7) return "BPR BBTM";
-    if (tenor > 10) return "BPR BSY";
     return "BPR ABS";
   }
   if (salary >= 2500000 && salary < 3500000) return "BPR HM";
