@@ -7,13 +7,15 @@ import { hasAccessForPath, IAccessPermission } from "@/libs/AccessUtils";
 import { reverseGeocode } from "@/libs/ReverseGeocode";
 import prisma from "@/libs/Prisma";
 import { GetUserSession } from "../utils/wheres";
-import { EAbsenceTime, Prisma } from "@/generated/prisma/client";
+import { EAbsenceTime, EOTSStatus, Prisma } from "@/generated/prisma/client";
 import { NextRequest, NextResponse } from "next/server";
 
 const MAX_PHOTOS = 10;
 const MAX_PHOTO_BYTES = 10 * 1024 * 1024;
 const MAX_TOTAL_PHOTO_BYTES = 25 * 1024 * 1024;
 const MAX_REQUEST_BYTES = 30 * 1024 * 1024;
+
+class OtsDetailNotAvailableError extends Error {}
 
 const hasVisitAccess = (
   permission: string | null | undefined,
@@ -128,6 +130,11 @@ export const GET = async (request: NextRequest) => {
                 desc: true,
                 file: true,
                 files: true,
+                OTSDetail: {
+                  select: {
+                    Debitur: { select: { fullname: true, nopen: true } },
+                  },
+                },
               },
             },
           },
@@ -154,7 +161,15 @@ export const GET = async (request: NextRequest) => {
                 },
               },
             },
-            AbsenceDetails: true,
+            AbsenceDetails: {
+              include: {
+                OTSDetail: {
+                  select: {
+                    Debitur: { select: { fullname: true, nopen: true } },
+                  },
+                },
+              },
+            },
           },
         });
     const [data, total] = await Promise.all([
@@ -203,7 +218,16 @@ export const POST = async (request: NextRequest) => {
   const descriptionValue = formData.get("desc");
   const latitudeValue = formData.get("latitude");
   const longitudeValue = formData.get("longitude");
+  const otsDetailValue = formData.get("otsDetailId");
   const photoValues = formData.getAll("photos");
+  if (otsDetailValue !== null && typeof otsDetailValue !== "string") {
+    return NextResponse.json(
+      { msg: "Pilihan debitur tidak valid." },
+      { status: 400 },
+    );
+  }
+  const otsDetailId =
+    typeof otsDetailValue === "string" ? otsDetailValue.trim() : "";
   if (
     typeof descriptionValue !== "string" ||
     !descriptionValue.trim() ||
@@ -320,6 +344,17 @@ export const POST = async (request: NextRequest) => {
 
     await prisma.$transaction(
       async (transaction) => {
+        if (otsDetailId) {
+          const eligibleDetail = await transaction.oTSDetail.findFirst({
+            where: {
+              id: otsDetailId,
+              ots_status: EOTSStatus.PROSES,
+              OTSData: { userId: user.id },
+            },
+            select: { id: true },
+          });
+          if (!eligibleDetail) throw new OtsDetailNotAvailableError();
+        }
         let absence = await transaction.absence.findFirst({
           where: {
             userId: user.id,
@@ -344,6 +379,7 @@ export const POST = async (request: NextRequest) => {
             desc: descriptionValue.trim(),
             file: "",
             files: photoUrls,
+            oTSDetailId: otsDetailId || null,
           },
         });
       },
@@ -369,6 +405,12 @@ export const POST = async (request: NextRequest) => {
         );
       }
     });
+    if (error instanceof OtsDetailNotAvailableError) {
+      return NextResponse.json(
+        { msg: "Debitur tidak tersedia untuk user ini atau tidak berstatus PROSES." },
+        { status: 409 },
+      );
+    }
     console.error("Gagal menyimpan data visit:", error);
     if (
       error instanceof Prisma.PrismaClientKnownRequestError &&

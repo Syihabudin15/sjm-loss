@@ -143,7 +143,7 @@ export async function renderSimulationImage(data: SimulationImageData) {
   ${row(78, 686, 1044, "Asuransi", currency(calculation.asuransi))}
   ${row(78, 726, 1044, "Buka Rekening", currency(sumdan.c_account_sumdan))}
   ${row(78, 766, 1044, "Tatalaksana", currency(sumdan.c_gov))}
-  ${row(78, 806, 1044, "Provisi", currency(calculation.lainlain))}
+  ${row(78, 806, 1044, "Bpp", currency(calculation.lainlain))}
   ${row(78, 856, 1044, "TOTAL BIAYA", currency(calculation.biaya), { bold: true, color: "#b42332" })}
 
   ${card(48, 926, 1104, 290, "ANALISA AKHIR")}

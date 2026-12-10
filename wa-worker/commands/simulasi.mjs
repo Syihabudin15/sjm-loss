@@ -5,7 +5,7 @@ const usageError =
   "Contoh: `@simulasi 01/01/1955 2500000 Kantor ABC 5000000`\n" +
   "Contoh kode: `@simulasi HM 01/01/1955 2500000 Mantap 5000000`";
 const invalidError =
-  "⚠️ Tanggal lahir, gaji, atau nominal pelunasan tidak valid.";
+  "⚠️ Tanggal lahir, gaji, nominal pelunasan, sisa gaji, atau BPP tidak valid.";
 const formatUsageError =
   "⚠️ Format simulasi berlabel:\n" +
   "`@format_simulasi\nNama Lengkap: examplename\nTanggal lahir: 11/08/1955\nGaji: 1.000.000\nKantor Bayar: BWS\nTakeover: 50.000.000\nSisa Gaji: 500.000\nMitra: (optional) HM`";
@@ -120,6 +120,7 @@ export function parseSimulationFormatArgs(args) {
     ["kantor bayar", "payOffice"],
     ["takeover", "payoffAmount"],
     ["sisa gaji", "remainingSalary"],
+    ["bpp", "bpp"],
   ]);
 
   for (const line of args.split(/\r?\n/)) {
@@ -147,13 +148,16 @@ export function parseSimulationFormatArgs(args) {
       : parseAmount(remainingSalaryInput);
   const payoffInput = fields.get("payoffAmount") || undefined;
   const payoffAmount = payoffInput ? parseAmount(payoffInput) : null;
+  const bppInput = fields.get("bpp") || undefined;
+  const bpp = bppInput === undefined ? 0 : parseAmount(bppInput);
 
   if (
     !birthdate ||
     salary === null ||
     salary <= 0 ||
     (remainingSalaryInput !== undefined && remainingSalary === null) ||
-    (payoffInput !== undefined && payoffAmount === null)
+    (payoffInput !== undefined && payoffAmount === null) ||
+    bpp === null
   ) {
     return { ok: false, message: invalidError };
   }
@@ -172,6 +176,7 @@ export function parseSimulationFormatArgs(args) {
     fullName: fields.get("fullName") || "",
     payOffice: fields.get("payOffice") || "",
     payoffAmount,
+    bpp,
     sumdanCode: fields.get("mitra")
       ? "BPR " + fields.get("mitra").toUpperCase()
       : null,
@@ -194,6 +199,7 @@ async function requestSimulation(parsed, { appPort, workerSecret }) {
   if (parsed.payoffAmount !== null) {
     url.searchParams.set("payoff", String(parsed.payoffAmount));
   }
+  if (parsed.bpp > 0) url.searchParams.set("bpp", String(parsed.bpp));
   if (parsed.fullName) url.searchParams.set("name", parsed.fullName);
 
   const response = await fetch(url, {

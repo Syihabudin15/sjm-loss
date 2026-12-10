@@ -251,6 +251,7 @@ export type PayOfficeWhereInput = {
   Debiturs?: Prisma.DebiturListRelationFilter
   DataSimulasis?: Prisma.DataSimulasiListRelationFilter
   Otsdefaults?: Prisma.OTSDefaultListRelationFilter
+  Users?: Prisma.UserListRelationFilter
 }
 
 export type PayOfficeOrderByWithRelationInput = {
@@ -272,6 +273,7 @@ export type PayOfficeOrderByWithRelationInput = {
   Debiturs?: Prisma.DebiturOrderByRelationAggregateInput
   DataSimulasis?: Prisma.DataSimulasiOrderByRelationAggregateInput
   Otsdefaults?: Prisma.OTSDefaultOrderByRelationAggregateInput
+  Users?: Prisma.UserOrderByRelationAggregateInput
   _relevance?: Prisma.PayOfficeOrderByRelevanceInput
 }
 
@@ -297,6 +299,7 @@ export type PayOfficeWhereUniqueInput = Prisma.AtLeast<{
   Debiturs?: Prisma.DebiturListRelationFilter
   DataSimulasis?: Prisma.DataSimulasiListRelationFilter
   Otsdefaults?: Prisma.OTSDefaultListRelationFilter
+  Users?: Prisma.UserListRelationFilter
 }, "id">
 
 export type PayOfficeOrderByWithAggregationInput = {
@@ -356,6 +359,7 @@ export type PayOfficeCreateInput = {
   Debiturs?: Prisma.DebiturCreateNestedManyWithoutPayOfficeInput
   DataSimulasis?: Prisma.DataSimulasiCreateNestedManyWithoutPayOfficeInput
   Otsdefaults?: Prisma.OTSDefaultCreateNestedManyWithoutPayOfficeInput
+  Users?: Prisma.UserCreateNestedManyWithoutPayOfficeInput
 }
 
 export type PayOfficeUncheckedCreateInput = {
@@ -377,6 +381,7 @@ export type PayOfficeUncheckedCreateInput = {
   Debiturs?: Prisma.DebiturUncheckedCreateNestedManyWithoutPayOfficeInput
   DataSimulasis?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutPayOfficeInput
   Otsdefaults?: Prisma.OTSDefaultUncheckedCreateNestedManyWithoutPayOfficeInput
+  Users?: Prisma.UserUncheckedCreateNestedManyWithoutPayOfficeInput
 }
 
 export type PayOfficeUpdateInput = {
@@ -398,6 +403,7 @@ export type PayOfficeUpdateInput = {
   Debiturs?: Prisma.DebiturUpdateManyWithoutPayOfficeNestedInput
   DataSimulasis?: Prisma.DataSimulasiUpdateManyWithoutPayOfficeNestedInput
   Otsdefaults?: Prisma.OTSDefaultUpdateManyWithoutPayOfficeNestedInput
+  Users?: Prisma.UserUpdateManyWithoutPayOfficeNestedInput
 }
 
 export type PayOfficeUncheckedUpdateInput = {
@@ -419,6 +425,7 @@ export type PayOfficeUncheckedUpdateInput = {
   Debiturs?: Prisma.DebiturUncheckedUpdateManyWithoutPayOfficeNestedInput
   DataSimulasis?: Prisma.DataSimulasiUncheckedUpdateManyWithoutPayOfficeNestedInput
   Otsdefaults?: Prisma.OTSDefaultUncheckedUpdateManyWithoutPayOfficeNestedInput
+  Users?: Prisma.UserUncheckedUpdateManyWithoutPayOfficeNestedInput
 }
 
 export type PayOfficeCreateManyInput = {
@@ -533,6 +540,22 @@ export type PayOfficeScalarRelationFilter = {
   isNot?: Prisma.PayOfficeWhereInput
 }
 
+export type PayOfficeCreateNestedOneWithoutUsersInput = {
+  create?: Prisma.XOR<Prisma.PayOfficeCreateWithoutUsersInput, Prisma.PayOfficeUncheckedCreateWithoutUsersInput>
+  connectOrCreate?: Prisma.PayOfficeCreateOrConnectWithoutUsersInput
+  connect?: Prisma.PayOfficeWhereUniqueInput
+}
+
+export type PayOfficeUpdateOneWithoutUsersNestedInput = {
+  create?: Prisma.XOR<Prisma.PayOfficeCreateWithoutUsersInput, Prisma.PayOfficeUncheckedCreateWithoutUsersInput>
+  connectOrCreate?: Prisma.PayOfficeCreateOrConnectWithoutUsersInput
+  upsert?: Prisma.PayOfficeUpsertWithoutUsersInput
+  disconnect?: Prisma.PayOfficeWhereInput | boolean
+  delete?: Prisma.PayOfficeWhereInput | boolean
+  connect?: Prisma.PayOfficeWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PayOfficeUpdateToOneWithWhereWithoutUsersInput, Prisma.PayOfficeUpdateWithoutUsersInput>, Prisma.PayOfficeUncheckedUpdateWithoutUsersInput>
+}
+
 export type PayOfficeCreateNestedOneWithoutDebitursInput = {
   create?: Prisma.XOR<Prisma.PayOfficeCreateWithoutDebitursInput, Prisma.PayOfficeUncheckedCreateWithoutDebitursInput>
   connectOrCreate?: Prisma.PayOfficeCreateOrConnectWithoutDebitursInput
@@ -611,6 +634,106 @@ export type PayOfficeUpdateOneRequiredWithoutOtsdefaultsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PayOfficeUpdateToOneWithWhereWithoutOtsdefaultsInput, Prisma.PayOfficeUpdateWithoutOtsdefaultsInput>, Prisma.PayOfficeUncheckedUpdateWithoutOtsdefaultsInput>
 }
 
+export type PayOfficeCreateWithoutUsersInput = {
+  id?: string
+  name: string
+  code?: string | null
+  description?: string | null
+  no_contract?: string | null
+  date_contract?: Date | string | null
+  file?: string | null
+  pic?: string | null
+  logo?: string | null
+  mitra?: boolean
+  status?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string
+  Dapems?: Prisma.DapemCreateNestedManyWithoutPayOfficeInput
+  PrevPayOffices?: Prisma.DapemCreateNestedManyWithoutPrevPayOfficeInput
+  Debiturs?: Prisma.DebiturCreateNestedManyWithoutPayOfficeInput
+  DataSimulasis?: Prisma.DataSimulasiCreateNestedManyWithoutPayOfficeInput
+  Otsdefaults?: Prisma.OTSDefaultCreateNestedManyWithoutPayOfficeInput
+}
+
+export type PayOfficeUncheckedCreateWithoutUsersInput = {
+  id?: string
+  name: string
+  code?: string | null
+  description?: string | null
+  no_contract?: string | null
+  date_contract?: Date | string | null
+  file?: string | null
+  pic?: string | null
+  logo?: string | null
+  mitra?: boolean
+  status?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string
+  Dapems?: Prisma.DapemUncheckedCreateNestedManyWithoutPayOfficeInput
+  PrevPayOffices?: Prisma.DapemUncheckedCreateNestedManyWithoutPrevPayOfficeInput
+  Debiturs?: Prisma.DebiturUncheckedCreateNestedManyWithoutPayOfficeInput
+  DataSimulasis?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutPayOfficeInput
+  Otsdefaults?: Prisma.OTSDefaultUncheckedCreateNestedManyWithoutPayOfficeInput
+}
+
+export type PayOfficeCreateOrConnectWithoutUsersInput = {
+  where: Prisma.PayOfficeWhereUniqueInput
+  create: Prisma.XOR<Prisma.PayOfficeCreateWithoutUsersInput, Prisma.PayOfficeUncheckedCreateWithoutUsersInput>
+}
+
+export type PayOfficeUpsertWithoutUsersInput = {
+  update: Prisma.XOR<Prisma.PayOfficeUpdateWithoutUsersInput, Prisma.PayOfficeUncheckedUpdateWithoutUsersInput>
+  create: Prisma.XOR<Prisma.PayOfficeCreateWithoutUsersInput, Prisma.PayOfficeUncheckedCreateWithoutUsersInput>
+  where?: Prisma.PayOfficeWhereInput
+}
+
+export type PayOfficeUpdateToOneWithWhereWithoutUsersInput = {
+  where?: Prisma.PayOfficeWhereInput
+  data: Prisma.XOR<Prisma.PayOfficeUpdateWithoutUsersInput, Prisma.PayOfficeUncheckedUpdateWithoutUsersInput>
+}
+
+export type PayOfficeUpdateWithoutUsersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  no_contract?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  date_contract?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  file?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mitra?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Dapems?: Prisma.DapemUpdateManyWithoutPayOfficeNestedInput
+  PrevPayOffices?: Prisma.DapemUpdateManyWithoutPrevPayOfficeNestedInput
+  Debiturs?: Prisma.DebiturUpdateManyWithoutPayOfficeNestedInput
+  DataSimulasis?: Prisma.DataSimulasiUpdateManyWithoutPayOfficeNestedInput
+  Otsdefaults?: Prisma.OTSDefaultUpdateManyWithoutPayOfficeNestedInput
+}
+
+export type PayOfficeUncheckedUpdateWithoutUsersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  no_contract?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  date_contract?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  file?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mitra?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Dapems?: Prisma.DapemUncheckedUpdateManyWithoutPayOfficeNestedInput
+  PrevPayOffices?: Prisma.DapemUncheckedUpdateManyWithoutPrevPayOfficeNestedInput
+  Debiturs?: Prisma.DebiturUncheckedUpdateManyWithoutPayOfficeNestedInput
+  DataSimulasis?: Prisma.DataSimulasiUncheckedUpdateManyWithoutPayOfficeNestedInput
+  Otsdefaults?: Prisma.OTSDefaultUncheckedUpdateManyWithoutPayOfficeNestedInput
+}
+
 export type PayOfficeCreateWithoutDebitursInput = {
   id?: string
   name: string
@@ -629,6 +752,7 @@ export type PayOfficeCreateWithoutDebitursInput = {
   PrevPayOffices?: Prisma.DapemCreateNestedManyWithoutPrevPayOfficeInput
   DataSimulasis?: Prisma.DataSimulasiCreateNestedManyWithoutPayOfficeInput
   Otsdefaults?: Prisma.OTSDefaultCreateNestedManyWithoutPayOfficeInput
+  Users?: Prisma.UserCreateNestedManyWithoutPayOfficeInput
 }
 
 export type PayOfficeUncheckedCreateWithoutDebitursInput = {
@@ -649,6 +773,7 @@ export type PayOfficeUncheckedCreateWithoutDebitursInput = {
   PrevPayOffices?: Prisma.DapemUncheckedCreateNestedManyWithoutPrevPayOfficeInput
   DataSimulasis?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutPayOfficeInput
   Otsdefaults?: Prisma.OTSDefaultUncheckedCreateNestedManyWithoutPayOfficeInput
+  Users?: Prisma.UserUncheckedCreateNestedManyWithoutPayOfficeInput
 }
 
 export type PayOfficeCreateOrConnectWithoutDebitursInput = {
@@ -685,6 +810,7 @@ export type PayOfficeUpdateWithoutDebitursInput = {
   PrevPayOffices?: Prisma.DapemUpdateManyWithoutPrevPayOfficeNestedInput
   DataSimulasis?: Prisma.DataSimulasiUpdateManyWithoutPayOfficeNestedInput
   Otsdefaults?: Prisma.OTSDefaultUpdateManyWithoutPayOfficeNestedInput
+  Users?: Prisma.UserUpdateManyWithoutPayOfficeNestedInput
 }
 
 export type PayOfficeUncheckedUpdateWithoutDebitursInput = {
@@ -705,6 +831,7 @@ export type PayOfficeUncheckedUpdateWithoutDebitursInput = {
   PrevPayOffices?: Prisma.DapemUncheckedUpdateManyWithoutPrevPayOfficeNestedInput
   DataSimulasis?: Prisma.DataSimulasiUncheckedUpdateManyWithoutPayOfficeNestedInput
   Otsdefaults?: Prisma.OTSDefaultUncheckedUpdateManyWithoutPayOfficeNestedInput
+  Users?: Prisma.UserUncheckedUpdateManyWithoutPayOfficeNestedInput
 }
 
 export type PayOfficeCreateWithoutPrevPayOfficesInput = {
@@ -725,6 +852,7 @@ export type PayOfficeCreateWithoutPrevPayOfficesInput = {
   Debiturs?: Prisma.DebiturCreateNestedManyWithoutPayOfficeInput
   DataSimulasis?: Prisma.DataSimulasiCreateNestedManyWithoutPayOfficeInput
   Otsdefaults?: Prisma.OTSDefaultCreateNestedManyWithoutPayOfficeInput
+  Users?: Prisma.UserCreateNestedManyWithoutPayOfficeInput
 }
 
 export type PayOfficeUncheckedCreateWithoutPrevPayOfficesInput = {
@@ -745,6 +873,7 @@ export type PayOfficeUncheckedCreateWithoutPrevPayOfficesInput = {
   Debiturs?: Prisma.DebiturUncheckedCreateNestedManyWithoutPayOfficeInput
   DataSimulasis?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutPayOfficeInput
   Otsdefaults?: Prisma.OTSDefaultUncheckedCreateNestedManyWithoutPayOfficeInput
+  Users?: Prisma.UserUncheckedCreateNestedManyWithoutPayOfficeInput
 }
 
 export type PayOfficeCreateOrConnectWithoutPrevPayOfficesInput = {
@@ -770,6 +899,7 @@ export type PayOfficeCreateWithoutDapemsInput = {
   Debiturs?: Prisma.DebiturCreateNestedManyWithoutPayOfficeInput
   DataSimulasis?: Prisma.DataSimulasiCreateNestedManyWithoutPayOfficeInput
   Otsdefaults?: Prisma.OTSDefaultCreateNestedManyWithoutPayOfficeInput
+  Users?: Prisma.UserCreateNestedManyWithoutPayOfficeInput
 }
 
 export type PayOfficeUncheckedCreateWithoutDapemsInput = {
@@ -790,6 +920,7 @@ export type PayOfficeUncheckedCreateWithoutDapemsInput = {
   Debiturs?: Prisma.DebiturUncheckedCreateNestedManyWithoutPayOfficeInput
   DataSimulasis?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutPayOfficeInput
   Otsdefaults?: Prisma.OTSDefaultUncheckedCreateNestedManyWithoutPayOfficeInput
+  Users?: Prisma.UserUncheckedCreateNestedManyWithoutPayOfficeInput
 }
 
 export type PayOfficeCreateOrConnectWithoutDapemsInput = {
@@ -826,6 +957,7 @@ export type PayOfficeUpdateWithoutPrevPayOfficesInput = {
   Debiturs?: Prisma.DebiturUpdateManyWithoutPayOfficeNestedInput
   DataSimulasis?: Prisma.DataSimulasiUpdateManyWithoutPayOfficeNestedInput
   Otsdefaults?: Prisma.OTSDefaultUpdateManyWithoutPayOfficeNestedInput
+  Users?: Prisma.UserUpdateManyWithoutPayOfficeNestedInput
 }
 
 export type PayOfficeUncheckedUpdateWithoutPrevPayOfficesInput = {
@@ -846,6 +978,7 @@ export type PayOfficeUncheckedUpdateWithoutPrevPayOfficesInput = {
   Debiturs?: Prisma.DebiturUncheckedUpdateManyWithoutPayOfficeNestedInput
   DataSimulasis?: Prisma.DataSimulasiUncheckedUpdateManyWithoutPayOfficeNestedInput
   Otsdefaults?: Prisma.OTSDefaultUncheckedUpdateManyWithoutPayOfficeNestedInput
+  Users?: Prisma.UserUncheckedUpdateManyWithoutPayOfficeNestedInput
 }
 
 export type PayOfficeUpsertWithoutDapemsInput = {
@@ -877,6 +1010,7 @@ export type PayOfficeUpdateWithoutDapemsInput = {
   Debiturs?: Prisma.DebiturUpdateManyWithoutPayOfficeNestedInput
   DataSimulasis?: Prisma.DataSimulasiUpdateManyWithoutPayOfficeNestedInput
   Otsdefaults?: Prisma.OTSDefaultUpdateManyWithoutPayOfficeNestedInput
+  Users?: Prisma.UserUpdateManyWithoutPayOfficeNestedInput
 }
 
 export type PayOfficeUncheckedUpdateWithoutDapemsInput = {
@@ -897,6 +1031,7 @@ export type PayOfficeUncheckedUpdateWithoutDapemsInput = {
   Debiturs?: Prisma.DebiturUncheckedUpdateManyWithoutPayOfficeNestedInput
   DataSimulasis?: Prisma.DataSimulasiUncheckedUpdateManyWithoutPayOfficeNestedInput
   Otsdefaults?: Prisma.OTSDefaultUncheckedUpdateManyWithoutPayOfficeNestedInput
+  Users?: Prisma.UserUncheckedUpdateManyWithoutPayOfficeNestedInput
 }
 
 export type PayOfficeCreateWithoutDataSimulasisInput = {
@@ -917,6 +1052,7 @@ export type PayOfficeCreateWithoutDataSimulasisInput = {
   PrevPayOffices?: Prisma.DapemCreateNestedManyWithoutPrevPayOfficeInput
   Debiturs?: Prisma.DebiturCreateNestedManyWithoutPayOfficeInput
   Otsdefaults?: Prisma.OTSDefaultCreateNestedManyWithoutPayOfficeInput
+  Users?: Prisma.UserCreateNestedManyWithoutPayOfficeInput
 }
 
 export type PayOfficeUncheckedCreateWithoutDataSimulasisInput = {
@@ -937,6 +1073,7 @@ export type PayOfficeUncheckedCreateWithoutDataSimulasisInput = {
   PrevPayOffices?: Prisma.DapemUncheckedCreateNestedManyWithoutPrevPayOfficeInput
   Debiturs?: Prisma.DebiturUncheckedCreateNestedManyWithoutPayOfficeInput
   Otsdefaults?: Prisma.OTSDefaultUncheckedCreateNestedManyWithoutPayOfficeInput
+  Users?: Prisma.UserUncheckedCreateNestedManyWithoutPayOfficeInput
 }
 
 export type PayOfficeCreateOrConnectWithoutDataSimulasisInput = {
@@ -973,6 +1110,7 @@ export type PayOfficeUpdateWithoutDataSimulasisInput = {
   PrevPayOffices?: Prisma.DapemUpdateManyWithoutPrevPayOfficeNestedInput
   Debiturs?: Prisma.DebiturUpdateManyWithoutPayOfficeNestedInput
   Otsdefaults?: Prisma.OTSDefaultUpdateManyWithoutPayOfficeNestedInput
+  Users?: Prisma.UserUpdateManyWithoutPayOfficeNestedInput
 }
 
 export type PayOfficeUncheckedUpdateWithoutDataSimulasisInput = {
@@ -993,6 +1131,7 @@ export type PayOfficeUncheckedUpdateWithoutDataSimulasisInput = {
   PrevPayOffices?: Prisma.DapemUncheckedUpdateManyWithoutPrevPayOfficeNestedInput
   Debiturs?: Prisma.DebiturUncheckedUpdateManyWithoutPayOfficeNestedInput
   Otsdefaults?: Prisma.OTSDefaultUncheckedUpdateManyWithoutPayOfficeNestedInput
+  Users?: Prisma.UserUncheckedUpdateManyWithoutPayOfficeNestedInput
 }
 
 export type PayOfficeCreateWithoutOtsdefaultsInput = {
@@ -1013,6 +1152,7 @@ export type PayOfficeCreateWithoutOtsdefaultsInput = {
   PrevPayOffices?: Prisma.DapemCreateNestedManyWithoutPrevPayOfficeInput
   Debiturs?: Prisma.DebiturCreateNestedManyWithoutPayOfficeInput
   DataSimulasis?: Prisma.DataSimulasiCreateNestedManyWithoutPayOfficeInput
+  Users?: Prisma.UserCreateNestedManyWithoutPayOfficeInput
 }
 
 export type PayOfficeUncheckedCreateWithoutOtsdefaultsInput = {
@@ -1033,6 +1173,7 @@ export type PayOfficeUncheckedCreateWithoutOtsdefaultsInput = {
   PrevPayOffices?: Prisma.DapemUncheckedCreateNestedManyWithoutPrevPayOfficeInput
   Debiturs?: Prisma.DebiturUncheckedCreateNestedManyWithoutPayOfficeInput
   DataSimulasis?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutPayOfficeInput
+  Users?: Prisma.UserUncheckedCreateNestedManyWithoutPayOfficeInput
 }
 
 export type PayOfficeCreateOrConnectWithoutOtsdefaultsInput = {
@@ -1069,6 +1210,7 @@ export type PayOfficeUpdateWithoutOtsdefaultsInput = {
   PrevPayOffices?: Prisma.DapemUpdateManyWithoutPrevPayOfficeNestedInput
   Debiturs?: Prisma.DebiturUpdateManyWithoutPayOfficeNestedInput
   DataSimulasis?: Prisma.DataSimulasiUpdateManyWithoutPayOfficeNestedInput
+  Users?: Prisma.UserUpdateManyWithoutPayOfficeNestedInput
 }
 
 export type PayOfficeUncheckedUpdateWithoutOtsdefaultsInput = {
@@ -1089,6 +1231,7 @@ export type PayOfficeUncheckedUpdateWithoutOtsdefaultsInput = {
   PrevPayOffices?: Prisma.DapemUncheckedUpdateManyWithoutPrevPayOfficeNestedInput
   Debiturs?: Prisma.DebiturUncheckedUpdateManyWithoutPayOfficeNestedInput
   DataSimulasis?: Prisma.DataSimulasiUncheckedUpdateManyWithoutPayOfficeNestedInput
+  Users?: Prisma.UserUncheckedUpdateManyWithoutPayOfficeNestedInput
 }
 
 
@@ -1102,6 +1245,7 @@ export type PayOfficeCountOutputType = {
   Debiturs: number
   DataSimulasis: number
   Otsdefaults: number
+  Users: number
 }
 
 export type PayOfficeCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1110,6 +1254,7 @@ export type PayOfficeCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensi
   Debiturs?: boolean | PayOfficeCountOutputTypeCountDebitursArgs
   DataSimulasis?: boolean | PayOfficeCountOutputTypeCountDataSimulasisArgs
   Otsdefaults?: boolean | PayOfficeCountOutputTypeCountOtsdefaultsArgs
+  Users?: boolean | PayOfficeCountOutputTypeCountUsersArgs
 }
 
 /**
@@ -1157,6 +1302,13 @@ export type PayOfficeCountOutputTypeCountOtsdefaultsArgs<ExtArgs extends runtime
   where?: Prisma.OTSDefaultWhereInput
 }
 
+/**
+ * PayOfficeCountOutputType without action
+ */
+export type PayOfficeCountOutputTypeCountUsersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserWhereInput
+}
+
 
 export type PayOfficeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1177,6 +1329,7 @@ export type PayOfficeSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   Debiturs?: boolean | Prisma.PayOffice$DebitursArgs<ExtArgs>
   DataSimulasis?: boolean | Prisma.PayOffice$DataSimulasisArgs<ExtArgs>
   Otsdefaults?: boolean | Prisma.PayOffice$OtsdefaultsArgs<ExtArgs>
+  Users?: boolean | Prisma.PayOffice$UsersArgs<ExtArgs>
   _count?: boolean | Prisma.PayOfficeCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["payOffice"]>
 
@@ -1205,6 +1358,7 @@ export type PayOfficeInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   Debiturs?: boolean | Prisma.PayOffice$DebitursArgs<ExtArgs>
   DataSimulasis?: boolean | Prisma.PayOffice$DataSimulasisArgs<ExtArgs>
   Otsdefaults?: boolean | Prisma.PayOffice$OtsdefaultsArgs<ExtArgs>
+  Users?: boolean | Prisma.PayOffice$UsersArgs<ExtArgs>
   _count?: boolean | Prisma.PayOfficeCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -1216,6 +1370,7 @@ export type $PayOfficePayload<ExtArgs extends runtime.Types.Extensions.InternalA
     Debiturs: Prisma.$DebiturPayload<ExtArgs>[]
     DataSimulasis: Prisma.$DataSimulasiPayload<ExtArgs>[]
     Otsdefaults: Prisma.$OTSDefaultPayload<ExtArgs>[]
+    Users: Prisma.$UserPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1576,6 +1731,7 @@ export interface Prisma__PayOfficeClient<T, Null = never, ExtArgs extends runtim
   Debiturs<T extends Prisma.PayOffice$DebitursArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PayOffice$DebitursArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DebiturPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   DataSimulasis<T extends Prisma.PayOffice$DataSimulasisArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PayOffice$DataSimulasisArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DataSimulasiPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   Otsdefaults<T extends Prisma.PayOffice$OtsdefaultsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PayOffice$OtsdefaultsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OTSDefaultPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  Users<T extends Prisma.PayOffice$UsersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PayOffice$UsersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2083,6 +2239,30 @@ export type PayOffice$OtsdefaultsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.OTSDefaultScalarFieldEnum | Prisma.OTSDefaultScalarFieldEnum[]
+}
+
+/**
+ * PayOffice.Users
+ */
+export type PayOffice$UsersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+  orderBy?: Prisma.UserOrderByWithRelationInput | Prisma.UserOrderByWithRelationInput[]
+  cursor?: Prisma.UserWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserScalarFieldEnum | Prisma.UserScalarFieldEnum[]
 }
 
 /**

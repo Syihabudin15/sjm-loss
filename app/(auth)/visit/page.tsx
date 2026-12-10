@@ -14,6 +14,7 @@ import {
   Input,
   Modal,
   Pagination,
+  Select,
   Spin,
   Table,
   Tag,
@@ -42,6 +43,15 @@ const VisitMap = dynamic(() => import("./VisitMap"), {
 
 const MAX_VISIT_PHOTOS = 10;
 
+interface VisitAbsenceDetail extends AbsenceDetail {
+  OTSDetail: {
+    Debitur: {
+      fullname: string;
+      nopen: string;
+    };
+  } | null;
+}
+
 interface VisitAbsence extends Absence {
   User: {
     id: string;
@@ -52,13 +62,24 @@ interface VisitAbsence extends Absence {
       Area: { name: string };
     };
   };
-  AbsenceDetails: AbsenceDetail[];
+  AbsenceDetails: VisitAbsenceDetail[];
 }
 
 interface VisitPhoto {
   id: string;
   blob: Blob;
   preview: string;
+}
+
+interface VisitOtsDetailOption {
+  id: string;
+  Debitur: {
+    nopen: string;
+    fullname: string;
+  };
+  OTSData: {
+    get_date: Date | string;
+  };
 }
 
 const getPhotoUrls = (value: unknown): string[] => {
@@ -115,6 +136,10 @@ export default function VisitPage() {
   const [mapLoading, setMapLoading] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
   const [description, setDescription] = useState("");
+  const [otsDetails, setOtsDetails] = useState<VisitOtsDetailOption[]>([]);
+  const [otsDetailsLoading, setOtsDetailsLoading] = useState(false);
+  const [otsDetailsError, setOtsDetailsError] = useState("");
+  const [selectedOtsDetailId, setSelectedOtsDetailId] = useState("");
   const [photos, setPhotos] = useState<VisitPhoto[]>([]);
   const [cameraReady, setCameraReady] = useState(false);
   const [cameraError, setCameraError] = useState("");
@@ -204,6 +229,46 @@ export default function VisitPage() {
   }, [getMapData, mapOpen]);
 
   useEffect(() => {
+    if (!formOpen) return;
+    let active = true;
+    const loadOtsDetails = async () => {
+      setOtsDetailsLoading(true);
+      setOtsDetailsError("");
+      try {
+        const response = await fetch("/api/visit/ots-details", {
+          cache: "no-store",
+        });
+        const result = await response.json();
+        if (!response.ok) {
+          throw new Error(
+            result.msg || "Gagal memuat pilihan debitur untuk visit.",
+          );
+        }
+        if (active) {
+          setOtsDetails(
+            Array.isArray(result.data) ? result.data : [],
+          );
+        }
+      } catch (error) {
+        if (active) {
+          setOtsDetails([]);
+          setOtsDetailsError(
+            error instanceof Error
+              ? error.message
+              : "Gagal memuat pilihan debitur untuk visit.",
+          );
+        }
+      } finally {
+        if (active) setOtsDetailsLoading(false);
+      }
+    };
+    void loadOtsDetails();
+    return () => {
+      active = false;
+    };
+  }, [formOpen]);
+
+  useEffect(() => {
     const timer = window.setTimeout(() => void getData(), 0);
     return () => window.clearTimeout(timer);
   }, [getData]);
@@ -287,6 +352,7 @@ export default function VisitPage() {
   const resetVisitForm = () => {
     releasePhotos();
     setDescription("");
+    setSelectedOtsDetailId("");
     setCameraError("");
     setFormOpen(false);
   };
@@ -361,6 +427,9 @@ export default function VisitPage() {
       const position = await getVisitPosition();
       const formData = new FormData();
       formData.set("desc", description.trim());
+      if (selectedOtsDetailId) {
+        formData.set("otsDetailId", selectedOtsDetailId);
+      }
       formData.set("latitude", String(position.coords.latitude));
       formData.set("longitude", String(position.coords.longitude));
       photos.forEach((photo, index) => {
@@ -461,6 +530,12 @@ export default function VisitPage() {
                   {detail.desc}
                 </p>
               )}
+              {detail.type === "VISIT" && detail.OTSDetail && (
+                <p className="mb-2 text-sm text-slate-700">
+                  Debitur: {detail.OTSDetail.Debitur.fullname} (
+                  {detail.OTSDetail.Debitur.nopen})
+                </p>
+              )}
               {location && (
                 <p className="mb-2 flex gap-2 text-xs text-slate-500">
                   <EnvironmentOutlined className="mt-0.5 shrink-0" />
@@ -513,6 +588,7 @@ export default function VisitPage() {
             className="w-full sm:w-auto"
             onClick={() => {
               setDescription("");
+              setSelectedOtsDetailId("");
               setCameraError("");
               setFormOpen(true);
             }}
@@ -686,6 +762,44 @@ export default function VisitPage() {
             type="info"
             message="Foto harus diambil langsung dari kamera. Watermark lokasi dan identitas ditambahkan saat disimpan."
           />
+          <div>
+            <label
+              htmlFor="visit-debitur"
+              className="mb-1 block text-sm font-medium text-slate-700"
+            >
+              Debitur OTS berstatus PROSES (opsional)
+            </label>
+            <Select
+              id="visit-debitur"
+              allowClear
+              showSearch
+              optionFilterProp="label"
+              loading={otsDetailsLoading}
+              value={selectedOtsDetailId || undefined}
+              placeholder="Pilih debitur"
+              className="w-full"
+              notFoundContent={
+                otsDetailsLoading
+                  ? "Memuat..."
+                  : "Tidak ada debitur berstatus PROSES."
+              }
+              options={otsDetails.map((detail) => ({
+                value: detail.id,
+                label: `${detail.Debitur.fullname} · ${detail.Debitur.nopen} · ${dayjs(detail.OTSData.get_date).format("DD/MM/YYYY")}`,
+              }))}
+              onChange={(value: string | undefined) =>
+                setSelectedOtsDetailId(value || "")
+              }
+            />
+            {otsDetailsError && (
+              <Alert
+                className="mt-2"
+                type="error"
+                showIcon
+                message={otsDetailsError}
+              />
+            )}
+          </div>
           <div className="overflow-hidden rounded-2xl bg-slate-950">
             <video
               ref={videoRef}

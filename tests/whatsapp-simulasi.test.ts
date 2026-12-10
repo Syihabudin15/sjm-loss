@@ -37,6 +37,29 @@ test("uses the age-eligible product and renders a PNG simulation", async () => {
         c_margin_sumdan: 0,
         margin_type: "ANUITAS" as const,
         c_insurance: 1,
+        c_adm: 0,
+        c_adm_sumdan: 0,
+        c_provisi: 0,
+        c_account: 0,
+        c_gov: 0,
+        c_information: 0,
+        c_fee_ao: 0,
+        c_fee_kup: 0,
+        c_fee_coord: 0,
+        c_fee_fronting: 0,
+        c_fee_central: 0,
+        c_fee_app: 0,
+        c_fee_salary: 0,
+        c_fee_banpot: 0,
+        c_fee_coord_plafond: 0,
+        c_inj_ass: 0,
+        max_bpp: 0,
+        multiple_bpp: 0,
+        min_plafond_fee: 0,
+        c_ned: 0,
+        c_ned_ao: 0,
+        c_ned_kup: 0,
+        c_ned_coord: 0,
       },
     ],
   };
@@ -72,6 +95,15 @@ test("uses the age-eligible product and renders a PNG simulation", async () => {
     configuredProduct: null,
     takeoverAmount: 0,
   });
+  const withBpp = calculateOtsSimulation({
+    birthdate,
+    simulationDate,
+    salary: 2500000,
+    sumdan,
+    jenis,
+    configuredProduct: null,
+    feeBpp: 125000,
+  });
 
   assert.equal(simulation.age.year, 71);
   assert.equal(simulation.product?.id, "eligible");
@@ -79,11 +111,14 @@ test("uses the age-eligible product and renders a PNG simulation", async () => {
   assert.ok(simulation.calculation);
   assert.ok(withPayoff.calculation);
   assert.ok(withZeroPayoff.calculation);
+  assert.ok(withBpp.calculation);
   assert.equal(
     simulation.calculation.tb - withPayoff.calculation.tb,
     5000000,
   );
   assert.equal(simulation.calculation.tb, withZeroPayoff.calculation.tb);
+  assert.equal(withBpp.calculation.biaya - simulation.calculation.biaya, 125000);
+  assert.equal(simulation.calculation.tb - withBpp.calculation.tb, 125000);
 
   const image = await renderSimulationImage({
     birthdate,

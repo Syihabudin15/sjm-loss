@@ -1806,6 +1806,7 @@ const defaultProduk: ProdukPembiayaan = {
   max_bpp: 0,
   multiple_bpp: 0,
   c_fee_banpot: 0,
+  def_mutasi: 0,
 
   status: true,
   created_at: new Date(),

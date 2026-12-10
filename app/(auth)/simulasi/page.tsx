@@ -101,20 +101,20 @@ export default function Page() {
         ProdukPembiayaan: find,
         Sumdan: findSumdan,
         c_margin_sumdan: find.c_margin_sumdan,
-        c_adm_sumdan: findSumdan.c_adm_sumdan,
-        c_provisi_sumdan: findSumdan.c_provisi_sumdan,
-        c_account_sumdan: findSumdan.c_account_sumdan,
+        c_adm_sumdan: find.c_adm_sumdan,
+        c_provisi_sumdan: find.c_provisi,
+        c_account_sumdan: find.c_account,
         c_margin: find.c_margin,
         c_adm: findSumdan.c_adm,
-        c_provisi: findSumdan.c_provisi,
+        // c_provisi: findSumdan.c_provisi,
         c_insurance: find.c_insurance,
-        c_gov: findSumdan.c_gov,
-        c_stamp: findSumdan.c_stamps,
-        c_flagging: findSumdan.c_flagging,
+        c_gov: find.c_gov,
+        // c_stamp: find.c_stamps,
+        // c_flagging: find.c_flagging,
         c_inj_ass: find.c_inj_ass,
-        c_infomation: findSumdan.c_information,
+        c_infomation: find.c_information,
         rounded: findSumdan.rounded,
-        fee_banpot: findSumdan.fee_banpot,
+        fee_banpot: find.c_fee_banpot,
         c_fee_ao: find.c_fee_ao,
         c_fee_kup: find.c_fee_kup,
         c_fee_coord: find.c_fee_coord,
@@ -142,7 +142,7 @@ export default function Page() {
         GetMaxPlafond(
           data.c_margin + data.c_margin_sumdan,
           data.tenor,
-          ((data.salary - 100000) * data.Sumdan.dsr) / 100,
+          ((data.salary - 110000) * data.Sumdan.dsr) / 100,
         ),
       ),
     );
@@ -467,16 +467,16 @@ export default function Page() {
                       produkPembiayaanId: find.id,
                       c_margin_sumdan: find.c_margin_sumdan,
                       c_margin: find.c_margin,
-                      c_adm_sumdan: findSumdan.c_adm_sumdan,
-                      c_adm: findSumdan.c_adm,
-                      c_provisi_sumdan: findSumdan.c_provisi_sumdan,
-                      c_account_sumdan: findSumdan.c_account_sumdan,
-                      c_gov: findSumdan.c_gov,
-                      c_provisi: findSumdan.c_provisi,
-                      c_stamp: findSumdan.c_stamps,
-                      c_flagging: findSumdan.c_flagging,
+                      c_adm_sumdan: find.c_adm_sumdan,
+                      c_adm: find.c_adm,
+                      c_provisi_sumdan: find.c_provisi,
+                      c_account_sumdan: find.c_account,
+                      c_gov: find.c_gov,
+                      c_provisi: find.c_provisi,
+                      // c_stamp: find.c_stamps,
+                      // c_flagging: find.c_flagging,
                       c_inj_ass: find.c_inj_ass,
-                      c_infomation: findSumdan.c_information,
+                      c_infomation: find.c_information,
                       c_insurance: find.c_insurance,
                       rounded: findSumdan.rounded,
                       fee_banpot: find.c_fee_banpot,
@@ -495,6 +495,9 @@ export default function Page() {
                       c_multiple_bpp: find.multiple_bpp,
                       min_plafond_fee: find.min_plafond_fee,
                       c_fee_coord_plafond: find.c_fee_coord_plafond,
+                      c_mutasi: find.def_mutasi
+                        ? find.def_mutasi
+                        : data.c_mutasi,
                     });
                   }
                 }
@@ -915,12 +918,12 @@ export default function Page() {
                   <Input
                     size="small"
                     style={{ flex: 1, minWidth: 50 }}
-                    value={data.c_fee_central}
+                    value={data.c_fee_salary}
                     type={"number"}
                     onChange={(e) =>
                       setData((prev) => ({
                         ...prev,
-                        c_fee_central: parseFloat(e.target.value || "0"),
+                        c_fee_salary: parseFloat(e.target.value || "0"),
                       }))
                     }
                   />
@@ -1438,7 +1441,7 @@ const ModalDetailPembiayaan = ({
               )}
               {foruse === "simulasi" && (
                 <div className="flex justify-between gap-2 border-b border-dashed">
-                  <span>Provisi</span>
+                  <span>Bpp</span>
                   <span>{IDRFormat(detail.lainlain)}</span>
                 </div>
               )}
@@ -1552,7 +1555,7 @@ interface IDapemSimulasi extends IDapem {
 }
 const defaultData: IDapemSimulasi = {
   nopen: "",
-  Sumdan: { max_bpp: 3000000 } as Sumdan,
+  Sumdan: {} as Sumdan,
   Debitur: { birthdate: new Date(), salary: 0 } as Debitur,
   ProdukPembiayaan: {} as ProdukPembiayaan,
   JenisPembiayaan: {} as JenisPembiayaan,

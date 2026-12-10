@@ -21,6 +21,7 @@ import {
 import type {
   AgentFronting,
   Cabang,
+  PayOffice,
   Role,
   Sumdan,
   User,
@@ -66,6 +67,7 @@ export default function Page() {
   const [areas, setAreas] = useState<IArea[]>([]);
   const [cabangs, setCabangs] = useState<Cabang[]>([]);
   const [sumdans, setSumdans] = useState<Sumdan[]>([]);
+  const [payOffices, setPayOffices] = useState<PayOffice[]>([]);
   const [agents, setAgents] = useState<AgentFronting[]>([]);
   const { modal } = App.useApp();
   const { hasAccess } = useAccess("/master/users");
@@ -131,6 +133,9 @@ export default function Page() {
         fetch("/api/agent")
           .then((res) => res.json())
           .then((res) => setAgents(res.data)),
+        fetch("/api/payoffice?mitra=true&limit=1000")
+          .then((res) => res.json())
+          .then((res) => setPayOffices(res.data)),
       ]);
     })();
   }, []);
@@ -479,6 +484,7 @@ export default function Page() {
         roles={roles}
         cabangs={cabangs}
         sumdans={sumdans}
+        payOffices={payOffices}
         agents={agents}
         key={upsert.selected ? "upsert" + upsert.selected.id : "create"}
       />
@@ -503,6 +509,7 @@ function UpsertUser({
   roles,
   cabangs,
   sumdans,
+  payOffices,
   agents,
 }: {
   record?: User;
@@ -513,6 +520,7 @@ function UpsertUser({
   roles: Role[];
   cabangs: Cabang[];
   sumdans: Sumdan[];
+  payOffices: PayOffice[];
   agents: AgentFronting[];
 }) {
   const [data, setData] = useState(
@@ -623,6 +631,20 @@ function UpsertUser({
                 value: data.sumdanId,
                 onChange: (e: string) => setData({ ...data, sumdanId: e }),
                 options: sumdans.map((r) => ({ label: r.name, value: r.id })),
+              }}
+            />
+            <FormInput
+              data={{
+                label: "Mitra Kantor Bayar",
+                mode: "horizontal",
+                type: "select",
+                value: data.payOfficeId,
+                onChange: (e: string | undefined) =>
+                  setData({ ...data, payOfficeId: e || null }),
+                options: payOffices.map((payOffice) => ({
+                  label: payOffice.name,
+                  value: payOffice.id,
+                })),
               }}
             />
             <FormInput
@@ -881,6 +903,7 @@ const defaultUser: User = {
   file_ktp: null,
   file_cv: null,
   approv_status: false,
+  payOfficeId: null,
 
   status: true,
   created_at: new Date(),

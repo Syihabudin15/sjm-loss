@@ -246,6 +246,7 @@ export type OTSDetailWhereInput = {
   debiturNopen?: Prisma.StringFilter<"OTSDetail"> | string
   OTSData?: Prisma.XOR<Prisma.OTSDataScalarRelationFilter, Prisma.OTSDataWhereInput>
   Debitur?: Prisma.XOR<Prisma.DebiturScalarRelationFilter, Prisma.DebiturWhereInput>
+  AbsenceDetails?: Prisma.AbsenceDetailListRelationFilter
 }
 
 export type OTSDetailOrderByWithRelationInput = {
@@ -260,6 +261,7 @@ export type OTSDetailOrderByWithRelationInput = {
   debiturNopen?: Prisma.SortOrder
   OTSData?: Prisma.OTSDataOrderByWithRelationInput
   Debitur?: Prisma.DebiturOrderByWithRelationInput
+  AbsenceDetails?: Prisma.AbsenceDetailOrderByRelationAggregateInput
   _relevance?: Prisma.OTSDetailOrderByRelevanceInput
 }
 
@@ -278,6 +280,7 @@ export type OTSDetailWhereUniqueInput = Prisma.AtLeast<{
   debiturNopen?: Prisma.StringFilter<"OTSDetail"> | string
   OTSData?: Prisma.XOR<Prisma.OTSDataScalarRelationFilter, Prisma.OTSDataWhereInput>
   Debitur?: Prisma.XOR<Prisma.DebiturScalarRelationFilter, Prisma.DebiturWhereInput>
+  AbsenceDetails?: Prisma.AbsenceDetailListRelationFilter
 }, "id">
 
 export type OTSDetailOrderByWithAggregationInput = {
@@ -322,6 +325,7 @@ export type OTSDetailCreateInput = {
   reset_count?: number
   OTSData: Prisma.OTSDataCreateNestedOneWithoutOtsdetailsInput
   Debitur: Prisma.DebiturCreateNestedOneWithoutOtsdetailsInput
+  AbsenceDetails?: Prisma.AbsenceDetailCreateNestedManyWithoutOTSDetailInput
 }
 
 export type OTSDetailUncheckedCreateInput = {
@@ -334,6 +338,7 @@ export type OTSDetailUncheckedCreateInput = {
   reset_count?: number
   oTSDataId: string
   debiturNopen: string
+  AbsenceDetails?: Prisma.AbsenceDetailUncheckedCreateNestedManyWithoutOTSDetailInput
 }
 
 export type OTSDetailUpdateInput = {
@@ -346,6 +351,7 @@ export type OTSDetailUpdateInput = {
   reset_count?: Prisma.IntFieldUpdateOperationsInput | number
   OTSData?: Prisma.OTSDataUpdateOneRequiredWithoutOtsdetailsNestedInput
   Debitur?: Prisma.DebiturUpdateOneRequiredWithoutOtsdetailsNestedInput
+  AbsenceDetails?: Prisma.AbsenceDetailUpdateManyWithoutOTSDetailNestedInput
 }
 
 export type OTSDetailUncheckedUpdateInput = {
@@ -358,6 +364,7 @@ export type OTSDetailUncheckedUpdateInput = {
   reset_count?: Prisma.IntFieldUpdateOperationsInput | number
   oTSDataId?: Prisma.StringFieldUpdateOperationsInput | string
   debiturNopen?: Prisma.StringFieldUpdateOperationsInput | string
+  AbsenceDetails?: Prisma.AbsenceDetailUncheckedUpdateManyWithoutOTSDetailNestedInput
 }
 
 export type OTSDetailCreateManyInput = {
@@ -452,6 +459,11 @@ export type OTSDetailSumOrderByAggregateInput = {
   reset_count?: Prisma.SortOrder
 }
 
+export type OTSDetailNullableScalarRelationFilter = {
+  is?: Prisma.OTSDetailWhereInput | null
+  isNot?: Prisma.OTSDetailWhereInput | null
+}
+
 export type OTSDetailCreateNestedManyWithoutDebiturInput = {
   create?: Prisma.XOR<Prisma.OTSDetailCreateWithoutDebiturInput, Prisma.OTSDetailUncheckedCreateWithoutDebiturInput> | Prisma.OTSDetailCreateWithoutDebiturInput[] | Prisma.OTSDetailUncheckedCreateWithoutDebiturInput[]
   connectOrCreate?: Prisma.OTSDetailCreateOrConnectWithoutDebiturInput | Prisma.OTSDetailCreateOrConnectWithoutDebiturInput[]
@@ -540,6 +552,22 @@ export type EnumEOTSStatusFieldUpdateOperationsInput = {
   set?: $Enums.EOTSStatus
 }
 
+export type OTSDetailCreateNestedOneWithoutAbsenceDetailsInput = {
+  create?: Prisma.XOR<Prisma.OTSDetailCreateWithoutAbsenceDetailsInput, Prisma.OTSDetailUncheckedCreateWithoutAbsenceDetailsInput>
+  connectOrCreate?: Prisma.OTSDetailCreateOrConnectWithoutAbsenceDetailsInput
+  connect?: Prisma.OTSDetailWhereUniqueInput
+}
+
+export type OTSDetailUpdateOneWithoutAbsenceDetailsNestedInput = {
+  create?: Prisma.XOR<Prisma.OTSDetailCreateWithoutAbsenceDetailsInput, Prisma.OTSDetailUncheckedCreateWithoutAbsenceDetailsInput>
+  connectOrCreate?: Prisma.OTSDetailCreateOrConnectWithoutAbsenceDetailsInput
+  upsert?: Prisma.OTSDetailUpsertWithoutAbsenceDetailsInput
+  disconnect?: Prisma.OTSDetailWhereInput | boolean
+  delete?: Prisma.OTSDetailWhereInput | boolean
+  connect?: Prisma.OTSDetailWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OTSDetailUpdateToOneWithWhereWithoutAbsenceDetailsInput, Prisma.OTSDetailUpdateWithoutAbsenceDetailsInput>, Prisma.OTSDetailUncheckedUpdateWithoutAbsenceDetailsInput>
+}
+
 export type OTSDetailCreateWithoutDebiturInput = {
   id?: string
   desc?: string | null
@@ -549,6 +577,7 @@ export type OTSDetailCreateWithoutDebiturInput = {
   reset_date?: Date | string
   reset_count?: number
   OTSData: Prisma.OTSDataCreateNestedOneWithoutOtsdetailsInput
+  AbsenceDetails?: Prisma.AbsenceDetailCreateNestedManyWithoutOTSDetailInput
 }
 
 export type OTSDetailUncheckedCreateWithoutDebiturInput = {
@@ -560,6 +589,7 @@ export type OTSDetailUncheckedCreateWithoutDebiturInput = {
   reset_date?: Date | string
   reset_count?: number
   oTSDataId: string
+  AbsenceDetails?: Prisma.AbsenceDetailUncheckedCreateNestedManyWithoutOTSDetailInput
 }
 
 export type OTSDetailCreateOrConnectWithoutDebiturInput = {
@@ -612,6 +642,7 @@ export type OTSDetailCreateWithoutOTSDataInput = {
   reset_date?: Date | string
   reset_count?: number
   Debitur: Prisma.DebiturCreateNestedOneWithoutOtsdetailsInput
+  AbsenceDetails?: Prisma.AbsenceDetailCreateNestedManyWithoutOTSDetailInput
 }
 
 export type OTSDetailUncheckedCreateWithoutOTSDataInput = {
@@ -623,6 +654,7 @@ export type OTSDetailUncheckedCreateWithoutOTSDataInput = {
   reset_date?: Date | string
   reset_count?: number
   debiturNopen: string
+  AbsenceDetails?: Prisma.AbsenceDetailUncheckedCreateNestedManyWithoutOTSDetailInput
 }
 
 export type OTSDetailCreateOrConnectWithoutOTSDataInput = {
@@ -651,6 +683,70 @@ export type OTSDetailUpdateManyWithWhereWithoutOTSDataInput = {
   data: Prisma.XOR<Prisma.OTSDetailUpdateManyMutationInput, Prisma.OTSDetailUncheckedUpdateManyWithoutOTSDataInput>
 }
 
+export type OTSDetailCreateWithoutAbsenceDetailsInput = {
+  id?: string
+  desc?: string | null
+  ots_status?: $Enums.EOTSStatus
+  files?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  get_date?: Date | string
+  reset_date?: Date | string
+  reset_count?: number
+  OTSData: Prisma.OTSDataCreateNestedOneWithoutOtsdetailsInput
+  Debitur: Prisma.DebiturCreateNestedOneWithoutOtsdetailsInput
+}
+
+export type OTSDetailUncheckedCreateWithoutAbsenceDetailsInput = {
+  id?: string
+  desc?: string | null
+  ots_status?: $Enums.EOTSStatus
+  files?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  get_date?: Date | string
+  reset_date?: Date | string
+  reset_count?: number
+  oTSDataId: string
+  debiturNopen: string
+}
+
+export type OTSDetailCreateOrConnectWithoutAbsenceDetailsInput = {
+  where: Prisma.OTSDetailWhereUniqueInput
+  create: Prisma.XOR<Prisma.OTSDetailCreateWithoutAbsenceDetailsInput, Prisma.OTSDetailUncheckedCreateWithoutAbsenceDetailsInput>
+}
+
+export type OTSDetailUpsertWithoutAbsenceDetailsInput = {
+  update: Prisma.XOR<Prisma.OTSDetailUpdateWithoutAbsenceDetailsInput, Prisma.OTSDetailUncheckedUpdateWithoutAbsenceDetailsInput>
+  create: Prisma.XOR<Prisma.OTSDetailCreateWithoutAbsenceDetailsInput, Prisma.OTSDetailUncheckedCreateWithoutAbsenceDetailsInput>
+  where?: Prisma.OTSDetailWhereInput
+}
+
+export type OTSDetailUpdateToOneWithWhereWithoutAbsenceDetailsInput = {
+  where?: Prisma.OTSDetailWhereInput
+  data: Prisma.XOR<Prisma.OTSDetailUpdateWithoutAbsenceDetailsInput, Prisma.OTSDetailUncheckedUpdateWithoutAbsenceDetailsInput>
+}
+
+export type OTSDetailUpdateWithoutAbsenceDetailsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  desc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ots_status?: Prisma.EnumEOTSStatusFieldUpdateOperationsInput | $Enums.EOTSStatus
+  files?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  get_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reset_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reset_count?: Prisma.IntFieldUpdateOperationsInput | number
+  OTSData?: Prisma.OTSDataUpdateOneRequiredWithoutOtsdetailsNestedInput
+  Debitur?: Prisma.DebiturUpdateOneRequiredWithoutOtsdetailsNestedInput
+}
+
+export type OTSDetailUncheckedUpdateWithoutAbsenceDetailsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  desc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ots_status?: Prisma.EnumEOTSStatusFieldUpdateOperationsInput | $Enums.EOTSStatus
+  files?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  get_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reset_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reset_count?: Prisma.IntFieldUpdateOperationsInput | number
+  oTSDataId?: Prisma.StringFieldUpdateOperationsInput | string
+  debiturNopen?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
 export type OTSDetailCreateManyDebiturInput = {
   id?: string
   desc?: string | null
@@ -671,6 +767,7 @@ export type OTSDetailUpdateWithoutDebiturInput = {
   reset_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reset_count?: Prisma.IntFieldUpdateOperationsInput | number
   OTSData?: Prisma.OTSDataUpdateOneRequiredWithoutOtsdetailsNestedInput
+  AbsenceDetails?: Prisma.AbsenceDetailUpdateManyWithoutOTSDetailNestedInput
 }
 
 export type OTSDetailUncheckedUpdateWithoutDebiturInput = {
@@ -682,6 +779,7 @@ export type OTSDetailUncheckedUpdateWithoutDebiturInput = {
   reset_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reset_count?: Prisma.IntFieldUpdateOperationsInput | number
   oTSDataId?: Prisma.StringFieldUpdateOperationsInput | string
+  AbsenceDetails?: Prisma.AbsenceDetailUncheckedUpdateManyWithoutOTSDetailNestedInput
 }
 
 export type OTSDetailUncheckedUpdateManyWithoutDebiturInput = {
@@ -715,6 +813,7 @@ export type OTSDetailUpdateWithoutOTSDataInput = {
   reset_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reset_count?: Prisma.IntFieldUpdateOperationsInput | number
   Debitur?: Prisma.DebiturUpdateOneRequiredWithoutOtsdetailsNestedInput
+  AbsenceDetails?: Prisma.AbsenceDetailUpdateManyWithoutOTSDetailNestedInput
 }
 
 export type OTSDetailUncheckedUpdateWithoutOTSDataInput = {
@@ -726,6 +825,7 @@ export type OTSDetailUncheckedUpdateWithoutOTSDataInput = {
   reset_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reset_count?: Prisma.IntFieldUpdateOperationsInput | number
   debiturNopen?: Prisma.StringFieldUpdateOperationsInput | string
+  AbsenceDetails?: Prisma.AbsenceDetailUncheckedUpdateManyWithoutOTSDetailNestedInput
 }
 
 export type OTSDetailUncheckedUpdateManyWithoutOTSDataInput = {
@@ -740,6 +840,35 @@ export type OTSDetailUncheckedUpdateManyWithoutOTSDataInput = {
 }
 
 
+/**
+ * Count Type OTSDetailCountOutputType
+ */
+
+export type OTSDetailCountOutputType = {
+  AbsenceDetails: number
+}
+
+export type OTSDetailCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  AbsenceDetails?: boolean | OTSDetailCountOutputTypeCountAbsenceDetailsArgs
+}
+
+/**
+ * OTSDetailCountOutputType without action
+ */
+export type OTSDetailCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OTSDetailCountOutputType
+   */
+  select?: Prisma.OTSDetailCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * OTSDetailCountOutputType without action
+ */
+export type OTSDetailCountOutputTypeCountAbsenceDetailsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AbsenceDetailWhereInput
+}
+
 
 export type OTSDetailSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -753,6 +882,8 @@ export type OTSDetailSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   debiturNopen?: boolean
   OTSData?: boolean | Prisma.OTSDataDefaultArgs<ExtArgs>
   Debitur?: boolean | Prisma.DebiturDefaultArgs<ExtArgs>
+  AbsenceDetails?: boolean | Prisma.OTSDetail$AbsenceDetailsArgs<ExtArgs>
+  _count?: boolean | Prisma.OTSDetailCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["oTSDetail"]>
 
 
@@ -773,6 +904,8 @@ export type OTSDetailOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 export type OTSDetailInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   OTSData?: boolean | Prisma.OTSDataDefaultArgs<ExtArgs>
   Debitur?: boolean | Prisma.DebiturDefaultArgs<ExtArgs>
+  AbsenceDetails?: boolean | Prisma.OTSDetail$AbsenceDetailsArgs<ExtArgs>
+  _count?: boolean | Prisma.OTSDetailCountOutputTypeDefaultArgs<ExtArgs>
 }
 
 export type $OTSDetailPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -780,6 +913,7 @@ export type $OTSDetailPayload<ExtArgs extends runtime.Types.Extensions.InternalA
   objects: {
     OTSData: Prisma.$OTSDataPayload<ExtArgs>
     Debitur: Prisma.$DebiturPayload<ExtArgs>
+    AbsenceDetails: Prisma.$AbsenceDetailPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1133,6 +1267,7 @@ export interface Prisma__OTSDetailClient<T, Null = never, ExtArgs extends runtim
   readonly [Symbol.toStringTag]: "PrismaPromise"
   OTSData<T extends Prisma.OTSDataDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OTSDataDefaultArgs<ExtArgs>>): Prisma.Prisma__OTSDataClient<runtime.Types.Result.GetResult<Prisma.$OTSDataPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   Debitur<T extends Prisma.DebiturDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DebiturDefaultArgs<ExtArgs>>): Prisma.Prisma__DebiturClient<runtime.Types.Result.GetResult<Prisma.$DebiturPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  AbsenceDetails<T extends Prisma.OTSDetail$AbsenceDetailsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OTSDetail$AbsenceDetailsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AbsenceDetailPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1516,6 +1651,30 @@ export type OTSDetailDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Limit how many OTSDetails to delete.
    */
   limit?: number
+}
+
+/**
+ * OTSDetail.AbsenceDetails
+ */
+export type OTSDetail$AbsenceDetailsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AbsenceDetail
+   */
+  select?: Prisma.AbsenceDetailSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AbsenceDetail
+   */
+  omit?: Prisma.AbsenceDetailOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AbsenceDetailInclude<ExtArgs> | null
+  where?: Prisma.AbsenceDetailWhereInput
+  orderBy?: Prisma.AbsenceDetailOrderByWithRelationInput | Prisma.AbsenceDetailOrderByWithRelationInput[]
+  cursor?: Prisma.AbsenceDetailWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AbsenceDetailScalarFieldEnum | Prisma.AbsenceDetailScalarFieldEnum[]
 }
 
 /**

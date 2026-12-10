@@ -215,7 +215,8 @@ export const UserScalarFieldEnum = {
   roleId: 'roleId',
   cabangId: 'cabangId',
   sumdanId: 'sumdanId',
-  agentFrontingId: 'agentFrontingId'
+  agentFrontingId: 'agentFrontingId',
+  payOfficeId: 'payOfficeId'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -256,6 +257,7 @@ export const ProdukPembiayaanScalarFieldEnum = {
   min_plafond_fee: 'min_plafond_fee',
   c_fee_coord_plafond: 'c_fee_coord_plafond',
   c_fee_banpot: 'c_fee_banpot',
+  def_mutasi: 'def_mutasi',
   status: 'status',
   created_at: 'created_at',
   updated_at: 'updated_at',
@@ -317,7 +319,8 @@ export const DebiturScalarFieldEnum = {
   mother_name: 'mother_name',
   account_name: 'account_name',
   account_number: 'account_number',
-  payOfficeId: 'payOfficeId'
+  payOfficeId: 'payOfficeId',
+  userId: 'userId'
 } as const
 
 export type DebiturScalarFieldEnum = (typeof DebiturScalarFieldEnum)[keyof typeof DebiturScalarFieldEnum]
@@ -822,7 +825,8 @@ export const AbsenceDetailScalarFieldEnum = {
   desc: 'desc',
   file: 'file',
   files: 'files',
-  absenceId: 'absenceId'
+  absenceId: 'absenceId',
+  oTSDetailId: 'oTSDetailId'
 } as const
 
 export type AbsenceDetailScalarFieldEnum = (typeof AbsenceDetailScalarFieldEnum)[keyof typeof AbsenceDetailScalarFieldEnum]
@@ -935,7 +939,8 @@ export const UserOrderByRelevanceFieldEnum = {
   roleId: 'roleId',
   cabangId: 'cabangId',
   sumdanId: 'sumdanId',
-  agentFrontingId: 'agentFrontingId'
+  agentFrontingId: 'agentFrontingId',
+  payOfficeId: 'payOfficeId'
 } as const
 
 export type UserOrderByRelevanceFieldEnum = (typeof UserOrderByRelevanceFieldEnum)[keyof typeof UserOrderByRelevanceFieldEnum]
@@ -985,7 +990,8 @@ export const DebiturOrderByRelevanceFieldEnum = {
   mother_name: 'mother_name',
   account_name: 'account_name',
   account_number: 'account_number',
-  payOfficeId: 'payOfficeId'
+  payOfficeId: 'payOfficeId',
+  userId: 'userId'
 } as const
 
 export type DebiturOrderByRelevanceFieldEnum = (typeof DebiturOrderByRelevanceFieldEnum)[keyof typeof DebiturOrderByRelevanceFieldEnum]
@@ -1321,7 +1327,8 @@ export const AbsenceDetailOrderByRelevanceFieldEnum = {
   address_name: 'address_name',
   desc: 'desc',
   file: 'file',
-  absenceId: 'absenceId'
+  absenceId: 'absenceId',
+  oTSDetailId: 'oTSDetailId'
 } as const
 
 export type AbsenceDetailOrderByRelevanceFieldEnum = (typeof AbsenceDetailOrderByRelevanceFieldEnum)[keyof typeof AbsenceDetailOrderByRelevanceFieldEnum]

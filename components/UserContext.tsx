@@ -46,6 +46,7 @@ export const UserProvider = ({ children }: { children: React.ReactNode }) => {
             file_cv: res.data.file_cv,
             approv_status: res.data.approv_status,
             agentFrontingId: res.data.agentFrontingId,
+            payOfficeId: res.data.payOfficeId ?? null,
           });
           if (pathname === "/") {
             window && window.location.replace("/dashboard");

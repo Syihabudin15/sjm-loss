@@ -77,6 +77,7 @@ export type DebiturMinAggregateOutputType = {
   account_name: string | null
   account_number: string | null
   payOfficeId: string | null
+  userId: string | null
 }
 
 export type DebiturMaxAggregateOutputType = {
@@ -116,6 +117,7 @@ export type DebiturMaxAggregateOutputType = {
   account_name: string | null
   account_number: string | null
   payOfficeId: string | null
+  userId: string | null
 }
 
 export type DebiturCountAggregateOutputType = {
@@ -155,6 +157,7 @@ export type DebiturCountAggregateOutputType = {
   account_name: number
   account_number: number
   payOfficeId: number
+  userId: number
   _all: number
 }
 
@@ -210,6 +213,7 @@ export type DebiturMinAggregateInputType = {
   account_name?: true
   account_number?: true
   payOfficeId?: true
+  userId?: true
 }
 
 export type DebiturMaxAggregateInputType = {
@@ -249,6 +253,7 @@ export type DebiturMaxAggregateInputType = {
   account_name?: true
   account_number?: true
   payOfficeId?: true
+  userId?: true
 }
 
 export type DebiturCountAggregateInputType = {
@@ -288,6 +293,7 @@ export type DebiturCountAggregateInputType = {
   account_name?: true
   account_number?: true
   payOfficeId?: true
+  userId?: true
   _all?: true
 }
 
@@ -414,6 +420,7 @@ export type DebiturGroupByOutputType = {
   account_name: string | null
   account_number: string | null
   payOfficeId: string | null
+  userId: string | null
   _count: DebiturCountAggregateOutputType | null
   _avg: DebiturAvgAggregateOutputType | null
   _sum: DebiturSumAggregateOutputType | null
@@ -476,9 +483,11 @@ export type DebiturWhereInput = {
   account_name?: Prisma.StringNullableFilter<"Debitur"> | string | null
   account_number?: Prisma.StringNullableFilter<"Debitur"> | string | null
   payOfficeId?: Prisma.StringNullableFilter<"Debitur"> | string | null
+  userId?: Prisma.StringNullableFilter<"Debitur"> | string | null
   Dapems?: Prisma.DapemListRelationFilter
   PayOffice?: Prisma.XOR<Prisma.PayOfficeNullableScalarRelationFilter, Prisma.PayOfficeWhereInput> | null
   Otsdetails?: Prisma.OTSDetailListRelationFilter
+  User?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
 
 export type DebiturOrderByWithRelationInput = {
@@ -518,9 +527,11 @@ export type DebiturOrderByWithRelationInput = {
   account_name?: Prisma.SortOrderInput | Prisma.SortOrder
   account_number?: Prisma.SortOrderInput | Prisma.SortOrder
   payOfficeId?: Prisma.SortOrderInput | Prisma.SortOrder
+  userId?: Prisma.SortOrderInput | Prisma.SortOrder
   Dapems?: Prisma.DapemOrderByRelationAggregateInput
   PayOffice?: Prisma.PayOfficeOrderByWithRelationInput
   Otsdetails?: Prisma.OTSDetailOrderByRelationAggregateInput
+  User?: Prisma.UserOrderByWithRelationInput
   _relevance?: Prisma.DebiturOrderByRelevanceInput
 }
 
@@ -564,9 +575,11 @@ export type DebiturWhereUniqueInput = Prisma.AtLeast<{
   account_name?: Prisma.StringNullableFilter<"Debitur"> | string | null
   account_number?: Prisma.StringNullableFilter<"Debitur"> | string | null
   payOfficeId?: Prisma.StringNullableFilter<"Debitur"> | string | null
+  userId?: Prisma.StringNullableFilter<"Debitur"> | string | null
   Dapems?: Prisma.DapemListRelationFilter
   PayOffice?: Prisma.XOR<Prisma.PayOfficeNullableScalarRelationFilter, Prisma.PayOfficeWhereInput> | null
   Otsdetails?: Prisma.OTSDetailListRelationFilter
+  User?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }, "nopen">
 
 export type DebiturOrderByWithAggregationInput = {
@@ -606,6 +619,7 @@ export type DebiturOrderByWithAggregationInput = {
   account_name?: Prisma.SortOrderInput | Prisma.SortOrder
   account_number?: Prisma.SortOrderInput | Prisma.SortOrder
   payOfficeId?: Prisma.SortOrderInput | Prisma.SortOrder
+  userId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.DebiturCountOrderByAggregateInput
   _avg?: Prisma.DebiturAvgOrderByAggregateInput
   _max?: Prisma.DebiturMaxOrderByAggregateInput
@@ -653,6 +667,7 @@ export type DebiturScalarWhereWithAggregatesInput = {
   account_name?: Prisma.StringNullableWithAggregatesFilter<"Debitur"> | string | null
   account_number?: Prisma.StringNullableWithAggregatesFilter<"Debitur"> | string | null
   payOfficeId?: Prisma.StringNullableWithAggregatesFilter<"Debitur"> | string | null
+  userId?: Prisma.StringNullableWithAggregatesFilter<"Debitur"> | string | null
 }
 
 export type DebiturCreateInput = {
@@ -694,6 +709,7 @@ export type DebiturCreateInput = {
   Dapems?: Prisma.DapemCreateNestedManyWithoutDebiturInput
   PayOffice?: Prisma.PayOfficeCreateNestedOneWithoutDebitursInput
   Otsdetails?: Prisma.OTSDetailCreateNestedManyWithoutDebiturInput
+  User?: Prisma.UserCreateNestedOneWithoutDebitursInput
 }
 
 export type DebiturUncheckedCreateInput = {
@@ -733,6 +749,7 @@ export type DebiturUncheckedCreateInput = {
   account_name?: string | null
   account_number?: string | null
   payOfficeId?: string | null
+  userId?: string | null
   Dapems?: Prisma.DapemUncheckedCreateNestedManyWithoutDebiturInput
   Otsdetails?: Prisma.OTSDetailUncheckedCreateNestedManyWithoutDebiturInput
 }
@@ -776,6 +793,7 @@ export type DebiturUpdateInput = {
   Dapems?: Prisma.DapemUpdateManyWithoutDebiturNestedInput
   PayOffice?: Prisma.PayOfficeUpdateOneWithoutDebitursNestedInput
   Otsdetails?: Prisma.OTSDetailUpdateManyWithoutDebiturNestedInput
+  User?: Prisma.UserUpdateOneWithoutDebitursNestedInput
 }
 
 export type DebiturUncheckedUpdateInput = {
@@ -815,6 +833,7 @@ export type DebiturUncheckedUpdateInput = {
   account_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payOfficeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   Dapems?: Prisma.DapemUncheckedUpdateManyWithoutDebiturNestedInput
   Otsdetails?: Prisma.OTSDetailUncheckedUpdateManyWithoutDebiturNestedInput
 }
@@ -856,6 +875,7 @@ export type DebiturCreateManyInput = {
   account_name?: string | null
   account_number?: string | null
   payOfficeId?: string | null
+  userId?: string | null
 }
 
 export type DebiturUpdateManyMutationInput = {
@@ -933,6 +953,17 @@ export type DebiturUncheckedUpdateManyInput = {
   account_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payOfficeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type DebiturListRelationFilter = {
+  every?: Prisma.DebiturWhereInput
+  some?: Prisma.DebiturWhereInput
+  none?: Prisma.DebiturWhereInput
+}
+
+export type DebiturOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type DebiturOrderByRelevanceInput = {
@@ -978,6 +1009,7 @@ export type DebiturCountOrderByAggregateInput = {
   account_name?: Prisma.SortOrder
   account_number?: Prisma.SortOrder
   payOfficeId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
 }
 
 export type DebiturAvgOrderByAggregateInput = {
@@ -1024,6 +1056,7 @@ export type DebiturMaxOrderByAggregateInput = {
   account_name?: Prisma.SortOrder
   account_number?: Prisma.SortOrder
   payOfficeId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
 }
 
 export type DebiturMinOrderByAggregateInput = {
@@ -1063,6 +1096,7 @@ export type DebiturMinOrderByAggregateInput = {
   account_name?: Prisma.SortOrder
   account_number?: Prisma.SortOrder
   payOfficeId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
 }
 
 export type DebiturSumOrderByAggregateInput = {
@@ -1077,14 +1111,46 @@ export type DebiturScalarRelationFilter = {
   isNot?: Prisma.DebiturWhereInput
 }
 
-export type DebiturListRelationFilter = {
-  every?: Prisma.DebiturWhereInput
-  some?: Prisma.DebiturWhereInput
-  none?: Prisma.DebiturWhereInput
+export type DebiturCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.DebiturCreateWithoutUserInput, Prisma.DebiturUncheckedCreateWithoutUserInput> | Prisma.DebiturCreateWithoutUserInput[] | Prisma.DebiturUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.DebiturCreateOrConnectWithoutUserInput | Prisma.DebiturCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.DebiturCreateManyUserInputEnvelope
+  connect?: Prisma.DebiturWhereUniqueInput | Prisma.DebiturWhereUniqueInput[]
 }
 
-export type DebiturOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
+export type DebiturUncheckedCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.DebiturCreateWithoutUserInput, Prisma.DebiturUncheckedCreateWithoutUserInput> | Prisma.DebiturCreateWithoutUserInput[] | Prisma.DebiturUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.DebiturCreateOrConnectWithoutUserInput | Prisma.DebiturCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.DebiturCreateManyUserInputEnvelope
+  connect?: Prisma.DebiturWhereUniqueInput | Prisma.DebiturWhereUniqueInput[]
+}
+
+export type DebiturUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.DebiturCreateWithoutUserInput, Prisma.DebiturUncheckedCreateWithoutUserInput> | Prisma.DebiturCreateWithoutUserInput[] | Prisma.DebiturUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.DebiturCreateOrConnectWithoutUserInput | Prisma.DebiturCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.DebiturUpsertWithWhereUniqueWithoutUserInput | Prisma.DebiturUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.DebiturCreateManyUserInputEnvelope
+  set?: Prisma.DebiturWhereUniqueInput | Prisma.DebiturWhereUniqueInput[]
+  disconnect?: Prisma.DebiturWhereUniqueInput | Prisma.DebiturWhereUniqueInput[]
+  delete?: Prisma.DebiturWhereUniqueInput | Prisma.DebiturWhereUniqueInput[]
+  connect?: Prisma.DebiturWhereUniqueInput | Prisma.DebiturWhereUniqueInput[]
+  update?: Prisma.DebiturUpdateWithWhereUniqueWithoutUserInput | Prisma.DebiturUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.DebiturUpdateManyWithWhereWithoutUserInput | Prisma.DebiturUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.DebiturScalarWhereInput | Prisma.DebiturScalarWhereInput[]
+}
+
+export type DebiturUncheckedUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.DebiturCreateWithoutUserInput, Prisma.DebiturUncheckedCreateWithoutUserInput> | Prisma.DebiturCreateWithoutUserInput[] | Prisma.DebiturUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.DebiturCreateOrConnectWithoutUserInput | Prisma.DebiturCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.DebiturUpsertWithWhereUniqueWithoutUserInput | Prisma.DebiturUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.DebiturCreateManyUserInputEnvelope
+  set?: Prisma.DebiturWhereUniqueInput | Prisma.DebiturWhereUniqueInput[]
+  disconnect?: Prisma.DebiturWhereUniqueInput | Prisma.DebiturWhereUniqueInput[]
+  delete?: Prisma.DebiturWhereUniqueInput | Prisma.DebiturWhereUniqueInput[]
+  connect?: Prisma.DebiturWhereUniqueInput | Prisma.DebiturWhereUniqueInput[]
+  update?: Prisma.DebiturUpdateWithWhereUniqueWithoutUserInput | Prisma.DebiturUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.DebiturUpdateManyWithWhereWithoutUserInput | Prisma.DebiturUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.DebiturScalarWhereInput | Prisma.DebiturScalarWhereInput[]
 }
 
 export type NullableIntFieldUpdateOperationsInput = {
@@ -1165,6 +1231,157 @@ export type DebiturUpdateOneRequiredWithoutOtsdetailsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.DebiturUpdateToOneWithWhereWithoutOtsdetailsInput, Prisma.DebiturUpdateWithoutOtsdetailsInput>, Prisma.DebiturUncheckedUpdateWithoutOtsdetailsInput>
 }
 
+export type DebiturCreateWithoutUserInput = {
+  nopen: string
+  salary: number
+  fullname: string
+  nik?: string | null
+  birthdate: Date | string
+  birthplace?: string | null
+  religion?: string | null
+  address: string
+  ward?: string | null
+  district?: string | null
+  city?: string | null
+  province?: string | null
+  pos_code?: string | null
+  npwp?: string | null
+  phone?: string | null
+  education?: string | null
+  gender?: string | null
+  no_skep?: string | null
+  name_skep?: string | null
+  date_skep?: Date | string | null
+  tmt_skep?: Date | string | null
+  rank_skep?: string | null
+  publisher_skep?: string | null
+  group_skep?: string | null
+  soul_code?: number | null
+  job_year?: number | null
+  id_publisher?: string | null
+  id_end?: Date | string | null
+  number_kk?: string | null
+  kc_payoffice?: string | null
+  plafond?: number
+  end_date?: Date | string | null
+  mother_name?: string | null
+  account_name?: string | null
+  account_number?: string | null
+  Dapems?: Prisma.DapemCreateNestedManyWithoutDebiturInput
+  PayOffice?: Prisma.PayOfficeCreateNestedOneWithoutDebitursInput
+  Otsdetails?: Prisma.OTSDetailCreateNestedManyWithoutDebiturInput
+}
+
+export type DebiturUncheckedCreateWithoutUserInput = {
+  nopen: string
+  salary: number
+  fullname: string
+  nik?: string | null
+  birthdate: Date | string
+  birthplace?: string | null
+  religion?: string | null
+  address: string
+  ward?: string | null
+  district?: string | null
+  city?: string | null
+  province?: string | null
+  pos_code?: string | null
+  npwp?: string | null
+  phone?: string | null
+  education?: string | null
+  gender?: string | null
+  no_skep?: string | null
+  name_skep?: string | null
+  date_skep?: Date | string | null
+  tmt_skep?: Date | string | null
+  rank_skep?: string | null
+  publisher_skep?: string | null
+  group_skep?: string | null
+  soul_code?: number | null
+  job_year?: number | null
+  id_publisher?: string | null
+  id_end?: Date | string | null
+  number_kk?: string | null
+  kc_payoffice?: string | null
+  plafond?: number
+  end_date?: Date | string | null
+  mother_name?: string | null
+  account_name?: string | null
+  account_number?: string | null
+  payOfficeId?: string | null
+  Dapems?: Prisma.DapemUncheckedCreateNestedManyWithoutDebiturInput
+  Otsdetails?: Prisma.OTSDetailUncheckedCreateNestedManyWithoutDebiturInput
+}
+
+export type DebiturCreateOrConnectWithoutUserInput = {
+  where: Prisma.DebiturWhereUniqueInput
+  create: Prisma.XOR<Prisma.DebiturCreateWithoutUserInput, Prisma.DebiturUncheckedCreateWithoutUserInput>
+}
+
+export type DebiturCreateManyUserInputEnvelope = {
+  data: Prisma.DebiturCreateManyUserInput | Prisma.DebiturCreateManyUserInput[]
+  skipDuplicates?: boolean
+}
+
+export type DebiturUpsertWithWhereUniqueWithoutUserInput = {
+  where: Prisma.DebiturWhereUniqueInput
+  update: Prisma.XOR<Prisma.DebiturUpdateWithoutUserInput, Prisma.DebiturUncheckedUpdateWithoutUserInput>
+  create: Prisma.XOR<Prisma.DebiturCreateWithoutUserInput, Prisma.DebiturUncheckedCreateWithoutUserInput>
+}
+
+export type DebiturUpdateWithWhereUniqueWithoutUserInput = {
+  where: Prisma.DebiturWhereUniqueInput
+  data: Prisma.XOR<Prisma.DebiturUpdateWithoutUserInput, Prisma.DebiturUncheckedUpdateWithoutUserInput>
+}
+
+export type DebiturUpdateManyWithWhereWithoutUserInput = {
+  where: Prisma.DebiturScalarWhereInput
+  data: Prisma.XOR<Prisma.DebiturUpdateManyMutationInput, Prisma.DebiturUncheckedUpdateManyWithoutUserInput>
+}
+
+export type DebiturScalarWhereInput = {
+  AND?: Prisma.DebiturScalarWhereInput | Prisma.DebiturScalarWhereInput[]
+  OR?: Prisma.DebiturScalarWhereInput[]
+  NOT?: Prisma.DebiturScalarWhereInput | Prisma.DebiturScalarWhereInput[]
+  nopen?: Prisma.StringFilter<"Debitur"> | string
+  salary?: Prisma.IntFilter<"Debitur"> | number
+  fullname?: Prisma.StringFilter<"Debitur"> | string
+  nik?: Prisma.StringNullableFilter<"Debitur"> | string | null
+  birthdate?: Prisma.DateTimeFilter<"Debitur"> | Date | string
+  birthplace?: Prisma.StringNullableFilter<"Debitur"> | string | null
+  religion?: Prisma.StringNullableFilter<"Debitur"> | string | null
+  address?: Prisma.StringFilter<"Debitur"> | string
+  ward?: Prisma.StringNullableFilter<"Debitur"> | string | null
+  district?: Prisma.StringNullableFilter<"Debitur"> | string | null
+  city?: Prisma.StringNullableFilter<"Debitur"> | string | null
+  province?: Prisma.StringNullableFilter<"Debitur"> | string | null
+  pos_code?: Prisma.StringNullableFilter<"Debitur"> | string | null
+  npwp?: Prisma.StringNullableFilter<"Debitur"> | string | null
+  phone?: Prisma.StringNullableFilter<"Debitur"> | string | null
+  education?: Prisma.StringNullableFilter<"Debitur"> | string | null
+  gender?: Prisma.StringNullableFilter<"Debitur"> | string | null
+  no_skep?: Prisma.StringNullableFilter<"Debitur"> | string | null
+  name_skep?: Prisma.StringNullableFilter<"Debitur"> | string | null
+  date_skep?: Prisma.DateTimeNullableFilter<"Debitur"> | Date | string | null
+  tmt_skep?: Prisma.DateTimeNullableFilter<"Debitur"> | Date | string | null
+  rank_skep?: Prisma.StringNullableFilter<"Debitur"> | string | null
+  publisher_skep?: Prisma.StringNullableFilter<"Debitur"> | string | null
+  group_skep?: Prisma.StringNullableFilter<"Debitur"> | string | null
+  soul_code?: Prisma.IntNullableFilter<"Debitur"> | number | null
+  job_year?: Prisma.IntNullableFilter<"Debitur"> | number | null
+  id_publisher?: Prisma.StringNullableFilter<"Debitur"> | string | null
+  id_end?: Prisma.DateTimeNullableFilter<"Debitur"> | Date | string | null
+  number_kk?: Prisma.StringNullableFilter<"Debitur"> | string | null
+  kc_payoffice?: Prisma.StringNullableFilter<"Debitur"> | string | null
+  plafond?: Prisma.IntFilter<"Debitur"> | number
+  end_date?: Prisma.DateTimeNullableFilter<"Debitur"> | Date | string | null
+  mother_name?: Prisma.StringNullableFilter<"Debitur"> | string | null
+  account_name?: Prisma.StringNullableFilter<"Debitur"> | string | null
+  account_number?: Prisma.StringNullableFilter<"Debitur"> | string | null
+  payOfficeId?: Prisma.StringNullableFilter<"Debitur"> | string | null
+  userId?: Prisma.StringNullableFilter<"Debitur"> | string | null
+}
+
 export type DebiturCreateWithoutDapemsInput = {
   nopen: string
   salary: number
@@ -1203,6 +1420,7 @@ export type DebiturCreateWithoutDapemsInput = {
   account_number?: string | null
   PayOffice?: Prisma.PayOfficeCreateNestedOneWithoutDebitursInput
   Otsdetails?: Prisma.OTSDetailCreateNestedManyWithoutDebiturInput
+  User?: Prisma.UserCreateNestedOneWithoutDebitursInput
 }
 
 export type DebiturUncheckedCreateWithoutDapemsInput = {
@@ -1242,6 +1460,7 @@ export type DebiturUncheckedCreateWithoutDapemsInput = {
   account_name?: string | null
   account_number?: string | null
   payOfficeId?: string | null
+  userId?: string | null
   Otsdetails?: Prisma.OTSDetailUncheckedCreateNestedManyWithoutDebiturInput
 }
 
@@ -1299,6 +1518,7 @@ export type DebiturUpdateWithoutDapemsInput = {
   account_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   PayOffice?: Prisma.PayOfficeUpdateOneWithoutDebitursNestedInput
   Otsdetails?: Prisma.OTSDetailUpdateManyWithoutDebiturNestedInput
+  User?: Prisma.UserUpdateOneWithoutDebitursNestedInput
 }
 
 export type DebiturUncheckedUpdateWithoutDapemsInput = {
@@ -1338,6 +1558,7 @@ export type DebiturUncheckedUpdateWithoutDapemsInput = {
   account_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payOfficeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   Otsdetails?: Prisma.OTSDetailUncheckedUpdateManyWithoutDebiturNestedInput
 }
 
@@ -1379,6 +1600,7 @@ export type DebiturCreateWithoutPayOfficeInput = {
   account_number?: string | null
   Dapems?: Prisma.DapemCreateNestedManyWithoutDebiturInput
   Otsdetails?: Prisma.OTSDetailCreateNestedManyWithoutDebiturInput
+  User?: Prisma.UserCreateNestedOneWithoutDebitursInput
 }
 
 export type DebiturUncheckedCreateWithoutPayOfficeInput = {
@@ -1417,6 +1639,7 @@ export type DebiturUncheckedCreateWithoutPayOfficeInput = {
   mother_name?: string | null
   account_name?: string | null
   account_number?: string | null
+  userId?: string | null
   Dapems?: Prisma.DapemUncheckedCreateNestedManyWithoutDebiturInput
   Otsdetails?: Prisma.OTSDetailUncheckedCreateNestedManyWithoutDebiturInput
 }
@@ -1445,48 +1668,6 @@ export type DebiturUpdateWithWhereUniqueWithoutPayOfficeInput = {
 export type DebiturUpdateManyWithWhereWithoutPayOfficeInput = {
   where: Prisma.DebiturScalarWhereInput
   data: Prisma.XOR<Prisma.DebiturUpdateManyMutationInput, Prisma.DebiturUncheckedUpdateManyWithoutPayOfficeInput>
-}
-
-export type DebiturScalarWhereInput = {
-  AND?: Prisma.DebiturScalarWhereInput | Prisma.DebiturScalarWhereInput[]
-  OR?: Prisma.DebiturScalarWhereInput[]
-  NOT?: Prisma.DebiturScalarWhereInput | Prisma.DebiturScalarWhereInput[]
-  nopen?: Prisma.StringFilter<"Debitur"> | string
-  salary?: Prisma.IntFilter<"Debitur"> | number
-  fullname?: Prisma.StringFilter<"Debitur"> | string
-  nik?: Prisma.StringNullableFilter<"Debitur"> | string | null
-  birthdate?: Prisma.DateTimeFilter<"Debitur"> | Date | string
-  birthplace?: Prisma.StringNullableFilter<"Debitur"> | string | null
-  religion?: Prisma.StringNullableFilter<"Debitur"> | string | null
-  address?: Prisma.StringFilter<"Debitur"> | string
-  ward?: Prisma.StringNullableFilter<"Debitur"> | string | null
-  district?: Prisma.StringNullableFilter<"Debitur"> | string | null
-  city?: Prisma.StringNullableFilter<"Debitur"> | string | null
-  province?: Prisma.StringNullableFilter<"Debitur"> | string | null
-  pos_code?: Prisma.StringNullableFilter<"Debitur"> | string | null
-  npwp?: Prisma.StringNullableFilter<"Debitur"> | string | null
-  phone?: Prisma.StringNullableFilter<"Debitur"> | string | null
-  education?: Prisma.StringNullableFilter<"Debitur"> | string | null
-  gender?: Prisma.StringNullableFilter<"Debitur"> | string | null
-  no_skep?: Prisma.StringNullableFilter<"Debitur"> | string | null
-  name_skep?: Prisma.StringNullableFilter<"Debitur"> | string | null
-  date_skep?: Prisma.DateTimeNullableFilter<"Debitur"> | Date | string | null
-  tmt_skep?: Prisma.DateTimeNullableFilter<"Debitur"> | Date | string | null
-  rank_skep?: Prisma.StringNullableFilter<"Debitur"> | string | null
-  publisher_skep?: Prisma.StringNullableFilter<"Debitur"> | string | null
-  group_skep?: Prisma.StringNullableFilter<"Debitur"> | string | null
-  soul_code?: Prisma.IntNullableFilter<"Debitur"> | number | null
-  job_year?: Prisma.IntNullableFilter<"Debitur"> | number | null
-  id_publisher?: Prisma.StringNullableFilter<"Debitur"> | string | null
-  id_end?: Prisma.DateTimeNullableFilter<"Debitur"> | Date | string | null
-  number_kk?: Prisma.StringNullableFilter<"Debitur"> | string | null
-  kc_payoffice?: Prisma.StringNullableFilter<"Debitur"> | string | null
-  plafond?: Prisma.IntFilter<"Debitur"> | number
-  end_date?: Prisma.DateTimeNullableFilter<"Debitur"> | Date | string | null
-  mother_name?: Prisma.StringNullableFilter<"Debitur"> | string | null
-  account_name?: Prisma.StringNullableFilter<"Debitur"> | string | null
-  account_number?: Prisma.StringNullableFilter<"Debitur"> | string | null
-  payOfficeId?: Prisma.StringNullableFilter<"Debitur"> | string | null
 }
 
 export type DebiturCreateWithoutOtsdetailsInput = {
@@ -1527,6 +1708,7 @@ export type DebiturCreateWithoutOtsdetailsInput = {
   account_number?: string | null
   Dapems?: Prisma.DapemCreateNestedManyWithoutDebiturInput
   PayOffice?: Prisma.PayOfficeCreateNestedOneWithoutDebitursInput
+  User?: Prisma.UserCreateNestedOneWithoutDebitursInput
 }
 
 export type DebiturUncheckedCreateWithoutOtsdetailsInput = {
@@ -1566,6 +1748,7 @@ export type DebiturUncheckedCreateWithoutOtsdetailsInput = {
   account_name?: string | null
   account_number?: string | null
   payOfficeId?: string | null
+  userId?: string | null
   Dapems?: Prisma.DapemUncheckedCreateNestedManyWithoutDebiturInput
 }
 
@@ -1623,6 +1806,7 @@ export type DebiturUpdateWithoutOtsdetailsInput = {
   account_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   Dapems?: Prisma.DapemUpdateManyWithoutDebiturNestedInput
   PayOffice?: Prisma.PayOfficeUpdateOneWithoutDebitursNestedInput
+  User?: Prisma.UserUpdateOneWithoutDebitursNestedInput
 }
 
 export type DebiturUncheckedUpdateWithoutOtsdetailsInput = {
@@ -1662,7 +1846,168 @@ export type DebiturUncheckedUpdateWithoutOtsdetailsInput = {
   account_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payOfficeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   Dapems?: Prisma.DapemUncheckedUpdateManyWithoutDebiturNestedInput
+}
+
+export type DebiturCreateManyUserInput = {
+  nopen: string
+  salary: number
+  fullname: string
+  nik?: string | null
+  birthdate: Date | string
+  birthplace?: string | null
+  religion?: string | null
+  address: string
+  ward?: string | null
+  district?: string | null
+  city?: string | null
+  province?: string | null
+  pos_code?: string | null
+  npwp?: string | null
+  phone?: string | null
+  education?: string | null
+  gender?: string | null
+  no_skep?: string | null
+  name_skep?: string | null
+  date_skep?: Date | string | null
+  tmt_skep?: Date | string | null
+  rank_skep?: string | null
+  publisher_skep?: string | null
+  group_skep?: string | null
+  soul_code?: number | null
+  job_year?: number | null
+  id_publisher?: string | null
+  id_end?: Date | string | null
+  number_kk?: string | null
+  kc_payoffice?: string | null
+  plafond?: number
+  end_date?: Date | string | null
+  mother_name?: string | null
+  account_name?: string | null
+  account_number?: string | null
+  payOfficeId?: string | null
+}
+
+export type DebiturUpdateWithoutUserInput = {
+  nopen?: Prisma.StringFieldUpdateOperationsInput | string
+  salary?: Prisma.IntFieldUpdateOperationsInput | number
+  fullname?: Prisma.StringFieldUpdateOperationsInput | string
+  nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  birthplace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  religion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  ward?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  province?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pos_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  npwp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  education?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  no_skep?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name_skep?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  date_skep?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tmt_skep?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rank_skep?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publisher_skep?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  group_skep?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soul_code?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  job_year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  id_publisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id_end?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  number_kk?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kc_payoffice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mother_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  account_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  account_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  Dapems?: Prisma.DapemUpdateManyWithoutDebiturNestedInput
+  PayOffice?: Prisma.PayOfficeUpdateOneWithoutDebitursNestedInput
+  Otsdetails?: Prisma.OTSDetailUpdateManyWithoutDebiturNestedInput
+}
+
+export type DebiturUncheckedUpdateWithoutUserInput = {
+  nopen?: Prisma.StringFieldUpdateOperationsInput | string
+  salary?: Prisma.IntFieldUpdateOperationsInput | number
+  fullname?: Prisma.StringFieldUpdateOperationsInput | string
+  nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  birthplace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  religion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  ward?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  province?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pos_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  npwp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  education?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  no_skep?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name_skep?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  date_skep?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tmt_skep?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rank_skep?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publisher_skep?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  group_skep?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soul_code?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  job_year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  id_publisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id_end?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  number_kk?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kc_payoffice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mother_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  account_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  account_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payOfficeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  Dapems?: Prisma.DapemUncheckedUpdateManyWithoutDebiturNestedInput
+  Otsdetails?: Prisma.OTSDetailUncheckedUpdateManyWithoutDebiturNestedInput
+}
+
+export type DebiturUncheckedUpdateManyWithoutUserInput = {
+  nopen?: Prisma.StringFieldUpdateOperationsInput | string
+  salary?: Prisma.IntFieldUpdateOperationsInput | number
+  fullname?: Prisma.StringFieldUpdateOperationsInput | string
+  nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  birthplace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  religion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  ward?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  province?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pos_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  npwp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  education?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  no_skep?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name_skep?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  date_skep?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tmt_skep?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rank_skep?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publisher_skep?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  group_skep?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soul_code?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  job_year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  id_publisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id_end?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  number_kk?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kc_payoffice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  plafond?: Prisma.IntFieldUpdateOperationsInput | number
+  end_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mother_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  account_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  account_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payOfficeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type DebiturCreateManyPayOfficeInput = {
@@ -1701,6 +2046,7 @@ export type DebiturCreateManyPayOfficeInput = {
   mother_name?: string | null
   account_name?: string | null
   account_number?: string | null
+  userId?: string | null
 }
 
 export type DebiturUpdateWithoutPayOfficeInput = {
@@ -1741,6 +2087,7 @@ export type DebiturUpdateWithoutPayOfficeInput = {
   account_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   Dapems?: Prisma.DapemUpdateManyWithoutDebiturNestedInput
   Otsdetails?: Prisma.OTSDetailUpdateManyWithoutDebiturNestedInput
+  User?: Prisma.UserUpdateOneWithoutDebitursNestedInput
 }
 
 export type DebiturUncheckedUpdateWithoutPayOfficeInput = {
@@ -1779,6 +2126,7 @@ export type DebiturUncheckedUpdateWithoutPayOfficeInput = {
   mother_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   Dapems?: Prisma.DapemUncheckedUpdateManyWithoutDebiturNestedInput
   Otsdetails?: Prisma.OTSDetailUncheckedUpdateManyWithoutDebiturNestedInput
 }
@@ -1819,6 +2167,7 @@ export type DebiturUncheckedUpdateManyWithoutPayOfficeInput = {
   mother_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -1898,9 +2247,11 @@ export type DebiturSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   account_name?: boolean
   account_number?: boolean
   payOfficeId?: boolean
+  userId?: boolean
   Dapems?: boolean | Prisma.Debitur$DapemsArgs<ExtArgs>
   PayOffice?: boolean | Prisma.Debitur$PayOfficeArgs<ExtArgs>
   Otsdetails?: boolean | Prisma.Debitur$OtsdetailsArgs<ExtArgs>
+  User?: boolean | Prisma.Debitur$UserArgs<ExtArgs>
   _count?: boolean | Prisma.DebiturCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["debitur"]>
 
@@ -1943,13 +2294,15 @@ export type DebiturSelectScalar = {
   account_name?: boolean
   account_number?: boolean
   payOfficeId?: boolean
+  userId?: boolean
 }
 
-export type DebiturOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"nopen" | "salary" | "fullname" | "nik" | "birthdate" | "birthplace" | "religion" | "address" | "ward" | "district" | "city" | "province" | "pos_code" | "npwp" | "phone" | "education" | "gender" | "no_skep" | "name_skep" | "date_skep" | "tmt_skep" | "rank_skep" | "publisher_skep" | "group_skep" | "soul_code" | "job_year" | "id_publisher" | "id_end" | "number_kk" | "kc_payoffice" | "plafond" | "end_date" | "mother_name" | "account_name" | "account_number" | "payOfficeId", ExtArgs["result"]["debitur"]>
+export type DebiturOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"nopen" | "salary" | "fullname" | "nik" | "birthdate" | "birthplace" | "religion" | "address" | "ward" | "district" | "city" | "province" | "pos_code" | "npwp" | "phone" | "education" | "gender" | "no_skep" | "name_skep" | "date_skep" | "tmt_skep" | "rank_skep" | "publisher_skep" | "group_skep" | "soul_code" | "job_year" | "id_publisher" | "id_end" | "number_kk" | "kc_payoffice" | "plafond" | "end_date" | "mother_name" | "account_name" | "account_number" | "payOfficeId" | "userId", ExtArgs["result"]["debitur"]>
 export type DebiturInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Dapems?: boolean | Prisma.Debitur$DapemsArgs<ExtArgs>
   PayOffice?: boolean | Prisma.Debitur$PayOfficeArgs<ExtArgs>
   Otsdetails?: boolean | Prisma.Debitur$OtsdetailsArgs<ExtArgs>
+  User?: boolean | Prisma.Debitur$UserArgs<ExtArgs>
   _count?: boolean | Prisma.DebiturCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -1959,6 +2312,7 @@ export type $DebiturPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     Dapems: Prisma.$DapemPayload<ExtArgs>[]
     PayOffice: Prisma.$PayOfficePayload<ExtArgs> | null
     Otsdetails: Prisma.$OTSDetailPayload<ExtArgs>[]
+    User: Prisma.$UserPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     nopen: string
@@ -1997,6 +2351,7 @@ export type $DebiturPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     account_name: string | null
     account_number: string | null
     payOfficeId: string | null
+    userId: string | null
   }, ExtArgs["result"]["debitur"]>
   composites: {}
 }
@@ -2340,6 +2695,7 @@ export interface Prisma__DebiturClient<T, Null = never, ExtArgs extends runtime.
   Dapems<T extends Prisma.Debitur$DapemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Debitur$DapemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DapemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   PayOffice<T extends Prisma.Debitur$PayOfficeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Debitur$PayOfficeArgs<ExtArgs>>): Prisma.Prisma__PayOfficeClient<runtime.Types.Result.GetResult<Prisma.$PayOfficePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   Otsdetails<T extends Prisma.Debitur$OtsdetailsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Debitur$OtsdetailsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OTSDetailPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  User<T extends Prisma.Debitur$UserArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Debitur$UserArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2405,6 +2761,7 @@ export interface DebiturFieldRefs {
   readonly account_name: Prisma.FieldRef<"Debitur", 'String'>
   readonly account_number: Prisma.FieldRef<"Debitur", 'String'>
   readonly payOfficeId: Prisma.FieldRef<"Debitur", 'String'>
+  readonly userId: Prisma.FieldRef<"Debitur", 'String'>
 }
     
 
@@ -2817,6 +3174,25 @@ export type Debitur$OtsdetailsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.OTSDetailScalarFieldEnum | Prisma.OTSDetailScalarFieldEnum[]
+}
+
+/**
+ * Debitur.User
+ */
+export type Debitur$UserArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**

@@ -26,10 +26,12 @@ export async function GET(req: NextRequest) {
   const sumdanCode = req.nextUrl.searchParams.get("sumdan")?.trim() || "";
   const fullName = req.nextUrl.searchParams.get("name")?.trim() || "";
   const payoffInput = req.nextUrl.searchParams.get("payoff");
+  const feeBppInput = req.nextUrl.searchParams.get("bpp");
   const salary = Number(salaryInput);
   const plafondSalary =
     plafondSalaryInput === null ? undefined : Number(plafondSalaryInput);
   const payoffAmount = payoffInput === null ? undefined : Number(payoffInput);
+  const feeBpp = feeBppInput === null ? undefined : Number(feeBppInput);
 
   if (
     !isValidDateOnly(birthdateInput) ||
@@ -38,11 +40,13 @@ export async function GET(req: NextRequest) {
     (plafondSalary !== undefined &&
       (!Number.isSafeInteger(plafondSalary) || plafondSalary <= 0)) ||
     (payoffAmount !== undefined &&
-      (!Number.isSafeInteger(payoffAmount) || payoffAmount < 0))
+      (!Number.isSafeInteger(payoffAmount) || payoffAmount < 0)) ||
+    (feeBpp !== undefined &&
+      (!Number.isSafeInteger(feeBpp) || feeBpp < 0))
   ) {
     return NextResponse.json(
       {
-        msg: "Tanggal lahir atau gaji tidak valid. Kirim tanggal format YYYY-MM-DD dan gaji lebih dari 0.",
+        msg: "Tanggal lahir, gaji, atau nominal opsional tidak valid. Kirim tanggal format YYYY-MM-DD, gaji lebih dari 0, dan BPP tidak negatif.",
       },
       { status: 400 },
     );
@@ -57,6 +61,7 @@ export async function GET(req: NextRequest) {
       payoffAmount,
       sumdanCode,
       fullName,
+      feeBpp,
     );
     if (!result.ok) {
       return NextResponse.json({ msg: result.msg }, { status: result.status });

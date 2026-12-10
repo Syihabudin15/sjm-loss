@@ -266,7 +266,7 @@ export type JenisPembiayaanWhereInput = {
   updated_at?: Prisma.DateTimeFilter<"JenisPembiayaan"> | Date | string
   Dapems?: Prisma.DapemListRelationFilter
   dataSimulasis?: Prisma.DataSimulasiListRelationFilter
-  otsdefaults?: Prisma.OTSDefaultListRelationFilter
+  Otsdefaults?: Prisma.OTSDefaultListRelationFilter
 }
 
 export type JenisPembiayaanOrderByWithRelationInput = {
@@ -282,7 +282,7 @@ export type JenisPembiayaanOrderByWithRelationInput = {
   updated_at?: Prisma.SortOrder
   Dapems?: Prisma.DapemOrderByRelationAggregateInput
   dataSimulasis?: Prisma.DataSimulasiOrderByRelationAggregateInput
-  otsdefaults?: Prisma.OTSDefaultOrderByRelationAggregateInput
+  Otsdefaults?: Prisma.OTSDefaultOrderByRelationAggregateInput
   _relevance?: Prisma.JenisPembiayaanOrderByRelevanceInput
 }
 
@@ -302,7 +302,7 @@ export type JenisPembiayaanWhereUniqueInput = Prisma.AtLeast<{
   updated_at?: Prisma.DateTimeFilter<"JenisPembiayaan"> | Date | string
   Dapems?: Prisma.DapemListRelationFilter
   dataSimulasis?: Prisma.DataSimulasiListRelationFilter
-  otsdefaults?: Prisma.OTSDefaultListRelationFilter
+  Otsdefaults?: Prisma.OTSDefaultListRelationFilter
 }, "id">
 
 export type JenisPembiayaanOrderByWithAggregationInput = {
@@ -352,7 +352,7 @@ export type JenisPembiayaanCreateInput = {
   updated_at?: Date | string
   Dapems?: Prisma.DapemCreateNestedManyWithoutJenisPembiayaanInput
   dataSimulasis?: Prisma.DataSimulasiCreateNestedManyWithoutJenisPembiayaanInput
-  otsdefaults?: Prisma.OTSDefaultCreateNestedManyWithoutJenisPembiayaanInput
+  Otsdefaults?: Prisma.OTSDefaultCreateNestedManyWithoutJenisPembiayaanInput
 }
 
 export type JenisPembiayaanUncheckedCreateInput = {
@@ -368,7 +368,7 @@ export type JenisPembiayaanUncheckedCreateInput = {
   updated_at?: Date | string
   Dapems?: Prisma.DapemUncheckedCreateNestedManyWithoutJenisPembiayaanInput
   dataSimulasis?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutJenisPembiayaanInput
-  otsdefaults?: Prisma.OTSDefaultUncheckedCreateNestedManyWithoutJenisPembiayaanInput
+  Otsdefaults?: Prisma.OTSDefaultUncheckedCreateNestedManyWithoutJenisPembiayaanInput
 }
 
 export type JenisPembiayaanUpdateInput = {
@@ -384,7 +384,7 @@ export type JenisPembiayaanUpdateInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Dapems?: Prisma.DapemUpdateManyWithoutJenisPembiayaanNestedInput
   dataSimulasis?: Prisma.DataSimulasiUpdateManyWithoutJenisPembiayaanNestedInput
-  otsdefaults?: Prisma.OTSDefaultUpdateManyWithoutJenisPembiayaanNestedInput
+  Otsdefaults?: Prisma.OTSDefaultUpdateManyWithoutJenisPembiayaanNestedInput
 }
 
 export type JenisPembiayaanUncheckedUpdateInput = {
@@ -400,7 +400,7 @@ export type JenisPembiayaanUncheckedUpdateInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Dapems?: Prisma.DapemUncheckedUpdateManyWithoutJenisPembiayaanNestedInput
   dataSimulasis?: Prisma.DataSimulasiUncheckedUpdateManyWithoutJenisPembiayaanNestedInput
-  otsdefaults?: Prisma.OTSDefaultUncheckedUpdateManyWithoutJenisPembiayaanNestedInput
+  Otsdefaults?: Prisma.OTSDefaultUncheckedUpdateManyWithoutJenisPembiayaanNestedInput
 }
 
 export type JenisPembiayaanCreateManyInput = {
@@ -558,7 +558,7 @@ export type JenisPembiayaanCreateWithoutDapemsInput = {
   created_at?: Date | string
   updated_at?: Date | string
   dataSimulasis?: Prisma.DataSimulasiCreateNestedManyWithoutJenisPembiayaanInput
-  otsdefaults?: Prisma.OTSDefaultCreateNestedManyWithoutJenisPembiayaanInput
+  Otsdefaults?: Prisma.OTSDefaultCreateNestedManyWithoutJenisPembiayaanInput
 }
 
 export type JenisPembiayaanUncheckedCreateWithoutDapemsInput = {
@@ -573,7 +573,7 @@ export type JenisPembiayaanUncheckedCreateWithoutDapemsInput = {
   created_at?: Date | string
   updated_at?: Date | string
   dataSimulasis?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutJenisPembiayaanInput
-  otsdefaults?: Prisma.OTSDefaultUncheckedCreateNestedManyWithoutJenisPembiayaanInput
+  Otsdefaults?: Prisma.OTSDefaultUncheckedCreateNestedManyWithoutJenisPembiayaanInput
 }
 
 export type JenisPembiayaanCreateOrConnectWithoutDapemsInput = {
@@ -604,7 +604,7 @@ export type JenisPembiayaanUpdateWithoutDapemsInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dataSimulasis?: Prisma.DataSimulasiUpdateManyWithoutJenisPembiayaanNestedInput
-  otsdefaults?: Prisma.OTSDefaultUpdateManyWithoutJenisPembiayaanNestedInput
+  Otsdefaults?: Prisma.OTSDefaultUpdateManyWithoutJenisPembiayaanNestedInput
 }
 
 export type JenisPembiayaanUncheckedUpdateWithoutDapemsInput = {
@@ -619,7 +619,7 @@ export type JenisPembiayaanUncheckedUpdateWithoutDapemsInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dataSimulasis?: Prisma.DataSimulasiUncheckedUpdateManyWithoutJenisPembiayaanNestedInput
-  otsdefaults?: Prisma.OTSDefaultUncheckedUpdateManyWithoutJenisPembiayaanNestedInput
+  Otsdefaults?: Prisma.OTSDefaultUncheckedUpdateManyWithoutJenisPembiayaanNestedInput
 }
 
 export type JenisPembiayaanCreateWithoutDataSimulasisInput = {
@@ -634,7 +634,7 @@ export type JenisPembiayaanCreateWithoutDataSimulasisInput = {
   created_at?: Date | string
   updated_at?: Date | string
   Dapems?: Prisma.DapemCreateNestedManyWithoutJenisPembiayaanInput
-  otsdefaults?: Prisma.OTSDefaultCreateNestedManyWithoutJenisPembiayaanInput
+  Otsdefaults?: Prisma.OTSDefaultCreateNestedManyWithoutJenisPembiayaanInput
 }
 
 export type JenisPembiayaanUncheckedCreateWithoutDataSimulasisInput = {
@@ -649,7 +649,7 @@ export type JenisPembiayaanUncheckedCreateWithoutDataSimulasisInput = {
   created_at?: Date | string
   updated_at?: Date | string
   Dapems?: Prisma.DapemUncheckedCreateNestedManyWithoutJenisPembiayaanInput
-  otsdefaults?: Prisma.OTSDefaultUncheckedCreateNestedManyWithoutJenisPembiayaanInput
+  Otsdefaults?: Prisma.OTSDefaultUncheckedCreateNestedManyWithoutJenisPembiayaanInput
 }
 
 export type JenisPembiayaanCreateOrConnectWithoutDataSimulasisInput = {
@@ -680,7 +680,7 @@ export type JenisPembiayaanUpdateWithoutDataSimulasisInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Dapems?: Prisma.DapemUpdateManyWithoutJenisPembiayaanNestedInput
-  otsdefaults?: Prisma.OTSDefaultUpdateManyWithoutJenisPembiayaanNestedInput
+  Otsdefaults?: Prisma.OTSDefaultUpdateManyWithoutJenisPembiayaanNestedInput
 }
 
 export type JenisPembiayaanUncheckedUpdateWithoutDataSimulasisInput = {
@@ -695,7 +695,7 @@ export type JenisPembiayaanUncheckedUpdateWithoutDataSimulasisInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Dapems?: Prisma.DapemUncheckedUpdateManyWithoutJenisPembiayaanNestedInput
-  otsdefaults?: Prisma.OTSDefaultUncheckedUpdateManyWithoutJenisPembiayaanNestedInput
+  Otsdefaults?: Prisma.OTSDefaultUncheckedUpdateManyWithoutJenisPembiayaanNestedInput
 }
 
 export type JenisPembiayaanCreateWithoutOtsdefaultsInput = {
@@ -782,13 +782,13 @@ export type JenisPembiayaanUncheckedUpdateWithoutOtsdefaultsInput = {
 export type JenisPembiayaanCountOutputType = {
   Dapems: number
   dataSimulasis: number
-  otsdefaults: number
+  Otsdefaults: number
 }
 
 export type JenisPembiayaanCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Dapems?: boolean | JenisPembiayaanCountOutputTypeCountDapemsArgs
   dataSimulasis?: boolean | JenisPembiayaanCountOutputTypeCountDataSimulasisArgs
-  otsdefaults?: boolean | JenisPembiayaanCountOutputTypeCountOtsdefaultsArgs
+  Otsdefaults?: boolean | JenisPembiayaanCountOutputTypeCountOtsdefaultsArgs
 }
 
 /**
@@ -836,7 +836,7 @@ export type JenisPembiayaanSelect<ExtArgs extends runtime.Types.Extensions.Inter
   updated_at?: boolean
   Dapems?: boolean | Prisma.JenisPembiayaan$DapemsArgs<ExtArgs>
   dataSimulasis?: boolean | Prisma.JenisPembiayaan$dataSimulasisArgs<ExtArgs>
-  otsdefaults?: boolean | Prisma.JenisPembiayaan$otsdefaultsArgs<ExtArgs>
+  Otsdefaults?: boolean | Prisma.JenisPembiayaan$OtsdefaultsArgs<ExtArgs>
   _count?: boolean | Prisma.JenisPembiayaanCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["jenisPembiayaan"]>
 
@@ -859,7 +859,7 @@ export type JenisPembiayaanOmit<ExtArgs extends runtime.Types.Extensions.Interna
 export type JenisPembiayaanInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Dapems?: boolean | Prisma.JenisPembiayaan$DapemsArgs<ExtArgs>
   dataSimulasis?: boolean | Prisma.JenisPembiayaan$dataSimulasisArgs<ExtArgs>
-  otsdefaults?: boolean | Prisma.JenisPembiayaan$otsdefaultsArgs<ExtArgs>
+  Otsdefaults?: boolean | Prisma.JenisPembiayaan$OtsdefaultsArgs<ExtArgs>
   _count?: boolean | Prisma.JenisPembiayaanCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -868,7 +868,7 @@ export type $JenisPembiayaanPayload<ExtArgs extends runtime.Types.Extensions.Int
   objects: {
     Dapems: Prisma.$DapemPayload<ExtArgs>[]
     dataSimulasis: Prisma.$DataSimulasiPayload<ExtArgs>[]
-    otsdefaults: Prisma.$OTSDefaultPayload<ExtArgs>[]
+    Otsdefaults: Prisma.$OTSDefaultPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1223,7 +1223,7 @@ export interface Prisma__JenisPembiayaanClient<T, Null = never, ExtArgs extends 
   readonly [Symbol.toStringTag]: "PrismaPromise"
   Dapems<T extends Prisma.JenisPembiayaan$DapemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JenisPembiayaan$DapemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DapemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   dataSimulasis<T extends Prisma.JenisPembiayaan$dataSimulasisArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JenisPembiayaan$dataSimulasisArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DataSimulasiPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  otsdefaults<T extends Prisma.JenisPembiayaan$otsdefaultsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JenisPembiayaan$otsdefaultsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OTSDefaultPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  Otsdefaults<T extends Prisma.JenisPembiayaan$OtsdefaultsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JenisPembiayaan$OtsdefaultsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OTSDefaultPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1659,9 +1659,9 @@ export type JenisPembiayaan$dataSimulasisArgs<ExtArgs extends runtime.Types.Exte
 }
 
 /**
- * JenisPembiayaan.otsdefaults
+ * JenisPembiayaan.Otsdefaults
  */
-export type JenisPembiayaan$otsdefaultsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type JenisPembiayaan$OtsdefaultsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the OTSDefault
    */

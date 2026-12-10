@@ -225,9 +225,9 @@ model User {
   DataSimulasi    DataSimulasi[]
   Otsdata         OTSData[]
   Absences        Absence[]
-  // PayOffice       PayOffice?      @relation(fields: [payOfficeId], references: [id])
-  // payOfficeId     String?
-  // Debiturs        Debitur[]
+  PayOffice       PayOffice?      @relation(fields: [payOfficeId], references: [id])
+  payOfficeId     String?
+  Debiturs        Debitur[]
 
   @@index([status, fullname])
   @@index([status, cabangId, fullname])
@@ -273,6 +273,7 @@ model ProdukPembiayaan {
   min_plafond_fee     Int   @default(0)
   c_fee_coord_plafond Int   @default(0)
   c_fee_banpot        Float @default(0)
+  def_mutasi          Int   @default(0)
 
   status        Boolean        @default(true)
   created_at    DateTime       @default(now())
@@ -281,7 +282,7 @@ model ProdukPembiayaan {
   sumdanId      String
   Dapems        Dapem[]
   dataSimulasis DataSimulasi[]
-  otsdefaults   OTSDefault[]
+  Otsdefaults   OTSDefault[]
 
   @@index([status, name])
   @@index([status, sumdanId, name])
@@ -302,7 +303,7 @@ model JenisPembiayaan {
   updated_at      DateTime       @default(now())
   Dapems          Dapem[]
   dataSimulasis   DataSimulasi[]
-  otsdefaults     OTSDefault[]
+  Otsdefaults     OTSDefault[]
 
   @@index([status, name])
   @@map("jenispembiayaan")
@@ -350,8 +351,8 @@ model Debitur {
   PayOffice      PayOffice?  @relation(fields: [payOfficeId], references: [id])
   payOfficeId    String?
   Otsdetails     OTSDetail[]
-  // User           User?       @relation(fields: [userId], references: [id])
-  // userId         String?
+  User           User?       @relation(fields: [userId], references: [id])
+  userId         String?
 
   @@index([group_skep])
   @@index([payOfficeId])
@@ -609,7 +610,7 @@ model PayOffice {
   Debiturs       Debitur[]
   DataSimulasis  DataSimulasi[]
   Otsdefaults    OTSDefault[]
-  // Users          User[]
+  Users          User[]
 
   @@index([status, name, code])
   @@map("payoffice")
@@ -952,11 +953,11 @@ model OTSDetail {
   reset_date  DateTime   @default(now())
   reset_count Int        @default(0)
 
-  OTSData      OTSData @relation(fields: [oTSDataId], references: [id])
-  Debitur      Debitur @relation(fields: [debiturNopen], references: [nopen])
-  oTSDataId    String
-  debiturNopen String
-  // AbsenceDetails AbsenceDetail[]
+  OTSData        OTSData         @relation(fields: [oTSDataId], references: [id])
+  Debitur        Debitur         @relation(fields: [debiturNopen], references: [nopen])
+  oTSDataId      String
+  debiturNopen   String
+  AbsenceDetails AbsenceDetail[]
 
   @@index([ots_status])
   @@index([reset_date])
@@ -983,9 +984,9 @@ model AbsenceDetail {
   desc         String?      @db.Text
   file         String?
   files        Json         @default("[]")
-  // OTSDetail    OTSDetail?   @relation(fields: [oTSDetailId], references: [id])
 
-  Absence   Absence @relation(fields: [absenceId], references: [id])
-  absenceId String
-  // oTSDetailId String?
+  Absence     Absence    @relation(fields: [absenceId], references: [id])
+  absenceId   String
+  OTSDetail   OTSDetail? @relation(fields: [oTSDetailId], references: [id])
+  oTSDetailId String?
 }

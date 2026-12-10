@@ -105,6 +105,12 @@ export const POST = async (request: NextRequest) => {
   const { id, nip, password, AgentFronting, Sumdan, Role, Cabang, ...saved } =
     body;
   try {
+    if (!(await isActiveMitraPayOffice(saved.payOfficeId))) {
+      return NextResponse.json(
+        { status: 400, msg: "Kantor bayar mitra tidak valid atau tidak aktif." },
+        { status: 400 },
+      );
+    }
     const find = await prisma.user.findFirst({
       where: { username: saved.username },
     });
@@ -126,10 +132,13 @@ export const POST = async (request: NextRequest) => {
     });
   } catch (err) {
     console.log(err);
-    return NextResponse.json({
-      status: 500,
-      msg: "Gagal menyimpan data user. internal server error.",
-    });
+    return NextResponse.json(
+      {
+        status: 500,
+        msg: "Gagal menyimpan data user. internal server error.",
+      },
+      { status: 500 },
+    );
   }
 };
 
@@ -137,6 +146,12 @@ export const PUT = async (request: NextRequest) => {
   const body = await request.json();
   const { id, AgentFronting, Role, Sumdan, Cabang, ...updated } = body;
   try {
+    if (!(await isActiveMitraPayOffice(updated.payOfficeId))) {
+      return NextResponse.json(
+        { status: 400, msg: "Kantor bayar mitra tidak valid atau tidak aktif." },
+        { status: 400 },
+      );
+    }
     const find = await prisma.user.findFirst({ where: { id } });
 
     if (!find)
@@ -165,12 +180,27 @@ export const PUT = async (request: NextRequest) => {
     });
   } catch (err) {
     console.log(err);
-    return NextResponse.json({
-      status: 500,
-      msg: "Gagal memperbarui data user. internal server error.",
-    });
+    return NextResponse.json(
+      {
+        status: 500,
+        msg: "Gagal memperbarui data user. internal server error.",
+      },
+      { status: 500 },
+    );
   }
 };
+
+async function isActiveMitraPayOffice(payOfficeId: unknown) {
+  if (payOfficeId === undefined || payOfficeId === null || payOfficeId === "") {
+    return true;
+  }
+  if (typeof payOfficeId !== "string") return false;
+  const payOffice = await prisma.payOffice.findFirst({
+    where: { id: payOfficeId, status: true, mitra: true },
+    select: { id: true },
+  });
+  return Boolean(payOffice);
+}
 
 export const DELETE = async (request: NextRequest) => {
   const id = request.nextUrl.searchParams.get("id") || "";

@@ -46,6 +46,7 @@ type SimulationProduct = Pick<
   | "c_ned_ao"
   | "c_ned_kup"
   | "c_ned_coord"
+  | "def_mutasi"
 >;
 
 type SimulationSumdan = Pick<
@@ -84,6 +85,7 @@ export function calculateOtsSimulation({
   configuredProduct,
   takeoverAmount = 0,
   remainingSalary = 0,
+  feeBpp = 0,
 }: {
   birthdate: Date;
   simulationDate: Date;
@@ -93,6 +95,7 @@ export function calculateOtsSimulation({
   configuredProduct: SimulationProduct | null;
   takeoverAmount?: number;
   remainingSalary?: number;
+  feeBpp?: number;
 }) {
   const age = GetFullAge(birthdate, simulationDate);
   const eligibleProducts = (sumdan?.ProdukPembiayaans || []).filter(
@@ -140,20 +143,20 @@ export function calculateOtsSimulation({
           c_margin_sumdan: product.c_margin_sumdan,
           margin_type: product.margin_type,
           rounded: sumdan.rounded,
-          c_ned: sumdan.c_ned,
-          c_adm_sumdan: sumdan.c_adm_sumdan,
-          c_provisi_sumdan: sumdan.c_provisi_sumdan,
+          c_ned: product.c_ned,
+          c_adm_sumdan: product.c_adm_sumdan,
+          c_provisi_sumdan: product.c_provisi,
           c_insurance: product.c_insurance,
-          c_adm: sumdan.c_adm,
-          c_provisi: sumdan.c_provisi,
-          c_account_sumdan: sumdan.c_account_sumdan,
-          c_gov: sumdan.c_gov,
-          c_infomation: sumdan.c_information,
-          c_stamp: sumdan.c_stamps,
-          c_mutasi: jenis.c_mutasi,
-          c_fee_bpp: 0,
-          c_flagging: sumdan.c_flagging,
-          fee_banpot: sumdan.fee_banpot,
+          c_adm: product.c_adm,
+          c_provisi: 0,
+          c_account_sumdan: product.c_account,
+          c_gov: product.c_gov,
+          c_infomation: product.c_information,
+          c_stamp: 0,
+          c_mutasi: product.def_mutasi ? product.def_mutasi : jenis.c_mutasi,
+          c_fee_bpp: feeBpp,
+          c_flagging: 0,
+          fee_banpot: product.c_fee_banpot,
           c_takeover: takeoverAmount,
           c_blokir: jenis.c_blokir,
           c_fee_ao: product.c_fee_ao,

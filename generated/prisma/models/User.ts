@@ -70,6 +70,7 @@ export type UserMinAggregateOutputType = {
   cabangId: string | null
   sumdanId: string | null
   agentFrontingId: string | null
+  payOfficeId: string | null
 }
 
 export type UserMaxAggregateOutputType = {
@@ -100,6 +101,7 @@ export type UserMaxAggregateOutputType = {
   cabangId: string | null
   sumdanId: string | null
   agentFrontingId: string | null
+  payOfficeId: string | null
 }
 
 export type UserCountAggregateOutputType = {
@@ -131,6 +133,7 @@ export type UserCountAggregateOutputType = {
   cabangId: number
   sumdanId: number
   agentFrontingId: number
+  payOfficeId: number
   _all: number
 }
 
@@ -179,6 +182,7 @@ export type UserMinAggregateInputType = {
   cabangId?: true
   sumdanId?: true
   agentFrontingId?: true
+  payOfficeId?: true
 }
 
 export type UserMaxAggregateInputType = {
@@ -209,6 +213,7 @@ export type UserMaxAggregateInputType = {
   cabangId?: true
   sumdanId?: true
   agentFrontingId?: true
+  payOfficeId?: true
 }
 
 export type UserCountAggregateInputType = {
@@ -240,6 +245,7 @@ export type UserCountAggregateInputType = {
   cabangId?: true
   sumdanId?: true
   agentFrontingId?: true
+  payOfficeId?: true
   _all?: true
 }
 
@@ -358,6 +364,7 @@ export type UserGroupByOutputType = {
   cabangId: string
   sumdanId: string | null
   agentFrontingId: string | null
+  payOfficeId: string | null
   _count: UserCountAggregateOutputType | null
   _avg: UserAvgAggregateOutputType | null
   _sum: UserSumAggregateOutputType | null
@@ -412,6 +419,7 @@ export type UserWhereInput = {
   cabangId?: Prisma.StringFilter<"User"> | string
   sumdanId?: Prisma.StringNullableFilter<"User"> | string | null
   agentFrontingId?: Prisma.StringNullableFilter<"User"> | string | null
+  payOfficeId?: Prisma.StringNullableFilter<"User"> | string | null
   Role?: Prisma.XOR<Prisma.RoleScalarRelationFilter, Prisma.RoleWhereInput>
   Cabang?: Prisma.XOR<Prisma.CabangScalarRelationFilter, Prisma.CabangWhereInput>
   Sumdan?: Prisma.XOR<Prisma.SumdanNullableScalarRelationFilter, Prisma.SumdanWhereInput> | null
@@ -424,6 +432,8 @@ export type UserWhereInput = {
   DataSimulasi?: Prisma.DataSimulasiListRelationFilter
   Otsdata?: Prisma.OTSDataListRelationFilter
   Absences?: Prisma.AbsenceListRelationFilter
+  PayOffice?: Prisma.XOR<Prisma.PayOfficeNullableScalarRelationFilter, Prisma.PayOfficeWhereInput> | null
+  Debiturs?: Prisma.DebiturListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -455,6 +465,7 @@ export type UserOrderByWithRelationInput = {
   cabangId?: Prisma.SortOrder
   sumdanId?: Prisma.SortOrderInput | Prisma.SortOrder
   agentFrontingId?: Prisma.SortOrderInput | Prisma.SortOrder
+  payOfficeId?: Prisma.SortOrderInput | Prisma.SortOrder
   Role?: Prisma.RoleOrderByWithRelationInput
   Cabang?: Prisma.CabangOrderByWithRelationInput
   Sumdan?: Prisma.SumdanOrderByWithRelationInput
@@ -467,6 +478,8 @@ export type UserOrderByWithRelationInput = {
   DataSimulasi?: Prisma.DataSimulasiOrderByRelationAggregateInput
   Otsdata?: Prisma.OTSDataOrderByRelationAggregateInput
   Absences?: Prisma.AbsenceOrderByRelationAggregateInput
+  PayOffice?: Prisma.PayOfficeOrderByWithRelationInput
+  Debiturs?: Prisma.DebiturOrderByRelationAggregateInput
   _relevance?: Prisma.UserOrderByRelevanceInput
 }
 
@@ -502,6 +515,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   cabangId?: Prisma.StringFilter<"User"> | string
   sumdanId?: Prisma.StringNullableFilter<"User"> | string | null
   agentFrontingId?: Prisma.StringNullableFilter<"User"> | string | null
+  payOfficeId?: Prisma.StringNullableFilter<"User"> | string | null
   Role?: Prisma.XOR<Prisma.RoleScalarRelationFilter, Prisma.RoleWhereInput>
   Cabang?: Prisma.XOR<Prisma.CabangScalarRelationFilter, Prisma.CabangWhereInput>
   Sumdan?: Prisma.XOR<Prisma.SumdanNullableScalarRelationFilter, Prisma.SumdanWhereInput> | null
@@ -514,6 +528,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   DataSimulasi?: Prisma.DataSimulasiListRelationFilter
   Otsdata?: Prisma.OTSDataListRelationFilter
   Absences?: Prisma.AbsenceListRelationFilter
+  PayOffice?: Prisma.XOR<Prisma.PayOfficeNullableScalarRelationFilter, Prisma.PayOfficeWhereInput> | null
+  Debiturs?: Prisma.DebiturListRelationFilter
 }, "id" | "username">
 
 export type UserOrderByWithAggregationInput = {
@@ -545,6 +561,7 @@ export type UserOrderByWithAggregationInput = {
   cabangId?: Prisma.SortOrder
   sumdanId?: Prisma.SortOrderInput | Prisma.SortOrder
   agentFrontingId?: Prisma.SortOrderInput | Prisma.SortOrder
+  payOfficeId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
   _avg?: Prisma.UserAvgOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
@@ -584,6 +601,7 @@ export type UserScalarWhereWithAggregatesInput = {
   cabangId?: Prisma.StringWithAggregatesFilter<"User"> | string
   sumdanId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   agentFrontingId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  payOfficeId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
 }
 
 export type UserCreateInput = {
@@ -623,6 +641,8 @@ export type UserCreateInput = {
   DataSimulasi?: Prisma.DataSimulasiCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataCreateNestedManyWithoutUserInput
   Absences?: Prisma.AbsenceCreateNestedManyWithoutUserInput
+  PayOffice?: Prisma.PayOfficeCreateNestedOneWithoutUsersInput
+  Debiturs?: Prisma.DebiturCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -654,6 +674,7 @@ export type UserUncheckedCreateInput = {
   cabangId: string
   sumdanId?: string | null
   agentFrontingId?: string | null
+  payOfficeId?: string | null
   AOs?: Prisma.DapemUncheckedCreateNestedManyWithoutAOInput
   AOCabangs?: Prisma.DapemUncheckedCreateNestedManyWithoutAOCabangInput
   AOAreas?: Prisma.DapemUncheckedCreateNestedManyWithoutAOAreaInput
@@ -662,6 +683,7 @@ export type UserUncheckedCreateInput = {
   DataSimulasi?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataUncheckedCreateNestedManyWithoutUserInput
   Absences?: Prisma.AbsenceUncheckedCreateNestedManyWithoutUserInput
+  Debiturs?: Prisma.DebiturUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -701,6 +723,8 @@ export type UserUpdateInput = {
   DataSimulasi?: Prisma.DataSimulasiUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUpdateManyWithoutUserNestedInput
   Absences?: Prisma.AbsenceUpdateManyWithoutUserNestedInput
+  PayOffice?: Prisma.PayOfficeUpdateOneWithoutUsersNestedInput
+  Debiturs?: Prisma.DebiturUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -732,6 +756,7 @@ export type UserUncheckedUpdateInput = {
   cabangId?: Prisma.StringFieldUpdateOperationsInput | string
   sumdanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agentFrontingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payOfficeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   AOs?: Prisma.DapemUncheckedUpdateManyWithoutAONestedInput
   AOCabangs?: Prisma.DapemUncheckedUpdateManyWithoutAOCabangNestedInput
   AOAreas?: Prisma.DapemUncheckedUpdateManyWithoutAOAreaNestedInput
@@ -740,6 +765,7 @@ export type UserUncheckedUpdateInput = {
   DataSimulasi?: Prisma.DataSimulasiUncheckedUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUncheckedUpdateManyWithoutUserNestedInput
   Absences?: Prisma.AbsenceUncheckedUpdateManyWithoutUserNestedInput
+  Debiturs?: Prisma.DebiturUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -771,6 +797,7 @@ export type UserCreateManyInput = {
   cabangId: string
   sumdanId?: string | null
   agentFrontingId?: string | null
+  payOfficeId?: string | null
 }
 
 export type UserUpdateManyMutationInput = {
@@ -829,6 +856,7 @@ export type UserUncheckedUpdateManyInput = {
   cabangId?: Prisma.StringFieldUpdateOperationsInput | string
   sumdanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agentFrontingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payOfficeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UserListRelationFilter = {
@@ -876,6 +904,7 @@ export type UserCountOrderByAggregateInput = {
   cabangId?: Prisma.SortOrder
   sumdanId?: Prisma.SortOrder
   agentFrontingId?: Prisma.SortOrder
+  payOfficeId?: Prisma.SortOrder
 }
 
 export type UserAvgOrderByAggregateInput = {
@@ -914,6 +943,7 @@ export type UserMaxOrderByAggregateInput = {
   cabangId?: Prisma.SortOrder
   sumdanId?: Prisma.SortOrder
   agentFrontingId?: Prisma.SortOrder
+  payOfficeId?: Prisma.SortOrder
 }
 
 export type UserMinOrderByAggregateInput = {
@@ -944,6 +974,7 @@ export type UserMinOrderByAggregateInput = {
   cabangId?: Prisma.SortOrder
   sumdanId?: Prisma.SortOrder
   agentFrontingId?: Prisma.SortOrder
+  payOfficeId?: Prisma.SortOrder
 }
 
 export type UserSumOrderByAggregateInput = {
@@ -1090,6 +1121,22 @@ export type UserUncheckedUpdateManyWithoutCabangNestedInput = {
   deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
 }
 
+export type UserCreateNestedOneWithoutDebitursInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDebitursInput, Prisma.UserUncheckedCreateWithoutDebitursInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDebitursInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutDebitursNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDebitursInput, Prisma.UserUncheckedCreateWithoutDebitursInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDebitursInput
+  upsert?: Prisma.UserUpsertWithoutDebitursInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDebitursInput, Prisma.UserUpdateWithoutDebitursInput>, Prisma.UserUncheckedUpdateWithoutDebitursInput>
+}
+
 export type UserCreateNestedOneWithoutAOsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutAOsInput, Prisma.UserUncheckedCreateWithoutAOsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutAOsInput
@@ -1150,6 +1197,48 @@ export type UserUpdateOneRequiredWithoutDapemsNestedInput = {
   upsert?: Prisma.UserUpsertWithoutDapemsInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDapemsInput, Prisma.UserUpdateWithoutDapemsInput>, Prisma.UserUncheckedUpdateWithoutDapemsInput>
+}
+
+export type UserCreateNestedManyWithoutPayOfficeInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPayOfficeInput, Prisma.UserUncheckedCreateWithoutPayOfficeInput> | Prisma.UserCreateWithoutPayOfficeInput[] | Prisma.UserUncheckedCreateWithoutPayOfficeInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPayOfficeInput | Prisma.UserCreateOrConnectWithoutPayOfficeInput[]
+  createMany?: Prisma.UserCreateManyPayOfficeInputEnvelope
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+}
+
+export type UserUncheckedCreateNestedManyWithoutPayOfficeInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPayOfficeInput, Prisma.UserUncheckedCreateWithoutPayOfficeInput> | Prisma.UserCreateWithoutPayOfficeInput[] | Prisma.UserUncheckedCreateWithoutPayOfficeInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPayOfficeInput | Prisma.UserCreateOrConnectWithoutPayOfficeInput[]
+  createMany?: Prisma.UserCreateManyPayOfficeInputEnvelope
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+}
+
+export type UserUpdateManyWithoutPayOfficeNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPayOfficeInput, Prisma.UserUncheckedCreateWithoutPayOfficeInput> | Prisma.UserCreateWithoutPayOfficeInput[] | Prisma.UserUncheckedCreateWithoutPayOfficeInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPayOfficeInput | Prisma.UserCreateOrConnectWithoutPayOfficeInput[]
+  upsert?: Prisma.UserUpsertWithWhereUniqueWithoutPayOfficeInput | Prisma.UserUpsertWithWhereUniqueWithoutPayOfficeInput[]
+  createMany?: Prisma.UserCreateManyPayOfficeInputEnvelope
+  set?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  disconnect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  delete?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  update?: Prisma.UserUpdateWithWhereUniqueWithoutPayOfficeInput | Prisma.UserUpdateWithWhereUniqueWithoutPayOfficeInput[]
+  updateMany?: Prisma.UserUpdateManyWithWhereWithoutPayOfficeInput | Prisma.UserUpdateManyWithWhereWithoutPayOfficeInput[]
+  deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
+}
+
+export type UserUncheckedUpdateManyWithoutPayOfficeNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPayOfficeInput, Prisma.UserUncheckedCreateWithoutPayOfficeInput> | Prisma.UserCreateWithoutPayOfficeInput[] | Prisma.UserUncheckedCreateWithoutPayOfficeInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPayOfficeInput | Prisma.UserCreateOrConnectWithoutPayOfficeInput[]
+  upsert?: Prisma.UserUpsertWithWhereUniqueWithoutPayOfficeInput | Prisma.UserUpsertWithWhereUniqueWithoutPayOfficeInput[]
+  createMany?: Prisma.UserCreateManyPayOfficeInputEnvelope
+  set?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  disconnect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  delete?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  update?: Prisma.UserUpdateWithWhereUniqueWithoutPayOfficeInput | Prisma.UserUpdateWithWhereUniqueWithoutPayOfficeInput[]
+  updateMany?: Prisma.UserUpdateManyWithWhereWithoutPayOfficeInput | Prisma.UserUpdateManyWithWhereWithoutPayOfficeInput[]
+  deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
 }
 
 export type UserCreateNestedOneWithoutJournalDetailsInput = {
@@ -1288,6 +1377,8 @@ export type UserCreateWithoutRoleInput = {
   DataSimulasi?: Prisma.DataSimulasiCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataCreateNestedManyWithoutUserInput
   Absences?: Prisma.AbsenceCreateNestedManyWithoutUserInput
+  PayOffice?: Prisma.PayOfficeCreateNestedOneWithoutUsersInput
+  Debiturs?: Prisma.DebiturCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRoleInput = {
@@ -1318,6 +1409,7 @@ export type UserUncheckedCreateWithoutRoleInput = {
   cabangId: string
   sumdanId?: string | null
   agentFrontingId?: string | null
+  payOfficeId?: string | null
   AOs?: Prisma.DapemUncheckedCreateNestedManyWithoutAOInput
   AOCabangs?: Prisma.DapemUncheckedCreateNestedManyWithoutAOCabangInput
   AOAreas?: Prisma.DapemUncheckedCreateNestedManyWithoutAOAreaInput
@@ -1326,6 +1418,7 @@ export type UserUncheckedCreateWithoutRoleInput = {
   DataSimulasi?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataUncheckedCreateNestedManyWithoutUserInput
   Absences?: Prisma.AbsenceUncheckedCreateNestedManyWithoutUserInput
+  Debiturs?: Prisma.DebiturUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRoleInput = {
@@ -1386,6 +1479,7 @@ export type UserScalarWhereInput = {
   cabangId?: Prisma.StringFilter<"User"> | string
   sumdanId?: Prisma.StringNullableFilter<"User"> | string | null
   agentFrontingId?: Prisma.StringNullableFilter<"User"> | string | null
+  payOfficeId?: Prisma.StringNullableFilter<"User"> | string | null
 }
 
 export type UserCreateWithoutSumdanInput = {
@@ -1424,6 +1518,8 @@ export type UserCreateWithoutSumdanInput = {
   DataSimulasi?: Prisma.DataSimulasiCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataCreateNestedManyWithoutUserInput
   Absences?: Prisma.AbsenceCreateNestedManyWithoutUserInput
+  PayOffice?: Prisma.PayOfficeCreateNestedOneWithoutUsersInput
+  Debiturs?: Prisma.DebiturCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSumdanInput = {
@@ -1454,6 +1550,7 @@ export type UserUncheckedCreateWithoutSumdanInput = {
   roleId: string
   cabangId: string
   agentFrontingId?: string | null
+  payOfficeId?: string | null
   AOs?: Prisma.DapemUncheckedCreateNestedManyWithoutAOInput
   AOCabangs?: Prisma.DapemUncheckedCreateNestedManyWithoutAOCabangInput
   AOAreas?: Prisma.DapemUncheckedCreateNestedManyWithoutAOAreaInput
@@ -1462,6 +1559,7 @@ export type UserUncheckedCreateWithoutSumdanInput = {
   DataSimulasi?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataUncheckedCreateNestedManyWithoutUserInput
   Absences?: Prisma.AbsenceUncheckedCreateNestedManyWithoutUserInput
+  Debiturs?: Prisma.DebiturUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSumdanInput = {
@@ -1526,6 +1624,8 @@ export type UserCreateWithoutCabangInput = {
   DataSimulasi?: Prisma.DataSimulasiCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataCreateNestedManyWithoutUserInput
   Absences?: Prisma.AbsenceCreateNestedManyWithoutUserInput
+  PayOffice?: Prisma.PayOfficeCreateNestedOneWithoutUsersInput
+  Debiturs?: Prisma.DebiturCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCabangInput = {
@@ -1556,6 +1656,7 @@ export type UserUncheckedCreateWithoutCabangInput = {
   roleId: string
   sumdanId?: string | null
   agentFrontingId?: string | null
+  payOfficeId?: string | null
   AOs?: Prisma.DapemUncheckedCreateNestedManyWithoutAOInput
   AOCabangs?: Prisma.DapemUncheckedCreateNestedManyWithoutAOCabangInput
   AOAreas?: Prisma.DapemUncheckedCreateNestedManyWithoutAOAreaInput
@@ -1564,6 +1665,7 @@ export type UserUncheckedCreateWithoutCabangInput = {
   DataSimulasi?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataUncheckedCreateNestedManyWithoutUserInput
   Absences?: Prisma.AbsenceUncheckedCreateNestedManyWithoutUserInput
+  Debiturs?: Prisma.DebiturUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCabangInput = {
@@ -1590,6 +1692,182 @@ export type UserUpdateWithWhereUniqueWithoutCabangInput = {
 export type UserUpdateManyWithWhereWithoutCabangInput = {
   where: Prisma.UserScalarWhereInput
   data: Prisma.XOR<Prisma.UserUpdateManyMutationInput, Prisma.UserUncheckedUpdateManyWithoutCabangInput>
+}
+
+export type UserCreateWithoutDebitursInput = {
+  id?: string
+  nip?: string | null
+  fullname: string
+  username: string
+  password: string
+  email?: string | null
+  phone?: string | null
+  target?: number
+  position?: string | null
+  pkwt_status?: string | null
+  start_pkwt?: Date | string | null
+  end_pkwt?: Date | string | null
+  nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
+  status?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string
+  Role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  Cabang: Prisma.CabangCreateNestedOneWithoutUsersInput
+  Sumdan?: Prisma.SumdanCreateNestedOneWithoutUsersInput
+  AgentFronting?: Prisma.AgentFrontingCreateNestedOneWithoutUsersInput
+  AOs?: Prisma.DapemCreateNestedManyWithoutAOInput
+  AOCabangs?: Prisma.DapemCreateNestedManyWithoutAOCabangInput
+  AOAreas?: Prisma.DapemCreateNestedManyWithoutAOAreaInput
+  Dapems?: Prisma.DapemCreateNestedManyWithoutUserInput
+  JournalDetails?: Prisma.JournalDetailCreateNestedManyWithoutUserInput
+  DataSimulasi?: Prisma.DataSimulasiCreateNestedManyWithoutUserInput
+  Otsdata?: Prisma.OTSDataCreateNestedManyWithoutUserInput
+  Absences?: Prisma.AbsenceCreateNestedManyWithoutUserInput
+  PayOffice?: Prisma.PayOfficeCreateNestedOneWithoutUsersInput
+}
+
+export type UserUncheckedCreateWithoutDebitursInput = {
+  id?: string
+  nip?: string | null
+  fullname: string
+  username: string
+  password: string
+  email?: string | null
+  phone?: string | null
+  target?: number
+  position?: string | null
+  pkwt_status?: string | null
+  start_pkwt?: Date | string | null
+  end_pkwt?: Date | string | null
+  nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
+  status?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string
+  roleId: string
+  cabangId: string
+  sumdanId?: string | null
+  agentFrontingId?: string | null
+  payOfficeId?: string | null
+  AOs?: Prisma.DapemUncheckedCreateNestedManyWithoutAOInput
+  AOCabangs?: Prisma.DapemUncheckedCreateNestedManyWithoutAOCabangInput
+  AOAreas?: Prisma.DapemUncheckedCreateNestedManyWithoutAOAreaInput
+  Dapems?: Prisma.DapemUncheckedCreateNestedManyWithoutUserInput
+  JournalDetails?: Prisma.JournalDetailUncheckedCreateNestedManyWithoutUserInput
+  DataSimulasi?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutUserInput
+  Otsdata?: Prisma.OTSDataUncheckedCreateNestedManyWithoutUserInput
+  Absences?: Prisma.AbsenceUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutDebitursInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutDebitursInput, Prisma.UserUncheckedCreateWithoutDebitursInput>
+}
+
+export type UserUpsertWithoutDebitursInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDebitursInput, Prisma.UserUncheckedUpdateWithoutDebitursInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDebitursInput, Prisma.UserUncheckedCreateWithoutDebitursInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutDebitursInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDebitursInput, Prisma.UserUncheckedUpdateWithoutDebitursInput>
+}
+
+export type UserUpdateWithoutDebitursInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nip?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullname?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  target?: Prisma.IntFieldUpdateOperationsInput | number
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pkwt_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  Cabang?: Prisma.CabangUpdateOneRequiredWithoutUsersNestedInput
+  Sumdan?: Prisma.SumdanUpdateOneWithoutUsersNestedInput
+  AgentFronting?: Prisma.AgentFrontingUpdateOneWithoutUsersNestedInput
+  AOs?: Prisma.DapemUpdateManyWithoutAONestedInput
+  AOCabangs?: Prisma.DapemUpdateManyWithoutAOCabangNestedInput
+  AOAreas?: Prisma.DapemUpdateManyWithoutAOAreaNestedInput
+  Dapems?: Prisma.DapemUpdateManyWithoutUserNestedInput
+  JournalDetails?: Prisma.JournalDetailUpdateManyWithoutUserNestedInput
+  DataSimulasi?: Prisma.DataSimulasiUpdateManyWithoutUserNestedInput
+  Otsdata?: Prisma.OTSDataUpdateManyWithoutUserNestedInput
+  Absences?: Prisma.AbsenceUpdateManyWithoutUserNestedInput
+  PayOffice?: Prisma.PayOfficeUpdateOneWithoutUsersNestedInput
+}
+
+export type UserUncheckedUpdateWithoutDebitursInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nip?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullname?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  target?: Prisma.IntFieldUpdateOperationsInput | number
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pkwt_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roleId?: Prisma.StringFieldUpdateOperationsInput | string
+  cabangId?: Prisma.StringFieldUpdateOperationsInput | string
+  sumdanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agentFrontingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payOfficeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  AOs?: Prisma.DapemUncheckedUpdateManyWithoutAONestedInput
+  AOCabangs?: Prisma.DapemUncheckedUpdateManyWithoutAOCabangNestedInput
+  AOAreas?: Prisma.DapemUncheckedUpdateManyWithoutAOAreaNestedInput
+  Dapems?: Prisma.DapemUncheckedUpdateManyWithoutUserNestedInput
+  JournalDetails?: Prisma.JournalDetailUncheckedUpdateManyWithoutUserNestedInput
+  DataSimulasi?: Prisma.DataSimulasiUncheckedUpdateManyWithoutUserNestedInput
+  Otsdata?: Prisma.OTSDataUncheckedUpdateManyWithoutUserNestedInput
+  Absences?: Prisma.AbsenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAOsInput = {
@@ -1628,6 +1906,8 @@ export type UserCreateWithoutAOsInput = {
   DataSimulasi?: Prisma.DataSimulasiCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataCreateNestedManyWithoutUserInput
   Absences?: Prisma.AbsenceCreateNestedManyWithoutUserInput
+  PayOffice?: Prisma.PayOfficeCreateNestedOneWithoutUsersInput
+  Debiturs?: Prisma.DebiturCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAOsInput = {
@@ -1659,6 +1939,7 @@ export type UserUncheckedCreateWithoutAOsInput = {
   cabangId: string
   sumdanId?: string | null
   agentFrontingId?: string | null
+  payOfficeId?: string | null
   AOCabangs?: Prisma.DapemUncheckedCreateNestedManyWithoutAOCabangInput
   AOAreas?: Prisma.DapemUncheckedCreateNestedManyWithoutAOAreaInput
   Dapems?: Prisma.DapemUncheckedCreateNestedManyWithoutUserInput
@@ -1666,6 +1947,7 @@ export type UserUncheckedCreateWithoutAOsInput = {
   DataSimulasi?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataUncheckedCreateNestedManyWithoutUserInput
   Absences?: Prisma.AbsenceUncheckedCreateNestedManyWithoutUserInput
+  Debiturs?: Prisma.DebiturUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAOsInput = {
@@ -1709,6 +1991,8 @@ export type UserCreateWithoutAOCabangsInput = {
   DataSimulasi?: Prisma.DataSimulasiCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataCreateNestedManyWithoutUserInput
   Absences?: Prisma.AbsenceCreateNestedManyWithoutUserInput
+  PayOffice?: Prisma.PayOfficeCreateNestedOneWithoutUsersInput
+  Debiturs?: Prisma.DebiturCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAOCabangsInput = {
@@ -1740,6 +2024,7 @@ export type UserUncheckedCreateWithoutAOCabangsInput = {
   cabangId: string
   sumdanId?: string | null
   agentFrontingId?: string | null
+  payOfficeId?: string | null
   AOs?: Prisma.DapemUncheckedCreateNestedManyWithoutAOInput
   AOAreas?: Prisma.DapemUncheckedCreateNestedManyWithoutAOAreaInput
   Dapems?: Prisma.DapemUncheckedCreateNestedManyWithoutUserInput
@@ -1747,6 +2032,7 @@ export type UserUncheckedCreateWithoutAOCabangsInput = {
   DataSimulasi?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataUncheckedCreateNestedManyWithoutUserInput
   Absences?: Prisma.AbsenceUncheckedCreateNestedManyWithoutUserInput
+  Debiturs?: Prisma.DebiturUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAOCabangsInput = {
@@ -1790,6 +2076,8 @@ export type UserCreateWithoutAOAreasInput = {
   DataSimulasi?: Prisma.DataSimulasiCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataCreateNestedManyWithoutUserInput
   Absences?: Prisma.AbsenceCreateNestedManyWithoutUserInput
+  PayOffice?: Prisma.PayOfficeCreateNestedOneWithoutUsersInput
+  Debiturs?: Prisma.DebiturCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAOAreasInput = {
@@ -1821,6 +2109,7 @@ export type UserUncheckedCreateWithoutAOAreasInput = {
   cabangId: string
   sumdanId?: string | null
   agentFrontingId?: string | null
+  payOfficeId?: string | null
   AOs?: Prisma.DapemUncheckedCreateNestedManyWithoutAOInput
   AOCabangs?: Prisma.DapemUncheckedCreateNestedManyWithoutAOCabangInput
   Dapems?: Prisma.DapemUncheckedCreateNestedManyWithoutUserInput
@@ -1828,6 +2117,7 @@ export type UserUncheckedCreateWithoutAOAreasInput = {
   DataSimulasi?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataUncheckedCreateNestedManyWithoutUserInput
   Absences?: Prisma.AbsenceUncheckedCreateNestedManyWithoutUserInput
+  Debiturs?: Prisma.DebiturUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAOAreasInput = {
@@ -1871,6 +2161,8 @@ export type UserCreateWithoutDapemsInput = {
   DataSimulasi?: Prisma.DataSimulasiCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataCreateNestedManyWithoutUserInput
   Absences?: Prisma.AbsenceCreateNestedManyWithoutUserInput
+  PayOffice?: Prisma.PayOfficeCreateNestedOneWithoutUsersInput
+  Debiturs?: Prisma.DebiturCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutDapemsInput = {
@@ -1902,6 +2194,7 @@ export type UserUncheckedCreateWithoutDapemsInput = {
   cabangId: string
   sumdanId?: string | null
   agentFrontingId?: string | null
+  payOfficeId?: string | null
   AOs?: Prisma.DapemUncheckedCreateNestedManyWithoutAOInput
   AOCabangs?: Prisma.DapemUncheckedCreateNestedManyWithoutAOCabangInput
   AOAreas?: Prisma.DapemUncheckedCreateNestedManyWithoutAOAreaInput
@@ -1909,6 +2202,7 @@ export type UserUncheckedCreateWithoutDapemsInput = {
   DataSimulasi?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataUncheckedCreateNestedManyWithoutUserInput
   Absences?: Prisma.AbsenceUncheckedCreateNestedManyWithoutUserInput
+  Debiturs?: Prisma.DebiturUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutDapemsInput = {
@@ -1963,6 +2257,8 @@ export type UserUpdateWithoutAOsInput = {
   DataSimulasi?: Prisma.DataSimulasiUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUpdateManyWithoutUserNestedInput
   Absences?: Prisma.AbsenceUpdateManyWithoutUserNestedInput
+  PayOffice?: Prisma.PayOfficeUpdateOneWithoutUsersNestedInput
+  Debiturs?: Prisma.DebiturUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAOsInput = {
@@ -1994,6 +2290,7 @@ export type UserUncheckedUpdateWithoutAOsInput = {
   cabangId?: Prisma.StringFieldUpdateOperationsInput | string
   sumdanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agentFrontingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payOfficeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   AOCabangs?: Prisma.DapemUncheckedUpdateManyWithoutAOCabangNestedInput
   AOAreas?: Prisma.DapemUncheckedUpdateManyWithoutAOAreaNestedInput
   Dapems?: Prisma.DapemUncheckedUpdateManyWithoutUserNestedInput
@@ -2001,6 +2298,7 @@ export type UserUncheckedUpdateWithoutAOsInput = {
   DataSimulasi?: Prisma.DataSimulasiUncheckedUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUncheckedUpdateManyWithoutUserNestedInput
   Absences?: Prisma.AbsenceUncheckedUpdateManyWithoutUserNestedInput
+  Debiturs?: Prisma.DebiturUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutAOCabangsInput = {
@@ -2050,6 +2348,8 @@ export type UserUpdateWithoutAOCabangsInput = {
   DataSimulasi?: Prisma.DataSimulasiUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUpdateManyWithoutUserNestedInput
   Absences?: Prisma.AbsenceUpdateManyWithoutUserNestedInput
+  PayOffice?: Prisma.PayOfficeUpdateOneWithoutUsersNestedInput
+  Debiturs?: Prisma.DebiturUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAOCabangsInput = {
@@ -2081,6 +2381,7 @@ export type UserUncheckedUpdateWithoutAOCabangsInput = {
   cabangId?: Prisma.StringFieldUpdateOperationsInput | string
   sumdanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agentFrontingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payOfficeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   AOs?: Prisma.DapemUncheckedUpdateManyWithoutAONestedInput
   AOAreas?: Prisma.DapemUncheckedUpdateManyWithoutAOAreaNestedInput
   Dapems?: Prisma.DapemUncheckedUpdateManyWithoutUserNestedInput
@@ -2088,6 +2389,7 @@ export type UserUncheckedUpdateWithoutAOCabangsInput = {
   DataSimulasi?: Prisma.DataSimulasiUncheckedUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUncheckedUpdateManyWithoutUserNestedInput
   Absences?: Prisma.AbsenceUncheckedUpdateManyWithoutUserNestedInput
+  Debiturs?: Prisma.DebiturUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutAOAreasInput = {
@@ -2137,6 +2439,8 @@ export type UserUpdateWithoutAOAreasInput = {
   DataSimulasi?: Prisma.DataSimulasiUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUpdateManyWithoutUserNestedInput
   Absences?: Prisma.AbsenceUpdateManyWithoutUserNestedInput
+  PayOffice?: Prisma.PayOfficeUpdateOneWithoutUsersNestedInput
+  Debiturs?: Prisma.DebiturUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAOAreasInput = {
@@ -2168,6 +2472,7 @@ export type UserUncheckedUpdateWithoutAOAreasInput = {
   cabangId?: Prisma.StringFieldUpdateOperationsInput | string
   sumdanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agentFrontingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payOfficeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   AOs?: Prisma.DapemUncheckedUpdateManyWithoutAONestedInput
   AOCabangs?: Prisma.DapemUncheckedUpdateManyWithoutAOCabangNestedInput
   Dapems?: Prisma.DapemUncheckedUpdateManyWithoutUserNestedInput
@@ -2175,6 +2480,7 @@ export type UserUncheckedUpdateWithoutAOAreasInput = {
   DataSimulasi?: Prisma.DataSimulasiUncheckedUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUncheckedUpdateManyWithoutUserNestedInput
   Absences?: Prisma.AbsenceUncheckedUpdateManyWithoutUserNestedInput
+  Debiturs?: Prisma.DebiturUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutDapemsInput = {
@@ -2224,6 +2530,8 @@ export type UserUpdateWithoutDapemsInput = {
   DataSimulasi?: Prisma.DataSimulasiUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUpdateManyWithoutUserNestedInput
   Absences?: Prisma.AbsenceUpdateManyWithoutUserNestedInput
+  PayOffice?: Prisma.PayOfficeUpdateOneWithoutUsersNestedInput
+  Debiturs?: Prisma.DebiturUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDapemsInput = {
@@ -2255,6 +2563,7 @@ export type UserUncheckedUpdateWithoutDapemsInput = {
   cabangId?: Prisma.StringFieldUpdateOperationsInput | string
   sumdanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agentFrontingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payOfficeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   AOs?: Prisma.DapemUncheckedUpdateManyWithoutAONestedInput
   AOCabangs?: Prisma.DapemUncheckedUpdateManyWithoutAOCabangNestedInput
   AOAreas?: Prisma.DapemUncheckedUpdateManyWithoutAOAreaNestedInput
@@ -2262,6 +2571,113 @@ export type UserUncheckedUpdateWithoutDapemsInput = {
   DataSimulasi?: Prisma.DataSimulasiUncheckedUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUncheckedUpdateManyWithoutUserNestedInput
   Absences?: Prisma.AbsenceUncheckedUpdateManyWithoutUserNestedInput
+  Debiturs?: Prisma.DebiturUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutPayOfficeInput = {
+  id?: string
+  nip?: string | null
+  fullname: string
+  username: string
+  password: string
+  email?: string | null
+  phone?: string | null
+  target?: number
+  position?: string | null
+  pkwt_status?: string | null
+  start_pkwt?: Date | string | null
+  end_pkwt?: Date | string | null
+  nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
+  status?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string
+  Role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  Cabang: Prisma.CabangCreateNestedOneWithoutUsersInput
+  Sumdan?: Prisma.SumdanCreateNestedOneWithoutUsersInput
+  AgentFronting?: Prisma.AgentFrontingCreateNestedOneWithoutUsersInput
+  AOs?: Prisma.DapemCreateNestedManyWithoutAOInput
+  AOCabangs?: Prisma.DapemCreateNestedManyWithoutAOCabangInput
+  AOAreas?: Prisma.DapemCreateNestedManyWithoutAOAreaInput
+  Dapems?: Prisma.DapemCreateNestedManyWithoutUserInput
+  JournalDetails?: Prisma.JournalDetailCreateNestedManyWithoutUserInput
+  DataSimulasi?: Prisma.DataSimulasiCreateNestedManyWithoutUserInput
+  Otsdata?: Prisma.OTSDataCreateNestedManyWithoutUserInput
+  Absences?: Prisma.AbsenceCreateNestedManyWithoutUserInput
+  Debiturs?: Prisma.DebiturCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutPayOfficeInput = {
+  id?: string
+  nip?: string | null
+  fullname: string
+  username: string
+  password: string
+  email?: string | null
+  phone?: string | null
+  target?: number
+  position?: string | null
+  pkwt_status?: string | null
+  start_pkwt?: Date | string | null
+  end_pkwt?: Date | string | null
+  nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
+  status?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string
+  roleId: string
+  cabangId: string
+  sumdanId?: string | null
+  agentFrontingId?: string | null
+  AOs?: Prisma.DapemUncheckedCreateNestedManyWithoutAOInput
+  AOCabangs?: Prisma.DapemUncheckedCreateNestedManyWithoutAOCabangInput
+  AOAreas?: Prisma.DapemUncheckedCreateNestedManyWithoutAOAreaInput
+  Dapems?: Prisma.DapemUncheckedCreateNestedManyWithoutUserInput
+  JournalDetails?: Prisma.JournalDetailUncheckedCreateNestedManyWithoutUserInput
+  DataSimulasi?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutUserInput
+  Otsdata?: Prisma.OTSDataUncheckedCreateNestedManyWithoutUserInput
+  Absences?: Prisma.AbsenceUncheckedCreateNestedManyWithoutUserInput
+  Debiturs?: Prisma.DebiturUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutPayOfficeInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPayOfficeInput, Prisma.UserUncheckedCreateWithoutPayOfficeInput>
+}
+
+export type UserCreateManyPayOfficeInputEnvelope = {
+  data: Prisma.UserCreateManyPayOfficeInput | Prisma.UserCreateManyPayOfficeInput[]
+  skipDuplicates?: boolean
+}
+
+export type UserUpsertWithWhereUniqueWithoutPayOfficeInput = {
+  where: Prisma.UserWhereUniqueInput
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPayOfficeInput, Prisma.UserUncheckedUpdateWithoutPayOfficeInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPayOfficeInput, Prisma.UserUncheckedCreateWithoutPayOfficeInput>
+}
+
+export type UserUpdateWithWhereUniqueWithoutPayOfficeInput = {
+  where: Prisma.UserWhereUniqueInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPayOfficeInput, Prisma.UserUncheckedUpdateWithoutPayOfficeInput>
+}
+
+export type UserUpdateManyWithWhereWithoutPayOfficeInput = {
+  where: Prisma.UserScalarWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateManyMutationInput, Prisma.UserUncheckedUpdateManyWithoutPayOfficeInput>
 }
 
 export type UserCreateWithoutJournalDetailsInput = {
@@ -2300,6 +2716,8 @@ export type UserCreateWithoutJournalDetailsInput = {
   DataSimulasi?: Prisma.DataSimulasiCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataCreateNestedManyWithoutUserInput
   Absences?: Prisma.AbsenceCreateNestedManyWithoutUserInput
+  PayOffice?: Prisma.PayOfficeCreateNestedOneWithoutUsersInput
+  Debiturs?: Prisma.DebiturCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutJournalDetailsInput = {
@@ -2331,6 +2749,7 @@ export type UserUncheckedCreateWithoutJournalDetailsInput = {
   cabangId: string
   sumdanId?: string | null
   agentFrontingId?: string | null
+  payOfficeId?: string | null
   AOs?: Prisma.DapemUncheckedCreateNestedManyWithoutAOInput
   AOCabangs?: Prisma.DapemUncheckedCreateNestedManyWithoutAOCabangInput
   AOAreas?: Prisma.DapemUncheckedCreateNestedManyWithoutAOAreaInput
@@ -2338,6 +2757,7 @@ export type UserUncheckedCreateWithoutJournalDetailsInput = {
   DataSimulasi?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataUncheckedCreateNestedManyWithoutUserInput
   Absences?: Prisma.AbsenceUncheckedCreateNestedManyWithoutUserInput
+  Debiturs?: Prisma.DebiturUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutJournalDetailsInput = {
@@ -2392,6 +2812,8 @@ export type UserUpdateWithoutJournalDetailsInput = {
   DataSimulasi?: Prisma.DataSimulasiUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUpdateManyWithoutUserNestedInput
   Absences?: Prisma.AbsenceUpdateManyWithoutUserNestedInput
+  PayOffice?: Prisma.PayOfficeUpdateOneWithoutUsersNestedInput
+  Debiturs?: Prisma.DebiturUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutJournalDetailsInput = {
@@ -2423,6 +2845,7 @@ export type UserUncheckedUpdateWithoutJournalDetailsInput = {
   cabangId?: Prisma.StringFieldUpdateOperationsInput | string
   sumdanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agentFrontingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payOfficeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   AOs?: Prisma.DapemUncheckedUpdateManyWithoutAONestedInput
   AOCabangs?: Prisma.DapemUncheckedUpdateManyWithoutAOCabangNestedInput
   AOAreas?: Prisma.DapemUncheckedUpdateManyWithoutAOAreaNestedInput
@@ -2430,6 +2853,7 @@ export type UserUncheckedUpdateWithoutJournalDetailsInput = {
   DataSimulasi?: Prisma.DataSimulasiUncheckedUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUncheckedUpdateManyWithoutUserNestedInput
   Absences?: Prisma.AbsenceUncheckedUpdateManyWithoutUserNestedInput
+  Debiturs?: Prisma.DebiturUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAgentFrontingInput = {
@@ -2468,6 +2892,8 @@ export type UserCreateWithoutAgentFrontingInput = {
   DataSimulasi?: Prisma.DataSimulasiCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataCreateNestedManyWithoutUserInput
   Absences?: Prisma.AbsenceCreateNestedManyWithoutUserInput
+  PayOffice?: Prisma.PayOfficeCreateNestedOneWithoutUsersInput
+  Debiturs?: Prisma.DebiturCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAgentFrontingInput = {
@@ -2498,6 +2924,7 @@ export type UserUncheckedCreateWithoutAgentFrontingInput = {
   roleId: string
   cabangId: string
   sumdanId?: string | null
+  payOfficeId?: string | null
   AOs?: Prisma.DapemUncheckedCreateNestedManyWithoutAOInput
   AOCabangs?: Prisma.DapemUncheckedCreateNestedManyWithoutAOCabangInput
   AOAreas?: Prisma.DapemUncheckedCreateNestedManyWithoutAOAreaInput
@@ -2506,6 +2933,7 @@ export type UserUncheckedCreateWithoutAgentFrontingInput = {
   DataSimulasi?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataUncheckedCreateNestedManyWithoutUserInput
   Absences?: Prisma.AbsenceUncheckedCreateNestedManyWithoutUserInput
+  Debiturs?: Prisma.DebiturUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAgentFrontingInput = {
@@ -2570,6 +2998,8 @@ export type UserCreateWithoutDataSimulasiInput = {
   JournalDetails?: Prisma.JournalDetailCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataCreateNestedManyWithoutUserInput
   Absences?: Prisma.AbsenceCreateNestedManyWithoutUserInput
+  PayOffice?: Prisma.PayOfficeCreateNestedOneWithoutUsersInput
+  Debiturs?: Prisma.DebiturCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutDataSimulasiInput = {
@@ -2601,6 +3031,7 @@ export type UserUncheckedCreateWithoutDataSimulasiInput = {
   cabangId: string
   sumdanId?: string | null
   agentFrontingId?: string | null
+  payOfficeId?: string | null
   AOs?: Prisma.DapemUncheckedCreateNestedManyWithoutAOInput
   AOCabangs?: Prisma.DapemUncheckedCreateNestedManyWithoutAOCabangInput
   AOAreas?: Prisma.DapemUncheckedCreateNestedManyWithoutAOAreaInput
@@ -2608,6 +3039,7 @@ export type UserUncheckedCreateWithoutDataSimulasiInput = {
   JournalDetails?: Prisma.JournalDetailUncheckedCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataUncheckedCreateNestedManyWithoutUserInput
   Absences?: Prisma.AbsenceUncheckedCreateNestedManyWithoutUserInput
+  Debiturs?: Prisma.DebiturUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutDataSimulasiInput = {
@@ -2662,6 +3094,8 @@ export type UserUpdateWithoutDataSimulasiInput = {
   JournalDetails?: Prisma.JournalDetailUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUpdateManyWithoutUserNestedInput
   Absences?: Prisma.AbsenceUpdateManyWithoutUserNestedInput
+  PayOffice?: Prisma.PayOfficeUpdateOneWithoutUsersNestedInput
+  Debiturs?: Prisma.DebiturUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDataSimulasiInput = {
@@ -2693,6 +3127,7 @@ export type UserUncheckedUpdateWithoutDataSimulasiInput = {
   cabangId?: Prisma.StringFieldUpdateOperationsInput | string
   sumdanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agentFrontingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payOfficeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   AOs?: Prisma.DapemUncheckedUpdateManyWithoutAONestedInput
   AOCabangs?: Prisma.DapemUncheckedUpdateManyWithoutAOCabangNestedInput
   AOAreas?: Prisma.DapemUncheckedUpdateManyWithoutAOAreaNestedInput
@@ -2700,6 +3135,7 @@ export type UserUncheckedUpdateWithoutDataSimulasiInput = {
   JournalDetails?: Prisma.JournalDetailUncheckedUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUncheckedUpdateManyWithoutUserNestedInput
   Absences?: Prisma.AbsenceUncheckedUpdateManyWithoutUserNestedInput
+  Debiturs?: Prisma.DebiturUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutOtsdataInput = {
@@ -2738,6 +3174,8 @@ export type UserCreateWithoutOtsdataInput = {
   JournalDetails?: Prisma.JournalDetailCreateNestedManyWithoutUserInput
   DataSimulasi?: Prisma.DataSimulasiCreateNestedManyWithoutUserInput
   Absences?: Prisma.AbsenceCreateNestedManyWithoutUserInput
+  PayOffice?: Prisma.PayOfficeCreateNestedOneWithoutUsersInput
+  Debiturs?: Prisma.DebiturCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutOtsdataInput = {
@@ -2769,6 +3207,7 @@ export type UserUncheckedCreateWithoutOtsdataInput = {
   cabangId: string
   sumdanId?: string | null
   agentFrontingId?: string | null
+  payOfficeId?: string | null
   AOs?: Prisma.DapemUncheckedCreateNestedManyWithoutAOInput
   AOCabangs?: Prisma.DapemUncheckedCreateNestedManyWithoutAOCabangInput
   AOAreas?: Prisma.DapemUncheckedCreateNestedManyWithoutAOAreaInput
@@ -2776,6 +3215,7 @@ export type UserUncheckedCreateWithoutOtsdataInput = {
   JournalDetails?: Prisma.JournalDetailUncheckedCreateNestedManyWithoutUserInput
   DataSimulasi?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutUserInput
   Absences?: Prisma.AbsenceUncheckedCreateNestedManyWithoutUserInput
+  Debiturs?: Prisma.DebiturUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutOtsdataInput = {
@@ -2830,6 +3270,8 @@ export type UserUpdateWithoutOtsdataInput = {
   JournalDetails?: Prisma.JournalDetailUpdateManyWithoutUserNestedInput
   DataSimulasi?: Prisma.DataSimulasiUpdateManyWithoutUserNestedInput
   Absences?: Prisma.AbsenceUpdateManyWithoutUserNestedInput
+  PayOffice?: Prisma.PayOfficeUpdateOneWithoutUsersNestedInput
+  Debiturs?: Prisma.DebiturUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOtsdataInput = {
@@ -2861,6 +3303,7 @@ export type UserUncheckedUpdateWithoutOtsdataInput = {
   cabangId?: Prisma.StringFieldUpdateOperationsInput | string
   sumdanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agentFrontingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payOfficeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   AOs?: Prisma.DapemUncheckedUpdateManyWithoutAONestedInput
   AOCabangs?: Prisma.DapemUncheckedUpdateManyWithoutAOCabangNestedInput
   AOAreas?: Prisma.DapemUncheckedUpdateManyWithoutAOAreaNestedInput
@@ -2868,6 +3311,7 @@ export type UserUncheckedUpdateWithoutOtsdataInput = {
   JournalDetails?: Prisma.JournalDetailUncheckedUpdateManyWithoutUserNestedInput
   DataSimulasi?: Prisma.DataSimulasiUncheckedUpdateManyWithoutUserNestedInput
   Absences?: Prisma.AbsenceUncheckedUpdateManyWithoutUserNestedInput
+  Debiturs?: Prisma.DebiturUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAbsencesInput = {
@@ -2906,6 +3350,8 @@ export type UserCreateWithoutAbsencesInput = {
   JournalDetails?: Prisma.JournalDetailCreateNestedManyWithoutUserInput
   DataSimulasi?: Prisma.DataSimulasiCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataCreateNestedManyWithoutUserInput
+  PayOffice?: Prisma.PayOfficeCreateNestedOneWithoutUsersInput
+  Debiturs?: Prisma.DebiturCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAbsencesInput = {
@@ -2937,6 +3383,7 @@ export type UserUncheckedCreateWithoutAbsencesInput = {
   cabangId: string
   sumdanId?: string | null
   agentFrontingId?: string | null
+  payOfficeId?: string | null
   AOs?: Prisma.DapemUncheckedCreateNestedManyWithoutAOInput
   AOCabangs?: Prisma.DapemUncheckedCreateNestedManyWithoutAOCabangInput
   AOAreas?: Prisma.DapemUncheckedCreateNestedManyWithoutAOAreaInput
@@ -2944,6 +3391,7 @@ export type UserUncheckedCreateWithoutAbsencesInput = {
   JournalDetails?: Prisma.JournalDetailUncheckedCreateNestedManyWithoutUserInput
   DataSimulasi?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutUserInput
   Otsdata?: Prisma.OTSDataUncheckedCreateNestedManyWithoutUserInput
+  Debiturs?: Prisma.DebiturUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAbsencesInput = {
@@ -2998,6 +3446,8 @@ export type UserUpdateWithoutAbsencesInput = {
   JournalDetails?: Prisma.JournalDetailUpdateManyWithoutUserNestedInput
   DataSimulasi?: Prisma.DataSimulasiUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUpdateManyWithoutUserNestedInput
+  PayOffice?: Prisma.PayOfficeUpdateOneWithoutUsersNestedInput
+  Debiturs?: Prisma.DebiturUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAbsencesInput = {
@@ -3029,6 +3479,7 @@ export type UserUncheckedUpdateWithoutAbsencesInput = {
   cabangId?: Prisma.StringFieldUpdateOperationsInput | string
   sumdanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agentFrontingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payOfficeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   AOs?: Prisma.DapemUncheckedUpdateManyWithoutAONestedInput
   AOCabangs?: Prisma.DapemUncheckedUpdateManyWithoutAOCabangNestedInput
   AOAreas?: Prisma.DapemUncheckedUpdateManyWithoutAOAreaNestedInput
@@ -3036,6 +3487,7 @@ export type UserUncheckedUpdateWithoutAbsencesInput = {
   JournalDetails?: Prisma.JournalDetailUncheckedUpdateManyWithoutUserNestedInput
   DataSimulasi?: Prisma.DataSimulasiUncheckedUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUncheckedUpdateManyWithoutUserNestedInput
+  Debiturs?: Prisma.DebiturUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyRoleInput = {
@@ -3066,6 +3518,7 @@ export type UserCreateManyRoleInput = {
   cabangId: string
   sumdanId?: string | null
   agentFrontingId?: string | null
+  payOfficeId?: string | null
 }
 
 export type UserUpdateWithoutRoleInput = {
@@ -3104,6 +3557,8 @@ export type UserUpdateWithoutRoleInput = {
   DataSimulasi?: Prisma.DataSimulasiUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUpdateManyWithoutUserNestedInput
   Absences?: Prisma.AbsenceUpdateManyWithoutUserNestedInput
+  PayOffice?: Prisma.PayOfficeUpdateOneWithoutUsersNestedInput
+  Debiturs?: Prisma.DebiturUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRoleInput = {
@@ -3134,6 +3589,7 @@ export type UserUncheckedUpdateWithoutRoleInput = {
   cabangId?: Prisma.StringFieldUpdateOperationsInput | string
   sumdanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agentFrontingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payOfficeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   AOs?: Prisma.DapemUncheckedUpdateManyWithoutAONestedInput
   AOCabangs?: Prisma.DapemUncheckedUpdateManyWithoutAOCabangNestedInput
   AOAreas?: Prisma.DapemUncheckedUpdateManyWithoutAOAreaNestedInput
@@ -3142,6 +3598,7 @@ export type UserUncheckedUpdateWithoutRoleInput = {
   DataSimulasi?: Prisma.DataSimulasiUncheckedUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUncheckedUpdateManyWithoutUserNestedInput
   Absences?: Prisma.AbsenceUncheckedUpdateManyWithoutUserNestedInput
+  Debiturs?: Prisma.DebiturUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutRoleInput = {
@@ -3172,6 +3629,7 @@ export type UserUncheckedUpdateManyWithoutRoleInput = {
   cabangId?: Prisma.StringFieldUpdateOperationsInput | string
   sumdanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agentFrontingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payOfficeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UserCreateManySumdanInput = {
@@ -3202,6 +3660,7 @@ export type UserCreateManySumdanInput = {
   roleId: string
   cabangId: string
   agentFrontingId?: string | null
+  payOfficeId?: string | null
 }
 
 export type UserUpdateWithoutSumdanInput = {
@@ -3240,6 +3699,8 @@ export type UserUpdateWithoutSumdanInput = {
   DataSimulasi?: Prisma.DataSimulasiUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUpdateManyWithoutUserNestedInput
   Absences?: Prisma.AbsenceUpdateManyWithoutUserNestedInput
+  PayOffice?: Prisma.PayOfficeUpdateOneWithoutUsersNestedInput
+  Debiturs?: Prisma.DebiturUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSumdanInput = {
@@ -3270,6 +3731,7 @@ export type UserUncheckedUpdateWithoutSumdanInput = {
   roleId?: Prisma.StringFieldUpdateOperationsInput | string
   cabangId?: Prisma.StringFieldUpdateOperationsInput | string
   agentFrontingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payOfficeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   AOs?: Prisma.DapemUncheckedUpdateManyWithoutAONestedInput
   AOCabangs?: Prisma.DapemUncheckedUpdateManyWithoutAOCabangNestedInput
   AOAreas?: Prisma.DapemUncheckedUpdateManyWithoutAOAreaNestedInput
@@ -3278,6 +3740,7 @@ export type UserUncheckedUpdateWithoutSumdanInput = {
   DataSimulasi?: Prisma.DataSimulasiUncheckedUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUncheckedUpdateManyWithoutUserNestedInput
   Absences?: Prisma.AbsenceUncheckedUpdateManyWithoutUserNestedInput
+  Debiturs?: Prisma.DebiturUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutSumdanInput = {
@@ -3308,6 +3771,7 @@ export type UserUncheckedUpdateManyWithoutSumdanInput = {
   roleId?: Prisma.StringFieldUpdateOperationsInput | string
   cabangId?: Prisma.StringFieldUpdateOperationsInput | string
   agentFrontingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payOfficeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UserCreateManyCabangInput = {
@@ -3338,6 +3802,7 @@ export type UserCreateManyCabangInput = {
   roleId: string
   sumdanId?: string | null
   agentFrontingId?: string | null
+  payOfficeId?: string | null
 }
 
 export type UserUpdateWithoutCabangInput = {
@@ -3376,6 +3841,8 @@ export type UserUpdateWithoutCabangInput = {
   DataSimulasi?: Prisma.DataSimulasiUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUpdateManyWithoutUserNestedInput
   Absences?: Prisma.AbsenceUpdateManyWithoutUserNestedInput
+  PayOffice?: Prisma.PayOfficeUpdateOneWithoutUsersNestedInput
+  Debiturs?: Prisma.DebiturUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCabangInput = {
@@ -3406,6 +3873,7 @@ export type UserUncheckedUpdateWithoutCabangInput = {
   roleId?: Prisma.StringFieldUpdateOperationsInput | string
   sumdanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agentFrontingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payOfficeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   AOs?: Prisma.DapemUncheckedUpdateManyWithoutAONestedInput
   AOCabangs?: Prisma.DapemUncheckedUpdateManyWithoutAOCabangNestedInput
   AOAreas?: Prisma.DapemUncheckedUpdateManyWithoutAOAreaNestedInput
@@ -3414,6 +3882,7 @@ export type UserUncheckedUpdateWithoutCabangInput = {
   DataSimulasi?: Prisma.DataSimulasiUncheckedUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUncheckedUpdateManyWithoutUserNestedInput
   Absences?: Prisma.AbsenceUncheckedUpdateManyWithoutUserNestedInput
+  Debiturs?: Prisma.DebiturUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutCabangInput = {
@@ -3442,6 +3911,149 @@ export type UserUncheckedUpdateManyWithoutCabangInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roleId?: Prisma.StringFieldUpdateOperationsInput | string
+  sumdanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agentFrontingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payOfficeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type UserCreateManyPayOfficeInput = {
+  id?: string
+  nip?: string | null
+  fullname: string
+  username: string
+  password: string
+  email?: string | null
+  phone?: string | null
+  target?: number
+  position?: string | null
+  pkwt_status?: string | null
+  start_pkwt?: Date | string | null
+  end_pkwt?: Date | string | null
+  nik?: string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: number
+  c_fee_percent?: number
+  c_ned?: number
+  c_salary?: number
+  file_ktp?: string | null
+  file_cv?: string | null
+  approv_status?: boolean
+  status?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string
+  roleId: string
+  cabangId: string
+  sumdanId?: string | null
+  agentFrontingId?: string | null
+}
+
+export type UserUpdateWithoutPayOfficeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nip?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullname?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  target?: Prisma.IntFieldUpdateOperationsInput | number
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pkwt_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  Cabang?: Prisma.CabangUpdateOneRequiredWithoutUsersNestedInput
+  Sumdan?: Prisma.SumdanUpdateOneWithoutUsersNestedInput
+  AgentFronting?: Prisma.AgentFrontingUpdateOneWithoutUsersNestedInput
+  AOs?: Prisma.DapemUpdateManyWithoutAONestedInput
+  AOCabangs?: Prisma.DapemUpdateManyWithoutAOCabangNestedInput
+  AOAreas?: Prisma.DapemUpdateManyWithoutAOAreaNestedInput
+  Dapems?: Prisma.DapemUpdateManyWithoutUserNestedInput
+  JournalDetails?: Prisma.JournalDetailUpdateManyWithoutUserNestedInput
+  DataSimulasi?: Prisma.DataSimulasiUpdateManyWithoutUserNestedInput
+  Otsdata?: Prisma.OTSDataUpdateManyWithoutUserNestedInput
+  Absences?: Prisma.AbsenceUpdateManyWithoutUserNestedInput
+  Debiturs?: Prisma.DebiturUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPayOfficeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nip?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullname?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  target?: Prisma.IntFieldUpdateOperationsInput | number
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pkwt_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roleId?: Prisma.StringFieldUpdateOperationsInput | string
+  cabangId?: Prisma.StringFieldUpdateOperationsInput | string
+  sumdanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agentFrontingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  AOs?: Prisma.DapemUncheckedUpdateManyWithoutAONestedInput
+  AOCabangs?: Prisma.DapemUncheckedUpdateManyWithoutAOCabangNestedInput
+  AOAreas?: Prisma.DapemUncheckedUpdateManyWithoutAOAreaNestedInput
+  Dapems?: Prisma.DapemUncheckedUpdateManyWithoutUserNestedInput
+  JournalDetails?: Prisma.JournalDetailUncheckedUpdateManyWithoutUserNestedInput
+  DataSimulasi?: Prisma.DataSimulasiUncheckedUpdateManyWithoutUserNestedInput
+  Otsdata?: Prisma.OTSDataUncheckedUpdateManyWithoutUserNestedInput
+  Absences?: Prisma.AbsenceUncheckedUpdateManyWithoutUserNestedInput
+  Debiturs?: Prisma.DebiturUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateManyWithoutPayOfficeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nip?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullname?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  target?: Prisma.IntFieldUpdateOperationsInput | number
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pkwt_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  start_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  end_pkwt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  nik?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vector?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  c_fee_nominal?: Prisma.IntFieldUpdateOperationsInput | number
+  c_fee_percent?: Prisma.FloatFieldUpdateOperationsInput | number
+  c_ned?: Prisma.IntFieldUpdateOperationsInput | number
+  c_salary?: Prisma.IntFieldUpdateOperationsInput | number
+  file_ktp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file_cv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approv_status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roleId?: Prisma.StringFieldUpdateOperationsInput | string
+  cabangId?: Prisma.StringFieldUpdateOperationsInput | string
   sumdanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agentFrontingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -3474,6 +4086,7 @@ export type UserCreateManyAgentFrontingInput = {
   roleId: string
   cabangId: string
   sumdanId?: string | null
+  payOfficeId?: string | null
 }
 
 export type UserUpdateWithoutAgentFrontingInput = {
@@ -3512,6 +4125,8 @@ export type UserUpdateWithoutAgentFrontingInput = {
   DataSimulasi?: Prisma.DataSimulasiUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUpdateManyWithoutUserNestedInput
   Absences?: Prisma.AbsenceUpdateManyWithoutUserNestedInput
+  PayOffice?: Prisma.PayOfficeUpdateOneWithoutUsersNestedInput
+  Debiturs?: Prisma.DebiturUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAgentFrontingInput = {
@@ -3542,6 +4157,7 @@ export type UserUncheckedUpdateWithoutAgentFrontingInput = {
   roleId?: Prisma.StringFieldUpdateOperationsInput | string
   cabangId?: Prisma.StringFieldUpdateOperationsInput | string
   sumdanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payOfficeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   AOs?: Prisma.DapemUncheckedUpdateManyWithoutAONestedInput
   AOCabangs?: Prisma.DapemUncheckedUpdateManyWithoutAOCabangNestedInput
   AOAreas?: Prisma.DapemUncheckedUpdateManyWithoutAOAreaNestedInput
@@ -3550,6 +4166,7 @@ export type UserUncheckedUpdateWithoutAgentFrontingInput = {
   DataSimulasi?: Prisma.DataSimulasiUncheckedUpdateManyWithoutUserNestedInput
   Otsdata?: Prisma.OTSDataUncheckedUpdateManyWithoutUserNestedInput
   Absences?: Prisma.AbsenceUncheckedUpdateManyWithoutUserNestedInput
+  Debiturs?: Prisma.DebiturUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutAgentFrontingInput = {
@@ -3580,6 +4197,7 @@ export type UserUncheckedUpdateManyWithoutAgentFrontingInput = {
   roleId?: Prisma.StringFieldUpdateOperationsInput | string
   cabangId?: Prisma.StringFieldUpdateOperationsInput | string
   sumdanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payOfficeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -3596,6 +4214,7 @@ export type UserCountOutputType = {
   DataSimulasi: number
   Otsdata: number
   Absences: number
+  Debiturs: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3607,6 +4226,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   DataSimulasi?: boolean | UserCountOutputTypeCountDataSimulasiArgs
   Otsdata?: boolean | UserCountOutputTypeCountOtsdataArgs
   Absences?: boolean | UserCountOutputTypeCountAbsencesArgs
+  Debiturs?: boolean | UserCountOutputTypeCountDebitursArgs
 }
 
 /**
@@ -3675,6 +4295,13 @@ export type UserCountOutputTypeCountAbsencesArgs<ExtArgs extends runtime.Types.E
   where?: Prisma.AbsenceWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountDebitursArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DebiturWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -3705,6 +4332,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   cabangId?: boolean
   sumdanId?: boolean
   agentFrontingId?: boolean
+  payOfficeId?: boolean
   Role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
   Cabang?: boolean | Prisma.CabangDefaultArgs<ExtArgs>
   Sumdan?: boolean | Prisma.User$SumdanArgs<ExtArgs>
@@ -3717,6 +4345,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   DataSimulasi?: boolean | Prisma.User$DataSimulasiArgs<ExtArgs>
   Otsdata?: boolean | Prisma.User$OtsdataArgs<ExtArgs>
   Absences?: boolean | Prisma.User$AbsencesArgs<ExtArgs>
+  PayOffice?: boolean | Prisma.User$PayOfficeArgs<ExtArgs>
+  Debiturs?: boolean | Prisma.User$DebitursArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -3751,9 +4381,10 @@ export type UserSelectScalar = {
   cabangId?: boolean
   sumdanId?: boolean
   agentFrontingId?: boolean
+  payOfficeId?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nip" | "fullname" | "username" | "password" | "email" | "phone" | "target" | "position" | "pkwt_status" | "start_pkwt" | "end_pkwt" | "nik" | "vector" | "c_fee_nominal" | "c_fee_percent" | "c_ned" | "c_salary" | "file_ktp" | "file_cv" | "approv_status" | "status" | "created_at" | "updated_at" | "roleId" | "cabangId" | "sumdanId" | "agentFrontingId", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nip" | "fullname" | "username" | "password" | "email" | "phone" | "target" | "position" | "pkwt_status" | "start_pkwt" | "end_pkwt" | "nik" | "vector" | "c_fee_nominal" | "c_fee_percent" | "c_ned" | "c_salary" | "file_ktp" | "file_cv" | "approv_status" | "status" | "created_at" | "updated_at" | "roleId" | "cabangId" | "sumdanId" | "agentFrontingId" | "payOfficeId", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
   Cabang?: boolean | Prisma.CabangDefaultArgs<ExtArgs>
@@ -3767,6 +4398,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   DataSimulasi?: boolean | Prisma.User$DataSimulasiArgs<ExtArgs>
   Otsdata?: boolean | Prisma.User$OtsdataArgs<ExtArgs>
   Absences?: boolean | Prisma.User$AbsencesArgs<ExtArgs>
+  PayOffice?: boolean | Prisma.User$PayOfficeArgs<ExtArgs>
+  Debiturs?: boolean | Prisma.User$DebitursArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -3785,6 +4418,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     DataSimulasi: Prisma.$DataSimulasiPayload<ExtArgs>[]
     Otsdata: Prisma.$OTSDataPayload<ExtArgs>[]
     Absences: Prisma.$AbsencePayload<ExtArgs>[]
+    PayOffice: Prisma.$PayOfficePayload<ExtArgs> | null
+    Debiturs: Prisma.$DebiturPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3815,6 +4450,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     cabangId: string
     sumdanId: string | null
     agentFrontingId: string | null
+    payOfficeId: string | null
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
@@ -4167,6 +4803,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   DataSimulasi<T extends Prisma.User$DataSimulasiArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$DataSimulasiArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DataSimulasiPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   Otsdata<T extends Prisma.User$OtsdataArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$OtsdataArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OTSDataPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   Absences<T extends Prisma.User$AbsencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$AbsencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AbsencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  PayOffice<T extends Prisma.User$PayOfficeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$PayOfficeArgs<ExtArgs>>): Prisma.Prisma__PayOfficeClient<runtime.Types.Result.GetResult<Prisma.$PayOfficePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  Debiturs<T extends Prisma.User$DebitursArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$DebitursArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DebiturPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4224,6 +4862,7 @@ export interface UserFieldRefs {
   readonly cabangId: Prisma.FieldRef<"User", 'String'>
   readonly sumdanId: Prisma.FieldRef<"User", 'String'>
   readonly agentFrontingId: Prisma.FieldRef<"User", 'String'>
+  readonly payOfficeId: Prisma.FieldRef<"User", 'String'>
 }
     
 
@@ -4799,6 +5438,49 @@ export type User$AbsencesArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.AbsenceScalarFieldEnum | Prisma.AbsenceScalarFieldEnum[]
+}
+
+/**
+ * User.PayOffice
+ */
+export type User$PayOfficeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayOffice
+   */
+  select?: Prisma.PayOfficeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PayOffice
+   */
+  omit?: Prisma.PayOfficeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayOfficeInclude<ExtArgs> | null
+  where?: Prisma.PayOfficeWhereInput
+}
+
+/**
+ * User.Debiturs
+ */
+export type User$DebitursArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Debitur
+   */
+  select?: Prisma.DebiturSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Debitur
+   */
+  omit?: Prisma.DebiturOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DebiturInclude<ExtArgs> | null
+  where?: Prisma.DebiturWhereInput
+  orderBy?: Prisma.DebiturOrderByWithRelationInput | Prisma.DebiturOrderByWithRelationInput[]
+  cursor?: Prisma.DebiturWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DebiturScalarFieldEnum | Prisma.DebiturScalarFieldEnum[]
 }
 
 /**

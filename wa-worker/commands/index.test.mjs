@@ -4,6 +4,7 @@ import { parseCommand } from "./index.mjs";
 import {
   parseSimulationArgs,
   parseSimulationFormatArgs,
+  simulateFormat,
 } from "./simulasi.mjs";
 import { showInfo } from "./info.mjs";
 import { handleCommandMessage } from "../command_service.mjs";
@@ -107,6 +108,7 @@ test("keeps full salary and applies remaining salary to plafond calculations", (
       "Kantor Bayar: (optional) BWS\n" +
       "Takeover: (optional) 50.000.000\n" +
       "Sisa Gaji: (optional) 500.000\n" +
+      "BPP: (optional) 125.000\n" +
       "Mitra: (optional) HM",
   );
 
@@ -118,6 +120,7 @@ test("keeps full salary and applies remaining salary to plafond calculations", (
     fullName: "examplename",
     payOffice: "BWS",
     payoffAmount: 50000000,
+    bpp: 125000,
     sumdanCode: "BPR HM",
   });
 
@@ -133,6 +136,7 @@ test("keeps full salary and applies remaining salary to plafond calculations", (
       fullName: "",
       payOffice: "",
       payoffAmount: null,
+      bpp: 0,
       sumdanCode: null,
     },
   );
@@ -148,6 +152,61 @@ test("keeps full salary and applies remaining salary to plafond calculations", (
     ).ok,
     false,
   );
+  assert.equal(
+    parseSimulationFormatArgs(
+      "Tanggal lahir: 11/08/1955\nGaji: 1.000.000\nBPP: invalid",
+    ).ok,
+    false,
+  );
+});
+
+test("parses optional BPP and forwards it to the simulation API", async () => {
+  const parsed = parseSimulationFormatArgs(
+    "Tanggal lahir: 11/08/1955\nGaji: 1.000.000\nBPP: 125.000",
+  );
+  assert.deepEqual(parsed, {
+    ok: true,
+    birthdate: "1955-08-11",
+    salary: 1000000,
+    plafondSalary: undefined,
+    fullName: "",
+    payOffice: "",
+    payoffAmount: null,
+    bpp: 125000,
+    sumdanCode: null,
+  });
+  assert.equal(
+    parseSimulationFormatArgs(
+      "Tanggal lahir: 11/08/1955\nGaji: 1.000.000",
+    ).bpp,
+    0,
+  );
+  assert.equal(
+    parseSimulationFormatArgs(
+      "Tanggal lahir: 11/08/1955\nGaji: 1.000.000\nBPP: invalid",
+    ).ok,
+    false,
+  );
+
+  const originalFetch = globalThis.fetch;
+  let requestedUrl;
+  globalThis.fetch = async (url) => {
+    requestedUrl = url;
+    return {
+      headers: { get: () => "image/png" },
+      arrayBuffer: async () => new Uint8Array([1, 2, 3]).buffer,
+    };
+  };
+  try {
+    const result = await simulateFormat(
+      "Tanggal lahir: 11/08/1955\nGaji: 1.000.000\nBPP: 125.000",
+      { appPort: 6001, workerSecret: "test-secret" },
+    );
+    assert.ok(Buffer.isBuffer(result.image));
+    assert.equal(new URL(requestedUrl).searchParams.get("bpp"), "125000");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
 
 test("supports simulation and its help command in private chats only", async () => {
@@ -212,6 +271,7 @@ test("supports simulation and its help command in private chats only", async () 
           "Kantor Bayar: BWS\n" +
           "Takeover: 50.000.000\n" +
           "Sisa Gaji: 500.000\n" +
+          "BPP: 125.000\n" +
           "Mitra: HM",
       ),
       { appPort: 6001, workerSecret: "test-secret" },
@@ -223,6 +283,7 @@ test("supports simulation and its help command in private chats only", async () 
     assert.equal(formatUrl.searchParams.get("name"), "examplename");
     assert.equal(formatUrl.searchParams.get("payoffice"), "BWS");
     assert.equal(formatUrl.searchParams.get("payoff"), "50000000");
+    assert.equal(formatUrl.searchParams.get("bpp"), "125000");
     assert.ok(sentMessages.some(([, message]) => Buffer.isBuffer(message.image)));
 
     sentMessages.length = 0;
@@ -239,6 +300,7 @@ test("supports simulation and its help command in private chats only", async () 
     assert.equal(optionalOfficeUrl.searchParams.get("payoff"), "50000000");
     assert.equal(optionalOfficeUrl.searchParams.get("salary"), "1000000");
     assert.equal(optionalOfficeUrl.searchParams.get("plafondSalary"), null);
+    assert.equal(optionalOfficeUrl.searchParams.get("bpp"), null);
   } finally {
     globalThis.fetch = originalFetch;
   }

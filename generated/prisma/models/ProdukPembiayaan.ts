@@ -58,6 +58,7 @@ export type ProdukPembiayaanAvgAggregateOutputType = {
   min_plafond_fee: number | null
   c_fee_coord_plafond: number | null
   c_fee_banpot: number | null
+  def_mutasi: number | null
 }
 
 export type ProdukPembiayaanSumAggregateOutputType = {
@@ -92,6 +93,7 @@ export type ProdukPembiayaanSumAggregateOutputType = {
   min_plafond_fee: number | null
   c_fee_coord_plafond: number | null
   c_fee_banpot: number | null
+  def_mutasi: number | null
 }
 
 export type ProdukPembiayaanMinAggregateOutputType = {
@@ -129,6 +131,7 @@ export type ProdukPembiayaanMinAggregateOutputType = {
   min_plafond_fee: number | null
   c_fee_coord_plafond: number | null
   c_fee_banpot: number | null
+  def_mutasi: number | null
   status: boolean | null
   created_at: Date | null
   updated_at: Date | null
@@ -170,6 +173,7 @@ export type ProdukPembiayaanMaxAggregateOutputType = {
   min_plafond_fee: number | null
   c_fee_coord_plafond: number | null
   c_fee_banpot: number | null
+  def_mutasi: number | null
   status: boolean | null
   created_at: Date | null
   updated_at: Date | null
@@ -211,6 +215,7 @@ export type ProdukPembiayaanCountAggregateOutputType = {
   min_plafond_fee: number
   c_fee_coord_plafond: number
   c_fee_banpot: number
+  def_mutasi: number
   status: number
   created_at: number
   updated_at: number
@@ -251,6 +256,7 @@ export type ProdukPembiayaanAvgAggregateInputType = {
   min_plafond_fee?: true
   c_fee_coord_plafond?: true
   c_fee_banpot?: true
+  def_mutasi?: true
 }
 
 export type ProdukPembiayaanSumAggregateInputType = {
@@ -285,6 +291,7 @@ export type ProdukPembiayaanSumAggregateInputType = {
   min_plafond_fee?: true
   c_fee_coord_plafond?: true
   c_fee_banpot?: true
+  def_mutasi?: true
 }
 
 export type ProdukPembiayaanMinAggregateInputType = {
@@ -322,6 +329,7 @@ export type ProdukPembiayaanMinAggregateInputType = {
   min_plafond_fee?: true
   c_fee_coord_plafond?: true
   c_fee_banpot?: true
+  def_mutasi?: true
   status?: true
   created_at?: true
   updated_at?: true
@@ -363,6 +371,7 @@ export type ProdukPembiayaanMaxAggregateInputType = {
   min_plafond_fee?: true
   c_fee_coord_plafond?: true
   c_fee_banpot?: true
+  def_mutasi?: true
   status?: true
   created_at?: true
   updated_at?: true
@@ -404,6 +413,7 @@ export type ProdukPembiayaanCountAggregateInputType = {
   min_plafond_fee?: true
   c_fee_coord_plafond?: true
   c_fee_banpot?: true
+  def_mutasi?: true
   status?: true
   created_at?: true
   updated_at?: true
@@ -532,6 +542,7 @@ export type ProdukPembiayaanGroupByOutputType = {
   min_plafond_fee: number
   c_fee_coord_plafond: number
   c_fee_banpot: number
+  def_mutasi: number
   status: boolean
   created_at: Date
   updated_at: Date
@@ -596,6 +607,7 @@ export type ProdukPembiayaanWhereInput = {
   min_plafond_fee?: Prisma.IntFilter<"ProdukPembiayaan"> | number
   c_fee_coord_plafond?: Prisma.IntFilter<"ProdukPembiayaan"> | number
   c_fee_banpot?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  def_mutasi?: Prisma.IntFilter<"ProdukPembiayaan"> | number
   status?: Prisma.BoolFilter<"ProdukPembiayaan"> | boolean
   created_at?: Prisma.DateTimeFilter<"ProdukPembiayaan"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"ProdukPembiayaan"> | Date | string
@@ -603,7 +615,7 @@ export type ProdukPembiayaanWhereInput = {
   Sumdan?: Prisma.XOR<Prisma.SumdanScalarRelationFilter, Prisma.SumdanWhereInput>
   Dapems?: Prisma.DapemListRelationFilter
   dataSimulasis?: Prisma.DataSimulasiListRelationFilter
-  otsdefaults?: Prisma.OTSDefaultListRelationFilter
+  Otsdefaults?: Prisma.OTSDefaultListRelationFilter
 }
 
 export type ProdukPembiayaanOrderByWithRelationInput = {
@@ -641,6 +653,7 @@ export type ProdukPembiayaanOrderByWithRelationInput = {
   min_plafond_fee?: Prisma.SortOrder
   c_fee_coord_plafond?: Prisma.SortOrder
   c_fee_banpot?: Prisma.SortOrder
+  def_mutasi?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -648,7 +661,7 @@ export type ProdukPembiayaanOrderByWithRelationInput = {
   Sumdan?: Prisma.SumdanOrderByWithRelationInput
   Dapems?: Prisma.DapemOrderByRelationAggregateInput
   dataSimulasis?: Prisma.DataSimulasiOrderByRelationAggregateInput
-  otsdefaults?: Prisma.OTSDefaultOrderByRelationAggregateInput
+  Otsdefaults?: Prisma.OTSDefaultOrderByRelationAggregateInput
   _relevance?: Prisma.ProdukPembiayaanOrderByRelevanceInput
 }
 
@@ -690,6 +703,7 @@ export type ProdukPembiayaanWhereUniqueInput = Prisma.AtLeast<{
   min_plafond_fee?: Prisma.IntFilter<"ProdukPembiayaan"> | number
   c_fee_coord_plafond?: Prisma.IntFilter<"ProdukPembiayaan"> | number
   c_fee_banpot?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  def_mutasi?: Prisma.IntFilter<"ProdukPembiayaan"> | number
   status?: Prisma.BoolFilter<"ProdukPembiayaan"> | boolean
   created_at?: Prisma.DateTimeFilter<"ProdukPembiayaan"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"ProdukPembiayaan"> | Date | string
@@ -697,7 +711,7 @@ export type ProdukPembiayaanWhereUniqueInput = Prisma.AtLeast<{
   Sumdan?: Prisma.XOR<Prisma.SumdanScalarRelationFilter, Prisma.SumdanWhereInput>
   Dapems?: Prisma.DapemListRelationFilter
   dataSimulasis?: Prisma.DataSimulasiListRelationFilter
-  otsdefaults?: Prisma.OTSDefaultListRelationFilter
+  Otsdefaults?: Prisma.OTSDefaultListRelationFilter
 }, "id">
 
 export type ProdukPembiayaanOrderByWithAggregationInput = {
@@ -735,6 +749,7 @@ export type ProdukPembiayaanOrderByWithAggregationInput = {
   min_plafond_fee?: Prisma.SortOrder
   c_fee_coord_plafond?: Prisma.SortOrder
   c_fee_banpot?: Prisma.SortOrder
+  def_mutasi?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -784,6 +799,7 @@ export type ProdukPembiayaanScalarWhereWithAggregatesInput = {
   min_plafond_fee?: Prisma.IntWithAggregatesFilter<"ProdukPembiayaan"> | number
   c_fee_coord_plafond?: Prisma.IntWithAggregatesFilter<"ProdukPembiayaan"> | number
   c_fee_banpot?: Prisma.FloatWithAggregatesFilter<"ProdukPembiayaan"> | number
+  def_mutasi?: Prisma.IntWithAggregatesFilter<"ProdukPembiayaan"> | number
   status?: Prisma.BoolWithAggregatesFilter<"ProdukPembiayaan"> | boolean
   created_at?: Prisma.DateTimeWithAggregatesFilter<"ProdukPembiayaan"> | Date | string
   updated_at?: Prisma.DateTimeWithAggregatesFilter<"ProdukPembiayaan"> | Date | string
@@ -825,13 +841,14 @@ export type ProdukPembiayaanCreateInput = {
   min_plafond_fee?: number
   c_fee_coord_plafond?: number
   c_fee_banpot?: number
+  def_mutasi?: number
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
   Sumdan: Prisma.SumdanCreateNestedOneWithoutProdukPembiayaansInput
   Dapems?: Prisma.DapemCreateNestedManyWithoutProdukPembiayaanInput
   dataSimulasis?: Prisma.DataSimulasiCreateNestedManyWithoutProductInput
-  otsdefaults?: Prisma.OTSDefaultCreateNestedManyWithoutProdukPembiayaanInput
+  Otsdefaults?: Prisma.OTSDefaultCreateNestedManyWithoutProdukPembiayaanInput
 }
 
 export type ProdukPembiayaanUncheckedCreateInput = {
@@ -869,13 +886,14 @@ export type ProdukPembiayaanUncheckedCreateInput = {
   min_plafond_fee?: number
   c_fee_coord_plafond?: number
   c_fee_banpot?: number
+  def_mutasi?: number
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
   sumdanId: string
   Dapems?: Prisma.DapemUncheckedCreateNestedManyWithoutProdukPembiayaanInput
   dataSimulasis?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutProductInput
-  otsdefaults?: Prisma.OTSDefaultUncheckedCreateNestedManyWithoutProdukPembiayaanInput
+  Otsdefaults?: Prisma.OTSDefaultUncheckedCreateNestedManyWithoutProdukPembiayaanInput
 }
 
 export type ProdukPembiayaanUpdateInput = {
@@ -913,13 +931,14 @@ export type ProdukPembiayaanUpdateInput = {
   min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
+  def_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Sumdan?: Prisma.SumdanUpdateOneRequiredWithoutProdukPembiayaansNestedInput
   Dapems?: Prisma.DapemUpdateManyWithoutProdukPembiayaanNestedInput
   dataSimulasis?: Prisma.DataSimulasiUpdateManyWithoutProductNestedInput
-  otsdefaults?: Prisma.OTSDefaultUpdateManyWithoutProdukPembiayaanNestedInput
+  Otsdefaults?: Prisma.OTSDefaultUpdateManyWithoutProdukPembiayaanNestedInput
 }
 
 export type ProdukPembiayaanUncheckedUpdateInput = {
@@ -957,13 +976,14 @@ export type ProdukPembiayaanUncheckedUpdateInput = {
   min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
+  def_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sumdanId?: Prisma.StringFieldUpdateOperationsInput | string
   Dapems?: Prisma.DapemUncheckedUpdateManyWithoutProdukPembiayaanNestedInput
   dataSimulasis?: Prisma.DataSimulasiUncheckedUpdateManyWithoutProductNestedInput
-  otsdefaults?: Prisma.OTSDefaultUncheckedUpdateManyWithoutProdukPembiayaanNestedInput
+  Otsdefaults?: Prisma.OTSDefaultUncheckedUpdateManyWithoutProdukPembiayaanNestedInput
 }
 
 export type ProdukPembiayaanCreateManyInput = {
@@ -1001,6 +1021,7 @@ export type ProdukPembiayaanCreateManyInput = {
   min_plafond_fee?: number
   c_fee_coord_plafond?: number
   c_fee_banpot?: number
+  def_mutasi?: number
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -1042,6 +1063,7 @@ export type ProdukPembiayaanUpdateManyMutationInput = {
   min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
+  def_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1082,6 +1104,7 @@ export type ProdukPembiayaanUncheckedUpdateManyInput = {
   min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
+  def_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1139,6 +1162,7 @@ export type ProdukPembiayaanCountOrderByAggregateInput = {
   min_plafond_fee?: Prisma.SortOrder
   c_fee_coord_plafond?: Prisma.SortOrder
   c_fee_banpot?: Prisma.SortOrder
+  def_mutasi?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -1177,6 +1201,7 @@ export type ProdukPembiayaanAvgOrderByAggregateInput = {
   min_plafond_fee?: Prisma.SortOrder
   c_fee_coord_plafond?: Prisma.SortOrder
   c_fee_banpot?: Prisma.SortOrder
+  def_mutasi?: Prisma.SortOrder
 }
 
 export type ProdukPembiayaanMaxOrderByAggregateInput = {
@@ -1214,6 +1239,7 @@ export type ProdukPembiayaanMaxOrderByAggregateInput = {
   min_plafond_fee?: Prisma.SortOrder
   c_fee_coord_plafond?: Prisma.SortOrder
   c_fee_banpot?: Prisma.SortOrder
+  def_mutasi?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -1255,6 +1281,7 @@ export type ProdukPembiayaanMinOrderByAggregateInput = {
   min_plafond_fee?: Prisma.SortOrder
   c_fee_coord_plafond?: Prisma.SortOrder
   c_fee_banpot?: Prisma.SortOrder
+  def_mutasi?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -1293,6 +1320,7 @@ export type ProdukPembiayaanSumOrderByAggregateInput = {
   min_plafond_fee?: Prisma.SortOrder
   c_fee_coord_plafond?: Prisma.SortOrder
   c_fee_banpot?: Prisma.SortOrder
+  def_mutasi?: Prisma.SortOrder
 }
 
 export type ProdukPembiayaanScalarRelationFilter = {
@@ -1430,12 +1458,13 @@ export type ProdukPembiayaanCreateWithoutSumdanInput = {
   min_plafond_fee?: number
   c_fee_coord_plafond?: number
   c_fee_banpot?: number
+  def_mutasi?: number
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
   Dapems?: Prisma.DapemCreateNestedManyWithoutProdukPembiayaanInput
   dataSimulasis?: Prisma.DataSimulasiCreateNestedManyWithoutProductInput
-  otsdefaults?: Prisma.OTSDefaultCreateNestedManyWithoutProdukPembiayaanInput
+  Otsdefaults?: Prisma.OTSDefaultCreateNestedManyWithoutProdukPembiayaanInput
 }
 
 export type ProdukPembiayaanUncheckedCreateWithoutSumdanInput = {
@@ -1473,12 +1502,13 @@ export type ProdukPembiayaanUncheckedCreateWithoutSumdanInput = {
   min_plafond_fee?: number
   c_fee_coord_plafond?: number
   c_fee_banpot?: number
+  def_mutasi?: number
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
   Dapems?: Prisma.DapemUncheckedCreateNestedManyWithoutProdukPembiayaanInput
   dataSimulasis?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutProductInput
-  otsdefaults?: Prisma.OTSDefaultUncheckedCreateNestedManyWithoutProdukPembiayaanInput
+  Otsdefaults?: Prisma.OTSDefaultUncheckedCreateNestedManyWithoutProdukPembiayaanInput
 }
 
 export type ProdukPembiayaanCreateOrConnectWithoutSumdanInput = {
@@ -1545,6 +1575,7 @@ export type ProdukPembiayaanScalarWhereInput = {
   min_plafond_fee?: Prisma.IntFilter<"ProdukPembiayaan"> | number
   c_fee_coord_plafond?: Prisma.IntFilter<"ProdukPembiayaan"> | number
   c_fee_banpot?: Prisma.FloatFilter<"ProdukPembiayaan"> | number
+  def_mutasi?: Prisma.IntFilter<"ProdukPembiayaan"> | number
   status?: Prisma.BoolFilter<"ProdukPembiayaan"> | boolean
   created_at?: Prisma.DateTimeFilter<"ProdukPembiayaan"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"ProdukPembiayaan"> | Date | string
@@ -1586,12 +1617,13 @@ export type ProdukPembiayaanCreateWithoutDapemsInput = {
   min_plafond_fee?: number
   c_fee_coord_plafond?: number
   c_fee_banpot?: number
+  def_mutasi?: number
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
   Sumdan: Prisma.SumdanCreateNestedOneWithoutProdukPembiayaansInput
   dataSimulasis?: Prisma.DataSimulasiCreateNestedManyWithoutProductInput
-  otsdefaults?: Prisma.OTSDefaultCreateNestedManyWithoutProdukPembiayaanInput
+  Otsdefaults?: Prisma.OTSDefaultCreateNestedManyWithoutProdukPembiayaanInput
 }
 
 export type ProdukPembiayaanUncheckedCreateWithoutDapemsInput = {
@@ -1629,12 +1661,13 @@ export type ProdukPembiayaanUncheckedCreateWithoutDapemsInput = {
   min_plafond_fee?: number
   c_fee_coord_plafond?: number
   c_fee_banpot?: number
+  def_mutasi?: number
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
   sumdanId: string
   dataSimulasis?: Prisma.DataSimulasiUncheckedCreateNestedManyWithoutProductInput
-  otsdefaults?: Prisma.OTSDefaultUncheckedCreateNestedManyWithoutProdukPembiayaanInput
+  Otsdefaults?: Prisma.OTSDefaultUncheckedCreateNestedManyWithoutProdukPembiayaanInput
 }
 
 export type ProdukPembiayaanCreateOrConnectWithoutDapemsInput = {
@@ -1688,12 +1721,13 @@ export type ProdukPembiayaanUpdateWithoutDapemsInput = {
   min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
+  def_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Sumdan?: Prisma.SumdanUpdateOneRequiredWithoutProdukPembiayaansNestedInput
   dataSimulasis?: Prisma.DataSimulasiUpdateManyWithoutProductNestedInput
-  otsdefaults?: Prisma.OTSDefaultUpdateManyWithoutProdukPembiayaanNestedInput
+  Otsdefaults?: Prisma.OTSDefaultUpdateManyWithoutProdukPembiayaanNestedInput
 }
 
 export type ProdukPembiayaanUncheckedUpdateWithoutDapemsInput = {
@@ -1731,12 +1765,13 @@ export type ProdukPembiayaanUncheckedUpdateWithoutDapemsInput = {
   min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
+  def_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sumdanId?: Prisma.StringFieldUpdateOperationsInput | string
   dataSimulasis?: Prisma.DataSimulasiUncheckedUpdateManyWithoutProductNestedInput
-  otsdefaults?: Prisma.OTSDefaultUncheckedUpdateManyWithoutProdukPembiayaanNestedInput
+  Otsdefaults?: Prisma.OTSDefaultUncheckedUpdateManyWithoutProdukPembiayaanNestedInput
 }
 
 export type ProdukPembiayaanCreateWithoutDataSimulasisInput = {
@@ -1774,12 +1809,13 @@ export type ProdukPembiayaanCreateWithoutDataSimulasisInput = {
   min_plafond_fee?: number
   c_fee_coord_plafond?: number
   c_fee_banpot?: number
+  def_mutasi?: number
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
   Sumdan: Prisma.SumdanCreateNestedOneWithoutProdukPembiayaansInput
   Dapems?: Prisma.DapemCreateNestedManyWithoutProdukPembiayaanInput
-  otsdefaults?: Prisma.OTSDefaultCreateNestedManyWithoutProdukPembiayaanInput
+  Otsdefaults?: Prisma.OTSDefaultCreateNestedManyWithoutProdukPembiayaanInput
 }
 
 export type ProdukPembiayaanUncheckedCreateWithoutDataSimulasisInput = {
@@ -1817,12 +1853,13 @@ export type ProdukPembiayaanUncheckedCreateWithoutDataSimulasisInput = {
   min_plafond_fee?: number
   c_fee_coord_plafond?: number
   c_fee_banpot?: number
+  def_mutasi?: number
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
   sumdanId: string
   Dapems?: Prisma.DapemUncheckedCreateNestedManyWithoutProdukPembiayaanInput
-  otsdefaults?: Prisma.OTSDefaultUncheckedCreateNestedManyWithoutProdukPembiayaanInput
+  Otsdefaults?: Prisma.OTSDefaultUncheckedCreateNestedManyWithoutProdukPembiayaanInput
 }
 
 export type ProdukPembiayaanCreateOrConnectWithoutDataSimulasisInput = {
@@ -1876,12 +1913,13 @@ export type ProdukPembiayaanUpdateWithoutDataSimulasisInput = {
   min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
+  def_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Sumdan?: Prisma.SumdanUpdateOneRequiredWithoutProdukPembiayaansNestedInput
   Dapems?: Prisma.DapemUpdateManyWithoutProdukPembiayaanNestedInput
-  otsdefaults?: Prisma.OTSDefaultUpdateManyWithoutProdukPembiayaanNestedInput
+  Otsdefaults?: Prisma.OTSDefaultUpdateManyWithoutProdukPembiayaanNestedInput
 }
 
 export type ProdukPembiayaanUncheckedUpdateWithoutDataSimulasisInput = {
@@ -1919,12 +1957,13 @@ export type ProdukPembiayaanUncheckedUpdateWithoutDataSimulasisInput = {
   min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
+  def_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sumdanId?: Prisma.StringFieldUpdateOperationsInput | string
   Dapems?: Prisma.DapemUncheckedUpdateManyWithoutProdukPembiayaanNestedInput
-  otsdefaults?: Prisma.OTSDefaultUncheckedUpdateManyWithoutProdukPembiayaanNestedInput
+  Otsdefaults?: Prisma.OTSDefaultUncheckedUpdateManyWithoutProdukPembiayaanNestedInput
 }
 
 export type ProdukPembiayaanCreateWithoutOtsdefaultsInput = {
@@ -1962,6 +2001,7 @@ export type ProdukPembiayaanCreateWithoutOtsdefaultsInput = {
   min_plafond_fee?: number
   c_fee_coord_plafond?: number
   c_fee_banpot?: number
+  def_mutasi?: number
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2005,6 +2045,7 @@ export type ProdukPembiayaanUncheckedCreateWithoutOtsdefaultsInput = {
   min_plafond_fee?: number
   c_fee_coord_plafond?: number
   c_fee_banpot?: number
+  def_mutasi?: number
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2064,6 +2105,7 @@ export type ProdukPembiayaanUpdateWithoutOtsdefaultsInput = {
   min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
+  def_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2107,6 +2149,7 @@ export type ProdukPembiayaanUncheckedUpdateWithoutOtsdefaultsInput = {
   min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
+  def_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2150,6 +2193,7 @@ export type ProdukPembiayaanCreateManySumdanInput = {
   min_plafond_fee?: number
   c_fee_coord_plafond?: number
   c_fee_banpot?: number
+  def_mutasi?: number
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -2190,12 +2234,13 @@ export type ProdukPembiayaanUpdateWithoutSumdanInput = {
   min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
+  def_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Dapems?: Prisma.DapemUpdateManyWithoutProdukPembiayaanNestedInput
   dataSimulasis?: Prisma.DataSimulasiUpdateManyWithoutProductNestedInput
-  otsdefaults?: Prisma.OTSDefaultUpdateManyWithoutProdukPembiayaanNestedInput
+  Otsdefaults?: Prisma.OTSDefaultUpdateManyWithoutProdukPembiayaanNestedInput
 }
 
 export type ProdukPembiayaanUncheckedUpdateWithoutSumdanInput = {
@@ -2233,12 +2278,13 @@ export type ProdukPembiayaanUncheckedUpdateWithoutSumdanInput = {
   min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
+  def_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   Dapems?: Prisma.DapemUncheckedUpdateManyWithoutProdukPembiayaanNestedInput
   dataSimulasis?: Prisma.DataSimulasiUncheckedUpdateManyWithoutProductNestedInput
-  otsdefaults?: Prisma.OTSDefaultUncheckedUpdateManyWithoutProdukPembiayaanNestedInput
+  Otsdefaults?: Prisma.OTSDefaultUncheckedUpdateManyWithoutProdukPembiayaanNestedInput
 }
 
 export type ProdukPembiayaanUncheckedUpdateManyWithoutSumdanInput = {
@@ -2276,6 +2322,7 @@ export type ProdukPembiayaanUncheckedUpdateManyWithoutSumdanInput = {
   min_plafond_fee?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_coord_plafond?: Prisma.IntFieldUpdateOperationsInput | number
   c_fee_banpot?: Prisma.FloatFieldUpdateOperationsInput | number
+  def_mutasi?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2289,13 +2336,13 @@ export type ProdukPembiayaanUncheckedUpdateManyWithoutSumdanInput = {
 export type ProdukPembiayaanCountOutputType = {
   Dapems: number
   dataSimulasis: number
-  otsdefaults: number
+  Otsdefaults: number
 }
 
 export type ProdukPembiayaanCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Dapems?: boolean | ProdukPembiayaanCountOutputTypeCountDapemsArgs
   dataSimulasis?: boolean | ProdukPembiayaanCountOutputTypeCountDataSimulasisArgs
-  otsdefaults?: boolean | ProdukPembiayaanCountOutputTypeCountOtsdefaultsArgs
+  Otsdefaults?: boolean | ProdukPembiayaanCountOutputTypeCountOtsdefaultsArgs
 }
 
 /**
@@ -2365,6 +2412,7 @@ export type ProdukPembiayaanSelect<ExtArgs extends runtime.Types.Extensions.Inte
   min_plafond_fee?: boolean
   c_fee_coord_plafond?: boolean
   c_fee_banpot?: boolean
+  def_mutasi?: boolean
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
@@ -2372,7 +2420,7 @@ export type ProdukPembiayaanSelect<ExtArgs extends runtime.Types.Extensions.Inte
   Sumdan?: boolean | Prisma.SumdanDefaultArgs<ExtArgs>
   Dapems?: boolean | Prisma.ProdukPembiayaan$DapemsArgs<ExtArgs>
   dataSimulasis?: boolean | Prisma.ProdukPembiayaan$dataSimulasisArgs<ExtArgs>
-  otsdefaults?: boolean | Prisma.ProdukPembiayaan$otsdefaultsArgs<ExtArgs>
+  Otsdefaults?: boolean | Prisma.ProdukPembiayaan$OtsdefaultsArgs<ExtArgs>
   _count?: boolean | Prisma.ProdukPembiayaanCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["produkPembiayaan"]>
 
@@ -2413,18 +2461,19 @@ export type ProdukPembiayaanSelectScalar = {
   min_plafond_fee?: boolean
   c_fee_coord_plafond?: boolean
   c_fee_banpot?: boolean
+  def_mutasi?: boolean
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
   sumdanId?: boolean
 }
 
-export type ProdukPembiayaanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "c_margin" | "c_margin_sumdan" | "c_adm" | "c_adm_sumdan" | "c_provisi" | "c_insurance" | "c_gov" | "c_account" | "c_information" | "c_inj_ass" | "max_tenor" | "max_plafond" | "min_age" | "max_age" | "max_paid" | "margin_type" | "c_fee_ao" | "c_fee_kup" | "c_fee_coord" | "c_fee_central" | "c_fee_app" | "c_fee_salary" | "c_fee_fronting" | "c_ned" | "c_ned_ao" | "c_ned_kup" | "c_ned_coord" | "max_bpp" | "multiple_bpp" | "min_plafond_fee" | "c_fee_coord_plafond" | "c_fee_banpot" | "status" | "created_at" | "updated_at" | "sumdanId", ExtArgs["result"]["produkPembiayaan"]>
+export type ProdukPembiayaanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "c_margin" | "c_margin_sumdan" | "c_adm" | "c_adm_sumdan" | "c_provisi" | "c_insurance" | "c_gov" | "c_account" | "c_information" | "c_inj_ass" | "max_tenor" | "max_plafond" | "min_age" | "max_age" | "max_paid" | "margin_type" | "c_fee_ao" | "c_fee_kup" | "c_fee_coord" | "c_fee_central" | "c_fee_app" | "c_fee_salary" | "c_fee_fronting" | "c_ned" | "c_ned_ao" | "c_ned_kup" | "c_ned_coord" | "max_bpp" | "multiple_bpp" | "min_plafond_fee" | "c_fee_coord_plafond" | "c_fee_banpot" | "def_mutasi" | "status" | "created_at" | "updated_at" | "sumdanId", ExtArgs["result"]["produkPembiayaan"]>
 export type ProdukPembiayaanInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Sumdan?: boolean | Prisma.SumdanDefaultArgs<ExtArgs>
   Dapems?: boolean | Prisma.ProdukPembiayaan$DapemsArgs<ExtArgs>
   dataSimulasis?: boolean | Prisma.ProdukPembiayaan$dataSimulasisArgs<ExtArgs>
-  otsdefaults?: boolean | Prisma.ProdukPembiayaan$otsdefaultsArgs<ExtArgs>
+  Otsdefaults?: boolean | Prisma.ProdukPembiayaan$OtsdefaultsArgs<ExtArgs>
   _count?: boolean | Prisma.ProdukPembiayaanCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -2434,7 +2483,7 @@ export type $ProdukPembiayaanPayload<ExtArgs extends runtime.Types.Extensions.In
     Sumdan: Prisma.$SumdanPayload<ExtArgs>
     Dapems: Prisma.$DapemPayload<ExtArgs>[]
     dataSimulasis: Prisma.$DataSimulasiPayload<ExtArgs>[]
-    otsdefaults: Prisma.$OTSDefaultPayload<ExtArgs>[]
+    Otsdefaults: Prisma.$OTSDefaultPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2471,6 +2520,7 @@ export type $ProdukPembiayaanPayload<ExtArgs extends runtime.Types.Extensions.In
     min_plafond_fee: number
     c_fee_coord_plafond: number
     c_fee_banpot: number
+    def_mutasi: number
     status: boolean
     created_at: Date
     updated_at: Date
@@ -2818,7 +2868,7 @@ export interface Prisma__ProdukPembiayaanClient<T, Null = never, ExtArgs extends
   Sumdan<T extends Prisma.SumdanDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SumdanDefaultArgs<ExtArgs>>): Prisma.Prisma__SumdanClient<runtime.Types.Result.GetResult<Prisma.$SumdanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   Dapems<T extends Prisma.ProdukPembiayaan$DapemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProdukPembiayaan$DapemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DapemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   dataSimulasis<T extends Prisma.ProdukPembiayaan$dataSimulasisArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProdukPembiayaan$dataSimulasisArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DataSimulasiPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  otsdefaults<T extends Prisma.ProdukPembiayaan$otsdefaultsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProdukPembiayaan$otsdefaultsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OTSDefaultPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  Otsdefaults<T extends Prisma.ProdukPembiayaan$OtsdefaultsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProdukPembiayaan$OtsdefaultsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OTSDefaultPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2882,6 +2932,7 @@ export interface ProdukPembiayaanFieldRefs {
   readonly min_plafond_fee: Prisma.FieldRef<"ProdukPembiayaan", 'Int'>
   readonly c_fee_coord_plafond: Prisma.FieldRef<"ProdukPembiayaan", 'Int'>
   readonly c_fee_banpot: Prisma.FieldRef<"ProdukPembiayaan", 'Float'>
+  readonly def_mutasi: Prisma.FieldRef<"ProdukPembiayaan", 'Int'>
   readonly status: Prisma.FieldRef<"ProdukPembiayaan", 'Boolean'>
   readonly created_at: Prisma.FieldRef<"ProdukPembiayaan", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"ProdukPembiayaan", 'DateTime'>
@@ -3282,9 +3333,9 @@ export type ProdukPembiayaan$dataSimulasisArgs<ExtArgs extends runtime.Types.Ext
 }
 
 /**
- * ProdukPembiayaan.otsdefaults
+ * ProdukPembiayaan.Otsdefaults
  */
-export type ProdukPembiayaan$otsdefaultsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type ProdukPembiayaan$OtsdefaultsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the OTSDefault
    */

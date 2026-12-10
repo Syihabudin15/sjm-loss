@@ -21,6 +21,12 @@ interface VisitMapDetail {
   desc: string | null;
   file: string | null;
   files: unknown;
+  OTSDetail?: {
+    Debitur: {
+      fullname: string;
+      nopen: string;
+    };
+  } | null;
 }
 
 interface VisitMapRecord {
@@ -222,6 +228,12 @@ export default function VisitMap({ records }: { records: VisitMapRecord[] }) {
                         }).format(new Date(detail.time))}
                       </p>
                       {detail.desc && <p>{detail.desc}</p>}
+                      {detail.OTSDetail && (
+                        <p>
+                          Debitur: {detail.OTSDetail.Debitur.fullname} (
+                          {detail.OTSDetail.Debitur.nopen})
+                        </p>
+                      )}
                       <p className="flex items-start gap-1 text-xs">
                         <EnvironmentOutlined className="mt-0.5 shrink-0" />
                         <span>{detail.address_name || detail.geo_in}</span>

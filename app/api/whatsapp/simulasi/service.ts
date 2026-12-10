@@ -18,6 +18,7 @@ export async function createSimulationImage(
   payoffAmount?: number,
   sumdanCode = "",
   fullName = "",
+  feeBpp = 0,
 ): Promise<SimulationResult> {
   const takeoverAmount = payoffAmount ?? 0;
   const explicitType = Boolean(
@@ -74,7 +75,7 @@ export async function createSimulationImage(
     const sumdanMatches = await prisma.sumdan.findFirst({
       where: {
         status: true,
-        code: sumdanCode ? sumdanCode : MappingSumdan(salary),
+        code: sumdanCode ? sumdanCode : MappingSumdan(salary, birthdate),
         // OR: [
         //   { code: { contains: sumdanCode } },
         //   { code: { contains: sumdanCode.toUpperCase() } },
@@ -166,6 +167,7 @@ export async function createSimulationImage(
     configuredProduct,
     takeoverAmount,
     remainingSalary: plafondSalary,
+    feeBpp,
   });
 
   if (!simulation.product) {
@@ -213,9 +215,16 @@ function normalizeOfficeQuery(value: string) {
     .replace(/\s+/g, " ");
 }
 
-function MappingSumdan(salary: number): string {
-  if (salary < 200000) return "BPR ABS";
-  if (salary > 200000) return "BPR HM";
+function MappingSumdan(salary: number, birthdate: Date): string {
+  if (salary < 2500000) {
+    const year = new Date().getFullYear() - new Date(birthdate).getFullYear();
+    const tenor = 85 - year;
+    if (tenor > 7) return "BPR ABS";
+    if (tenor < 7) return "BPR BBTM";
+    return "BPR ABS";
+  }
+  if (salary >= 2500000 && salary < 3500000) return "BPR HM";
+  if (salary >= 3500000) return "BPR BSY";
 
   return "BPR ABS";
 }

@@ -34,6 +34,7 @@ export type AbsenceDetailMinAggregateOutputType = {
   desc: string | null
   file: string | null
   absenceId: string | null
+  oTSDetailId: string | null
 }
 
 export type AbsenceDetailMaxAggregateOutputType = {
@@ -46,6 +47,7 @@ export type AbsenceDetailMaxAggregateOutputType = {
   desc: string | null
   file: string | null
   absenceId: string | null
+  oTSDetailId: string | null
 }
 
 export type AbsenceDetailCountAggregateOutputType = {
@@ -59,6 +61,7 @@ export type AbsenceDetailCountAggregateOutputType = {
   file: number
   files: number
   absenceId: number
+  oTSDetailId: number
   _all: number
 }
 
@@ -73,6 +76,7 @@ export type AbsenceDetailMinAggregateInputType = {
   desc?: true
   file?: true
   absenceId?: true
+  oTSDetailId?: true
 }
 
 export type AbsenceDetailMaxAggregateInputType = {
@@ -85,6 +89,7 @@ export type AbsenceDetailMaxAggregateInputType = {
   desc?: true
   file?: true
   absenceId?: true
+  oTSDetailId?: true
 }
 
 export type AbsenceDetailCountAggregateInputType = {
@@ -98,6 +103,7 @@ export type AbsenceDetailCountAggregateInputType = {
   file?: true
   files?: true
   absenceId?: true
+  oTSDetailId?: true
   _all?: true
 }
 
@@ -184,6 +190,7 @@ export type AbsenceDetailGroupByOutputType = {
   file: string | null
   files: runtime.JsonValue
   absenceId: string
+  oTSDetailId: string | null
   _count: AbsenceDetailCountAggregateOutputType | null
   _min: AbsenceDetailMinAggregateOutputType | null
   _max: AbsenceDetailMaxAggregateOutputType | null
@@ -218,7 +225,9 @@ export type AbsenceDetailWhereInput = {
   file?: Prisma.StringNullableFilter<"AbsenceDetail"> | string | null
   files?: Prisma.JsonFilter<"AbsenceDetail">
   absenceId?: Prisma.StringFilter<"AbsenceDetail"> | string
+  oTSDetailId?: Prisma.StringNullableFilter<"AbsenceDetail"> | string | null
   Absence?: Prisma.XOR<Prisma.AbsenceScalarRelationFilter, Prisma.AbsenceWhereInput>
+  OTSDetail?: Prisma.XOR<Prisma.OTSDetailNullableScalarRelationFilter, Prisma.OTSDetailWhereInput> | null
 }
 
 export type AbsenceDetailOrderByWithRelationInput = {
@@ -232,7 +241,9 @@ export type AbsenceDetailOrderByWithRelationInput = {
   file?: Prisma.SortOrderInput | Prisma.SortOrder
   files?: Prisma.SortOrder
   absenceId?: Prisma.SortOrder
+  oTSDetailId?: Prisma.SortOrderInput | Prisma.SortOrder
   Absence?: Prisma.AbsenceOrderByWithRelationInput
+  OTSDetail?: Prisma.OTSDetailOrderByWithRelationInput
   _relevance?: Prisma.AbsenceDetailOrderByRelevanceInput
 }
 
@@ -250,7 +261,9 @@ export type AbsenceDetailWhereUniqueInput = Prisma.AtLeast<{
   file?: Prisma.StringNullableFilter<"AbsenceDetail"> | string | null
   files?: Prisma.JsonFilter<"AbsenceDetail">
   absenceId?: Prisma.StringFilter<"AbsenceDetail"> | string
+  oTSDetailId?: Prisma.StringNullableFilter<"AbsenceDetail"> | string | null
   Absence?: Prisma.XOR<Prisma.AbsenceScalarRelationFilter, Prisma.AbsenceWhereInput>
+  OTSDetail?: Prisma.XOR<Prisma.OTSDetailNullableScalarRelationFilter, Prisma.OTSDetailWhereInput> | null
 }, "id">
 
 export type AbsenceDetailOrderByWithAggregationInput = {
@@ -264,6 +277,7 @@ export type AbsenceDetailOrderByWithAggregationInput = {
   file?: Prisma.SortOrderInput | Prisma.SortOrder
   files?: Prisma.SortOrder
   absenceId?: Prisma.SortOrder
+  oTSDetailId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.AbsenceDetailCountOrderByAggregateInput
   _max?: Prisma.AbsenceDetailMaxOrderByAggregateInput
   _min?: Prisma.AbsenceDetailMinOrderByAggregateInput
@@ -283,6 +297,7 @@ export type AbsenceDetailScalarWhereWithAggregatesInput = {
   file?: Prisma.StringNullableWithAggregatesFilter<"AbsenceDetail"> | string | null
   files?: Prisma.JsonWithAggregatesFilter<"AbsenceDetail">
   absenceId?: Prisma.StringWithAggregatesFilter<"AbsenceDetail"> | string
+  oTSDetailId?: Prisma.StringNullableWithAggregatesFilter<"AbsenceDetail"> | string | null
 }
 
 export type AbsenceDetailCreateInput = {
@@ -296,6 +311,7 @@ export type AbsenceDetailCreateInput = {
   file?: string | null
   files?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   Absence: Prisma.AbsenceCreateNestedOneWithoutAbsenceDetailsInput
+  OTSDetail?: Prisma.OTSDetailCreateNestedOneWithoutAbsenceDetailsInput
 }
 
 export type AbsenceDetailUncheckedCreateInput = {
@@ -309,6 +325,7 @@ export type AbsenceDetailUncheckedCreateInput = {
   file?: string | null
   files?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   absenceId: string
+  oTSDetailId?: string | null
 }
 
 export type AbsenceDetailUpdateInput = {
@@ -322,6 +339,7 @@ export type AbsenceDetailUpdateInput = {
   file?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   files?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   Absence?: Prisma.AbsenceUpdateOneRequiredWithoutAbsenceDetailsNestedInput
+  OTSDetail?: Prisma.OTSDetailUpdateOneWithoutAbsenceDetailsNestedInput
 }
 
 export type AbsenceDetailUncheckedUpdateInput = {
@@ -335,6 +353,7 @@ export type AbsenceDetailUncheckedUpdateInput = {
   file?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   files?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   absenceId?: Prisma.StringFieldUpdateOperationsInput | string
+  oTSDetailId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type AbsenceDetailCreateManyInput = {
@@ -348,6 +367,7 @@ export type AbsenceDetailCreateManyInput = {
   file?: string | null
   files?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   absenceId: string
+  oTSDetailId?: string | null
 }
 
 export type AbsenceDetailUpdateManyMutationInput = {
@@ -373,6 +393,7 @@ export type AbsenceDetailUncheckedUpdateManyInput = {
   file?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   files?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   absenceId?: Prisma.StringFieldUpdateOperationsInput | string
+  oTSDetailId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type AbsenceDetailListRelationFilter = {
@@ -402,6 +423,7 @@ export type AbsenceDetailCountOrderByAggregateInput = {
   file?: Prisma.SortOrder
   files?: Prisma.SortOrder
   absenceId?: Prisma.SortOrder
+  oTSDetailId?: Prisma.SortOrder
 }
 
 export type AbsenceDetailMaxOrderByAggregateInput = {
@@ -414,6 +436,7 @@ export type AbsenceDetailMaxOrderByAggregateInput = {
   desc?: Prisma.SortOrder
   file?: Prisma.SortOrder
   absenceId?: Prisma.SortOrder
+  oTSDetailId?: Prisma.SortOrder
 }
 
 export type AbsenceDetailMinOrderByAggregateInput = {
@@ -426,6 +449,49 @@ export type AbsenceDetailMinOrderByAggregateInput = {
   desc?: Prisma.SortOrder
   file?: Prisma.SortOrder
   absenceId?: Prisma.SortOrder
+  oTSDetailId?: Prisma.SortOrder
+}
+
+export type AbsenceDetailCreateNestedManyWithoutOTSDetailInput = {
+  create?: Prisma.XOR<Prisma.AbsenceDetailCreateWithoutOTSDetailInput, Prisma.AbsenceDetailUncheckedCreateWithoutOTSDetailInput> | Prisma.AbsenceDetailCreateWithoutOTSDetailInput[] | Prisma.AbsenceDetailUncheckedCreateWithoutOTSDetailInput[]
+  connectOrCreate?: Prisma.AbsenceDetailCreateOrConnectWithoutOTSDetailInput | Prisma.AbsenceDetailCreateOrConnectWithoutOTSDetailInput[]
+  createMany?: Prisma.AbsenceDetailCreateManyOTSDetailInputEnvelope
+  connect?: Prisma.AbsenceDetailWhereUniqueInput | Prisma.AbsenceDetailWhereUniqueInput[]
+}
+
+export type AbsenceDetailUncheckedCreateNestedManyWithoutOTSDetailInput = {
+  create?: Prisma.XOR<Prisma.AbsenceDetailCreateWithoutOTSDetailInput, Prisma.AbsenceDetailUncheckedCreateWithoutOTSDetailInput> | Prisma.AbsenceDetailCreateWithoutOTSDetailInput[] | Prisma.AbsenceDetailUncheckedCreateWithoutOTSDetailInput[]
+  connectOrCreate?: Prisma.AbsenceDetailCreateOrConnectWithoutOTSDetailInput | Prisma.AbsenceDetailCreateOrConnectWithoutOTSDetailInput[]
+  createMany?: Prisma.AbsenceDetailCreateManyOTSDetailInputEnvelope
+  connect?: Prisma.AbsenceDetailWhereUniqueInput | Prisma.AbsenceDetailWhereUniqueInput[]
+}
+
+export type AbsenceDetailUpdateManyWithoutOTSDetailNestedInput = {
+  create?: Prisma.XOR<Prisma.AbsenceDetailCreateWithoutOTSDetailInput, Prisma.AbsenceDetailUncheckedCreateWithoutOTSDetailInput> | Prisma.AbsenceDetailCreateWithoutOTSDetailInput[] | Prisma.AbsenceDetailUncheckedCreateWithoutOTSDetailInput[]
+  connectOrCreate?: Prisma.AbsenceDetailCreateOrConnectWithoutOTSDetailInput | Prisma.AbsenceDetailCreateOrConnectWithoutOTSDetailInput[]
+  upsert?: Prisma.AbsenceDetailUpsertWithWhereUniqueWithoutOTSDetailInput | Prisma.AbsenceDetailUpsertWithWhereUniqueWithoutOTSDetailInput[]
+  createMany?: Prisma.AbsenceDetailCreateManyOTSDetailInputEnvelope
+  set?: Prisma.AbsenceDetailWhereUniqueInput | Prisma.AbsenceDetailWhereUniqueInput[]
+  disconnect?: Prisma.AbsenceDetailWhereUniqueInput | Prisma.AbsenceDetailWhereUniqueInput[]
+  delete?: Prisma.AbsenceDetailWhereUniqueInput | Prisma.AbsenceDetailWhereUniqueInput[]
+  connect?: Prisma.AbsenceDetailWhereUniqueInput | Prisma.AbsenceDetailWhereUniqueInput[]
+  update?: Prisma.AbsenceDetailUpdateWithWhereUniqueWithoutOTSDetailInput | Prisma.AbsenceDetailUpdateWithWhereUniqueWithoutOTSDetailInput[]
+  updateMany?: Prisma.AbsenceDetailUpdateManyWithWhereWithoutOTSDetailInput | Prisma.AbsenceDetailUpdateManyWithWhereWithoutOTSDetailInput[]
+  deleteMany?: Prisma.AbsenceDetailScalarWhereInput | Prisma.AbsenceDetailScalarWhereInput[]
+}
+
+export type AbsenceDetailUncheckedUpdateManyWithoutOTSDetailNestedInput = {
+  create?: Prisma.XOR<Prisma.AbsenceDetailCreateWithoutOTSDetailInput, Prisma.AbsenceDetailUncheckedCreateWithoutOTSDetailInput> | Prisma.AbsenceDetailCreateWithoutOTSDetailInput[] | Prisma.AbsenceDetailUncheckedCreateWithoutOTSDetailInput[]
+  connectOrCreate?: Prisma.AbsenceDetailCreateOrConnectWithoutOTSDetailInput | Prisma.AbsenceDetailCreateOrConnectWithoutOTSDetailInput[]
+  upsert?: Prisma.AbsenceDetailUpsertWithWhereUniqueWithoutOTSDetailInput | Prisma.AbsenceDetailUpsertWithWhereUniqueWithoutOTSDetailInput[]
+  createMany?: Prisma.AbsenceDetailCreateManyOTSDetailInputEnvelope
+  set?: Prisma.AbsenceDetailWhereUniqueInput | Prisma.AbsenceDetailWhereUniqueInput[]
+  disconnect?: Prisma.AbsenceDetailWhereUniqueInput | Prisma.AbsenceDetailWhereUniqueInput[]
+  delete?: Prisma.AbsenceDetailWhereUniqueInput | Prisma.AbsenceDetailWhereUniqueInput[]
+  connect?: Prisma.AbsenceDetailWhereUniqueInput | Prisma.AbsenceDetailWhereUniqueInput[]
+  update?: Prisma.AbsenceDetailUpdateWithWhereUniqueWithoutOTSDetailInput | Prisma.AbsenceDetailUpdateWithWhereUniqueWithoutOTSDetailInput[]
+  updateMany?: Prisma.AbsenceDetailUpdateManyWithWhereWithoutOTSDetailInput | Prisma.AbsenceDetailUpdateManyWithWhereWithoutOTSDetailInput[]
+  deleteMany?: Prisma.AbsenceDetailScalarWhereInput | Prisma.AbsenceDetailScalarWhereInput[]
 }
 
 export type AbsenceDetailCreateNestedManyWithoutAbsenceInput = {
@@ -474,6 +540,75 @@ export type EnumEAbsenceTimeFieldUpdateOperationsInput = {
   set?: $Enums.EAbsenceTime
 }
 
+export type AbsenceDetailCreateWithoutOTSDetailInput = {
+  id?: string
+  type: $Enums.EAbsenceTime
+  time: Date | string
+  geo_in: string
+  geo_out: string
+  address_name?: string | null
+  desc?: string | null
+  file?: string | null
+  files?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  Absence: Prisma.AbsenceCreateNestedOneWithoutAbsenceDetailsInput
+}
+
+export type AbsenceDetailUncheckedCreateWithoutOTSDetailInput = {
+  id?: string
+  type: $Enums.EAbsenceTime
+  time: Date | string
+  geo_in: string
+  geo_out: string
+  address_name?: string | null
+  desc?: string | null
+  file?: string | null
+  files?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  absenceId: string
+}
+
+export type AbsenceDetailCreateOrConnectWithoutOTSDetailInput = {
+  where: Prisma.AbsenceDetailWhereUniqueInput
+  create: Prisma.XOR<Prisma.AbsenceDetailCreateWithoutOTSDetailInput, Prisma.AbsenceDetailUncheckedCreateWithoutOTSDetailInput>
+}
+
+export type AbsenceDetailCreateManyOTSDetailInputEnvelope = {
+  data: Prisma.AbsenceDetailCreateManyOTSDetailInput | Prisma.AbsenceDetailCreateManyOTSDetailInput[]
+  skipDuplicates?: boolean
+}
+
+export type AbsenceDetailUpsertWithWhereUniqueWithoutOTSDetailInput = {
+  where: Prisma.AbsenceDetailWhereUniqueInput
+  update: Prisma.XOR<Prisma.AbsenceDetailUpdateWithoutOTSDetailInput, Prisma.AbsenceDetailUncheckedUpdateWithoutOTSDetailInput>
+  create: Prisma.XOR<Prisma.AbsenceDetailCreateWithoutOTSDetailInput, Prisma.AbsenceDetailUncheckedCreateWithoutOTSDetailInput>
+}
+
+export type AbsenceDetailUpdateWithWhereUniqueWithoutOTSDetailInput = {
+  where: Prisma.AbsenceDetailWhereUniqueInput
+  data: Prisma.XOR<Prisma.AbsenceDetailUpdateWithoutOTSDetailInput, Prisma.AbsenceDetailUncheckedUpdateWithoutOTSDetailInput>
+}
+
+export type AbsenceDetailUpdateManyWithWhereWithoutOTSDetailInput = {
+  where: Prisma.AbsenceDetailScalarWhereInput
+  data: Prisma.XOR<Prisma.AbsenceDetailUpdateManyMutationInput, Prisma.AbsenceDetailUncheckedUpdateManyWithoutOTSDetailInput>
+}
+
+export type AbsenceDetailScalarWhereInput = {
+  AND?: Prisma.AbsenceDetailScalarWhereInput | Prisma.AbsenceDetailScalarWhereInput[]
+  OR?: Prisma.AbsenceDetailScalarWhereInput[]
+  NOT?: Prisma.AbsenceDetailScalarWhereInput | Prisma.AbsenceDetailScalarWhereInput[]
+  id?: Prisma.StringFilter<"AbsenceDetail"> | string
+  type?: Prisma.EnumEAbsenceTimeFilter<"AbsenceDetail"> | $Enums.EAbsenceTime
+  time?: Prisma.DateTimeFilter<"AbsenceDetail"> | Date | string
+  geo_in?: Prisma.StringFilter<"AbsenceDetail"> | string
+  geo_out?: Prisma.StringFilter<"AbsenceDetail"> | string
+  address_name?: Prisma.StringNullableFilter<"AbsenceDetail"> | string | null
+  desc?: Prisma.StringNullableFilter<"AbsenceDetail"> | string | null
+  file?: Prisma.StringNullableFilter<"AbsenceDetail"> | string | null
+  files?: Prisma.JsonFilter<"AbsenceDetail">
+  absenceId?: Prisma.StringFilter<"AbsenceDetail"> | string
+  oTSDetailId?: Prisma.StringNullableFilter<"AbsenceDetail"> | string | null
+}
+
 export type AbsenceDetailCreateWithoutAbsenceInput = {
   id?: string
   type: $Enums.EAbsenceTime
@@ -484,6 +619,7 @@ export type AbsenceDetailCreateWithoutAbsenceInput = {
   desc?: string | null
   file?: string | null
   files?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  OTSDetail?: Prisma.OTSDetailCreateNestedOneWithoutAbsenceDetailsInput
 }
 
 export type AbsenceDetailUncheckedCreateWithoutAbsenceInput = {
@@ -496,6 +632,7 @@ export type AbsenceDetailUncheckedCreateWithoutAbsenceInput = {
   desc?: string | null
   file?: string | null
   files?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  oTSDetailId?: string | null
 }
 
 export type AbsenceDetailCreateOrConnectWithoutAbsenceInput = {
@@ -524,20 +661,56 @@ export type AbsenceDetailUpdateManyWithWhereWithoutAbsenceInput = {
   data: Prisma.XOR<Prisma.AbsenceDetailUpdateManyMutationInput, Prisma.AbsenceDetailUncheckedUpdateManyWithoutAbsenceInput>
 }
 
-export type AbsenceDetailScalarWhereInput = {
-  AND?: Prisma.AbsenceDetailScalarWhereInput | Prisma.AbsenceDetailScalarWhereInput[]
-  OR?: Prisma.AbsenceDetailScalarWhereInput[]
-  NOT?: Prisma.AbsenceDetailScalarWhereInput | Prisma.AbsenceDetailScalarWhereInput[]
-  id?: Prisma.StringFilter<"AbsenceDetail"> | string
-  type?: Prisma.EnumEAbsenceTimeFilter<"AbsenceDetail"> | $Enums.EAbsenceTime
-  time?: Prisma.DateTimeFilter<"AbsenceDetail"> | Date | string
-  geo_in?: Prisma.StringFilter<"AbsenceDetail"> | string
-  geo_out?: Prisma.StringFilter<"AbsenceDetail"> | string
-  address_name?: Prisma.StringNullableFilter<"AbsenceDetail"> | string | null
-  desc?: Prisma.StringNullableFilter<"AbsenceDetail"> | string | null
-  file?: Prisma.StringNullableFilter<"AbsenceDetail"> | string | null
-  files?: Prisma.JsonFilter<"AbsenceDetail">
-  absenceId?: Prisma.StringFilter<"AbsenceDetail"> | string
+export type AbsenceDetailCreateManyOTSDetailInput = {
+  id?: string
+  type: $Enums.EAbsenceTime
+  time: Date | string
+  geo_in: string
+  geo_out: string
+  address_name?: string | null
+  desc?: string | null
+  file?: string | null
+  files?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  absenceId: string
+}
+
+export type AbsenceDetailUpdateWithoutOTSDetailInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumEAbsenceTimeFieldUpdateOperationsInput | $Enums.EAbsenceTime
+  time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  geo_in?: Prisma.StringFieldUpdateOperationsInput | string
+  geo_out?: Prisma.StringFieldUpdateOperationsInput | string
+  address_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  desc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  files?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  Absence?: Prisma.AbsenceUpdateOneRequiredWithoutAbsenceDetailsNestedInput
+}
+
+export type AbsenceDetailUncheckedUpdateWithoutOTSDetailInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumEAbsenceTimeFieldUpdateOperationsInput | $Enums.EAbsenceTime
+  time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  geo_in?: Prisma.StringFieldUpdateOperationsInput | string
+  geo_out?: Prisma.StringFieldUpdateOperationsInput | string
+  address_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  desc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  files?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  absenceId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type AbsenceDetailUncheckedUpdateManyWithoutOTSDetailInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumEAbsenceTimeFieldUpdateOperationsInput | $Enums.EAbsenceTime
+  time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  geo_in?: Prisma.StringFieldUpdateOperationsInput | string
+  geo_out?: Prisma.StringFieldUpdateOperationsInput | string
+  address_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  desc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  file?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  files?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  absenceId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type AbsenceDetailCreateManyAbsenceInput = {
@@ -550,6 +723,7 @@ export type AbsenceDetailCreateManyAbsenceInput = {
   desc?: string | null
   file?: string | null
   files?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  oTSDetailId?: string | null
 }
 
 export type AbsenceDetailUpdateWithoutAbsenceInput = {
@@ -562,6 +736,7 @@ export type AbsenceDetailUpdateWithoutAbsenceInput = {
   desc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   file?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   files?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  OTSDetail?: Prisma.OTSDetailUpdateOneWithoutAbsenceDetailsNestedInput
 }
 
 export type AbsenceDetailUncheckedUpdateWithoutAbsenceInput = {
@@ -574,6 +749,7 @@ export type AbsenceDetailUncheckedUpdateWithoutAbsenceInput = {
   desc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   file?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   files?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  oTSDetailId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type AbsenceDetailUncheckedUpdateManyWithoutAbsenceInput = {
@@ -586,6 +762,7 @@ export type AbsenceDetailUncheckedUpdateManyWithoutAbsenceInput = {
   desc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   file?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   files?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  oTSDetailId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -601,7 +778,9 @@ export type AbsenceDetailSelect<ExtArgs extends runtime.Types.Extensions.Interna
   file?: boolean
   files?: boolean
   absenceId?: boolean
+  oTSDetailId?: boolean
   Absence?: boolean | Prisma.AbsenceDefaultArgs<ExtArgs>
+  OTSDetail?: boolean | Prisma.AbsenceDetail$OTSDetailArgs<ExtArgs>
 }, ExtArgs["result"]["absenceDetail"]>
 
 
@@ -617,17 +796,20 @@ export type AbsenceDetailSelectScalar = {
   file?: boolean
   files?: boolean
   absenceId?: boolean
+  oTSDetailId?: boolean
 }
 
-export type AbsenceDetailOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "type" | "time" | "geo_in" | "geo_out" | "address_name" | "desc" | "file" | "files" | "absenceId", ExtArgs["result"]["absenceDetail"]>
+export type AbsenceDetailOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "type" | "time" | "geo_in" | "geo_out" | "address_name" | "desc" | "file" | "files" | "absenceId" | "oTSDetailId", ExtArgs["result"]["absenceDetail"]>
 export type AbsenceDetailInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Absence?: boolean | Prisma.AbsenceDefaultArgs<ExtArgs>
+  OTSDetail?: boolean | Prisma.AbsenceDetail$OTSDetailArgs<ExtArgs>
 }
 
 export type $AbsenceDetailPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "AbsenceDetail"
   objects: {
     Absence: Prisma.$AbsencePayload<ExtArgs>
+    OTSDetail: Prisma.$OTSDetailPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -640,6 +822,7 @@ export type $AbsenceDetailPayload<ExtArgs extends runtime.Types.Extensions.Inter
     file: string | null
     files: runtime.JsonValue
     absenceId: string
+    oTSDetailId: string | null
   }, ExtArgs["result"]["absenceDetail"]>
   composites: {}
 }
@@ -981,6 +1164,7 @@ readonly fields: AbsenceDetailFieldRefs;
 export interface Prisma__AbsenceDetailClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   Absence<T extends Prisma.AbsenceDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AbsenceDefaultArgs<ExtArgs>>): Prisma.Prisma__AbsenceClient<runtime.Types.Result.GetResult<Prisma.$AbsencePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  OTSDetail<T extends Prisma.AbsenceDetail$OTSDetailArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AbsenceDetail$OTSDetailArgs<ExtArgs>>): Prisma.Prisma__OTSDetailClient<runtime.Types.Result.GetResult<Prisma.$OTSDetailPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1020,6 +1204,7 @@ export interface AbsenceDetailFieldRefs {
   readonly file: Prisma.FieldRef<"AbsenceDetail", 'String'>
   readonly files: Prisma.FieldRef<"AbsenceDetail", 'Json'>
   readonly absenceId: Prisma.FieldRef<"AbsenceDetail", 'String'>
+  readonly oTSDetailId: Prisma.FieldRef<"AbsenceDetail", 'String'>
 }
     
 
@@ -1365,6 +1550,25 @@ export type AbsenceDetailDeleteManyArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many AbsenceDetails to delete.
    */
   limit?: number
+}
+
+/**
+ * AbsenceDetail.OTSDetail
+ */
+export type AbsenceDetail$OTSDetailArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OTSDetail
+   */
+  select?: Prisma.OTSDetailSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OTSDetail
+   */
+  omit?: Prisma.OTSDetailOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OTSDetailInclude<ExtArgs> | null
+  where?: Prisma.OTSDetailWhereInput
 }
 
 /**

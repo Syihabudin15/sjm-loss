@@ -36,9 +36,10 @@ Gaji: 1.000.000
 Kantor Bayar: BWS
 Takeover: 50.000.000
 Sisa Gaji: 500.000
+BPP: (optional) 100.000
 Mitra: (optional) HM\`
 
-• Mitra (kode mitra), nama, kantor bayar, takeover, dan sisa gaji bersifat opsional. Letakkan Mitra di baris terakhir. Gaji pada gambar tetap menampilkan gaji penuh. Jika sisa gaji diisi, perhitungan plafon menggunakan gaji dikurangi sisa gaji dan Rp100.000.
+• Mitra (kode mitra), nama, kantor bayar, takeover, sisa gaji, dan BPP bersifat opsional. BPP diisi sebagai nominal rupiah. Letakkan Mitra di baris terakhir. Gaji pada gambar tetap menampilkan gaji penuh. Jika sisa gaji diisi, perhitungan plafon menggunakan gaji dikurangi sisa gaji dan Rp100.000.
 
 Contoh:
 \`@simulasi 01/01/1955 2500000\`
