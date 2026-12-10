@@ -8,7 +8,7 @@ const invalidError =
   "⚠️ Tanggal lahir, gaji, nominal pelunasan, sisa gaji, atau BPP tidak valid.";
 const formatUsageError =
   "⚠️ Format simulasi berlabel:\n" +
-  "`@format_simulasi\nNama: examplename\nTanggal lahir: 11/08/1955\nGaji: 1.000.000\nBank: BWS\nTakeover: 50.000.000\nSisa Gaji: 500.000\nMitra: (optional) HM`";
+  "`@format_simulasi\nNama: examplename\nTanggal lahir: 11/08/1955\nGaji: 1.000.000\nBank: BWS\nTakeover: 50.000.000\nSisa Gaji: 500.000\nMitra: (optional)`";
 
 function parseBirthDate(value) {
   let year;

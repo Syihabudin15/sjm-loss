@@ -148,7 +148,7 @@ test("keeps full salary and applies remaining salary to plafond calculations", (
 
   assert.deepEqual(
     parseSimulationFormatArgs(
-      "Tanggal lahir: 11/08/1955\nGaji: 1,000,000",
+      "Tanggal lahir: 11/08/1955\nGaji: 1,000,000\nMitra: (optional)",
     ),
     {
       ok: true,
@@ -244,7 +244,9 @@ test("parses optional BPP and forwards it to the simulation API", async () => {
       { appPort: 6001, workerSecret: "test-secret" },
     );
     assert.ok(Buffer.isBuffer(result.image));
-    assert.equal(new URL(requestedUrl).searchParams.get("bpp"), "125000");
+    const requestUrl = new URL(requestedUrl);
+    assert.equal(requestUrl.searchParams.get("bpp"), "125000");
+    assert.equal(requestUrl.searchParams.get("sumdan"), null);
   } finally {
     globalThis.fetch = originalFetch;
   }
@@ -342,6 +344,7 @@ test("supports simulation and its help command in private chats only", async () 
     assert.equal(optionalOfficeUrl.searchParams.get("salary"), "1000000");
     assert.equal(optionalOfficeUrl.searchParams.get("plafondSalary"), null);
     assert.equal(optionalOfficeUrl.searchParams.get("bpp"), null);
+    assert.equal(optionalOfficeUrl.searchParams.get("sumdan"), null);
   } finally {
     globalThis.fetch = originalFetch;
   }

@@ -114,9 +114,10 @@ export function calculateOtsSimulation({
     ),
   );
   const minSalary = remainingSalary
-    ? salary / remainingSalary
-    : salary / 100000;
-  const dsrFinal = sumdan && sumdan.dsr < minSalary ? sumdan.dsr : minSalary;
+    ? (remainingSalary / salary) * 100
+    : (100000 / salary) * 100;
+  const dsrFinal =
+    sumdan && sumdan.dsr < 100 - minSalary ? sumdan.dsr : 100 - minSalary;
   const maxInstallment = Math.max(0, salary * (dsrFinal / 100));
   const plafond = Math.max(
     0,
