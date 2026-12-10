@@ -51,9 +51,9 @@ export default function Page() {
   const [jenis, setJenis] = useState<JenisPembiayaan[]>([]);
   const [sumdan, setSumdan] = useState<ISumdan[]>([]);
   const [sumdanAv, setSumdanAv] = useState<ISumdan[]>([]);
-  const [details, setDetails] = useState<IOutputDapemDetail>(
-    getInitialDapemDetail,
-  );
+  const details = data.produkPembiayaanId
+    ? GetDetailDapem(data)
+    : getInitialDapemDetail();
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
   const [foruse, setForuse] = useState<"simulasi" | "input">("simulasi");
@@ -111,6 +111,7 @@ export default function Page() {
         c_gov: findSumdan.c_gov,
         c_stamp: findSumdan.c_stamps,
         c_flagging: findSumdan.c_flagging,
+        c_inj_ass: find.c_inj_ass,
         c_infomation: findSumdan.c_information,
         rounded: findSumdan.rounded,
         fee_banpot: findSumdan.fee_banpot,
@@ -129,7 +130,6 @@ export default function Page() {
         c_multiple_bpp: find.multiple_bpp,
         min_plafond_fee: find.min_plafond_fee,
         c_fee_coord_plafond: find.c_fee_coord_plafond,
-        c_inj_ass: find.c_inj_ass,
       }));
     }
     const maxTenn = GetMaxTenor(data.ProdukPembiayaan.max_paid, year, month);
@@ -153,7 +153,6 @@ export default function Page() {
         : maxPlaff;
 
     const detailDapem = GetDetailDapem(data);
-    setDetails(detailDapem);
 
     if (
       detailDapem.detail.angsuranrounded >
@@ -190,6 +189,7 @@ export default function Page() {
     data.c_gov,
     data.c_stamp,
     data.c_flagging,
+    data.c_inj_ass,
     data.c_infomation,
     data.c_mutasi,
     data.c_blokir,
@@ -475,6 +475,7 @@ export default function Page() {
                       c_provisi: findSumdan.c_provisi,
                       c_stamp: findSumdan.c_stamps,
                       c_flagging: findSumdan.c_flagging,
+                      c_inj_ass: find.c_inj_ass,
                       c_infomation: findSumdan.c_information,
                       c_insurance: find.c_insurance,
                       rounded: findSumdan.rounded,
@@ -494,7 +495,6 @@ export default function Page() {
                       c_multiple_bpp: find.multiple_bpp,
                       min_plafond_fee: find.min_plafond_fee,
                       c_fee_coord_plafond: find.c_fee_coord_plafond,
-                      c_inj_ass: find.c_inj_ass,
                     });
                   }
                 }
@@ -1563,6 +1563,7 @@ const defaultData: IDapemSimulasi = {
   c_mutasi: 0,
   c_stamp: 0,
   c_flagging: 0,
+  c_inj_ass: 0,
   c_infomation: 0,
   c_takeover: 0,
   max_plafond: 0,
@@ -1583,7 +1584,6 @@ const defaultData: IDapemSimulasi = {
   multiple_bpp: 0,
   min_plafond_fee: 0,
   c_fee_coord_plafond: 0,
-  c_inj_ass: 0,
   salary: 0,
   fee_banpot: 0,
   margin_type: "ANUITAS",

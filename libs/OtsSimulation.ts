@@ -112,7 +112,9 @@ export function calculateOtsSimulation({
   );
   const maxInstallment = Math.max(
     0,
-    ((salary - 110000 - remainingSalary) * (sumdan?.dsr || 0)) / 100,
+    ((salary - (remainingSalary ? remainingSalary : 110000)) *
+      (sumdan?.dsr || 0)) /
+      100,
   );
   const plafond = Math.max(
     0,
