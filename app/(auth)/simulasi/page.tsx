@@ -1436,6 +1436,12 @@ const ModalDetailPembiayaan = ({
                   </div>
                 </>
               )}
+              {foruse === "simulasi" && (
+                <div className="flex justify-between gap-2 border-b border-dashed">
+                  <span>Provisi</span>
+                  <span>{IDRFormat(detail.lainlain)}</span>
+                </div>
+              )}
 
               <div className="flex justify-between gap-2 font-bold text-red-500 border-t mt-2">
                 <span>TOTAL BIAYA</span>
