@@ -68,67 +68,92 @@ export async function createSimulationImage(
     payOffice = candidates[0];
   }
 
-  let selectedSumdan: any = null;
-  let configuredProduct: any = null;
-
-  if (sumdanCode) {
-    const sumdanMatches = await prisma.sumdan.findFirst({
-      where: {
-        status: true,
-        code: sumdanCode ? sumdanCode : MappingSumdan(salary, birthdate),
-        // OR: [
-        //   { code: { contains: sumdanCode } },
-        //   { code: { contains: sumdanCode.toUpperCase() } },
-        //   { code: { contains: sumdanCode.toLowerCase() } },
-        // ],
-        fronting: false,
+  const selectedSumdan = await prisma.sumdan.findFirst({
+    where: {
+      status: true,
+      code: sumdanCode ? sumdanCode : MappingSumdan(salary, birthdate),
+      // OR: [
+      //   { code: { contains: sumdanCode } },
+      //   { code: { contains: sumdanCode.toUpperCase() } },
+      //   { code: { contains: sumdanCode.toLowerCase() } },
+      // ],
+      fronting: false,
+    },
+    include: {
+      ProdukPembiayaans: {
+        where: { status: true },
+        orderBy: { name: "asc" },
       },
-      include: {
-        ProdukPembiayaans: {
-          where: { status: true },
-          orderBy: { name: "asc" },
-        },
-      },
-    });
+    },
+  });
 
-    if (!sumdanMatches) {
-      return {
-        ok: false,
-        status: 404,
-        msg: `Sumdan dengan kode "${sumdanCode}" tidak ditemukan atau tidak aktif.`,
-      };
-    }
-
-    selectedSumdan = sumdanMatches;
-    configuredProduct = sumdanMatches.ProdukPembiayaans;
-  } else {
-    const defaults = await prisma.oTSDefault.findFirst({
-      orderBy: { id: "asc" },
-      include: {
-        ProdukPembiayaan: true,
-        JenisPembiayaan: true,
-        Sumdan: {
-          include: {
-            ProdukPembiayaans: {
-              where: { status: true },
-              orderBy: { name: "asc" },
-            },
-          },
-        },
-      },
-    });
-
-    if (!defaults) {
-      return {
-        ok: false,
-        status: 404,
-        msg: "Konfigurasi simulasi OTSDefault belum tersedia.",
-      };
-    }
-
-    selectedSumdan = defaults.Sumdan;
-    configuredProduct = defaults.ProdukPembiayaan;
+  if (!selectedSumdan) {
+    return {
+      ok: false,
+      status: 404,
+      msg: `Sumdan dengan kode "${sumdanCode}" tidak ditemukan atau tidak aktif.`,
+    };
   }
+  // const configuredProduct = selectedSumdan.ProdukPembiayaans.find(p => p.min_age > );
+
+  // if (sumdanCode) {
+  //   const sumdanMatches = await prisma.sumdan.findFirst({
+  //     where: {
+  //       status: true,
+  //       code: sumdanCode
+  //       // OR: [
+  //       //   { code: { contains: sumdanCode } },
+  //       //   { code: { contains: sumdanCode.toUpperCase() } },
+  //       //   { code: { contains: sumdanCode.toLowerCase() } },
+  //       // ],
+  //       fronting: false,
+  //     },
+  //     include: {
+  //       ProdukPembiayaans: {
+  //         where: { status: true },
+  //         orderBy: { name: "asc" },
+  //       },
+  //     },
+  //   });
+
+  //   if (!sumdanMatches) {
+  //     return {
+  //       ok: false,
+  //       status: 404,
+  //       msg: `Sumdan dengan kode "${sumdanCode}" tidak ditemukan atau tidak aktif.`,
+  //     };
+  //   }
+
+  //   selectedSumdan = sumdanMatches;
+  //   configuredProduct = sumdanMatches.ProdukPembiayaans;
+  // } else {
+  //   const defaults = await prisma.oTSDefault.findFirst({
+  //     orderBy: { id: "asc" },
+  //     include: {
+  //       ProdukPembiayaan: true,
+  //       JenisPembiayaan: true,
+  //       Sumdan: {
+  //         include: {
+  //           ProdukPembiayaans: {
+  //             where: { status: true },
+  //             orderBy: { name: "asc" },
+  //           },
+  //         },
+  //       },
+  //     },
+  //   });
+
+  //   if (!defaults) {
+  //     return {
+  //       ok: false,
+  //       status: 404,
+  //       msg: "Konfigurasi simulasi OTSDefault belum tersedia.",
+  //     };
+  //   }
+
+  //   selectedSumdan = defaults.Sumdan;
+  //   configuredProduct = defaults.ProdukPembiayaan;
+  // }
 
   const types = await prisma.jenisPembiayaan.findMany({
     where: { status: true },
@@ -164,7 +189,7 @@ export async function createSimulationImage(
     salary: salary,
     sumdan: selectedSumdan,
     jenis: selectedType,
-    configuredProduct,
+    configuredProduct: null,
     takeoverAmount,
     remainingSalary: plafondSalary,
     feeBpp,
