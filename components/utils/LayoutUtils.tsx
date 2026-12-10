@@ -644,7 +644,7 @@ export const DetailDapem = ({
                     </span>
                   </div>
                   <div className="flex-1 text-right">
-                    {IDRFormat(detail.asuransi)}
+                    {IDRFormat(detail.asuransi + detail.detail.provisi)}
                   </div>
                 </div>
                 <div className="flex justify-between border-b border-gray-400 border-dashed">

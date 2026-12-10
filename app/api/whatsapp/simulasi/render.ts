@@ -35,7 +35,7 @@ type SimulationImageData = {
 };
 
 const WIDTH = 1200;
-const HEIGHT = 1480;
+const HEIGHT = 1320;
 
 function escapeXml(value: string) {
   return value
@@ -138,27 +138,24 @@ export async function renderSimulationImage(data: SimulationImageData) {
   ${row(640, 444, 484, "Tenor", `${maxTenor} Bulan`)}
   ${row(640, 488, 484, "Usia/Tanggal Lunas", `${payoffAge.year} Thn ${payoffAge.month} Bln ${payoffAge.day} Hr (${payoffDate.format("DD/MM/YYYY")})`)}
 
-  ${card(48, 574, 1104, 366, "RINCIAN BIAYA")}
+  ${card(48, 574, 1104, 326, "RINCIAN BIAYA")}
   ${row(78, 646, 1044, "Administrasi", currency(calculation.administrasi + detail.provisi_sumdan))}
   ${row(78, 686, 1044, "Asuransi", currency(calculation.asuransi))}
   ${row(78, 726, 1044, "Buka Rekening", currency(sumdan.c_account_sumdan))}
   ${row(78, 766, 1044, "Tatalaksana", currency(sumdan.c_gov))}
-  ${row(78, 806, 1044, "Data Informasi", currency(sumdan.c_information))}
-  ${row(78, 846, 1044, "Mutasi & Flagging", currency(jenis.c_mutasi))}
-  ${row(78, 896, 1044, "TOTAL BIAYA", currency(calculation.biaya), { bold: true, color: "#b42332" })}
+  ${row(78, 806, 1044, "Provisi", currency(calculation.lainlain))}
+  ${row(78, 856, 1044, "TOTAL BIAYA", currency(calculation.biaya), { bold: true, color: "#b42332" })}
 
-  ${card(48, 966, 1104, 444, "ANALISA AKHIR")}
-  ${row(78, 1040, 494, "Angsuran", currency(detail.angsuranrounded))}
-  ${row(78, 1084, 494, "NED + Fee", currency(detail.fee_banpot + sumdan.c_ned))}
-  ${row(78, 1128, 494, "Total Angsuran", currency(calculation.angsuran))}
-  ${row(78, 1172, 494, "Sisa Gaji", currency(salary - calculation.angsuran))}
-  ${row(78, 1216, 494, "DBR", `${((detail.angsuranrounded / salary) * 100 || 0).toFixed(2)}% / ${sumdan.dsr}%`)}
-  ${row(626, 1040, 494, "Terima Kotor", currency(calculation.tk))}
-  ${row(626, 1084, 494, "Nominal Takeover", currency(payoffAmount))}
-  ${row(626, 1128, 494, `Blokir Angsuran ${jenis.c_blokir}X`, currency(jenis.c_blokir * calculation.angsuran))}
-  ${row(626, 1184, 494, "Terima Bersih", currency(calculation.tb), { bold: true, color: "#16803c" })}
+  ${card(48, 926, 1104, 290, "ANALISA AKHIR")}
+  ${row(78, 1000, 494, "Total Angsuran", currency(calculation.angsuran))}
+  ${row(78, 1044, 494, "Sisa Gaji", currency(salary - calculation.angsuran))}
+  ${row(78, 1088, 494, "DBR", `${((detail.angsuranrounded / salary) * 100 || 0).toFixed(2)}% / ${sumdan.dsr}%`)}
+  ${row(626, 1000, 494, "Terima Kotor", currency(calculation.tk))}
+  ${row(626, 1044, 494, "Nominal Takeover", currency(payoffAmount))}
+  ${row(626, 1088, 494, `Blokir Angsuran ${jenis.c_blokir}X`, currency(jenis.c_blokir * calculation.angsuran))}
+  ${row(626, 1144, 494, "Terima Bersih", currency(calculation.tb), { bold: true, color: "#16803c" })}
 
-  ${text(600, 1450, "SJM Notify  •  Analisa Perhitungan Pembiayaan", { size: 15, color: "#667085", anchor: "middle" })}
+  ${text(600, 1280, "SJM Notify  •  Analisa Perhitungan Pembiayaan", { size: 15, color: "#667085", anchor: "middle" })}
   </svg>`;
 
   return sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer();

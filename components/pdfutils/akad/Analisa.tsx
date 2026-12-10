@@ -88,7 +88,13 @@ export const AnalisaPerhitungan = (record: IDapem) => {
         },
         {
           key: "NED + Fee",
-          value: IDRFormat(record.c_ned + detail.detail.fee_banpot),
+          value: IDRFormat(
+            detail.detail.fee_banpot +
+              record.c_ned +
+              record.c_ned_ao +
+              record.c_ned_kup +
+              record.c_ned_coord,
+          ),
           currency: true,
         },
         {
@@ -168,7 +174,7 @@ export const AnalisaPerhitungan = (record: IDapem) => {
           },
           {
             key: "Biaya Asuransi",
-            value: IDRFormat(detail.asuransi),
+            value: IDRFormat(detail.asuransi + detail.detail.provisi),
             currency: true,
           },
           // {

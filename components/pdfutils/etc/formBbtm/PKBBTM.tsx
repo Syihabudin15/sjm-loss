@@ -198,7 +198,7 @@ export const PKBBTM = (record: IDapem) => {
           <p class="w-4">:</p>
           <div class="w-28 flex justify-between gap-2">
             <p class="w-4">Rp. </p>
-            <p class="flex-1 text-right">${IDRFormat(detail.asuransi)}</p>
+            <p class="flex-1 text-right">${IDRFormat(detail.asuransi + detail.detail.provisi)}</p>
           </div>
         </div>
         <div class="flex gap-2 ml-10">
@@ -478,23 +478,23 @@ export const PKBBTM = (record: IDapem) => {
     </div>
 
     <div class="flex gap-2">
-      <p class="w-4">11.1.</p>
+      <p class="w-6">12.1.</p>
       <p class="flex-1">Sebelum Akad ini ditandatangani oleh NASABAH, NASABAH mengakui dengan sebenarnya, bahwa NASABAH telah membaca dengan cermat atau dibacakan kepada NASABAH, sehingga oleh karena itu NASABAH memahami sepenuhnya segala yang akan menjadi akibat hukum setelah NASABAH menandatangani Perjanjian Pembiayaan ini.</p>
     </div>
     <div class="flex gap-2">
-      <p class="w-4">11.2.</p>
+      <p class="w-6">12.2.</p>
       <p class="flex-1">Apabila ada hal-hal yang belum diatur atau belum cukup diatur dalam Perjanjian Pembiayaan ini, maka NASABAH dan BANK akan mengaturnya Bersama secara musyawarah untuk mufakat dalam suatu Addendum.</p>
     </div>
     <div class="flex gap-2">
-      <p class="w-4">11.3.</p>
+      <p class="w-6">12.3.</p>
       <p class="flex-1">Setiap Addendum dari Perjanjian Pembiayaan ini merupakan satu kesatuan yang tidak dapat dipisahkan dari Perjanjian Pembiayaan ini</p>
     </div>
     <div class="flex gap-2">
-      <p class="w-4">11.4.</p>
+      <p class="w-6">12.4.</p>
       <p class="flex-1">NASABAH memberi instruksi atau kuasa kepada BANK untuk melaksanakan pemotongan saldo tabungan untuk pembayaran angsuran setiap bulan sebesar Rp. ${IDRFormat(detail.angsuran)} (${NumberToWordsID(detail.angsuran)} rupiah) sampai kredit dinyatakan lunas oleh BANK</p>
     </div>
     <div class="flex gap-2">
-      <p class="w-4">11.5.</p>
+      <p class="w-6">12.5.</p>
       <p class="flex-1">Perjanjian ini dapat diubah atau diperbaharui dengan syarat adanya persetujuan dari Para Pihak terlebih dahulu dan akan dibuatkan perubahan perjanjian atau addendum yang menjadi satu kesatuan dan tidak terpisahkan dari Perjanjian ini.</p>
     </div>
   </div>

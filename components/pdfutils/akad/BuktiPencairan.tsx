@@ -83,7 +83,7 @@ export const BuktiPencairan = (record: IDapem, isFor: string) => {
           },
           {
             key: "Biaya Asuransi",
-            value: IDRFormat(detail.asuransi),
+            value: IDRFormat(detail.asuransi + detail.detail.provisi),
             currency: true,
           },
           // {

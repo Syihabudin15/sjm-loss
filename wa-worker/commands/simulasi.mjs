@@ -202,7 +202,6 @@ async function requestSimulation(parsed, { appPort, workerSecret }) {
   if (response.headers.get("content-type")?.includes("image/png")) {
     return {
       image: Buffer.from(await response.arrayBuffer()),
-      caption: "Hasil Analisa Simulasi Pembiayaan.",
     };
   }
 

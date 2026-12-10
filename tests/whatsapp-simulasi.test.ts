@@ -104,5 +104,59 @@ test("uses the age-eligible product and renders a PNG simulation", async () => {
 
   assert.equal(metadata.format, "png");
   assert.equal(metadata.width, 1200);
-  assert.equal(metadata.height, 1480);
+  assert.equal(metadata.height, 1320);
+});
+
+test("renders the compact simulation layout as a PNG", async () => {
+  const image = await renderSimulationImage({
+    birthdate: new Date("1955-01-01T00:00:00.000Z"),
+    simulationDate: new Date("2026-01-01T00:00:00.000Z"),
+    salary: 2500000,
+    age: { year: 71, month: 0, day: 0 },
+    sumdan: {
+      code: "SE",
+      name: "Sumdan Example",
+      c_account_sumdan: 100000,
+      c_gov: 1000,
+      c_information: 2000,
+      c_ned: 10000,
+      dsr: 95,
+    },
+    jenis: { name: "Jenis Example", c_mutasi: 1000, c_blokir: 0 },
+    product: { name: "Produk Example" },
+    maxTenor: 47,
+    plafond: 100000000,
+    calculation: {
+      detail: {
+        adm_sumdan: 0,
+        provisi_sumdan: 0,
+        asuransi: 0,
+        adm: 0,
+        provisi: 0,
+        angsuran: 0,
+        fee_banpot: 0,
+        angsuran_sumdan: 0,
+        angsuranasli: 0,
+        angsuranrounded: 300000,
+      },
+      angsuran: 300000,
+      provisi: 0,
+      administrasi: 0,
+      asuransi: 0,
+      by_sumdan: 0,
+      biaya: 0,
+      lainlain: 0,
+      tk: 100000000,
+      tb: 100000000,
+      biayakop: 0,
+    },
+    payOffice: "Kantor Contoh",
+    payoffAmount: 0,
+    fullName: "Nama Contoh",
+  });
+  const metadata = await sharp(image).metadata();
+
+  assert.equal(metadata.format, "png");
+  assert.equal(metadata.width, 1200);
+  assert.equal(metadata.height, 1320);
 });

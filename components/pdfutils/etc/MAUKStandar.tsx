@@ -271,7 +271,7 @@ export const MAUKStandar = ({ data }: { data: IDapem }) => {
                       },
                       {
                         key: "NED + Fee",
-                        value: `${IDRFormat(detail.detail.fee_banpot + data.c_ned)}`,
+                        value: `${IDRFormat(detail.detail.fee_banpot + data.c_ned + data.c_ned_ao + data.c_ned_kup + data.c_ned_coord)}`,
                         currency: true,
                       },
                       {
@@ -325,7 +325,9 @@ export const MAUKStandar = ({ data }: { data: IDapem }) => {
                       },
                       {
                         key: "Biaya Asuransi",
-                        value: IDRFormat(detail.asuransi),
+                        value: IDRFormat(
+                          detail.asuransi + detail.detail.provisi,
+                        ),
                         currency: true,
                       },
                       {

@@ -86,7 +86,7 @@ export const JadwalAngsuran = (record: IDapem, sub?: string) => {
       </thead>
       <tbody>
         ${record.Angsurans.map(
-          (r, i) => `
+          (r) => `
           <tr>
             <td class="border border-gray-400 border-dashed p-1 text-center">${r.counter}</td>
             <td class="border border-gray-400 border-dashed p-1 text-center">${moment(r.date_pay).format("DD-MM-YYYY")}</td>

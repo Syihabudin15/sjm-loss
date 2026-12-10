@@ -120,7 +120,7 @@ export const PerjanjianKredit = (record: IDapem) => {
       <p class="w-4">3.</p>
       <p class="w-44">NED + Fee</p>
       <p class="w-4">:</p>
-      <p class="flex-1">Rp. ${IDRFormat(detail.detail.fee_banpot + record.c_ned)}</p>
+      <p class="flex-1">Rp. ${IDRFormat(detail.detail.fee_banpot + record.c_ned + record.c_ned_ao + record.c_ned_kup + record.c_ned_coord)}</p>
     </div>
     <div class="flex gap-2">
       <p class="w-4">4.</p>
@@ -171,7 +171,7 @@ export const PerjanjianKredit = (record: IDapem) => {
           <p class="w-4">:</p>
           <div class="w-28 flex justify-between gap-2">
             <p class="w-4">Rp. </p>
-            <p class="flex-1 text-right">${IDRFormat(detail.asuransi)}</p>
+            <p class="flex-1 text-right">${IDRFormat(detail.asuransi + detail.detail.provisi)}</p>
           </div>
         </div>
         <div class="flex gap-2 ml-10">
