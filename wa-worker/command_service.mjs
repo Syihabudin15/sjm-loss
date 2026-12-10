@@ -76,9 +76,12 @@ export async function handleCommandMessage(sock, msg, options = {}) {
     } else if (
       reply &&
       Buffer.isBuffer(reply.image) &&
-      typeof reply.caption === "string"
+      (reply.caption === undefined || typeof reply.caption === "string")
     ) {
-      response = { image: reply.image, caption: reply.caption };
+      response = {
+        image: reply.image,
+        ...(reply.caption === undefined ? {} : { caption: reply.caption }),
+      };
     } else {
       throw new TypeError("Command menghasilkan respons yang tidak dikenal.");
     }

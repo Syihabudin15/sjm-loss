@@ -221,6 +221,7 @@ function MappingSumdan(salary: number, birthdate: Date): string {
     const tenor = 85 - year;
     if (tenor > 7) return "BPR ABS";
     if (tenor < 7) return "BPR BBTM";
+    if (tenor > 10) return "BPR BSY";
     return "BPR ABS";
   }
   if (salary >= 2500000 && salary < 3500000) return "BPR HM";
