@@ -114,8 +114,20 @@ export function calculateOtsSimulation({
     ),
   );
   const minSalary = remainingSalary
-    ? (remainingSalary / salary) * 100
-    : (100000 / salary) * 100;
+    ? ((remainingSalary +
+        product.c_ned +
+        product.c_ned_ao +
+        product.c_ned_kup +
+        product.c_ned_coord) /
+        salary) *
+      100
+    : ((100000 +
+        product.c_ned +
+        product.c_ned_ao +
+        product.c_ned_kup +
+        product.c_ned_coord) /
+        salary) *
+      100;
   const dsrFinal =
     sumdan && sumdan.dsr < 100 - minSalary ? sumdan.dsr : 100 - minSalary;
   const maxInstallment = Math.max(0, salary * (dsrFinal / 100));
