@@ -113,7 +113,17 @@ export function calculateOtsSimulation({
       GetMaxTenor(product?.max_paid || 0, age.year, age.month),
     ),
   );
-  const minsalary = remainingSalary ? remainingSalary : 110000;
+  const minsalary = remainingSalary
+    ? remainingSalary +
+      product.c_ned +
+      product.c_ned_ao +
+      product.c_ned_kup +
+      product.c_ned_coord
+    : 100000 +
+      product.c_ned +
+      product.c_ned_ao +
+      product.c_ned_kup +
+      product.c_ned_coord;
   const maxInstallment = Math.max(
     0,
     ((salary - minsalary) * (sumdan?.dsr || 0)) / 100,
