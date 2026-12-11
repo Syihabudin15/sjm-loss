@@ -227,6 +227,12 @@ export const GetDetailDapem = (
   const ned =
     dapem.c_ned + dapem.c_ned_ao + dapem.c_ned_kup + dapem.c_ned_coord;
   const angsurantotal = angs + ned + feebanpot;
+  const angsurantotalround = dapem.rounded
+    ? Math.ceil(angsurantotal / dapem.rounded) * dapem.rounded
+    : Math.round(angsurantotal);
+  const angsuransumdanround = dapem.rounded
+    ? Math.ceil(angsuran_sumdan / dapem.rounded) * dapem.rounded
+    : Math.round(angsuran_sumdan);
 
   return {
     detail: {
@@ -236,12 +242,12 @@ export const GetDetailDapem = (
       provisi_sumdan,
       provisi,
       angsuran,
-      angsuran_sumdan,
+      angsuran_sumdan: angsuransumdanround,
       fee_banpot: feebanpot,
       angsuranasli: angsuran,
-      angsuranrounded: angs,
+      angsuranrounded: angsurantotalround,
     },
-    angsuran: angsurantotal,
+    angsuran: angsurantotalround,
     administrasi: adm + adm_sumdan,
     provisi: provisi_sumdan,
     asuransi,
@@ -252,7 +258,7 @@ export const GetDetailDapem = (
     tk: dapem.plafond - biaya,
     tb:
       dapem.plafond -
-      (biaya + dapem.c_takeover + dapem.c_blokir * angsurantotal),
+      (biaya + dapem.c_takeover + dapem.c_blokir * angsurantotalround),
   };
 };
 

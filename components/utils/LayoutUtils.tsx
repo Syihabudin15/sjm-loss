@@ -524,19 +524,36 @@ export const DetailDapem = ({
                     <span>{IDRFormat(detail.detail.angsuran)}</span>{" "}
                     <span className="text-gray-400" style={{ fontSize: 10 }}>
                       ({IDRFormat(detail.detail.angsuran_sumdan)} +{" "}
-                      {IDRFormat(detail.angsuran - detail.detail.angsuran)})
+                      {IDRFormat(detail.detail.angsuran)})
                     </span>
                   </div>
                 </Descriptions.Item>
                 <Descriptions.Item label="NED + Fee Tagihan">
                   <div className="flex justify-between">
                     <span>
-                      {IDRFormat(data.c_ned + detail.detail.fee_banpot)}
+                      {IDRFormat(
+                        data.c_ned +
+                          data.c_ned_ao +
+                          data.c_ned_kup +
+                          data.c_ned_coord +
+                          detail.detail.fee_banpot,
+                      )}
                     </span>{" "}
                     <span className="text-gray-400" style={{ fontSize: 10 }}>
-                      ({IDRFormat(data.c_ned)} +{" "}
-                      {IDRFormat(detail.detail.fee_banpot)})
+                      (
+                      {IDRFormat(
+                        data.c_ned +
+                          data.c_ned_ao +
+                          data.c_ned_kup +
+                          data.c_ned_coord,
+                      )}{" "}
+                      + {IDRFormat(detail.detail.fee_banpot)})
                     </span>
+                  </div>
+                </Descriptions.Item>
+                <Descriptions.Item label="Pembulatan">
+                  <div className="flex justify-between">
+                    <span>{IDRFormat(data.rounded)}</span>
                   </div>
                 </Descriptions.Item>
                 <Descriptions.Item label="Total Angsuran">
@@ -563,6 +580,14 @@ export const DetailDapem = ({
                         100
                       ).toFixed(2)}
                       % )
+                    </span>
+                  </div>
+                </Descriptions.Item>
+                <Descriptions.Item label="Keterangan Angsuran">
+                  <div className="flex justify-between">
+                    <span className="text-gray-400" style={{ fontSize: 10 }}>
+                      Angsuran total dan angsuran mitra dibulatkan sebesar Rp.{" "}
+                      {IDRFormat(data.rounded)} ke atas.
                     </span>
                   </div>
                 </Descriptions.Item>

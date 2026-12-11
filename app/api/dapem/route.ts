@@ -552,6 +552,7 @@ export const PATCH = async (req: NextRequest) => {
       ProdukPembiayaan: { include: { Sumdan: true } },
       JenisPembiayaan: true,
       User: {
+        omit: { vector: true },
         include: {
           Cabang: {
             include: {
@@ -561,6 +562,7 @@ export const PATCH = async (req: NextRequest) => {
         },
       },
       AO: {
+        omit: { vector: true },
         include: {
           Cabang: {
             include: {
@@ -570,6 +572,7 @@ export const PATCH = async (req: NextRequest) => {
         },
       },
       AOCabang: {
+        omit: { vector: true },
         include: {
           Cabang: {
             include: {
@@ -579,6 +582,7 @@ export const PATCH = async (req: NextRequest) => {
         },
       },
       AOArea: {
+        omit: { vector: true },
         include: {
           Cabang: {
             include: {
