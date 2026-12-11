@@ -636,14 +636,7 @@ export const DetailDapem = ({
                   </div>
                 </div>
                 <div className="flex justify-between border-b border-gray-400 border-dashed">
-                  <div className="w-48">
-                    Asuransi{" "}
-                    <span className="text-gray-400" style={{ fontSize: 10 }}>
-                      ({data.c_insurance.toFixed(2)}% +{" "}
-                      {IDRFormat(data.c_inj_ass)} +
-                      {IDRFormat(detail.detail.provisi)})
-                    </span>
-                  </div>
+                  <div className="w-48">Asuransi</div>
                   <div className="flex-1 text-right">
                     {IDRFormat(detail.asuransi + detail.detail.provisi)}
                   </div>
