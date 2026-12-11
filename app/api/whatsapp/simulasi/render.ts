@@ -25,7 +25,10 @@ type SimulationImageData = {
     | "dsr"
   >;
   jenis: Pick<JenisPembiayaan, "name" | "c_mutasi" | "c_blokir">;
-  product: Pick<ProdukPembiayaan, "name" | "c_account" | "c_gov">;
+  product: Pick<
+    ProdukPembiayaan,
+    "name" | "c_account" | "c_gov" | "c_information" | "def_mutasi"
+  >;
   maxTenor: number;
   plafond: number;
   calculation: IOutputDapemDetail;
@@ -138,23 +141,23 @@ export async function renderSimulationImage(data: SimulationImageData) {
   ${row(640, 444, 484, "Tenor", `${maxTenor} Bulan`)}
   ${row(640, 488, 484, "Usia/Tanggal Lunas", `${payoffAge.year} Thn ${payoffAge.month} Bln ${payoffAge.day} Hr (${payoffDate.format("DD/MM/YYYY")})`)}
 
-  ${card(48, 574, 1104, 286, "RINCIAN BIAYA")}
+  ${card(48, 574, 1104, 340, "RINCIAN BIAYA")}
   ${row(78, 646, 1044, "Administrasi", currency(calculation.administrasi + detail.provisi_sumdan))}
   ${row(78, 686, 1044, "Asuransi", currency(calculation.asuransi + calculation.detail.provisi))}
   ${row(78, 726, 1044, "Buka Rekening", currency(product.c_account))}
   ${row(78, 766, 1044, "Tatalaksana", currency(product.c_gov))}
-  ${row(78, 766, 1044, "Data Informasi", currency(product.c_gov))}
-  ${row(78, 766, 1044, "Mutasi & Flagging", currency(jenis.c_mutasi))}
-  ${row(78, 816, 1044, "TOTAL BIAYA", currency(calculation.biaya), { bold: true, color: "#b42332" })}
+  ${row(78, 806, 1044, "Data Informasi", currency(product.c_information))}
+  ${row(78, 846, 1044, "Mutasi & Flagging", currency(product.def_mutasi || jenis.c_mutasi))}
+  ${row(78, 886, 1044, "TOTAL BIAYA", currency(calculation.biaya), { bold: true, color: "#b42332" })}
 
-  ${card(48, 886, 1104, 290, "ANALISA AKHIR")}
-  ${row(78, 960, 494, "Angsuran", currency(calculation.angsuran))}
-  ${row(78, 1004, 494, "Sisa Gaji", currency(salary - calculation.angsuran))}
-  ${row(78, 1048, 494, "DBR", `${((detail.angsuranrounded / salary) * 100 || 0).toFixed(2)}% / ${sumdan.dsr}%`)}
-  ${row(626, 960, 494, "Terima Kotor", currency(calculation.tk))}
-  ${row(626, 1004, 494, "Nominal Takeover", currency(payoffAmount))}
-  ${row(626, 1048, 494, `Blokir Angsuran ${jenis.c_blokir}X`, currency(jenis.c_blokir * calculation.angsuran))}
-  ${row(626, 1104, 494, "Terima Bersih", currency(calculation.tb), { bold: true, color: "#16803c" })}
+  ${card(48, 940, 1104, 290, "ANALISA AKHIR")}
+  ${row(78, 1014, 494, "Angsuran", currency(calculation.angsuran))}
+  ${row(78, 1058, 494, "Sisa Gaji", currency(salary - calculation.angsuran))}
+  ${row(78, 1102, 494, "DBR", `${((detail.angsuranrounded / salary) * 100 || 0).toFixed(2)}% / ${sumdan.dsr}%`)}
+  ${row(626, 1014, 494, "Terima Kotor", currency(calculation.tk))}
+  ${row(626, 1058, 494, "Nominal Takeover", currency(payoffAmount))}
+  ${row(626, 1102, 494, `Blokir Angsuran ${jenis.c_blokir}X`, currency(jenis.c_blokir * calculation.angsuran))}
+  ${row(626, 1158, 494, "Terima Bersih", currency(calculation.tb), { bold: true, color: "#16803c" })}
 
   ${text(600, 1280, "SJM Notify  •  Analisa Perhitungan Pembiayaan", { size: 15, color: "#667085", anchor: "middle" })}
   </svg>`;

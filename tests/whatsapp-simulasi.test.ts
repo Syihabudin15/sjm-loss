@@ -159,7 +159,13 @@ test("renders the compact simulation layout as a PNG", async () => {
       dsr: 95,
     },
     jenis: { name: "Jenis Example", c_mutasi: 1000, c_blokir: 0 },
-    product: { name: "Produk Example" },
+    product: {
+      name: "Produk Example",
+      c_account: 0,
+      c_gov: 0,
+      c_information: 0,
+      def_mutasi: 0,
+    },
     maxTenor: 47,
     plafond: 100000000,
     calculation: {
