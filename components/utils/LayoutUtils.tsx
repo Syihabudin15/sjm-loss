@@ -608,7 +608,8 @@ export const DetailDapem = ({
                   <div className="w-48">
                     Adm Sumdan{" "}
                     <span className="text-gray-400" style={{ fontSize: 10 }}>
-                      ({data.c_adm_sumdan.toFixed(2)}%)
+                      ({data.c_adm_sumdan.toFixed(2)}% +{" "}
+                      {data.c_provisi_sumdan.toFixed(2)}%)
                     </span>
                   </div>
                   <div className="flex-1 text-right">
