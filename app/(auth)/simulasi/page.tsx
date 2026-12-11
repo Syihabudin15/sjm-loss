@@ -56,7 +56,6 @@ export default function Page() {
     : getInitialDapemDetail();
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
-  const [foruse, setForuse] = useState<"simulasi" | "input">("simulasi");
   const pathname = usePathname();
   const { hasAccess } = useAccess(pathname || "/simulasi");
   const { message } = App.useApp();
@@ -159,7 +158,7 @@ export default function Page() {
       data.salary * (data.Sumdan.dsr / 100)
     ) {
       message.error(
-        "Angsuran lebih dari 95%, mohon sesuaikan kembali pembiayaan!",
+        `Angsuran lebih dari ${(data.Sumdan.dsr / 100).toFixed(2)}%, mohon sesuaikan kembali pembiayaan!`,
       );
       setData((prev) => ({ ...prev, plafond: 0 }));
       return;
@@ -264,36 +263,6 @@ export default function Page() {
           body: { margin: 12, padding: 0 },
         }}
       >
-        {(hasAccess("input") || hasAccess("deviasi")) && (
-          <div className="flex-1 flex flex-col gap-2">
-            <div className="font-medium">Kebutuhan Simulasi</div>
-
-            <div className="flex gap-3 justify-between items-center mb-2">
-              <label className="flex items-center gap-2 cursor-pointer select-none">
-                <input
-                  type="checkbox"
-                  checked={foruse === "simulasi"}
-                  onChange={(e) =>
-                    setForuse(e.target.checked ? "simulasi" : "input")
-                  }
-                  className="w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-                />
-                <span className="text-xs">Simulasi</span>
-              </label>
-              <label className="flex items-center gap-2 cursor-pointer select-none">
-                <input
-                  type="checkbox"
-                  checked={foruse === "input"}
-                  onChange={(e) =>
-                    setForuse(e.target.checked ? "input" : "simulasi")
-                  }
-                  className="w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-                />
-                <span className="text-xs">Input</span>
-              </label>
-            </div>
-          </div>
-        )}
         <FormInput
           data={{
             label: "Tanggal Simulasi",
@@ -498,6 +467,8 @@ export default function Page() {
                       c_mutasi: find.def_mutasi
                         ? find.def_mutasi
                         : data.c_mutasi,
+                      tenor: 0,
+                      plafond: 0,
                     });
                   }
                 }
@@ -828,7 +799,9 @@ export default function Page() {
                 <Input
                   size="small"
                   disabled
-                  value={`${(data.c_fee_ao + data.c_fee_kup).toFixed(2)}%`}
+                  value={IDRFormat(
+                    data.plafond * ((data.c_fee_ao + data.c_fee_kup) / 100),
+                  )}
                   style={{ textAlign: "right", color: "black", width: 130 }}
                 />
               </div>
@@ -867,7 +840,10 @@ export default function Page() {
                 <Input
                   size="small"
                   disabled
-                  value={`${(data.c_fee_coord + data.c_fee_fronting).toFixed(2)}%`}
+                  value={IDRFormat(
+                    data.plafond *
+                      ((data.c_fee_coord + data.c_fee_fronting) / 100),
+                  )}
                   style={{ textAlign: "right", color: "black", width: 130 }}
                 />
               </div>
@@ -906,7 +882,10 @@ export default function Page() {
                 <Input
                   size="small"
                   disabled
-                  value={`${(data.c_fee_central + data.c_fee_app).toFixed(2)}%`}
+                  value={IDRFormat(
+                    data.plafond *
+                      ((data.c_fee_central + data.c_fee_app) / 100),
+                  )}
                   style={{ textAlign: "right", color: "black", width: 130 }}
                 />
               </div>
@@ -928,6 +907,12 @@ export default function Page() {
                     }
                   />
                 </Tooltip>
+                <Input
+                  size="small"
+                  disabled
+                  value={IDRFormat(data.plafond * (data.c_fee_salary / 100))}
+                  style={{ textAlign: "right", color: "black", width: 130 }}
+                />
               </div>
             </div>
           </>
@@ -959,7 +944,7 @@ export default function Page() {
             <div className="flex gap-2 justify-between items-center my-1 border-b border-dashed">
               <div className="flex-1">Biaya Asuransi</div>
               <div className="flex gap-2 flex-2">
-                <Input
+                {/* <Input
                   size="small"
                   style={{ width: 80 }}
                   disabled={!hasAccess("update")}
@@ -973,7 +958,7 @@ export default function Page() {
                   }
                   type={"number"}
                   hidden={!hasAccess("showpercent")}
-                />
+                /> */}
                 <Input
                   size="small"
                   disabled
@@ -987,7 +972,7 @@ export default function Page() {
               <div className="flex gap-2 flex-2">
                 <Input
                   size="small"
-                  disabled={!hasAccess("update")}
+                  // disabled={!hasAccess("update")}
                   value={IDRFormat(data.c_account_sumdan)}
                   style={{ textAlign: "right", color: "black" }}
                   onChange={(e) =>
@@ -1010,10 +995,7 @@ export default function Page() {
                   onChange={(e) =>
                     setData((prev) => ({
                       ...prev,
-                      c_gov:
-                        IDRToNumber(e.target.value || "0") > data.Sumdan.max_bpp
-                          ? data.Sumdan.max_bpp
-                          : IDRToNumber(e.target.value || "0"),
+                      c_gov: IDRToNumber(e.target.value || "0"),
                     }))
                   }
                 />
@@ -1024,7 +1006,7 @@ export default function Page() {
               <div className="flex gap-2 flex-2">
                 <Input
                   size="small"
-                  disabled={!hasAccess("update")}
+                  // disabled={!hasAccess("update")}
                   value={IDRFormat(data.c_infomation || 0)}
                   style={{ textAlign: "right", color: "black" }}
                   onChange={(e) =>
@@ -1055,7 +1037,7 @@ export default function Page() {
             </div>
           </>
         )}
-        <div className="flex gap-2 justify-between items-center py-1 border-b border-dashed flex-wrap">
+        {/* <div className="flex gap-2 justify-between items-center py-1 border-b border-dashed flex-wrap">
           <div className="w-[150]">Fee Plafond</div>
           <div className="flex-1 flex gap-2 justify-end">
             <Input
@@ -1071,7 +1053,7 @@ export default function Page() {
               }
             />
           </div>
-        </div>
+        </div> */}
         <div className="flex gap-2 justify-between items-center py-1 border-b border-dashed flex-wrap">
           <div className="w-[150]">Biaya Bpp</div>
           <div className="flex-1 flex gap-2 justify-end">
@@ -1115,12 +1097,15 @@ export default function Page() {
             <Input
               size="small"
               disabled
-              value={IDRFormat(data.c_fee_bpp * (data.c_multiple_bpp / 100))}
+              value={IDRFormat(
+                data.c_multiple_bpp +
+                  data.c_fee_bpp * (data.c_multiple_bpp / 100),
+              )}
               style={{ textAlign: "right", color: "black", width: 130 }}
             />
           </div>
         </div>
-        <div className="flex gap-2 justify-between items-center py-1 border-b border-dashed flex-wrap">
+        {/* <div className="flex gap-2 justify-between items-center py-1 border-b border-dashed flex-wrap">
           <div className="w-[150]">Total Provisi</div>
           <div className="flex-1 flex gap-2 justify-end">
             <Input
@@ -1130,7 +1115,7 @@ export default function Page() {
               style={{ textAlign: "right", color: "black", width: 130 }}
             />
           </div>
-        </div>
+        </div> */}
 
         <div className="flex gap-2 justify-between items-center my-1 font-bold text-red-500 border-t mt-2">
           <div className="flex-1">Total Biaya</div>
@@ -1245,7 +1230,6 @@ export default function Page() {
         setOpen={setOpen}
         open={open}
         detail={details}
-        foruse={foruse}
       />
     </div>
   );
@@ -1256,13 +1240,11 @@ const ModalDetailPembiayaan = ({
   open,
   setOpen,
   detail,
-  foruse,
 }: {
   data: IDapemSimulasi;
   open: boolean;
   setOpen: Function;
   detail: IOutputDapemDetail;
-  foruse: "simulasi" | "input";
 }) => {
   const printRef = useRef<HTMLDivElement>(null);
 
@@ -1412,11 +1394,7 @@ const ModalDetailPembiayaan = ({
               <div className="flex justify-between gap-2 border-b border-dashed">
                 <span>Asuransi</span>
                 <span>
-                  {IDRFormat(
-                    foruse === "simulasi"
-                      ? detail.asuransi
-                      : detail.asuransi + detail.lainlain,
-                  )}
+                  {IDRFormat(detail.asuransi + detail.detail.provisi)}
                 </span>
               </div>
               <div className="flex justify-between gap-2 border-b border-dashed">
@@ -1427,24 +1405,16 @@ const ModalDetailPembiayaan = ({
                 <span>Tatalaksana</span>
                 <span>{IDRFormat(data.c_gov)}</span>
               </div>
-              {foruse === "input" && (
-                <>
-                  <div className="flex justify-between gap-2 border-b border-dashed">
-                    <span>Data Informasi</span>
-                    <span>{IDRFormat(data.c_infomation)}</span>
-                  </div>
-                  <div className="flex justify-between gap-2 border-b border-dashed">
-                    <span>Mutasi & Flagging</span>
-                    <span>{IDRFormat(data.c_mutasi)}</span>
-                  </div>
-                </>
-              )}
-              {foruse === "simulasi" && (
+              <>
                 <div className="flex justify-between gap-2 border-b border-dashed">
-                  <span>Bpp</span>
-                  <span>{IDRFormat(detail.lainlain)}</span>
+                  <span>Data Informasi</span>
+                  <span>{IDRFormat(data.c_infomation)}</span>
                 </div>
-              )}
+                <div className="flex justify-between gap-2 border-b border-dashed">
+                  <span>Mutasi & Flagging</span>
+                  <span>{IDRFormat(data.c_mutasi)}</span>
+                </div>
+              </>
 
               <div className="flex justify-between gap-2 font-bold text-red-500 border-t mt-2">
                 <span>TOTAL BIAYA</span>
@@ -1454,26 +1424,22 @@ const ModalDetailPembiayaan = ({
           </div>
           <div className="flex-1">
             <div className="italic mb-1 border-b rounded p-1">
-              {foruse === "input" && (
-                <>
-                  <div className="flex justify-between border-b border-dashed">
-                    <div>Angsuran</div>
-                    <div>{IDRFormat(detail.detail.angsuranrounded)}</div>
-                  </div>
-                  <div className="flex justify-between border-b border-dashed">
-                    <div>NED+Fee</div>
-                    <div>
-                      {IDRFormat(
-                        detail.detail.fee_banpot +
-                          data.c_ned +
-                          data.c_ned_ao +
-                          data.c_ned_kup +
-                          data.c_ned_coord,
-                      )}
-                    </div>
-                  </div>
-                </>
-              )}
+              <div className="flex justify-between border-b border-dashed">
+                <div>Angsuran</div>
+                <div>{IDRFormat(detail.detail.angsuranrounded)}</div>
+              </div>
+              <div className="flex justify-between border-b border-dashed">
+                <div>NED+Fee</div>
+                <div>
+                  {IDRFormat(
+                    detail.detail.fee_banpot +
+                      data.c_ned +
+                      data.c_ned_ao +
+                      data.c_ned_kup +
+                      data.c_ned_coord,
+                  )}
+                </div>
+              </div>
               <div className="flex justify-between border-b border-dashed">
                 <div>Total Angsuran</div>
                 <div>{IDRFormat(detail.angsuran)}</div>

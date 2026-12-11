@@ -179,7 +179,11 @@ export const SimulasiAutomation = ({
                   </div>
                   <div className="flex justify-between gap-2 border-b border-dashed">
                     <span>Asuransi</span>
-                    <span>{IDRFormat(calculation.asuransi)}</span>
+                    <span>
+                      {IDRFormat(
+                        calculation.asuransi + calculation.detail.provisi,
+                      )}
+                    </span>
                   </div>
                   <div className="flex justify-between gap-2 border-b border-dashed">
                     <span>Buka Rekening</span>
@@ -188,10 +192,6 @@ export const SimulasiAutomation = ({
                   <div className="flex justify-between gap-2 border-b border-dashed">
                     <span>Tatalaksana</span>
                     <span>{IDRFormat(sumdan.c_gov)}</span>
-                  </div>
-                  <div className="flex justify-between gap-2 border-b border-dashed">
-                    <span>Provisi</span>
-                    <span>{IDRFormat(calculation.detail.provisi)}</span>
                   </div>
                   <div className="flex justify-between gap-2 font-bold text-red-500 border-t mt-2">
                     <span>TOTAL BIAYA</span>
