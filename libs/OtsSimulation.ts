@@ -163,7 +163,7 @@ export function calculateOtsSimulation({
           c_infomation: product.c_information,
           c_stamp: 0,
           c_mutasi: product.def_mutasi ? product.def_mutasi : jenis.c_mutasi,
-          c_fee_bpp: feeBpp,
+          c_fee_bpp: feeBpp > product.max_bpp ? product.max_bpp : feeBpp,
           c_flagging: 0,
           fee_banpot: product.c_fee_banpot,
           c_takeover: takeoverAmount,

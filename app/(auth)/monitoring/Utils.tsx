@@ -2347,9 +2347,6 @@ export default function UpsertPermohonan({ record }: { record?: IDapem }) {
                             color: "black",
                             width: 130,
                           }}
-                          disabled={
-                            !hasAccess("fee_plafond") && !hasAccess("deviasi")
-                          }
                           onChange={(e) =>
                             setData((prev) => ({
                               ...prev,
@@ -2369,11 +2366,6 @@ export default function UpsertPermohonan({ record }: { record?: IDapem }) {
                             size="small"
                             style={{ flex: 1, minWidth: 100 }}
                             value={data.c_fee_bpp}
-                            hidden={
-                              !hasAccess("deviasi") &&
-                              !hasAccess("update_bpp") &&
-                              !hasAccess("fee_plafond")
-                            }
                             type={"number"}
                             onChange={(e) =>
                               setData((prev) => ({
@@ -2392,7 +2384,6 @@ export default function UpsertPermohonan({ record }: { record?: IDapem }) {
                             size="small"
                             style={{ flex: 1, minWidth: 50 }}
                             value={data.c_multiple_bpp}
-                            hidden={!hasAccess("deviasi")}
                             type={"number"}
                             onChange={(e) =>
                               setData((prev) => ({
