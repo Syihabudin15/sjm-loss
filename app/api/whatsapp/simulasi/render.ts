@@ -25,7 +25,7 @@ type SimulationImageData = {
     | "dsr"
   >;
   jenis: Pick<JenisPembiayaan, "name" | "c_mutasi" | "c_blokir">;
-  product: Pick<ProdukPembiayaan, "name">;
+  product: Pick<ProdukPembiayaan, "name" | "c_account" | "c_gov">;
   maxTenor: number;
   plafond: number;
   calculation: IOutputDapemDetail;
@@ -141,8 +141,10 @@ export async function renderSimulationImage(data: SimulationImageData) {
   ${card(48, 574, 1104, 286, "RINCIAN BIAYA")}
   ${row(78, 646, 1044, "Administrasi", currency(calculation.administrasi + detail.provisi_sumdan))}
   ${row(78, 686, 1044, "Asuransi", currency(calculation.asuransi + calculation.detail.provisi))}
-  ${row(78, 726, 1044, "Buka Rekening", currency(sumdan.c_account_sumdan))}
-  ${row(78, 766, 1044, "Tatalaksana", currency(sumdan.c_gov))}
+  ${row(78, 726, 1044, "Buka Rekening", currency(product.c_account))}
+  ${row(78, 766, 1044, "Tatalaksana", currency(product.c_gov))}
+  ${row(78, 766, 1044, "Data Informasi", currency(product.c_gov))}
+  ${row(78, 766, 1044, "Mutasi & Flagging", currency(jenis.c_mutasi))}
   ${row(78, 816, 1044, "TOTAL BIAYA", currency(calculation.biaya), { bold: true, color: "#b42332" })}
 
   ${card(48, 886, 1104, 290, "ANALISA AKHIR")}
