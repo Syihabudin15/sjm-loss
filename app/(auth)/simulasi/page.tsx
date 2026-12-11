@@ -1037,7 +1037,7 @@ export default function Page() {
             </div>
           </>
         )}
-        {/* <div className="flex gap-2 justify-between items-center py-1 border-b border-dashed flex-wrap">
+        <div className="flex gap-2 justify-between items-center py-1 border-b border-dashed flex-wrap">
           <div className="w-[150]">Fee Plafond</div>
           <div className="flex-1 flex gap-2 justify-end">
             <Input
@@ -1053,7 +1053,7 @@ export default function Page() {
               }
             />
           </div>
-        </div> */}
+        </div>
         <div className="flex gap-2 justify-between items-center py-1 border-b border-dashed flex-wrap">
           <div className="w-[150]">Biaya Bpp</div>
           <div className="flex-1 flex gap-2 justify-end">

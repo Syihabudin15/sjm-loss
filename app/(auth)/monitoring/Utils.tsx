@@ -2336,6 +2336,89 @@ export default function UpsertPermohonan({ record }: { record?: IDapem }) {
                         />
                       </div>
                     </div>
+                    <div className="flex gap-2 justify-between items-center py-1 border-b border-dashed flex-wrap">
+                      <div className="w-[150]">Fee Plafond</div>
+                      <div className="flex-1 flex gap-2 justify-end">
+                        <Input
+                          size="small"
+                          value={IDRFormat(data.c_fee_coord_plafond || 0)}
+                          style={{
+                            textAlign: "right",
+                            color: "black",
+                            width: 130,
+                          }}
+                          disabled={
+                            !hasAccess("fee_plafond") && !hasAccess("deviasi")
+                          }
+                          onChange={(e) =>
+                            setData((prev) => ({
+                              ...prev,
+                              c_fee_coord_plafond: IDRToNumber(
+                                e.target.value || "0",
+                              ),
+                            }))
+                          }
+                        />
+                      </div>
+                    </div>
+                    <div className="flex gap-2 justify-between items-center py-1 border-b border-dashed flex-wrap">
+                      <div className="w-[150]">Biaya Bpp</div>
+                      <div className="flex-1 flex gap-2 justify-end">
+                        <Tooltip title="Bpp">
+                          <Input
+                            size="small"
+                            style={{ flex: 1, minWidth: 100 }}
+                            value={data.c_fee_bpp}
+                            hidden={
+                              !hasAccess("deviasi") &&
+                              !hasAccess("update_bpp") &&
+                              !hasAccess("fee_plafond")
+                            }
+                            type={"number"}
+                            onChange={(e) =>
+                              setData((prev) => ({
+                                ...prev,
+                                c_fee_bpp:
+                                  parseFloat(e.target.value || "0") >
+                                  data.c_max_bpp
+                                    ? data.c_max_bpp
+                                    : parseFloat(e.target.value || "0"),
+                              }))
+                            }
+                          />
+                        </Tooltip>
+                        <Tooltip title="Pengalian">
+                          <Input
+                            size="small"
+                            style={{ flex: 1, minWidth: 50 }}
+                            value={data.c_multiple_bpp}
+                            hidden={!hasAccess("deviasi")}
+                            type={"number"}
+                            onChange={(e) =>
+                              setData((prev) => ({
+                                ...prev,
+                                c_multiple_bpp: parseFloat(
+                                  e.target.value || "0",
+                                ),
+                              }))
+                            }
+                          />
+                        </Tooltip>
+                        <Input
+                          size="small"
+                          disabled
+                          value={IDRFormat(
+                            data.c_multiple_bpp +
+                              data.c_fee_bpp * (data.c_multiple_bpp / 100),
+                          )}
+                          style={{
+                            textAlign: "right",
+                            color: "black",
+                            width: 130,
+                          }}
+                        />
+                      </div>
+                    </div>
                     <div className="flex justify-between border-t mt-3 text-red-500 font-bold">
                       <div className="flex-1">Total Biaya</div>
                       <div className="text-right">
