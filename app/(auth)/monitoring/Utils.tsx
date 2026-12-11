@@ -176,20 +176,31 @@ export default function UpsertPermohonan({ record }: { record?: IDapem }) {
         c_margin_sumdan: find.c_margin_sumdan,
         c_margin: find.c_margin,
         c_adm_sumdan: find.Sumdan.c_adm_sumdan,
-        c_adm: find.Sumdan.c_adm,
-        c_provisi_sumdan: find.Sumdan.c_provisi_sumdan,
-        c_provisi: find.Sumdan.c_provisi,
-        c_account_sumdan: find.Sumdan.c_account_sumdan,
-        c_gov: find.Sumdan.c_gov,
-        c_stamp: find.Sumdan.c_stamps,
-        c_flagging: find.Sumdan.c_flagging,
-        c_infomation: find.Sumdan.c_information,
+        c_adm: find.c_adm,
+        // c_provisi: findSumdan.c_provisi,
         c_insurance: find.c_insurance,
-        c_ned: find.Sumdan.c_ned,
-        fee_banpot: find.Sumdan.fee_banpot,
+        c_gov: find.c_gov,
+        // c_stamp: find.c_stamps,
+        // c_flagging: find.c_flagging,
+        c_inj_ass: find.c_inj_ass,
+        c_infomation: find.c_information,
         rounded: find.Sumdan.rounded,
-        tbo: find.Sumdan.tbo,
-        margin_type: find.margin_type,
+        fee_banpot: find.c_fee_banpot,
+        c_fee_ao: find.c_fee_ao,
+        c_fee_kup: find.c_fee_kup,
+        c_fee_coord: find.c_fee_coord,
+        c_fee_fronting: find.c_fee_fronting,
+        c_fee_central: find.c_fee_central,
+        c_fee_app: find.c_fee_app,
+        c_fee_salary: find.c_fee_salary,
+        c_ned: find.c_ned,
+        c_ned_ao: find.c_ned_ao,
+        c_ned_kup: find.c_ned_kup,
+        c_ned_coord: find.c_ned_coord,
+        c_max_bpp: find.max_bpp,
+        c_multiple_bpp: find.multiple_bpp,
+        min_plafond_fee: find.min_plafond_fee,
+        c_fee_coord_plafond: find.c_fee_coord_plafond,
       }));
     }
 
@@ -266,6 +277,32 @@ export default function UpsertPermohonan({ record }: { record?: IDapem }) {
     data.fee_banpot,
     data.c_provisi,
     data.c_provisi_sumdan,
+    data.c_account_sumdan,
+    data.c_adm,
+    data.c_insurance,
+    data.c_provisi,
+    data.c_gov,
+    data.c_stamp,
+    data.c_flagging,
+    data.c_inj_ass,
+    data.c_infomation,
+    data.c_mutasi,
+    data.c_blokir,
+    data.c_fee_bpp,
+    data.c_margin,
+    data.fee_banpot,
+    data.c_takeover,
+    data.c_ned,
+    data.c_fee_ao,
+    data.c_fee_kup,
+    data.c_fee_coord,
+    data.c_fee_fronting,
+    data.c_fee_central,
+    data.c_fee_app,
+    data.c_fee_salary,
+    data.c_inj_ass,
+    data.c_fee_coord_plafond,
+    data.c_multiple_bpp,
   ]);
 
   const handleOCR = async () => {
@@ -1785,24 +1822,43 @@ export default function UpsertPermohonan({ record }: { record?: IDapem }) {
                                 produkPembiayaanId: find.id,
                                 c_margin_sumdan: find.c_margin_sumdan,
                                 c_margin: find.c_margin,
-                                c_adm_sumdan: find.Sumdan.c_adm_sumdan,
-                                c_adm: find.Sumdan.c_adm,
-                                c_provisi_sumdan: find.Sumdan.c_provisi_sumdan,
-                                c_account_sumdan: find.Sumdan.c_account_sumdan,
-                                c_gov: find.Sumdan.c_gov,
-                                c_stamp: find.Sumdan.c_stamps,
-                                c_flagging: find.Sumdan.c_flagging,
-                                c_infomation: find.Sumdan.c_information,
-                                c_insurance: find.c_insurance,
-                                fee_banpot: find.Sumdan.fee_banpot,
-                                c_ned: find.Sumdan.c_ned,
+                                c_adm_sumdan: find.c_adm_sumdan,
+                                c_adm: find.c_adm,
+                                c_provisi_sumdan: find.c_provisi,
+                                c_account_sumdan: find.c_account,
+                                c_gov: find.c_gov,
+                                // c_stamp: find.c_stamps,
+                                // c_flagging: find.Sumdan.c_flagging,
+                                // c_infomation: find.c_information,
+                                // c_insurance: find.c_insurance,
+                                fee_banpot: find.c_fee_banpot,
                                 rounded: find.Sumdan.rounded,
                                 tbo: find.Sumdan.tbo,
-                                c_provisi: find.Sumdan.c_provisi,
-                                ...(isProductChanged && {
-                                  max_tenor: find?.max_tenor,
-                                  max_plafond: find?.max_plafond,
-                                }),
+                                c_inj_ass: find.c_inj_ass,
+                                c_infomation: find.c_information,
+                                c_insurance: find.c_insurance,
+                                // rounded: findSumdan.rounded,
+                                // fee_banpot: find.c_fee_banpot,
+                                c_fee_ao: find.c_fee_ao,
+                                c_fee_kup: find.c_fee_kup,
+                                c_fee_coord: find.c_fee_coord,
+                                c_fee_fronting: find.c_fee_fronting,
+                                c_fee_central: find.c_fee_central,
+                                c_fee_app: find.c_fee_app,
+                                c_fee_salary: find.c_fee_salary,
+                                c_ned: find.c_ned,
+                                c_ned_ao: find.c_ned_ao,
+                                c_ned_kup: find.c_ned_kup,
+                                c_ned_coord: find.c_ned_coord,
+                                c_max_bpp: find.max_bpp,
+                                c_multiple_bpp: find.multiple_bpp,
+                                min_plafond_fee: find.min_plafond_fee,
+                                c_fee_coord_plafond: find.c_fee_coord_plafond,
+                                c_mutasi: find.def_mutasi
+                                  ? find.def_mutasi
+                                  : data.c_mutasi,
+                                tenor: 0,
+                                plafond: 0,
                               });
                             }
                           }}
@@ -2009,11 +2065,11 @@ export default function UpsertPermohonan({ record }: { record?: IDapem }) {
                         <Input
                           size="small"
                           style={{ width: 200 }}
-                          value={data.c_flagging}
+                          value={data.c_inj_ass}
                           onChange={(e) =>
                             setData({
                               ...data,
-                              c_flagging: Number(e.target.value || 0),
+                              c_inj_ass: Number(e.target.value || 0),
                             })
                           }
                           type={"number"}
@@ -2045,26 +2101,10 @@ export default function UpsertPermohonan({ record }: { record?: IDapem }) {
                             type="number"
                           />
                         </Tooltip>
-                        <Tooltip title="Provisi Koperasi">
-                          <Input
-                            size="small"
-                            style={{ width: 65 }}
-                            value={data.c_provisi}
-                            onChange={(e) =>
-                              setData({
-                                ...data,
-                                c_provisi: Number(e.target.value || 0),
-                              })
-                            }
-                            type="number"
-                          />
-                        </Tooltip>
                         <Input
                           size="small"
                           disabled
-                          value={IDRFormat(
-                            details.detail.adm + details.detail.provisi,
-                          )}
+                          value={IDRFormat(details.detail.adm)}
                           style={{
                             textAlign: "right",
                             color: "black",
@@ -2091,7 +2131,7 @@ export default function UpsertPermohonan({ record }: { record?: IDapem }) {
                       </div>
                     </div>
                     <div className="flex justify-between border-b border-dashed my-2">
-                      <div className="flex-1">Sistem Informasi</div>
+                      <div className="flex-1">Data Informasi</div>
                       <div className="flex gap-2 flex-2">
                         <Input
                           size="small"
@@ -2123,6 +2163,179 @@ export default function UpsertPermohonan({ record }: { record?: IDapem }) {
                         />
                       </div>
                     </div>
+                    <div className="flex gap-2 justify-between items-center py-1 border-b border-dashed flex-wrap">
+                      <div className="w-[150]">Fee AO & KUP</div>
+                      <div className="flex-1 flex gap-2 justify-end">
+                        <Tooltip title="AO">
+                          <Input
+                            size="small"
+                            style={{ flex: 1, minWidth: 50 }}
+                            value={data.c_fee_ao}
+                            type={"number"}
+                            onChange={(e) =>
+                              setData((prev) => ({
+                                ...prev,
+                                c_fee_ao: parseFloat(e.target.value || "0"),
+                              }))
+                            }
+                          />
+                        </Tooltip>
+                        <Tooltip title="KUP">
+                          <Input
+                            size="small"
+                            style={{ flex: 1, minWidth: 50 }}
+                            value={data.c_fee_kup}
+                            type={"number"}
+                            onChange={(e) =>
+                              setData((prev) => ({
+                                ...prev,
+                                c_fee_kup: parseFloat(e.target.value || "0"),
+                              }))
+                            }
+                          />
+                        </Tooltip>
+                        <Input
+                          size="small"
+                          disabled
+                          value={IDRFormat(
+                            data.plafond *
+                              ((data.c_fee_ao + data.c_fee_kup) / 100),
+                          )}
+                          style={{
+                            textAlign: "right",
+                            color: "black",
+                            width: 130,
+                          }}
+                        />
+                      </div>
+                    </div>
+                    <div className="flex gap-2 justify-between items-center py-1 border-b border-dashed flex-wrap">
+                      <div className="w-[150]">Fee Coord & Fronting</div>
+                      <div className="flex-1 flex gap-2 justify-end">
+                        <Tooltip title="Koordinator">
+                          <Input
+                            size="small"
+                            style={{ flex: 1, minWidth: 50 }}
+                            value={data.c_fee_coord}
+                            type={"number"}
+                            onChange={(e) =>
+                              setData((prev) => ({
+                                ...prev,
+                                c_fee_coord: parseFloat(e.target.value || "0"),
+                              }))
+                            }
+                          />
+                        </Tooltip>
+                        <Tooltip title="Fronting">
+                          <Input
+                            size="small"
+                            style={{ flex: 1, minWidth: 50 }}
+                            value={data.c_fee_fronting}
+                            type={"number"}
+                            onChange={(e) =>
+                              setData((prev) => ({
+                                ...prev,
+                                c_fee_fronting: parseFloat(
+                                  e.target.value || "0",
+                                ),
+                              }))
+                            }
+                          />
+                        </Tooltip>
+                        <Input
+                          size="small"
+                          disabled
+                          value={IDRFormat(
+                            data.plafond *
+                              ((data.c_fee_coord + data.c_fee_fronting) / 100),
+                          )}
+                          style={{
+                            textAlign: "right",
+                            color: "black",
+                            width: 130,
+                          }}
+                        />
+                      </div>
+                    </div>
+                    <div className="flex gap-2 justify-between items-center py-1 border-b border-dashed flex-wrap">
+                      <div className="w-[150]">Fee Pusat & App</div>
+                      <div className="flex-1 flex gap-2 justify-end">
+                        <Tooltip title="Pusat">
+                          <Input
+                            size="small"
+                            style={{ flex: 1, minWidth: 50 }}
+                            value={data.c_fee_central}
+                            type={"number"}
+                            onChange={(e) =>
+                              setData((prev) => ({
+                                ...prev,
+                                c_fee_central: parseFloat(
+                                  e.target.value || "0",
+                                ),
+                              }))
+                            }
+                          />
+                        </Tooltip>
+                        <Tooltip title="Aplikasi">
+                          <Input
+                            size="small"
+                            style={{ flex: 1, minWidth: 50 }}
+                            value={data.c_fee_app}
+                            type={"number"}
+                            onChange={(e) =>
+                              setData((prev) => ({
+                                ...prev,
+                                c_fee_app: parseFloat(e.target.value || "0"),
+                              }))
+                            }
+                          />
+                        </Tooltip>
+                        <Input
+                          size="small"
+                          disabled
+                          value={IDRFormat(
+                            data.plafond *
+                              ((data.c_fee_central + data.c_fee_app) / 100),
+                          )}
+                          style={{
+                            textAlign: "right",
+                            color: "black",
+                            width: 130,
+                          }}
+                        />
+                      </div>
+                    </div>
+                    <div className="flex gap-2 justify-between items-center py-1 border-b border-dashed flex-wrap">
+                      <div className="w-[150]">Fee Gaji</div>
+                      <div className="flex-1 flex gap-2 justify-end">
+                        <Tooltip title="Gaji">
+                          <Input
+                            size="small"
+                            style={{ flex: 1, minWidth: 50 }}
+                            value={data.c_fee_salary}
+                            type={"number"}
+                            onChange={(e) =>
+                              setData((prev) => ({
+                                ...prev,
+                                c_fee_salary: parseFloat(e.target.value || "0"),
+                              }))
+                            }
+                          />
+                        </Tooltip>
+                        <Input
+                          size="small"
+                          disabled
+                          value={IDRFormat(
+                            data.plafond * (data.c_fee_salary / 100),
+                          )}
+                          style={{
+                            textAlign: "right",
+                            color: "black",
+                            width: 130,
+                          }}
+                        />
+                      </div>
+                    </div>
                     <div className="flex justify-between border-t mt-3 text-red-500 font-bold">
                       <div className="flex-1">Total Biaya</div>
                       <div className="text-right">
@@ -2137,7 +2350,11 @@ export default function UpsertPermohonan({ record }: { record?: IDapem }) {
                         <Input
                           size="small"
                           value={IDRFormat(
-                            details.detail.fee_banpot + data.c_ned,
+                            details.detail.fee_banpot +
+                              data.c_ned +
+                              data.c_ned_ao +
+                              data.c_ned_kup +
+                              data.c_ned_coord,
                           )}
                           style={{ textAlign: "right", color: "black" }}
                           disabled

@@ -104,7 +104,7 @@ export default function Page() {
         c_provisi_sumdan: find.c_provisi,
         c_account_sumdan: find.c_account,
         c_margin: find.c_margin,
-        c_adm: findSumdan.c_adm,
+        c_adm: find.c_adm,
         // c_provisi: findSumdan.c_provisi,
         c_insurance: find.c_insurance,
         c_gov: find.c_gov,
