@@ -141,11 +141,13 @@ export default function Page() {
         GetMaxPlafond(
           data.c_margin + data.c_margin_sumdan,
           data.tenor,
-          ((data.salary -
-            100000 -
-            (data.c_ned + data.c_ned_ao + data.c_ned_kup + data.c_ned_coord)) *
-            data.Sumdan.dsr) /
-            100,
+          (data.salary -
+            (100000 +
+              data.c_ned +
+              data.c_ned_ao +
+              data.c_ned_kup +
+              data.c_ned_coord)) *
+            (data.Sumdan.dsr / 100),
         ),
       ),
     );

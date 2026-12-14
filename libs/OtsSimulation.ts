@@ -126,7 +126,7 @@ export function calculateOtsSimulation({
       product.c_ned_coord;
   const maxInstallment = Math.max(
     0,
-    ((salary - minsalary) * (sumdan?.dsr || 0)) / 100,
+    (salary - minsalary) * ((sumdan?.dsr || 0) / 100),
   );
   const plaf = Math.max(
     0,
