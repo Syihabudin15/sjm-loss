@@ -162,7 +162,13 @@ export default function Page() {
 
     if (
       detailDapem.detail.angsuranrounded >
-      data.salary * (data.Sumdan.dsr / 100)
+      (data.salary -
+        (120000 +
+          data.c_ned +
+          data.c_ned_ao +
+          data.c_ned_kup +
+          data.c_ned_coord)) *
+        (data.Sumdan.dsr / 100)
     ) {
       message.error(
         `Angsuran lebih dari ${data.Sumdan.dsr.toFixed(2)}%, mohon sesuaikan kembali pembiayaan!`,
