@@ -153,7 +153,7 @@ export async function renderSimulationImage(data: SimulationImageData) {
   ${card(48, 940, 1104, 290, "ANALISA AKHIR")}
   ${row(78, 1014, 494, "Angsuran", currency(calculation.angsuran))}
   ${row(78, 1058, 494, "Sisa Gaji", currency(salary - calculation.angsuran))}
-  ${row(78, 1102, 494, "DBR", `${((detail.angsuranrounded / salary) * 100 || 0).toFixed(2)}% / ${sumdan.dsr}%`)}
+  ${row(78, 1102, 494, "DBR", `${((detail.angsuran / salary) * 100 || 0).toFixed(2)}% / ${sumdan.dsr}%`)}
   ${row(626, 1014, 494, "Terima Kotor", currency(calculation.tk))}
   ${row(626, 1058, 494, "Nominal Takeover", currency(payoffAmount))}
   ${row(626, 1102, 494, `Blokir Angsuran ${jenis.c_blokir}X`, currency(jenis.c_blokir * calculation.angsuran))}

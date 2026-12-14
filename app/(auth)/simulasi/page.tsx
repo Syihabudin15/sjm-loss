@@ -142,7 +142,7 @@ export default function Page() {
           data.c_margin + data.c_margin_sumdan,
           data.tenor,
           (data.salary -
-            (120000 +
+            (100000 +
               data.c_ned +
               data.c_ned_ao +
               data.c_ned_kup +
