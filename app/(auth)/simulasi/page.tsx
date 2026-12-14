@@ -1204,9 +1204,7 @@ export default function Page() {
           <div className="flex justify-between border-b border-dashed">
             <div>DBR (%)</div>
             <div>
-              {(
-                (details.detail.angsuranrounded / data.salary) * 100 || 0
-              ).toFixed(2)}{" "}
+              {((details.detail.angsuran / data.salary) * 100 || 0).toFixed(2)}{" "}
               % / {data.Sumdan.dsr} %
             </div>
           </div>
