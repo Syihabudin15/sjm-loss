@@ -1427,7 +1427,7 @@ const ModalDetailPembiayaan = ({
             <div className="italic mb-1 border-b rounded p-1">
               <div className="flex justify-between border-b border-dashed">
                 <div>Angsuran</div>
-                <div>{IDRFormat(detail.detail.angsuranrounded)}</div>
+                <div>{IDRFormat(detail.detail.angsuran)}</div>
               </div>
               <div className="flex justify-between border-b border-dashed">
                 <div>NED+Fee</div>
