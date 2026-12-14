@@ -142,7 +142,7 @@ export default function Page() {
           data.c_margin + data.c_margin_sumdan,
           data.tenor,
           (data.salary -
-            (100000 +
+            (120000 +
               data.c_ned +
               data.c_ned_ao +
               data.c_ned_kup +
@@ -165,7 +165,7 @@ export default function Page() {
       data.salary * (data.Sumdan.dsr / 100)
     ) {
       message.error(
-        `Angsuran lebih dari ${(data.Sumdan.dsr / 100).toFixed(2)}%, mohon sesuaikan kembali pembiayaan!`,
+        `Angsuran lebih dari ${data.Sumdan.dsr.toFixed(2)}%, mohon sesuaikan kembali pembiayaan!`,
       );
       setData((prev) => ({ ...prev, plafond: 0 }));
       return;
