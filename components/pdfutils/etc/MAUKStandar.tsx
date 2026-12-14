@@ -266,7 +266,7 @@ export const MAUKStandar = ({ data }: { data: IDapem }) => {
                       },
                       {
                         key: "Angsuran Koperasi",
-                        value: `${IDRFormat(detail.angsuran - (detail.detail.angsuran_sumdan + detail.detail.fee_banpot + data.c_ned))}`,
+                        value: `${IDRFormat(detail.angsuran - (detail.detail.angsuran_sumdan + detail.detail.fee_banpot + data.c_ned + data.c_ned_ao + data.c_ned_kup + data.c_ned_coord))}`,
                         currency: true,
                       },
                       {
@@ -286,7 +286,7 @@ export const MAUKStandar = ({ data }: { data: IDapem }) => {
                       },
                       {
                         key: "DBR/DSR",
-                        value: `${((detail.detail.angsuranrounded / (data.salary || data.Debitur.salary)) * 100).toFixed(2)}%`,
+                        value: `${((detail.detail.angsuran / (data.salary || data.Debitur.salary)) * 100).toFixed(2)}%`,
                       },
                       {
                         key: "Pembulatan",

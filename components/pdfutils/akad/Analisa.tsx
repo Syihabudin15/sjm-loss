@@ -83,7 +83,7 @@ export const AnalisaPerhitungan = (record: IDapem) => {
         },
         {
           key: "Angsuran",
-          value: IDRFormat(detail.detail.angsuranrounded),
+          value: IDRFormat(detail.detail.angsuran),
           currency: true,
         },
         {

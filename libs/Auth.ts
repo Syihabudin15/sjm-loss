@@ -297,4 +297,8 @@ export const listMenuServer: { key: string; needaccess: boolean }[] = [
     key: "/visit",
     needaccess: true,
   },
+  {
+    key: "/visit/report",
+    needaccess: true,
+  },
 ];

@@ -120,6 +120,13 @@ export const listMenuUI: IMenuType[] = [
     availableAccess: ["read", "write"],
   },
   {
+    label: "Visit Report",
+    key: "/visit/report",
+    icon: <BarChartOutlined />,
+    needaccess: true,
+    availableAccess: ["read"],
+  },
+  {
     label: "Monitoring Pembiayaan",
     key: "/monitoring",
     icon: <ReadOutlined />,
@@ -627,9 +634,15 @@ export const MenuPermission = (
       }
 
       // 3. Pengecekan hak akses untuk menu utama / sub-menu paling ujung (leaf node)
+      const pathSegments = item.key.split("/").filter(Boolean);
+      const hasInheritedAccess = pathSegments
+        .slice(0, -1)
+        .some((_, index) =>
+          allowedKeys.includes(`/${pathSegments.slice(0, index + 1).join("/")}`),
+        );
       const isAllowed = !item.needaccess
         ? true
-        : allowedKeys.includes(item.key);
+        : allowedKeys.includes(item.key) || hasInheritedAccess;
 
       if (isAllowed) {
         return {
