@@ -141,7 +141,11 @@ export default function Page() {
         GetMaxPlafond(
           data.c_margin + data.c_margin_sumdan,
           data.tenor,
-          ((data.salary - 110000) * data.Sumdan.dsr) / 100,
+          ((data.salary -
+            100000 -
+            (data.c_ned + data.c_ned_ao + data.c_ned_kup + data.c_ned_coord)) *
+            data.Sumdan.dsr) /
+            100,
         ),
       ),
     );
@@ -150,6 +154,7 @@ export default function Page() {
       maxPlaff > data.ProdukPembiayaan.max_plafond
         ? data.ProdukPembiayaan.max_plafond
         : maxPlaff;
+    const maxPlafond = Math.floor(maxPlaf / 100000) * 100000;
 
     const detailDapem = GetDetailDapem(data);
 
@@ -166,9 +171,9 @@ export default function Page() {
     setData((prev) => ({
       ...prev,
       max_tenor: maxTen,
-      max_plafond: maxPlaf,
+      max_plafond: maxPlafond,
       tenor: prev.tenor > maxTen ? maxTen : prev.tenor,
-      plafon: prev.plafond > maxPlaf ? maxPlaf : prev.plafond,
+      plafon: prev.plafond > maxPlafond ? maxPlafond : prev.plafond,
     }));
   }, [
     data.created_at,
@@ -1061,7 +1066,7 @@ export default function Page() {
               <Input
                 size="small"
                 style={{ flex: 1, minWidth: 100 }}
-                value={data.c_fee_bpp}
+                value={IDRFormat(data.c_fee_bpp)}
                 hidden={
                   !hasAccess("deviasi") &&
                   !hasAccess("update_bpp") &&
@@ -1072,9 +1077,9 @@ export default function Page() {
                   setData((prev) => ({
                     ...prev,
                     c_fee_bpp:
-                      parseFloat(e.target.value || "0") > data.c_max_bpp
+                      IDRToNumber(e.target.value || "0") > data.c_max_bpp
                         ? data.c_max_bpp
-                        : parseFloat(e.target.value || "0"),
+                        : IDRToNumber(e.target.value || "0"),
                   }))
                 }
               />
@@ -1098,8 +1103,7 @@ export default function Page() {
               size="small"
               disabled
               value={IDRFormat(
-                data.c_multiple_bpp +
-                  data.c_fee_bpp * (data.c_multiple_bpp / 100),
+                data.c_fee_bpp + data.c_fee_bpp * (data.c_multiple_bpp / 100),
               )}
               style={{ textAlign: "right", color: "black", width: 130 }}
             />

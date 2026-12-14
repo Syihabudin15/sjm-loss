@@ -128,7 +128,7 @@ export function calculateOtsSimulation({
     0,
     ((salary - minsalary) * (sumdan?.dsr || 0)) / 100,
   );
-  const plafond = Math.max(
+  const plaf = Math.max(
     0,
     Math.min(
       product?.max_plafond || 0,
@@ -143,6 +143,7 @@ export function calculateOtsSimulation({
         : 0,
     ),
   );
+  const plafond = Math.floor(plaf / 100000) * 100000;
   const calculation =
     product?.id && jenis?.id && sumdan && maxTenor >= 1
       ? GetDetailDapem({
