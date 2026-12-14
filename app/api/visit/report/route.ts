@@ -117,7 +117,21 @@ export async function GET(request: NextRequest) {
                 time: range,
                 Absence: { userId: { in: userIds } },
               },
-              select: { Absence: { select: { userId: true } } },
+              select: {
+                id: true,
+                time: true,
+                geo_in: true,
+                address_name: true,
+                desc: true,
+                file: true,
+                files: true,
+                Absence: { select: { userId: true } },
+                OTSDetail: {
+                  select: {
+                    Debitur: { select: { fullname: true, nopen: true } },
+                  },
+                },
+              },
             }),
             prisma.dapem.groupBy({
               by: ["userId"],
@@ -156,10 +170,15 @@ export async function GET(request: NextRequest) {
       }
     }
 
-    const visitCounts = new Map<string, number>();
+    const visitDetailsByUser = new Map<
+      string,
+      (typeof visitDetails)[number][]
+    >();
     for (const item of visitDetails) {
       const ownerId = item.Absence.userId;
-      visitCounts.set(ownerId, (visitCounts.get(ownerId) || 0) + 1);
+      const currentDetails = visitDetailsByUser.get(ownerId) || [];
+      currentDetails.push(item);
+      visitDetailsByUser.set(ownerId, currentDetails);
     }
     const dapemByUser = new Map(
       dapemTotals.map((item) => [
@@ -186,7 +205,8 @@ export async function GET(request: NextRequest) {
         otsFetched,
         otsProcessed,
         processRatio: otsFetched ? (otsProcessed / otsFetched) * 100 : 0,
-        visits: visitCounts.get(item.id) || 0,
+        visits: visitDetailsByUser.get(item.id)?.length || 0,
+        visitDetails: visitDetailsByUser.get(item.id) || [],
         dapemCount: dapem?.count || 0,
         dapemPlafond: dapem?.plafond || 0,
       };

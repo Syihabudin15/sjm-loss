@@ -3,6 +3,7 @@
 import { useAccess } from "@/libs/Permission";
 import {
   BarChartOutlined,
+  PrinterOutlined,
   ReloadOutlined,
   TeamOutlined,
 } from "@ant-design/icons";
@@ -12,6 +13,7 @@ import {
   Card,
   DatePicker,
   Empty,
+  Image,
   Select,
   Spin,
   Statistic,
@@ -34,8 +36,25 @@ interface VisitReportRow {
   otsProcessed: number;
   processRatio: number;
   visits: number;
+  visitDetails: VisitReportVisit[];
   dapemCount: number;
   dapemPlafond: number;
+}
+
+interface VisitReportVisit {
+  id: string;
+  time: string;
+  geo_in: string;
+  address_name: string | null;
+  desc: string | null;
+  file: string | null;
+  files: unknown;
+  OTSDetail: {
+    Debitur: {
+      fullname: string;
+      nopen: string;
+    };
+  } | null;
 }
 
 interface VisitReportOptions {
@@ -58,6 +77,26 @@ const formatCurrency = (value: number) =>
     currency: "IDR",
     maximumFractionDigits: 0,
   }).format(value);
+
+const getPhotoUrls = (value: unknown): string[] => {
+  let parsed = value;
+  if (typeof parsed === "string") {
+    const text = parsed;
+    try {
+      parsed = JSON.parse(text) as unknown;
+    } catch {
+      return text.trim() ? [text] : [];
+    }
+  }
+  if (typeof parsed === "string") return parsed.trim() ? [parsed] : [];
+  if (!Array.isArray(parsed)) return [];
+  return parsed.filter(
+    (item): item is string => typeof item === "string" && item.trim() !== "",
+  );
+};
+
+const getVisitPhotoUrls = (visit: VisitReportVisit) =>
+  [...new Set([...getPhotoUrls(visit.files), ...getPhotoUrls(visit.file)])];
 
 export default function VisitReportPage() {
   const { hasAccess } = useAccess("/visit/report");
@@ -147,6 +186,79 @@ export default function VisitReportPage() {
       (!cabangId || user.cabangId === cabangId),
   );
 
+  const visitColumns: TableProps<VisitReportVisit>["columns"] = [
+    {
+      title: "Waktu",
+      dataIndex: "time",
+      key: "time",
+      width: 150,
+      render: (time: string) => dayjs(time).format("DD/MM/YYYY HH:mm"),
+    },
+    {
+      title: "Debitur",
+      key: "debitur",
+      width: 200,
+      render: (_, visit) =>
+        visit.OTSDetail
+          ? `${visit.OTSDetail.Debitur.fullname} (${visit.OTSDetail.Debitur.nopen})`
+          : "-",
+    },
+    {
+      title: "Keterangan",
+      dataIndex: "desc",
+      key: "desc",
+      width: 280,
+      render: (desc: string | null) => (
+        <div className="whitespace-pre-wrap">{desc || "-"}</div>
+      ),
+    },
+    {
+      title: "Lokasi",
+      key: "location",
+      width: 240,
+      render: (_, visit) => (
+        <div>
+          <div>{visit.address_name || visit.geo_in || "-"}</div>
+          {visit.geo_in && (
+            <a
+              href={`https://maps.google.com/?q=${encodeURIComponent(visit.geo_in)}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Buka peta
+            </a>
+          )}
+        </div>
+      ),
+    },
+    {
+      title: "Foto",
+      key: "photos",
+      width: 180,
+      render: (_, visit) => {
+        const photos = getVisitPhotoUrls(visit);
+        return photos.length ? (
+          <Image.PreviewGroup items={photos}>
+            <div className="flex flex-wrap gap-2">
+              {photos.map((src, index) => (
+                <Image
+                  key={`${visit.id}-${src}`}
+                  src={src}
+                  alt={`Foto visit ${index + 1}`}
+                  width={56}
+                  height={56}
+                  className="rounded object-cover"
+                />
+              ))}
+            </div>
+          </Image.PreviewGroup>
+        ) : (
+          "-"
+        );
+      },
+    },
+  ];
+
   const columns: TableProps<VisitReportRow>["columns"] = [
     {
       title: "User",
@@ -226,7 +338,8 @@ export default function VisitReportPage() {
   if (!canRead) return null;
 
   return (
-    <main className="space-y-4 p-3 sm:p-6">
+    <>
+      <main className="visit-report-screen space-y-4 p-3 sm:p-6">
       <div>
         <h1 className="flex items-center gap-2 text-xl font-bold text-slate-900">
           <BarChartOutlined />
@@ -239,7 +352,7 @@ export default function VisitReportPage() {
       </div>
 
       <Card className="rounded-2xl shadow-sm" styles={{ body: { padding: 12 } }}>
-        <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
+        <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-6">
           <DatePicker.RangePicker
             value={dateRange}
             allowClear={false}
@@ -306,6 +419,14 @@ export default function VisitReportPage() {
             loading={loading}
           >
             Muat ulang
+          </Button>
+          <Button
+            type="primary"
+            icon={<PrinterOutlined />}
+            onClick={() => window.print()}
+            disabled={loading || data.length === 0}
+          >
+            Cetak PDF
           </Button>
         </div>
 
@@ -378,12 +499,188 @@ export default function VisitReportPage() {
               onChange: (nextPage) => setPage(nextPage),
             }}
             scroll={{ x: 1400 }}
+            expandable={{
+              expandedRowRender: (record) =>
+                record.visitDetails.length ? (
+                  <Table<VisitReportVisit>
+                    rowKey="id"
+                    columns={visitColumns}
+                    dataSource={record.visitDetails}
+                    pagination={false}
+                    scroll={{ x: 1050 }}
+                    size="small"
+                  />
+                ) : (
+                  <Empty
+                    image={Empty.PRESENTED_IMAGE_SIMPLE}
+                    description="Tidak ada detail kunjungan pada rentang tanggal ini."
+                  />
+                ),
+            }}
             locale={{
               emptyText: <Empty description="Tidak ada data pada filter ini." />,
             }}
           />
         </Spin>
       </Card>
-    </main>
+      </main>
+
+      <section className="visit-report-print hidden">
+        <h1>Visit Report</h1>
+        <p>
+          Periode: {dateRange[0].format("DD/MM/YYYY")} -{" "}
+          {dateRange[1].format("DD/MM/YYYY")}
+        </p>
+        <p>
+          Area: {options.areas.find((item) => item.id === areaId)?.name || "Semua"}
+          {" | "}
+          Cabang:{" "}
+          {options.branches.find((item) => item.id === cabangId)?.name ||
+            "Semua"}
+          {" | "}
+          User:{" "}
+          {options.users.find((item) => item.id === userId)?.fullname || "Semua"}
+        </p>
+        <div className="print-summary">
+          <span>Tarik OTS: {formatNumber(totals.otsPulls)}</span>
+          <span>Data ditarik: {formatNumber(totals.otsFetched)}</span>
+          <span>
+            Diproses: {formatNumber(totals.otsProcessed)} (
+            {overallRatio.toFixed(1)}%)
+          </span>
+          <span>Kunjungan: {formatNumber(totals.visits)}</span>
+          <span>Jumlah Dapem: {formatNumber(totals.dapemCount)}</span>
+          <span>Total plafond: {formatCurrency(totals.dapemPlafond)}</span>
+        </div>
+        <table className="print-summary-table">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Area</th>
+              <th>Cabang</th>
+              <th>Tarik OTS</th>
+              <th>Data ditarik</th>
+              <th>Diproses</th>
+              <th>Rasio</th>
+              <th>Kunjungan</th>
+              <th>Jumlah Dapem</th>
+              <th>Total plafond</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.map((row) => (
+              <tr key={row.id}>
+                <td>{row.fullname}</td>
+                <td>{row.area}</td>
+                <td>{row.cabang}</td>
+                <td>{formatNumber(row.otsPulls)}</td>
+                <td>{formatNumber(row.otsFetched)}</td>
+                <td>{formatNumber(row.otsProcessed)}</td>
+                <td>{row.processRatio.toFixed(1)}%</td>
+                <td>{formatNumber(row.visits)}</td>
+                <td>{formatNumber(row.dapemCount)}</td>
+                <td>{formatCurrency(row.dapemPlafond)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        <h2>Detail Kunjungan</h2>
+        {data.map((row) => (
+          <section className="print-user" key={`print-${row.id}`}>
+            <h3>
+              {row.fullname} — {row.area} / {row.cabang}
+            </h3>
+            {row.visitDetails.length ? (
+              <table className="print-visit-table">
+                <thead>
+                  <tr>
+                    <th>Waktu</th>
+                    <th>Debitur</th>
+                    <th>Keterangan</th>
+                    <th>Lokasi</th>
+                    <th>Foto</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {row.visitDetails.map((visit) => {
+                    const photos = getVisitPhotoUrls(visit);
+                    return (
+                      <tr key={visit.id}>
+                        <td>{dayjs(visit.time).format("DD/MM/YYYY HH:mm")}</td>
+                        <td>
+                          {visit.OTSDetail
+                            ? `${visit.OTSDetail.Debitur.fullname} (${visit.OTSDetail.Debitur.nopen})`
+                            : "-"}
+                        </td>
+                        <td>{visit.desc || "-"}</td>
+                        <td>
+                          {visit.address_name || visit.geo_in || "-"}
+                          {visit.geo_in && (
+                            <>
+                              <br />
+                              {visit.geo_in}
+                            </>
+                          )}
+                        </td>
+                        <td>
+                          {photos.length
+                            ? photos.map((photo, index) => (
+                                <span key={photo}>
+                                  {index > 0 ? ", " : ""}
+                                  <a href={photo}>Foto {index + 1}</a>
+                                </span>
+                              ))
+                            : "-"}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            ) : (
+              <p>Tidak ada kunjungan.</p>
+            )}
+          </section>
+        ))}
+      </section>
+
+      <style>{`
+        @media print {
+          @page { size: A4 landscape; margin: 10mm; }
+          html, body { height: auto !important; overflow: visible !important; background: #fff !important; }
+          .ant-layout, .ant-layout-content { height: auto !important; overflow: visible !important; }
+          body * { visibility: hidden !important; }
+          .visit-report-screen { display: none !important; }
+          .visit-report-print, .visit-report-print * { visibility: visible !important; }
+          .visit-report-print {
+            display: block !important;
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            color: #172033;
+            font-size: 8pt;
+          }
+          .visit-report-print h1 { margin: 0 0 4px; font-size: 18pt; }
+          .visit-report-print h2 { margin: 16px 0 8px; font-size: 13pt; }
+          .visit-report-print h3 { margin: 10px 0 5px; font-size: 10pt; }
+          .print-summary { display: flex; flex-wrap: wrap; gap: 5px 16px; margin: 10px 0; font-weight: 600; }
+          .visit-report-print table { width: 100%; border-collapse: collapse; }
+          .visit-report-print th, .visit-report-print td { border: 1px solid #9aa4b2; padding: 4px; text-align: left; vertical-align: top; }
+          .visit-report-print th { background: #e8eef6 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+          .visit-report-print thead { display: table-header-group; }
+          .visit-report-print tr { break-inside: avoid; }
+          .print-user { margin-top: 8px; }
+          .print-visit-table { table-layout: fixed; }
+          .print-visit-table th:nth-child(1) { width: 14%; }
+          .print-visit-table th:nth-child(2) { width: 20%; }
+          .print-visit-table th:nth-child(3) { width: 28%; }
+          .print-visit-table th:nth-child(4) { width: 25%; }
+          .print-visit-table th:nth-child(5) { width: 13%; }
+          .print-visit-table td { overflow-wrap: anywhere; white-space: pre-wrap; }
+        }
+      `}</style>
+    </>
   );
 }
