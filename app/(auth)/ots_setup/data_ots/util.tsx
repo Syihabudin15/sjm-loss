@@ -223,8 +223,7 @@ export const SimulasiAutomation = ({
                     <div>DBR (%)</div>
                     <div>
                       {(
-                        (calculation.detail.angsuranrounded /
-                          record.Debitur.salary) *
+                        (calculation.detail.angsuran / record.Debitur.salary) *
                           100 || 0
                       ).toFixed(2)}
                       % / {sumdan.dsr}%
