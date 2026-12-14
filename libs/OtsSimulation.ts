@@ -119,7 +119,7 @@ export function calculateOtsSimulation({
       product.c_ned_ao +
       product.c_ned_kup +
       product.c_ned_coord
-    : 120000 +
+    : 130000 +
       product.c_ned +
       product.c_ned_ao +
       product.c_ned_kup +
