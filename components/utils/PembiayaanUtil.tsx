@@ -242,12 +242,12 @@ export const GetDetailDapem = (
       provisi_sumdan,
       provisi,
       angsuran,
-      angsuran_sumdan: angsuran_sumdan,
+      angsuran_sumdan: angsuransumdanround,
       fee_banpot: feebanpot,
       angsuranasli: angsuran,
       angsuranrounded: angsurantotalround,
     },
-    angsuran: angsurantotal,
+    angsuran: angsurantotalround,
     administrasi: adm + adm_sumdan,
     provisi: provisi_sumdan,
     asuransi,
@@ -258,7 +258,7 @@ export const GetDetailDapem = (
     tk: dapem.plafond - biaya,
     tb:
       dapem.plafond -
-      (biaya + dapem.c_takeover + dapem.c_blokir * angsurantotal),
+      (biaya + dapem.c_takeover + dapem.c_blokir * angsurantotalround),
   };
 };
 
