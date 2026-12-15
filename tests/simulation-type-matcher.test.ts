@@ -99,6 +99,7 @@ test("selects financing types using office status and payoff amount", () => {
 test("matches explicitly requested financing type names", () => {
   for (const [name, id] of [
     ["SK on hand", "sk"],
+    ["mutasi", "mutasi"],
     ["mutasi takeover", "combined"],
     ["takeover", "takeover"],
     ["topup", "topup"],

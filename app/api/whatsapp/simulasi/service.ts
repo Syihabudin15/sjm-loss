@@ -161,7 +161,9 @@ export async function createSimulationImage(
   });
   const selectedType = selectSimulationType(types, {
     explicitName: useFallbackPayOffice
-      ? "mutasi takeover"
+      ? takeoverAmount > 0
+        ? "mutasi takeover"
+        : "mutasi"
       : explicitType
         ? payOfficeQuery
         : undefined,
@@ -220,7 +222,7 @@ export async function createSimulationImage(
     calculation: simulation.calculation,
     payOffice:
       payOffice?.name ||
-      ((explicitType || useFallbackPayOffice) ? payOfficeQuery : ""),
+      (explicitType || useFallbackPayOffice ? payOfficeQuery : ""),
     payoffAmount: takeoverAmount,
     fullName,
   });
@@ -239,16 +241,16 @@ function normalizeOfficeQuery(value: string) {
 }
 
 function MappingSumdan(salary: number, birthdate: Date): string {
-  if (salary < 2500000) {
-    const year = new Date().getFullYear() - new Date(birthdate).getFullYear();
-    const tenor = 85 - year;
-    if (tenor > 10) return "BPR BSY";
-    if (tenor > 7) return "BPR ABS";
-    if (tenor < 7) return "BPR BBTM";
-    return "BPR ABS";
-  }
-  if (salary >= 2500000 && salary < 3500000) return "BPR HM";
-  if (salary >= 3500000) return "BPR BSY";
+  // if (salary < 2500000) {
+  const year = new Date().getFullYear() - new Date(birthdate).getFullYear();
+  const tenor = 85 - year;
+  if (tenor < 7) return "BPR BBTM";
+  if (tenor > 7 && tenor <= 8) return "BPR ABS";
+  // if (tenor > 8) return "BPR BSY";
+  return "BPR HM";
+  // }
+  // if (salary >= 2500000 && salary < 3500000) return "BPR HM";
+  // if (salary >= 3500000) return "BPR BSY";
 
-  return "BPR ABS";
+  // return "BPR HM";
 }
