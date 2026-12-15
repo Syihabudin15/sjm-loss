@@ -24,6 +24,7 @@ export async function createSimulationImage(
   const explicitType = Boolean(
     payOfficeQuery && isSimulationTypeAlias(payOfficeQuery),
   );
+  let useFallbackPayOffice = false;
   let payOffice: {
     id: string;
     name: string;
@@ -50,22 +51,11 @@ export async function createSimulationImage(
     );
     const candidates = exactMatches.length ? exactMatches : matches;
 
-    if (candidates.length === 0) {
-      return {
-        ok: false,
-        status: 404,
-        msg: `Kantor bayar "${payOfficeQuery}" tidak ditemukan atau tidak aktif.`,
-      };
+    if (candidates.length !== 1) {
+      useFallbackPayOffice = true;
+    } else {
+      payOffice = candidates[0];
     }
-
-    if (candidates.length > 1) {
-      return {
-        ok: false,
-        status: 409,
-        msg: `Nama/kode kantor bayar "${payOfficeQuery}" cocok dengan beberapa kantor. Gunakan nama atau kode yang lebih spesifik.`,
-      };
-    }
-    payOffice = candidates[0];
   }
 
   const selectedSumdanCode =
@@ -170,7 +160,11 @@ export async function createSimulationImage(
     },
   });
   const selectedType = selectSimulationType(types, {
-    explicitName: explicitType ? payOfficeQuery : undefined,
+    explicitName: useFallbackPayOffice
+      ? "mutasi takeover"
+      : explicitType
+        ? payOfficeQuery
+        : undefined,
     isMitraOffice: payOffice?.mitra || false,
     hasPayOffice: Boolean(payOffice),
     hasPayoff: payoffAmount !== undefined,
@@ -224,7 +218,9 @@ export async function createSimulationImage(
     maxTenor: simulation.maxTenor,
     plafond: simulation.plafond,
     calculation: simulation.calculation,
-    payOffice: payOffice?.name || (explicitType ? payOfficeQuery : ""),
+    payOffice:
+      payOffice?.name ||
+      ((explicitType || useFallbackPayOffice) ? payOfficeQuery : ""),
     payoffAmount: takeoverAmount,
     fullName,
   });
