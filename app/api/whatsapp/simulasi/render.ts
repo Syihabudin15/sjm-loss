@@ -27,7 +27,15 @@ type SimulationImageData = {
   jenis: Pick<JenisPembiayaan, "name" | "c_mutasi" | "c_blokir">;
   product: Pick<
     ProdukPembiayaan,
-    "name" | "c_account" | "c_gov" | "c_information" | "def_mutasi"
+    | "name"
+    | "c_account"
+    | "c_gov"
+    | "c_information"
+    | "def_mutasi"
+    | "c_ned"
+    | "c_ned_ao"
+    | "c_ned_kup"
+    | "c_ned_coord"
   >;
   maxTenor: number;
   plafond: number;
@@ -151,9 +159,11 @@ export async function renderSimulationImage(data: SimulationImageData) {
   ${row(78, 886, 1044, "TOTAL BIAYA", currency(calculation.biaya), { bold: true, color: "#b42332" })}
 
   ${card(48, 940, 1104, 290, "ANALISA AKHIR")}
-  ${row(78, 1014, 494, "Angsuran", currency(calculation.angsuran))}
-  ${row(78, 1058, 494, "Sisa Gaji", currency(salary - calculation.angsuran))}
-  ${row(78, 1102, 494, "DBR", `${((detail.angsuran / salary) * 100 || 0).toFixed(2)}% / ${sumdan.dsr}%`)}
+  ${row(78, 1014, 494, "Angsuran", currency(calculation.detail.angsuran))}
+  ${row(78, 1058, 494, "NED+Fee", currency(detail.fee_banpot + product.c_ned + product.c_ned_ao + product.c_ned_kup + product.c_ned_coord))}
+  ${row(78, 1102, 494, "Total Angsuran", currency(calculation.angsuran))}
+  ${row(78, 1146, 494, "Sisa Gaji", currency(salary - calculation.angsuran))}
+  ${row(78, 1190, 494, "DBR", `${((detail.angsuran / salary) * 100 || 0).toFixed(2)}% / ${sumdan.dsr}%`)}
   ${row(626, 1014, 494, "Terima Kotor", currency(calculation.tk))}
   ${row(626, 1058, 494, "Nominal Takeover", currency(payoffAmount))}
   ${row(626, 1102, 494, `Blokir Angsuran ${jenis.c_blokir}X`, currency(jenis.c_blokir * calculation.angsuran))}

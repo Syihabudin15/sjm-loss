@@ -1452,11 +1452,8 @@ const ModalDetailPembiayaan = ({
               <div className="flex justify-between">
                 <div>DBR (%)</div>
                 <div>
-                  {(
-                    (detail.detail.angsuranrounded / data.salary) *
-                    100
-                  ).toFixed(2)}
-                  % / {data.Sumdan.dsr}%
+                  {((detail.detail.angsuran / data.salary) * 100).toFixed(2)}% /{" "}
+                  {data.Sumdan.dsr}%
                 </div>
               </div>
             </div>
