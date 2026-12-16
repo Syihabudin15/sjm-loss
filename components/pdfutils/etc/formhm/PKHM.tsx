@@ -128,7 +128,7 @@ export const PKHM = (record: IDapem) => {
       <p class="w-4">2.</p>
       <p class="w-44">Angsuran Perbulan</p>
       <p class="w-4">:</p>
-      <p class="flex-1">Rp. ${IDRFormat(detail.detail.angsuranrounded)}</p>
+      <p class="flex-1">Rp. ${IDRFormat(detail.detail.angsuran)}</p>
     </div>
     <div class="flex gap-2">
       <p class="w-4">3.</p>
