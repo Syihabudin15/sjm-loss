@@ -220,19 +220,19 @@ export const GetDetailDapem = (
     dapem.c_gov +
     lainlain;
   const biayakop = adm + dapem.c_gov + asuransi + lainlain;
-  // const angs = dapem.rounded
-  //   ? Math.ceil(angsuran / dapem.rounded) * dapem.rounded
-  //   : Math.round(angsuran);
-  const feebanpot = angsuran * (dapem.fee_banpot / 100);
+  const angs = dapem.rounded
+    ? Math.ceil(angsuran / dapem.rounded) * dapem.rounded
+    : Math.round(angsuran);
+  const feebanpot = angs * (dapem.fee_banpot / 100);
   const ned =
     dapem.c_ned + dapem.c_ned_ao + dapem.c_ned_kup + dapem.c_ned_coord;
-  const angsurantotal = angsuran + ned + feebanpot;
+  const angsurantotal = angs + ned + feebanpot;
   const angsurantotalround = dapem.rounded
     ? Math.ceil(angsurantotal / dapem.rounded) * dapem.rounded
-    : Math.round(angsurantotal);
+    : angsurantotal;
   const angsuransumdanround = dapem.rounded
     ? Math.ceil(angsuran_sumdan / dapem.rounded) * dapem.rounded
-    : Math.round(angsuran_sumdan);
+    : angsuran_sumdan;
 
   return {
     detail: {
@@ -241,7 +241,7 @@ export const GetDetailDapem = (
       asuransi,
       provisi_sumdan,
       provisi,
-      angsuran,
+      angsuran: angs,
       angsuran_sumdan: angsuransumdanround,
       fee_banpot: feebanpot,
       angsuranasli: angsuran,
@@ -258,7 +258,7 @@ export const GetDetailDapem = (
     tk: dapem.plafond - biaya,
     tb:
       dapem.plafond -
-      (biaya + dapem.c_takeover + dapem.c_blokir * angsurantotalround),
+      (biaya + dapem.c_takeover + dapem.c_blokir * angsurantotal),
   };
 };
 
