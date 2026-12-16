@@ -225,7 +225,7 @@ function GenerateAnuitas(dapem: Dapem): Angsuran[] {
     const bungaBulan = Math.round(
       sisa * ((dapem.c_margin + dapem.c_margin_sumdan) / 12 / 100),
     );
-    const pokok = detail.detail.angsuranrounded - bungaBulan;
+    const pokok = detail.detail.angsuran - bungaBulan;
     sisa -= pokok;
 
     if (sisa < 0) sisa = 0;
