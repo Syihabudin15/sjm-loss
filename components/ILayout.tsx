@@ -496,7 +496,7 @@ export default function ILayout({ children }: { children: React.ReactNode }) {
           }
           styles={{ body: { padding: "8px 0" } }}
         >
-          {user && user.Role.absence && (
+          {user  && (
             <Menu
               mode="inline"
               style={{ borderRight: "none" }}

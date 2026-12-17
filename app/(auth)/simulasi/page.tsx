@@ -1179,7 +1179,7 @@ export default function Page() {
         <div className="italic">
           <div className="flex justify-between border-b border-dashed">
             <div>Angsuran</div>
-            <div>{IDRFormat(details.detail.angsuranrounded)}</div>
+            <div>{IDRFormat(details.detail.angsuran)}</div>
           </div>
           <div className="flex justify-between border-b border-dashed">
             <div>NED+Fee</div>
