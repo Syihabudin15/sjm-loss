@@ -286,7 +286,7 @@ export default function Page() {
             onClick={() => setOpenGetData(true)}
             className="self-start shadow-sm md:self-auto"
           >
-            Tarik Data Baru
+            Tambah OTS
           </Button>
         </div>
         {isDailyActivity && (
@@ -341,18 +341,18 @@ export default function Page() {
         )}
       </Card>
 
-      <Card className="rounded-2xl shadow-sm" styles={{ body: { padding: 0 } }}>
+      <Card className="min-w-0 rounded-2xl shadow-sm" styles={{ body: { padding: 0 } }}>
         <Tabs
           activeKey={datastatus ?? "daily-avtivity"}
           className="px-4"
           items={[
             {
               key: "daily-avtivity",
-              label: "Aktivitas Harian",
+              label: "Aktivitas",
             },
             {
               key: "PROSES",
-              label: "Sedang Proses",
+              label: "On Proses",
             },
             {
               key: "AKTIF",
@@ -364,7 +364,7 @@ export default function Page() {
             setCurrentPage(1);
           }}
         />
-        <div className="space-y-4 px-4 pb-5">
+        <div className="min-w-0 space-y-4 px-3 pb-5 sm:px-4">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div>
               <h2 className="m-0 text-lg font-semibold text-slate-800">
@@ -392,18 +392,18 @@ export default function Page() {
 
           <Spin spinning={loading}>
             {pageData.length ? (
-              <div className="grid items-start gap-4 md:grid-cols-2">
+              <div className="grid min-w-0 items-start gap-3 md:grid-cols-2">
                 {pageData.map((record, index) => (
                   <Card
                     key={record.id}
                     hoverable
-                    className="h-full rounded-xl border border-slate-300 shadow-sm transition-all hover:border-blue-300 hover:shadow-md"
-                    styles={{ body: { padding: 16 } }}
+                    className="h-full min-w-0 rounded-xl border border-slate-300 shadow-sm transition-all hover:border-blue-300 hover:shadow-md"
+                    styles={{ body: { padding: 12 } }}
                   >
-                    <div className="flex items-start justify-between gap-3">
+                    <div className="flex min-w-0 items-start justify-between gap-2 sm:gap-3">
                       <div className="flex min-w-0 items-center gap-3">
                         <Avatar
-                          size={46}
+                          size={40}
                           className="shrink-0 bg-blue-100 font-semibold text-blue-700"
                         >
                           {record.Debitur.fullname
@@ -415,40 +415,38 @@ export default function Page() {
                           <div className="truncate font-semibold text-slate-800">
                             {record.Debitur.fullname}
                           </div>
-                          <div className="text-sm text-slate-500">
+                          <div className="break-all text-xs text-slate-500 sm:text-sm">
                             No. Pensiun: {record.debiturNopen}
                           </div>
                         </div>
                       </div>
                       <Tag
                         color={statusColor[record.ots_status] || "default"}
-                        className="m-0 shrink-0 rounded-full px-3 py-1"
+                        className="m-0 max-w-[42%] shrink-0 whitespace-normal rounded-full px-2 py-1 text-center leading-tight sm:max-w-none sm:px-3"
                       >
                         {statusLabel[record.ots_status] || record.ots_status}
                       </Tag>
                     </div>
 
-                    <div className="my-4 grid grid-cols-2 gap-3">
-                      <div className="rounded-lg bg-emerald-50 p-3">
+                    <div className="my-3 grid grid-cols-2 gap-2 sm:my-4 sm:gap-3">
+                      <div className="min-w-0 rounded-lg bg-emerald-50 p-2 sm:p-3">
                         <div className="mb-1 text-xs text-emerald-700">
                           <DollarCircleOutlined className="mr-1" />
                           Gaji pensiun
                         </div>
-                        <div className="font-semibold text-slate-800">
+                        <div className="break-words font-semibold text-slate-800">
                           {IDRFormat(record.Debitur.salary)}
                         </div>
                       </div>
-                      <div className="rounded-lg bg-amber-50 p-3">
+                      <div className="min-w-0 rounded-lg bg-amber-50 p-2 sm:p-3">
                         <div className="mb-1 text-xs text-amber-700">
                           <CalendarOutlined className="mr-1" />
-                          Tanggal lunas
+                          Tanggal Lahir
                         </div>
                         <div className="font-semibold text-slate-800">
-                          {record.Debitur.end_date
-                            ? moment(record.Debitur.end_date).format(
-                                "DD/MM/YYYY",
-                              )
-                            : "-"}
+                          {moment(record.Debitur.birthdate).format(
+                            "DD/MM/YYYY",
+                          )}
                         </div>
                       </div>
                     </div>
@@ -795,7 +793,7 @@ const GetNewData = ({
           </div>
           <div>
             <div className="text-lg font-semibold text-slate-800">
-              Tarik Data OTS
+              Tambah Data OTS
             </div>
             <div className="text-xs font-normal text-slate-500">
               Tentukan wilayah untuk mencari debitur
@@ -806,7 +804,7 @@ const GetNewData = ({
       open={open}
       onCancel={closeModal}
       onOk={handleOK}
-      okText="Tarik Data"
+      okText="Tambah Data"
       cancelText="Batal"
       okButtonProps={{ icon: <PlusCircleOutlined /> }}
       confirmLoading={loading}
