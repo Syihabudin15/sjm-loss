@@ -37,7 +37,7 @@ type SimulationImageData = {
     | "c_ned_kup"
     | "c_ned_coord"
   >;
-  maxTenor: number;
+  tenor: number;
   plafond: number;
   calculation: IOutputDapemDetail;
   payOffice: string;
@@ -112,7 +112,7 @@ export async function renderSimulationImage(data: SimulationImageData) {
     birthdate,
     calculation,
     jenis,
-    maxTenor,
+    tenor,
     plafond,
     product,
     salary,
@@ -122,7 +122,7 @@ export async function renderSimulationImage(data: SimulationImageData) {
     payoffAmount,
     fullName,
   } = data;
-  const payoffDate = moment(simulationDate).add(maxTenor, "month");
+  const payoffDate = moment(simulationDate).add(tenor, "month");
   const payoffAge = GetFullAge(birthdate, payoffDate.toDate());
   const detail = calculation.detail;
   const currency = (amount: number) => IDRFormat(amount);
@@ -146,7 +146,7 @@ export async function renderSimulationImage(data: SimulationImageData) {
   ${row(640, 312, 484, "Produk Pembiayaan", `${product.name} (${sumdan.code})`)}
   ${row(640, 356, 484, "Kantor Bayar", payOffice || "-")}
   ${row(640, 400, 484, "Plafond", currency(plafond))}
-  ${row(640, 444, 484, "Tenor", `${maxTenor} Bulan`)}
+  ${row(640, 444, 484, "Tenor", `${tenor} Bulan`)}
   ${row(640, 488, 484, "Usia/Tanggal Lunas", `${payoffAge.year} Thn ${payoffAge.month} Bln ${payoffAge.day} Hr (${payoffDate.format("DD/MM/YYYY")})`)}
 
   ${card(48, 574, 1104, 340, "RINCIAN BIAYA")}

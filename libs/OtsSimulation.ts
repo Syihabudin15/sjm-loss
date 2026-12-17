@@ -86,6 +86,8 @@ export function calculateOtsSimulation({
   takeoverAmount = 0,
   remainingSalary = 0,
   feeBpp = 0,
+  requestedTenor,
+  requestedPlafond,
 }: {
   birthdate: Date;
   simulationDate: Date;
@@ -96,6 +98,8 @@ export function calculateOtsSimulation({
   takeoverAmount?: number;
   remainingSalary?: number;
   feeBpp?: number;
+  requestedTenor?: number;
+  requestedPlafond?: number;
 }) {
   const age = GetFullAge(birthdate, simulationDate);
   const eligibleProducts = (sumdan?.ProdukPembiayaans || []).filter(
@@ -113,6 +117,7 @@ export function calculateOtsSimulation({
       GetMaxTenor(product?.max_paid || 0, age.year, age.month),
     ),
   );
+  const tenor = Math.min(requestedTenor ?? maxTenor, maxTenor);
   const minsalary = remainingSalary
     ? remainingSalary +
       product.c_ned +
@@ -128,27 +133,29 @@ export function calculateOtsSimulation({
     0,
     (salary - minsalary) * ((sumdan?.dsr || 0) / 100),
   );
-  const plaf = Math.max(
+  const maxPlafond = Math.max(
     0,
     Math.min(
       product?.max_plafond || 0,
-      maxTenor > 0
+      tenor > 0
         ? Math.trunc(
             GetMaxPlafond(
               (product?.c_margin || 0) + (product?.c_margin_sumdan || 0),
-              maxTenor,
+              tenor,
               maxInstallment,
             ),
           )
         : 0,
     ),
   );
-  const plafond = Math.floor(plaf / 100000) * 100000;
+  const plafond = Math.floor(
+    Math.min(requestedPlafond ?? maxPlafond, maxPlafond) / 100000,
+  ) * 100000;
   const calculation =
-    product?.id && jenis?.id && sumdan && maxTenor >= 1
+    product?.id && jenis?.id && sumdan && tenor >= 1
       ? GetDetailDapem({
           plafond,
-          tenor: maxTenor,
+          tenor,
           c_margin: product.c_margin,
           c_margin_sumdan: product.c_margin_sumdan,
           margin_type: product.margin_type,
@@ -191,6 +198,7 @@ export function calculateOtsSimulation({
     eligibleProducts,
     product,
     maxTenor,
+    tenor,
     maxInstallment,
     plafond,
     calculation,

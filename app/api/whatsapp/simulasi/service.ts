@@ -19,6 +19,8 @@ export async function createSimulationImage(
   sumdanCode = "",
   fullName = "",
   feeBpp = 0,
+  requestedTenor?: number,
+  requestedPlafond?: number,
 ): Promise<SimulationResult> {
   const takeoverAmount = payoffAmount ?? 0;
   const explicitType = Boolean(
@@ -191,6 +193,8 @@ export async function createSimulationImage(
     takeoverAmount,
     remainingSalary: plafondSalary,
     feeBpp,
+    requestedTenor,
+    requestedPlafond,
   });
 
   if (!simulation.product) {
@@ -217,7 +221,7 @@ export async function createSimulationImage(
     sumdan: selectedSumdan,
     jenis: selectedType,
     product: simulation.product,
-    maxTenor: simulation.maxTenor,
+    tenor: simulation.tenor,
     plafond: simulation.plafond,
     calculation: simulation.calculation,
     payOffice:

@@ -12,6 +12,7 @@ import {
   CalculatorOutlined,
   CheckCircleOutlined,
   ClockCircleOutlined,
+  CopyOutlined,
   DownOutlined,
   DeleteOutlined,
   DollarCircleOutlined,
@@ -76,8 +77,20 @@ export default function Page() {
     open: false,
   });
   const dataRequestRef = useRef(0);
-  const { modal } = App.useApp();
+  const { message, modal } = App.useApp();
   const currentUser = useUser();
+
+  const copyCardText = async (text: string, label: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      message.success(`${label} berhasil disalin.`);
+    } catch (error) {
+      console.error(`Gagal menyalin ${label.toLowerCase()}:`, error);
+      message.error(
+        `${label} tidak dapat disalin. Silakan salin secara manual.`,
+      );
+    }
+  };
 
   const getData = useCallback(async () => {
     const requestId = ++dataRequestRef.current;
@@ -208,7 +221,22 @@ export default function Page() {
           <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
             Tanggal Lahir
           </div>
-          <div>{moment(record.Debitur.birthdate).format("DD/MM/YYYY")}</div>
+          <div className="flex items-center justify-between gap-1">
+            <span>{moment(record.Debitur.birthdate).format("DD/MM/YYYY")}</span>
+            <Button
+              type="text"
+              size="small"
+              aria-label="Salin tanggal lahir"
+              icon={<CopyOutlined />}
+              className="shrink-0 text-slate-400 hover:text-blue-600"
+              onClick={() =>
+                void copyCardText(
+                  moment(record.Debitur.birthdate).format("DD/MM/YYYY"),
+                  "Tanggal lahir",
+                )
+              }
+            />
+          </div>
         </div>
         <div>
           <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
@@ -411,11 +439,38 @@ export default function Page() {
                             .toUpperCase()}
                         </Avatar>
                         <div className="min-w-0">
-                          <div className="truncate font-semibold text-slate-800">
-                            {record.Debitur.fullname}
+                          <div className="flex min-w-0 items-center">
+                            <span className="truncate font-semibold text-slate-800">
+                              {record.Debitur.fullname}
+                            </span>
+                            <Button
+                              type="text"
+                              size="small"
+                              aria-label="Salin nama debitur"
+                              icon={<CopyOutlined />}
+                              className="shrink-0 text-slate-400 hover:text-blue-600"
+                              onClick={() =>
+                                void copyCardText(
+                                  record.Debitur.fullname,
+                                  "Nama",
+                                )
+                              }
+                            />
                           </div>
-                          <div className="break-all text-xs text-slate-500 sm:text-sm">
-                            No. Pensiun: {record.debiturNopen}
+                          <div className="flex items-center text-xs text-slate-500 sm:text-sm">
+                            <span className="break-all">
+                              No. Pensiun: {record.debiturNopen}
+                            </span>
+                            <Button
+                              type="text"
+                              size="small"
+                              aria-label="Salin nomor pensiun"
+                              icon={<CopyOutlined />}
+                              className="shrink-0 text-slate-400 hover:text-blue-600"
+                              onClick={() =>
+                                void copyCardText(record.debiturNopen, "Nopen")
+                              }
+                            />
                           </div>
                         </div>
                       </div>
@@ -433,8 +488,23 @@ export default function Page() {
                           <DollarCircleOutlined className="mr-1" />
                           Gaji pensiun
                         </div>
-                        <div className="break-words font-semibold text-slate-800">
-                          {IDRFormat(record.Debitur.salary)}
+                        <div className="flex items-center justify-between gap-1">
+                          <span className="break-words font-semibold text-slate-800">
+                            {IDRFormat(record.Debitur.salary)}
+                          </span>
+                          <Button
+                            type="text"
+                            size="small"
+                            aria-label="Salin gaji pensiun"
+                            icon={<CopyOutlined />}
+                            className="shrink-0 text-slate-400 hover:text-blue-600"
+                            onClick={() =>
+                              void copyCardText(
+                                IDRFormat(record.Debitur.salary),
+                                "Gaji",
+                              )
+                            }
+                          />
                         </div>
                       </div>
                       <div className="min-w-0 rounded-lg bg-amber-50 p-2 sm:p-3">
@@ -442,12 +512,14 @@ export default function Page() {
                           <CalendarOutlined className="mr-1" />
                           Tanggal Lunas
                         </div>
-                        <div className="font-semibold text-slate-800">
-                          {record.Debitur.end_date
-                            ? moment(record.Debitur.end_date).format(
-                                "DD/MM/YYYY",
-                              )
-                            : "-"}
+                        <div className="flex items-center justify-between gap-1">
+                          <span className="font-semibold text-slate-800">
+                            {record.Debitur.end_date
+                              ? moment(record.Debitur.end_date).format(
+                                  "DD/MM/YYYY",
+                                )
+                              : "-"}
+                          </span>
                         </div>
                       </div>
                     </div>

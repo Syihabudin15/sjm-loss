@@ -17,8 +17,8 @@ function showSimulationInfo() {
   return `❖ *Panduan Simulasi Pembiayaan*
 
 Ada 2 format:
-1. \`@simulasi [tanggal lahir DD/MM/YYYY] [nominal gaji] [nama bank/kode kantor bayar atau jenis pembiayaan] [nominal pelunasan]\`
-2. \`@simulasi [kode mitra] [tanggal lahir DD/MM/YYYY] [nominal gaji] [nama bank/kode kantor bayar atau jenis pembiayaan] [nominal pelunasan]\`
+1. \`@simulasi [tanggal lahir DD/MM/YYYY] [nominal gaji] [nama bank/kode kantor bayar atau jenis pembiayaan] [nominal pelunasan] [tenor=bulan] [plafond=rupiah]\`
+2. \`@simulasi [kode mitra] [tanggal lahir DD/MM/YYYY] [nominal gaji] [nama bank/kode kantor bayar atau jenis pembiayaan] [nominal pelunasan] [tenor=bulan] [plafond=rupiah]\`
 
 • Tanggal lahir gunakan format \`DD/MM/YYYY\` (atau \`YYYY-MM-DD\`).
 • Gaji diisi dalam rupiah, tanpa tanda titik maupun koma contoh (2500000) sama dengan senilai Rp. 2.500.000.
@@ -37,9 +37,11 @@ Bank: BWS
 Takeover: 50.000.000
 Sisa Gaji: 500.000
 BPP: (optional) 100.000
+Tenor: (optional) 24
+Plafond: (optional) 100.000.000
 Mitra: (optional)\`
 
-• Mitra (kode mitra), nama, kantor bayar, takeover, sisa gaji, dan BPP bersifat opsional. BPP diisi sebagai nominal rupiah. Letakkan Mitra di baris terakhir. Gaji pada gambar tetap menampilkan gaji penuh. Jika sisa gaji diisi, perhitungan plafon menggunakan gaji dikurangi sisa gaji dan Rp100.000.
+• Mitra (kode mitra), nama, kantor bayar, takeover, sisa gaji, BPP, tenor, dan plafond bersifat opsional. BPP dan plafond diisi sebagai nominal rupiah. Tenor diisi dalam bulan. Jika tenor atau plafond melebihi batas maksimum berdasarkan usia, gaji, dan produk, sistem menggunakan batas maksimum tersebut. Letakkan Mitra di baris terakhir. Gaji pada gambar tetap menampilkan gaji penuh. Jika sisa gaji diisi, perhitungan plafon menggunakan gaji dikurangi sisa gaji dan Rp100.000.
 
 Contoh:
 \`@simulasi 01/01/1955 2500000\`

@@ -1,14 +1,14 @@
 const usageError =
   "⚠️ Format:\n" +
-  "1. `@simulasi DD/MM/YYYY gaji [kantor bayar/jenis pembiayaan] [nominal pelunasan]`\n" +
-  "2. `@simulasi CODE_SUMDAN DD/MM/YYYY gaji [kantor bayar/jenis pembiayaan] [nominal pelunasan]`\n" +
-  "Contoh: `@simulasi 01/01/1955 2500000 Kantor ABC 5000000`\n" +
-  "Contoh kode: `@simulasi HM 01/01/1955 2500000 Mantap 5000000`";
+  "1. `@simulasi DD/MM/YYYY gaji [kantor bayar/jenis pembiayaan] [nominal pelunasan] [tenor=bulan] [plafond=rupiah]`\n" +
+  "2. `@simulasi CODE_SUMDAN DD/MM/YYYY gaji [kantor bayar/jenis pembiayaan] [nominal pelunasan] [tenor=bulan] [plafond=rupiah]`\n" +
+  "Contoh: `@simulasi 01/01/1955 2500000 Kantor ABC 5000000 tenor=24 plafond=100000000`\n" +
+  "Contoh kode: `@simulasi HM 01/01/1955 2500000 Mantap 5000000 tenor=24 plafond=100000000`";
 const invalidError =
-  "⚠️ Tanggal lahir, gaji, nominal pelunasan, sisa gaji, atau BPP tidak valid.";
+  "⚠️ Tanggal lahir, gaji, tenor, plafond, nominal pelunasan, sisa gaji, atau BPP tidak valid.";
 const formatUsageError =
   "⚠️ Format simulasi berlabel:\n" +
-  "`@format_simulasi\nNama: examplename\nTanggal lahir: 11/08/1955\nGaji: 1.000.000\nBank: BWS\nTakeover: 50.000.000\nSisa Gaji: 500.000\nMitra: (optional)`";
+  "`@format_simulasi\nNama: examplename\nTanggal lahir: 11/08/1955\nGaji: 1.000.000\nBank: BWS\nTakeover: 50.000.000\nSisa Gaji: 500.000\nTenor: 24\nPlafond: 100.000.000\nMitra: (optional)`";
 
 function parseBirthDate(value) {
   let year;
@@ -51,6 +51,12 @@ function parseAmount(value) {
   return Number.isSafeInteger(amount) ? amount : null;
 }
 
+function parseTenor(value) {
+  if (!/^\d+$/.test(value)) return null;
+  const tenor = Number(value);
+  return Number.isSafeInteger(tenor) ? tenor : null;
+}
+
 export function parseSimulationArgs(args) {
   const parts = args.trim().split(/\s+/).filter(Boolean);
   const firstPartIsBirthDate = parseBirthDate(parts[0]) !== null;
@@ -81,17 +87,43 @@ export function parseSimulationArgs(args) {
     return { ok: false, message: invalidError };
   }
 
+  let tenor = null;
+  let plafond = null;
+  const simulationArgs = [];
+  for (const arg of optionalArgs) {
+    const match = arg.match(/^(tenor|plafond)[:=](.+)$/i);
+    if (!match) {
+      simulationArgs.push(arg);
+      continue;
+    }
+
+    const field = match[1].toLowerCase();
+    const value =
+      field === "tenor" ? parseTenor(match[2]) : parseAmount(match[2]);
+    if (value === null || value <= 0) {
+      return { ok: false, message: invalidError };
+    }
+    if (
+      (field === "tenor" && tenor !== null) ||
+      (field === "plafond" && plafond !== null)
+    ) {
+      return { ok: false, message: invalidError };
+    }
+    if (field === "tenor") tenor = value;
+    else plafond = value;
+  }
+
   let payoffAmount = null;
-  const lastArg = optionalArgs[optionalArgs.length - 1];
-  if (optionalArgs.length >= 2 && /^\d[\d.,]*$/.test(lastArg)) {
+  const lastArg = simulationArgs[simulationArgs.length - 1];
+  if (simulationArgs.length >= 2 && /^\d[\d.,]*$/.test(lastArg)) {
     payoffAmount = Number(lastArg.replace(/[.,]/g, ""));
-    optionalArgs.pop();
+    simulationArgs.pop();
     if (!Number.isSafeInteger(payoffAmount) || payoffAmount < 0) {
       return { ok: false, message: invalidError };
     }
   }
 
-  const payOffice = optionalArgs.join(" ").trim();
+  const payOffice = simulationArgs.join(" ").trim();
   if (payoffAmount !== null && !payOffice) {
     return {
       ok: false,
@@ -106,6 +138,8 @@ export function parseSimulationArgs(args) {
     salary,
     payOffice,
     payoffAmount,
+    tenor,
+    plafond,
     sumdanCode: sumdanCode ? "BPR " + sumdanCode.toUpperCase() : null,
   };
 }
@@ -123,6 +157,8 @@ export function parseSimulationFormatArgs(args) {
     ["takeover", "payoffAmount"],
     ["sisa gaji", "remainingSalary"],
     ["bpp", "bpp"],
+    ["tenor", "tenor"],
+    ["plafond", "plafond"],
   ]);
 
   for (const line of args.split(/\r?\n/)) {
@@ -152,6 +188,11 @@ export function parseSimulationFormatArgs(args) {
   const payoffAmount = payoffInput ? parseAmount(payoffInput) : null;
   const bppInput = fields.get("bpp") || undefined;
   const bpp = bppInput === undefined ? 0 : parseAmount(bppInput);
+  const tenorInput = fields.get("tenor");
+  const tenor = fields.has("tenor") ? parseTenor(tenorInput) : undefined;
+  const plafondInput = fields.get("plafond");
+  const plafond =
+    fields.has("plafond") ? parseAmount(plafondInput) : undefined;
 
   if (
     !birthdate ||
@@ -159,7 +200,9 @@ export function parseSimulationFormatArgs(args) {
     salary <= 0 ||
     (remainingSalaryInput !== undefined && remainingSalary === null) ||
     (payoffInput !== undefined && payoffAmount === null) ||
-    bpp === null
+    bpp === null ||
+    (fields.has("tenor") && (tenor === null || tenor <= 0)) ||
+    (fields.has("plafond") && (plafond === null || plafond <= 0))
   ) {
     return { ok: false, message: invalidError };
   }
@@ -179,6 +222,8 @@ export function parseSimulationFormatArgs(args) {
     payOffice: fields.get("payOffice") || "",
     payoffAmount,
     bpp,
+    tenor,
+    plafond,
     sumdanCode: fields.get("mitra")
       ? "BPR " + fields.get("mitra").toUpperCase()
       : null,
@@ -193,6 +238,12 @@ async function requestSimulation(parsed, { appPort, workerSecret }) {
   url.searchParams.set("salary", String(parsed.salary));
   if (parsed.plafondSalary !== undefined) {
     url.searchParams.set("plafondSalary", String(parsed.plafondSalary));
+  }
+  if (parsed.tenor !== null && parsed.tenor !== undefined) {
+    url.searchParams.set("tenor", String(parsed.tenor));
+  }
+  if (parsed.plafond !== null && parsed.plafond !== undefined) {
+    url.searchParams.set("plafond", String(parsed.plafond));
   }
   if (parsed.sumdanCode) {
     url.searchParams.set("sumdan", parsed.sumdanCode);

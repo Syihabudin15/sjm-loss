@@ -22,6 +22,8 @@ export async function GET(req: NextRequest) {
   const birthdateInput = req.nextUrl.searchParams.get("birthdate") || "";
   const salaryInput = req.nextUrl.searchParams.get("salary") || "";
   const plafondSalaryInput = req.nextUrl.searchParams.get("plafondSalary");
+  const tenorInput = req.nextUrl.searchParams.get("tenor");
+  const plafondInput = req.nextUrl.searchParams.get("plafond");
   const payOffice = req.nextUrl.searchParams.get("payoffice")?.trim() || "";
   const sumdanCode = req.nextUrl.searchParams.get("sumdan")?.trim() || "";
   const fullName = req.nextUrl.searchParams.get("name")?.trim() || "";
@@ -30,6 +32,8 @@ export async function GET(req: NextRequest) {
   const salary = Number(salaryInput);
   const plafondSalary =
     plafondSalaryInput === null ? undefined : Number(plafondSalaryInput);
+  const tenor = tenorInput === null ? undefined : Number(tenorInput);
+  const plafond = plafondInput === null ? undefined : Number(plafondInput);
   const payoffAmount = payoffInput === null ? undefined : Number(payoffInput);
   const feeBpp = feeBppInput === null ? undefined : Number(feeBppInput);
 
@@ -39,6 +43,8 @@ export async function GET(req: NextRequest) {
     salary <= 0 ||
     (plafondSalary !== undefined &&
       (!Number.isSafeInteger(plafondSalary) || plafondSalary <= 0)) ||
+    (tenor !== undefined && (!Number.isSafeInteger(tenor) || tenor <= 0)) ||
+    (plafond !== undefined && (!Number.isSafeInteger(plafond) || plafond <= 0)) ||
     (payoffAmount !== undefined &&
       (!Number.isSafeInteger(payoffAmount) || payoffAmount < 0)) ||
     (feeBpp !== undefined &&
@@ -46,7 +52,7 @@ export async function GET(req: NextRequest) {
   ) {
     return NextResponse.json(
       {
-        msg: "Tanggal lahir, gaji, atau nominal opsional tidak valid. Kirim tanggal format YYYY-MM-DD, gaji lebih dari 0, dan BPP tidak negatif.",
+        msg: "Tanggal lahir, gaji, tenor, plafond, atau nominal opsional tidak valid. Kirim tanggal format YYYY-MM-DD dan nilai numerik positif.",
       },
       { status: 400 },
     );
@@ -62,6 +68,8 @@ export async function GET(req: NextRequest) {
       sumdanCode,
       fullName,
       feeBpp,
+      tenor,
+      plafond,
     );
     if (!result.ok) {
       return NextResponse.json({ msg: result.msg }, { status: result.status });

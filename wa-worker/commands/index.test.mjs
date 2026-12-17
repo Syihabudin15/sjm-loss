@@ -44,6 +44,8 @@ test("requires a complete birth date and a positive salary for simulasi", () => 
     salary: 2500000,
     payOffice: "",
     payoffAmount: null,
+    tenor: null,
+    plafond: null,
     sumdanCode: null,
   });
   assert.equal(
@@ -62,6 +64,8 @@ test("requires a complete birth date and a positive salary for simulasi", () => 
       salary: 2500000,
       payOffice: "Kantor Bayar",
       payoffAmount: 5000000,
+      tenor: null,
+      plafond: null,
       sumdanCode: null,
     },
   );
@@ -73,6 +77,8 @@ test("requires a complete birth date and a positive salary for simulasi", () => 
       salary: 2500000,
       payOffice: "Kantor Bayar",
       payoffAmount: 0,
+      tenor: null,
+      plafond: null,
       sumdanCode: null,
     },
   );
@@ -84,6 +90,8 @@ test("requires a complete birth date and a positive salary for simulasi", () => 
       salary: 2500000,
       payOffice: "SK di tangan",
       payoffAmount: null,
+      tenor: null,
+      plafond: null,
       sumdanCode: null,
     },
   );
@@ -95,8 +103,33 @@ test("requires a complete birth date and a positive salary for simulasi", () => 
       salary: 2500000,
       payOffice: "Mantap",
       payoffAmount: 5000000,
+      tenor: null,
+      plafond: null,
       sumdanCode: "BPR HM",
     },
+  );
+  assert.deepEqual(
+    parseSimulationArgs(
+      "01/01/1955 2500000 Mantap 5000000 tenor=24 plafond=100.000.000",
+    ),
+    {
+      ok: true,
+      birthdate: "1955-01-01",
+      salary: 2500000,
+      payOffice: "Mantap",
+      payoffAmount: 5000000,
+      tenor: 24,
+      plafond: 100000000,
+      sumdanCode: null,
+    },
+  );
+  assert.equal(
+    parseSimulationArgs("01/01/1955 2500000 tenor=invalid").ok,
+    false,
+  );
+  assert.equal(
+    parseSimulationArgs("01/01/1955 2500000 tenor=2.4").ok,
+    false,
   );
 });
 
@@ -117,6 +150,8 @@ test("accepts the concise Nama and Bank labels for format simulasi", () => {
       payOffice: "BWS",
       payoffAmount: null,
       bpp: 0,
+      tenor: undefined,
+      plafond: undefined,
       sumdanCode: null,
     },
   );
@@ -143,6 +178,8 @@ test("keeps full salary and applies remaining salary to plafond calculations", (
     payOffice: "BWS",
     payoffAmount: 50000000,
     bpp: 125000,
+    tenor: undefined,
+    plafond: undefined,
     sumdanCode: "BPR HM",
   });
 
@@ -159,6 +196,8 @@ test("keeps full salary and applies remaining salary to plafond calculations", (
       payOffice: "",
       payoffAmount: null,
       bpp: 0,
+      tenor: undefined,
+      plafond: undefined,
       sumdanCode: null,
     },
   );
@@ -178,6 +217,8 @@ test("keeps full salary and applies remaining salary to plafond calculations", (
       payOffice: "BWS",
       payoffAmount: null,
       bpp: 0,
+      tenor: undefined,
+      plafond: undefined,
       sumdanCode: null,
     },
   );
@@ -201,9 +242,10 @@ test("keeps full salary and applies remaining salary to plafond calculations", (
   );
 });
 
-test("parses optional BPP and forwards it to the simulation API", async () => {
+test("parses optional BPP, tenor, and plafond and forwards them to the API", async () => {
   const parsed = parseSimulationFormatArgs(
-    "Tanggal lahir: 11/08/1955\nGaji: 1.000.000\nBPP: 125.000",
+    "Tanggal lahir: 11/08/1955\nGaji: 1.000.000\nBPP: 125.000\n" +
+      "Tenor: 24\nPlafond: 10.000.000",
   );
   assert.deepEqual(parsed, {
     ok: true,
@@ -214,6 +256,8 @@ test("parses optional BPP and forwards it to the simulation API", async () => {
     payOffice: "",
     payoffAmount: null,
     bpp: 125000,
+    tenor: 24,
+    plafond: 10000000,
     sumdanCode: null,
   });
   assert.equal(
@@ -240,12 +284,15 @@ test("parses optional BPP and forwards it to the simulation API", async () => {
   };
   try {
     const result = await simulateFormat(
-      "Tanggal lahir: 11/08/1955\nGaji: 1.000.000\nBPP: 125.000",
+      "Tanggal lahir: 11/08/1955\nGaji: 1.000.000\nBPP: 125.000\n" +
+        "Tenor: 24\nPlafond: 10.000.000",
       { appPort: 6001, workerSecret: "test-secret" },
     );
     assert.ok(Buffer.isBuffer(result.image));
     const requestUrl = new URL(requestedUrl);
     assert.equal(requestUrl.searchParams.get("bpp"), "125000");
+    assert.equal(requestUrl.searchParams.get("tenor"), "24");
+    assert.equal(requestUrl.searchParams.get("plafond"), "10000000");
     assert.equal(requestUrl.searchParams.get("sumdan"), null);
   } finally {
     globalThis.fetch = originalFetch;
@@ -295,11 +342,14 @@ test("supports simulation and its help command in private chats only", async () 
       sock,
       makeMessage(
         "628333333333@s.whatsapp.net",
-        "@simulasi 01/01/1955 2500000",
+        "@simulasi 01/01/1955 2500000 tenor=24 plafond=100000000",
       ),
       { appPort: 6001, workerSecret: "test-secret" },
     );
     assert.match(requestedUrl.toString(), /\/api\/whatsapp\/simulasi/);
+    const simulationUrl = new URL(requestedUrl);
+    assert.equal(simulationUrl.searchParams.get("tenor"), "24");
+    assert.equal(simulationUrl.searchParams.get("plafond"), "100000000");
     assert.ok(sentMessages.some(([, message]) => Buffer.isBuffer(message.image)));
 
     sentMessages.length = 0;

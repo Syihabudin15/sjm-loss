@@ -105,10 +105,35 @@ test("uses the age-eligible product and renders a PNG simulation", async () => {
     configuredProduct: null,
     feeBpp: 125000,
   });
+  const withRequestedLimits = calculateOtsSimulation({
+    birthdate,
+    simulationDate,
+    salary: 2500000,
+    sumdan,
+    jenis,
+    configuredProduct: null,
+    requestedTenor: 24,
+    requestedPlafond: 10000000,
+  });
+  const aboveMaximumLimits = calculateOtsSimulation({
+    birthdate,
+    simulationDate,
+    salary: 2500000,
+    sumdan,
+    jenis,
+    configuredProduct: null,
+    requestedTenor: 999,
+    requestedPlafond: 999999999,
+  });
 
   assert.equal(simulation.age.year, 71);
   assert.equal(simulation.product?.id, "eligible");
   assert.equal(simulation.maxTenor, 47);
+  assert.equal(simulation.tenor, 47);
+  assert.equal(withRequestedLimits.tenor, 24);
+  assert.equal(withRequestedLimits.plafond, 10000000);
+  assert.equal(aboveMaximumLimits.tenor, simulation.maxTenor);
+  assert.equal(aboveMaximumLimits.plafond, simulation.plafond);
   assert.ok(simulation.calculation);
   assert.ok(withPayoff.calculation);
   assert.ok(withZeroPayoff.calculation);
@@ -129,7 +154,7 @@ test("uses the age-eligible product and renders a PNG simulation", async () => {
     sumdan,
     jenis,
     product: simulation.product,
-    maxTenor: simulation.maxTenor,
+    tenor: simulation.tenor,
     plafond: simulation.plafond,
     calculation: simulation.calculation,
     payOffice: "Kantor Contoh",
@@ -170,7 +195,7 @@ test("renders the compact simulation layout as a PNG", async () => {
       c_ned_kup: 0,
       c_ned_coord: 0,
     },
-    maxTenor: 47,
+    tenor: 47,
     plafond: 100000000,
     calculation: {
       detail: {
