@@ -206,13 +206,9 @@ export default function Page() {
         </div>
         <div>
           <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
-            Tanggal Lunas
+            Tanggal Lahir
           </div>
-          <div>
-            {record.Debitur.end_date
-              ? moment(record.Debitur.end_date).format("DD/MM/YYYY")
-              : "-"}
-          </div>
+          <div>{moment(record.Debitur.birthdate).format("DD/MM/YYYY")}</div>
         </div>
         <div>
           <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
@@ -341,7 +337,10 @@ export default function Page() {
         )}
       </Card>
 
-      <Card className="min-w-0 rounded-2xl shadow-sm" styles={{ body: { padding: 0 } }}>
+      <Card
+        className="min-w-0 rounded-2xl shadow-sm"
+        styles={{ body: { padding: 0 } }}
+      >
         <Tabs
           activeKey={datastatus ?? "daily-avtivity"}
           className="px-4"
@@ -441,12 +440,14 @@ export default function Page() {
                       <div className="min-w-0 rounded-lg bg-amber-50 p-2 sm:p-3">
                         <div className="mb-1 text-xs text-amber-700">
                           <CalendarOutlined className="mr-1" />
-                          Tanggal Lahir
+                          Tanggal Lunas
                         </div>
                         <div className="font-semibold text-slate-800">
-                          {moment(record.Debitur.birthdate).format(
-                            "DD/MM/YYYY",
-                          )}
+                          {record.Debitur.end_date
+                            ? moment(record.Debitur.end_date).format(
+                                "DD/MM/YYYY",
+                              )
+                            : "-"}
                         </div>
                       </div>
                     </div>
