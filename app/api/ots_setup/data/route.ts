@@ -413,3 +413,42 @@ export const DELETE = async (req: NextRequest) => {
     { status: 200 },
   );
 };
+
+export const PATCH = async () => {
+  try {
+    const session = await getSession();
+    if (!session)
+      return NextResponse.json(
+        { data: [], status: 401, msg: "Sesi login tidak valid." },
+        { status: 401 },
+      );
+    const user = await GetUserSession(session);
+    if (!user)
+      return NextResponse.json(
+        { data: [], status: 401, msg: "Pengguna tidak ditemukan." },
+        { status: 401 },
+      );
+    await prisma.oTSDetail.deleteMany({
+      where: {
+        OTSData: { userId: user.id },
+        ots_status: "PENDING",
+      },
+    });
+    return NextResponse.json(
+      {
+        status: 200,
+        msg: `Data berhasil di reset`,
+      },
+      { status: 200 },
+    );
+  } catch (err) {
+    console.log(err);
+    return NextResponse.json(
+      {
+        status: 500,
+        msg: `Internal Server Error`,
+      },
+      { status: 500 },
+    );
+  }
+};

@@ -1060,7 +1060,7 @@ export default function Page() {
               <div className="flex gap-2 flex-2">
                 <Input
                   size="small"
-                  // disabled={!hasAccess("update")}
+                  disabled={!hasAccess("update")}
                   value={IDRFormat(data.c_account_sumdan)}
                   style={{ textAlign: "right", color: "black" }}
                   onChange={(e) =>
@@ -1094,7 +1094,7 @@ export default function Page() {
               <div className="flex gap-2 flex-2">
                 <Input
                   size="small"
-                  // disabled={!hasAccess("update")}
+                  disabled={!hasAccess("update")}
                   value={IDRFormat(data.c_infomation || 0)}
                   style={{ textAlign: "right", color: "black" }}
                   onChange={(e) =>
@@ -1183,6 +1183,7 @@ export default function Page() {
             <Input
               size="small"
               disabled
+              hidden={!hasAccess("deviasi")}
               value={IDRFormat(
                 (data.c_fee_bpp || 0) +
                   (data.c_fee_bpp || 0) * ((data.c_multiple_bpp || 0) / 100),
