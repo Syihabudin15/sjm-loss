@@ -316,38 +316,40 @@ export default function Page() {
               proses dalam satu tempat.
             </p>
           </div>
-          <Button
-            type="primary"
-            size="large"
-            icon={<PlusCircleOutlined />}
-            onClick={() => setOpenGetData(true)}
-            className="self-start shadow-sm md:self-auto"
-          >
-            Tambah OTS
-          </Button>
-          <Popover
-            title="Konfirmasi"
-            content={
-              <div>
-                <p>Klik OK untuk konfirmasi reset data OTS</p>
-                <div className="mt-2">
-                  <Button type="primary" danger onClick={() => handleReset()}>
-                    OK
-                  </Button>
-                </div>
-              </div>
-            }
-          >
+          <div className="flex gap-2">
             <Button
               type="primary"
-              danger
-              size="large"
-              icon={<DeleteOutlined />}
+              size="middle"
+              icon={<PlusCircleOutlined />}
+              onClick={() => setOpenGetData(true)}
               className="self-start shadow-sm md:self-auto"
             >
-              Reset
+              Tambah OTS
             </Button>
-          </Popover>
+            <Popover
+              title="Konfirmasi"
+              content={
+                <div>
+                  <p>Klik OK untuk konfirmasi reset data OTS</p>
+                  <div className="mt-2">
+                    <Button type="primary" danger onClick={() => handleReset()}>
+                      OK
+                    </Button>
+                  </div>
+                </div>
+              }
+            >
+              <Button
+                type="primary"
+                danger
+                size="middle"
+                icon={<DeleteOutlined />}
+                className="self-start shadow-sm md:self-auto"
+              >
+                Reset
+              </Button>
+            </Popover>
+          </div>
         </div>
         {isDailyActivity && (
           <div className="mt-6 grid gap-3 border-t border-slate-200 pt-5 sm:grid-cols-3">
