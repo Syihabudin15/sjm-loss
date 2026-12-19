@@ -235,7 +235,9 @@ export const POST = async (req: NextRequest) => {
                 },
               },
             },
-            Otsdetails: { none: {} },
+            Otsdetails: {
+              none: { ots_status: { in: ["AKTIF", "INREVIEW", "PROSES"] } },
+            },
             nopen: { notIn: debId },
             ...(province && { province }),
             ...(city && { city }),
