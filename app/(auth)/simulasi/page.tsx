@@ -43,7 +43,61 @@ import {
 } from "antd";
 import moment from "moment";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+
+interface IBppTier {
+  min: number;
+  bpp: number;
+  max: number;
+}
+
+const DEFAULT_BPP_TIERS: IBppTier[] = [
+  { min: 60000000, bpp: 1000000, max: 100000000 },
+  { min: 100000000, bpp: 1500000, max: 150000000 },
+  { min: 150000000, bpp: 2000000, max: 350000000 },
+];
+
+const GetBppTiers = (product?: ProdukPembiayaan): IBppTier[] => {
+  const minPlafondFee = product?.min_plafond_fee || DEFAULT_BPP_TIERS[0].min;
+  const maxBpp = product?.max_bpp || 0;
+  const maxPlafond = product?.max_plafond || 0;
+  let min = minPlafondFee;
+  // Pastikan batas bawah tier selalu naik agar tidak salah urutan
+  // ketika min_plafond_fee produk lebih besar dari batas tier berikutnya.
+  const tiers = DEFAULT_BPP_TIERS.map((tier, i) => {
+    min = i === 0 ? min : Math.max(tier.min, min);
+    return { ...tier, min };
+  });
+  return tiers.map((tier, i) => {
+    const isLast = i === tiers.length - 1;
+    return {
+      ...tier,
+      bpp: isLast
+        ? maxBpp > 0
+          ? maxBpp
+          : tier.bpp
+        : maxBpp > 0
+          ? Math.min(tier.bpp, maxBpp)
+          : tier.bpp,
+      max: isLast ? Math.max(tier.max, maxPlafond, tier.min) : tiers[i + 1].min,
+    };
+  });
+};
+
+const GetBppTier = (
+  plafond: number,
+  tiers: IBppTier[],
+): IBppTier | undefined => {
+  if (!plafond || plafond < tiers[0].min) return undefined;
+  let current: IBppTier | undefined;
+  for (const tier of tiers) {
+    if (plafond >= tier.min) current = tier;
+  }
+  return current;
+};
+
+const GetBppLimit = (tier: IBppTier, maxBpp?: number) =>
+  maxBpp && maxBpp > 0 ? Math.min(tier.bpp, maxBpp) : tier.bpp;
 
 export default function Page() {
   const [tglLahirStr, setTglLahirStr] = useState("");
@@ -59,6 +113,22 @@ export default function Page() {
   const pathname = usePathname();
   const { hasAccess } = useAccess(pathname || "/simulasi");
   const { message } = App.useApp();
+  const bppTiers = useMemo(
+    () => GetBppTiers(data.ProdukPembiayaan),
+    [data.ProdukPembiayaan],
+  );
+  const currTier = useMemo(
+    () => GetBppTier(data.plafond, bppTiers),
+    [data.plafond, bppTiers],
+  );
+  const bppLimit = currTier ? GetBppLimit(currTier, data.c_max_bpp) : 0;
+  const bppTooltip = currTier
+    ? `Bpp maks ${IDRFormat(bppLimit)} (plafond ${
+        currTier.max > currTier.min
+          ? `${IDRFormat(currTier.min)} - ${IDRFormat(currTier.max)}`
+          : `≥ ${IDRFormat(currTier.min)}`
+      })`
+    : "Bpp (isi plafond terlebih dahulu)";
 
   useEffect(() => {
     const { year, month } = GetFullAge(data.Debitur.birthdate, data.created_at);
@@ -172,7 +242,7 @@ export default function Page() {
       max_tenor: maxTen,
       max_plafond: maxPlafond,
       tenor: prev.tenor > maxTen ? maxTen : prev.tenor,
-      plafon: prev.plafond > maxPlafond ? maxPlafond : prev.plafond,
+      plafond: prev.plafond > maxPlafond ? maxPlafond : prev.plafond,
     }));
   }, [
     data.created_at,
@@ -241,6 +311,22 @@ export default function Page() {
       });
     setLoading(false);
   };
+
+  useEffect(() => {
+    // Terapkan batas Bpp sesuai tier plafond yang sedang aktif.
+    // Jika plafond belum masuk tier manapun, Bpp dikosongkan.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setData((prev) => {
+      if (!currTier) {
+        return prev.c_fee_bpp === 0 ? prev : { ...prev, c_fee_bpp: 0 };
+      }
+      const limit = GetBppLimit(currTier, prev.c_max_bpp);
+      if (prev.c_fee_bpp > limit) {
+        return prev.c_fee_bpp === limit ? prev : { ...prev, c_fee_bpp: limit };
+      }
+      return prev;
+    });
+  }, [currTier]);
 
   useEffect(() => {
     (async () => {
@@ -468,9 +554,7 @@ export default function Page() {
                       c_multiple_bpp: find.multiple_bpp,
                       min_plafond_fee: find.min_plafond_fee,
                       c_fee_coord_plafond: find.c_fee_coord_plafond,
-                      c_mutasi: find.def_mutasi
-                        ? find.def_mutasi
-                        : data.c_mutasi,
+                      c_mutasi: data.c_mutasi,
                       tenor: 0,
                       plafond: 0,
                     });
@@ -1061,33 +1145,31 @@ export default function Page() {
         <div className="flex gap-2 justify-between items-center py-1 border-b border-dashed flex-wrap">
           <div className="w-[150]">Biaya Bpp</div>
           <div className="flex-1 flex gap-2 justify-end">
-            <Tooltip title="Bpp">
+            <Tooltip title={bppTooltip}>
               <Input
                 size="small"
                 style={{ flex: 1, minWidth: 100 }}
-                value={IDRFormat(data.c_fee_bpp)}
+                value={IDRFormat(data.c_fee_bpp || 0)}
                 hidden={
                   !hasAccess("deviasi") &&
                   !hasAccess("update_bpp") &&
                   !hasAccess("fee_plafond")
                 }
-                type={"number"}
-                onChange={(e) =>
+                disabled={!currTier}
+                onChange={(e) => {
+                  const value = IDRToNumber(e.target.value || "0");
                   setData((prev) => ({
                     ...prev,
-                    c_fee_bpp:
-                      IDRToNumber(e.target.value || "0") > data.c_max_bpp
-                        ? data.c_max_bpp
-                        : IDRToNumber(e.target.value || "0"),
-                  }))
-                }
+                    c_fee_bpp: Math.min(value, bppLimit),
+                  }));
+                }}
               />
             </Tooltip>
             <Tooltip title="Pengalian">
               <Input
                 size="small"
                 style={{ flex: 1, minWidth: 50 }}
-                value={data.c_multiple_bpp}
+                value={data.c_multiple_bpp || 0}
                 hidden={!hasAccess("deviasi")}
                 type={"number"}
                 onChange={(e) =>
@@ -1102,7 +1184,8 @@ export default function Page() {
               size="small"
               disabled
               value={IDRFormat(
-                data.c_fee_bpp + data.c_fee_bpp * (data.c_multiple_bpp / 100),
+                (data.c_fee_bpp || 0) +
+                  (data.c_fee_bpp || 0) * ((data.c_multiple_bpp || 0) / 100),
               )}
               style={{ textAlign: "right", color: "black", width: 130 }}
             />
@@ -1554,7 +1637,7 @@ const defaultData: IDapemSimulasi = {
   c_ned_kup: 0,
   c_ned_coord: 0,
   c_max_bpp: 0,
-  multiple_bpp: 0,
+  c_multiple_bpp: 0,
   min_plafond_fee: 0,
   c_fee_coord_plafond: 0,
   salary: 0,
