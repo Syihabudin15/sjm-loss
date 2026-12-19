@@ -150,17 +150,18 @@ export const POST = async (req: NextRequest) => {
     );
   }
 
-  const { province, city, district, ward, payOfficeId, ages } = body;
+  const { province, city, district, ward, payOfficeId, ages, paid } = body;
   if (
     (province !== undefined && typeof province !== "string") ||
     (city !== undefined && typeof city !== "string") ||
     (district !== undefined && typeof district !== "string") ||
     (ward !== undefined && typeof ward !== "string") ||
     (payOfficeId !== undefined && typeof payOfficeId !== "string") ||
-    (ages !== undefined && typeof ages !== "string")
+    (ages !== undefined && typeof ages !== "string") ||
+    (paid !== undefined && typeof paid !== "string")
   ) {
     return NextResponse.json(
-      { msg: "Filter wilayah, kantor bayar, atau usia tidak valid." },
+      { msg: "Filter wilayah, kantor bayar, usia, tahun lunas tidak valid." },
       { status: 400 },
     );
   }
@@ -168,7 +169,9 @@ export const POST = async (req: NextRequest) => {
   const normalizedAges = typeof ages === "string" ? ages.trim() : "";
   if (normalizedAges && !/^\d+(?:-\d+)?$/.test(normalizedAges)) {
     return NextResponse.json(
-      { msg: "Format usia tidak valid. Gunakan satu angka atau rentang, contoh: 80 atau 70-80." },
+      {
+        msg: "Format usia tidak valid. Gunakan satu angka atau rentang, contoh: 80 atau 70-80.",
+      },
       { status: 400 },
     );
   }
@@ -177,7 +180,9 @@ export const POST = async (req: NextRequest) => {
     : null;
   if (ageParse?.length === 2 && ageParse[0] > ageParse[1]) {
     return NextResponse.json(
-      { msg: "Rentang usia tidak valid. Usia awal harus lebih kecil atau sama dengan usia akhir." },
+      {
+        msg: "Rentang usia tidak valid. Usia awal harus lebih kecil atau sama dengan usia akhir.",
+      },
       { status: 400 },
     );
   }
@@ -264,6 +269,14 @@ export const POST = async (req: NextRequest) => {
                     },
                   }
               : {}),
+            ...(paid && {
+              end_date: {
+                lte: moment()
+                  .set("year", parseInt(paid))
+                  .endOf("year")
+                  .toDate(),
+              },
+            }),
           },
           take: availableTake,
           orderBy: [{ end_date: "asc" }, { birthdate: "asc" }],

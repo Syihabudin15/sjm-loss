@@ -726,6 +726,7 @@ const GetNewData = ({
     ward: "",
     payOfficeId: "",
     ages: "",
+    paid: "",
   });
   const [loading, setLoading] = useState(false);
   const [ageError, setAgeError] = useState<string | null>(null);
@@ -829,6 +830,7 @@ const GetNewData = ({
         ward: data.ward.trim(),
         ...(data.payOfficeId && { payOfficeId: data.payOfficeId }),
         ...(ages && { ages }),
+        ...(data.paid && { paid: data.paid }),
       }),
     });
     const json = await res.json();
@@ -851,6 +853,7 @@ const GetNewData = ({
       ward: "",
       payOfficeId: "",
       ages: "",
+      paid: "",
     });
     setAgeError(null);
     setLocationOptions(emptyLocationOptions);
@@ -927,6 +930,24 @@ const GetNewData = ({
               status={ageError ? "error" : undefined}
             />
             {ageError && <p className="text-xs text-red-600">{ageError}</p>}
+          </div>
+          <div className="space-y-1.5 sm:col-span-2">
+            <label
+              htmlFor="ots-paid"
+              className="text-sm font-medium text-slate-700"
+            >
+              Tahun Lunas (opsional)
+            </label>
+            <Input
+              id="ots-paid"
+              value={data.paid}
+              onChange={(event) => {
+                setdata((prev) => ({ ...prev, paid: event.target.value }));
+              }}
+              inputMode="numeric"
+              placeholder="Contoh: 2026"
+              status={undefined}
+            />
           </div>
           <div className="space-y-1.5 sm:col-span-2">
             <label
