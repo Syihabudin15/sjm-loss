@@ -267,7 +267,8 @@ export default function Page() {
       !query ||
       record.Debitur.fullname.toLocaleLowerCase().includes(query) ||
       record.debiturNopen.toLocaleLowerCase().includes(query) ||
-      (record.Debitur.city || "").toLocaleLowerCase().includes(query)
+      (record.Debitur.city || "").toLocaleLowerCase().includes(query) ||
+      (record.Debitur.district || "").toLocaleLowerCase().includes(query)
     );
   });
   const cardPageSize = 15;
@@ -407,7 +408,7 @@ export default function Page() {
             <Input
               allowClear
               prefix={<SearchOutlined className="text-slate-400" />}
-              placeholder="Cari nama, nomor pensiun, atau kota"
+              placeholder="Cari nama, nomor pensiun, atau kecamatan"
               value={searchText}
               onChange={(event) => {
                 setSearchText(event.target.value);
