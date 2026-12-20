@@ -197,6 +197,8 @@ export const GetDetailDapem = (
     ? dapem.c_fee_bpp * (dapem.c_multiple_bpp / 100)
     : 0;
 
+  const plafondFee =
+    dapem.plafond >= dapem.min_plafond_fee ? dapem.c_fee_coord_plafond : 0;
   const provisi =
     fee_ao +
     fee_kup +
@@ -207,7 +209,7 @@ export const GetDetailDapem = (
     fee_salary +
     dapem.c_fee_bpp +
     multiple_bpp +
-    dapem.c_fee_coord_plafond;
+    plafondFee;
 
   const lainlain =
     dapem.c_infomation + dapem.c_stamp + dapem.c_mutasi + provisi;
