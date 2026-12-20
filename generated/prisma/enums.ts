@@ -94,7 +94,8 @@ export type EOTSStatus = (typeof EOTSStatus)[keyof typeof EOTSStatus]
 export const EAbsenceTime = {
   IN: 'IN',
   VISIT: 'VISIT',
-  LEAVE: 'LEAVE'
+  LEAVE: 'LEAVE',
+  FACEAUTH: 'FACEAUTH'
 } as const
 
 export type EAbsenceTime = (typeof EAbsenceTime)[keyof typeof EAbsenceTime]

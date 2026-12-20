@@ -107,6 +107,7 @@ export const RoleScalarFieldEnum = {
   permission: 'permission',
   absence: 'absence',
   tracking: 'tracking',
+  face_auth: 'face_auth',
   status: 'status',
   created_at: 'created_at',
   updated_at: 'updated_at'

@@ -580,6 +580,7 @@ const defaultRole: Role = {
   permission: "",
   absence: false,
   tracking: false,
+  face_auth: false,
   status: true,
   created_at: new Date(),
   updated_at: new Date(),

@@ -7,6 +7,8 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
+    "/dash",
+    "/face-auth",
     "/dashboard",
     "/dashboardbis",
     "/simulasi",
@@ -27,6 +29,7 @@ export const config = {
     "/master/:path*",
     "/guest_book",
     "/ots_setup/:path*",
+    "/profile",
     "/visit",
   ],
 };

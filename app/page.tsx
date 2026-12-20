@@ -26,9 +26,13 @@ export default function Home() {
       const data = await res.json();
 
       if (data.status === 200 || data.status === 201) {
-        message.success("Akses diberikan! Mengalihkan ke sistem...");
+        message.success(
+          data.face_auth && !data.face_verified
+            ? "Login berhasil. Lakukan verifikasi wajah untuk membuka dashboard..."
+            : "Akses diberikan! Mengalihkan ke sistem...",
+        );
         if (typeof window !== "undefined") {
-          window.location.replace("/dash");
+          window.location.replace(data.redirect ?? "/dash");
         }
       } else {
         message.error(data.msg || "Kombinasi pengguna atau sandi tidak cocok.");

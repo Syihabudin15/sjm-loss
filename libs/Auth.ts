@@ -7,15 +7,41 @@ import prisma from "./Prisma";
 import { getAccessForPath } from "./AccessUtils";
 import { Role } from "../generated/prisma/client";
 import { clearCacheHash, getCacheJSON, setCacheJSON } from "./redisservice";
+import {
+  FACE_AUTH_GRACE_TTL,
+  isFaceAuthVerified,
+  setFaceAuthVerified,
+} from "./FaceAuthUtils";
 
 const secretKey = new TextEncoder().encode(process.env.APP_KEY || "secretcode");
 const CACHE_TTL = 5 * 60 * 60; // 5 jam dalam detik untuk Redis
 
-export async function encrypt(payload: JwtPayload) {
+// Sesi role dengan face_auth dibatasi 2 jam sejak interaksi terakhir
+export const FACE_AUTH_SESSION_TTL = 2 * 60 * 60;
+export const FACE_AUTH_PATH = "/face-auth";
+const DEFAULT_SESSION_TTL = 24 * 60 * 60; // 1 hari
+// Sesi face_auth hanya diperpanjang maksimal sekali per menit (sliding expiry)
+const FACE_AUTH_RENEW_INTERVAL = 60;
+
+export const isFaceAuthSession = (payload: JwtPayload | null | undefined) =>
+  payload?.user?.Role?.face_auth === true;
+
+const sessionCookieOptions = (expires: Date) => ({
+  expires,
+  httpOnly: true,
+  sameSite: "lax" as const,
+  secure: process.env.NODE_ENV === "production",
+  path: "/",
+});
+
+export async function encrypt(
+  payload: JwtPayload,
+  ttlSeconds = DEFAULT_SESSION_TTL,
+) {
   return new SignJWT(payload)
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
-    .setExpirationTime("1d")
+    .setExpirationTime(Math.floor(Date.now() / 1000) + ttlSeconds)
     .sign(secretKey);
 }
 
@@ -26,17 +52,16 @@ export async function decrypt(params: string): Promise<JwtPayload> {
   return payload;
 }
 
-export async function signIn(user: IUser) {
-  const expires = new Date(Date.now() + 24 * 60 * 60 * 1000);
-  const session = await encrypt({ user, expires });
+export async function signIn(user: IUser, faceVerified = false) {
+  const faceAuth = user.Role?.face_auth === true;
+  const ttl = faceAuth ? FACE_AUTH_SESSION_TTL : DEFAULT_SESSION_TTL;
+  const expires = new Date(Date.now() + ttl * 1000);
+  const session = await encrypt(
+    { user, expires, face_verified: !faceAuth || faceVerified },
+    ttl,
+  );
 
-  (await cookies()).set("session", session, {
-    expires,
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-  });
+  (await cookies()).set("session", session, sessionCookieOptions(expires));
 }
 
 export async function signOut() {
@@ -51,8 +76,57 @@ export async function signOut() {
 export async function getSession(): Promise<JwtPayload | null> {
   const session = (await cookies()).get("session")?.value;
   if (!session) return null;
-  const result: JwtPayload = await decrypt(session);
-  return result;
+  try {
+    return await decrypt(session);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Menandai sesi saat ini sudah lolos verifikasi wajah.
+ * Sesi face_auth langsung diperpanjang 2 jam sejak verifikasi berhasil.
+ */
+export async function markFaceVerified(): Promise<boolean> {
+  const token = (await cookies()).get("session")?.value;
+  if (!token) return false;
+  const payload = await decrypt(token).catch(() => null);
+  if (!payload) return false;
+
+  const ttl = isFaceAuthSession(payload)
+    ? FACE_AUTH_SESSION_TTL
+    : DEFAULT_SESSION_TTL;
+  const expires = new Date(Date.now() + ttl * 1000);
+  const session = await encrypt(
+    { user: payload.user, expires, face_verified: true },
+    ttl,
+  );
+  (await cookies()).set("session", session, sessionCookieOptions(expires));
+  if (isFaceAuthSession(payload))
+    await setFaceAuthVerified(payload.user.id, FACE_AUTH_GRACE_TTL);
+  return true;
+}
+
+/**
+ * Memperpanjang sesi face_auth selama masih ada interaksi user.
+ * Mengembalikan payload terbaru, atau null jika sesi bukan face_auth.
+ */
+export async function renewSession(): Promise<JwtPayload | null> {
+  const token = (await cookies()).get("session")?.value;
+  if (!token) return null;
+  const payload = await decrypt(token).catch(() => null);
+  if (!payload || !isFaceAuthSession(payload)) return null;
+
+  const ttl = FACE_AUTH_SESSION_TTL;
+  const expires = new Date(Date.now() + ttl * 1000);
+  const session = await encrypt(
+    { user: payload.user, expires, face_verified: payload.face_verified === true },
+    ttl,
+  );
+  (await cookies()).set("session", session, sessionCookieOptions(expires));
+  if (payload.face_verified === true)
+    await setFaceAuthVerified(payload.user.id, FACE_AUTH_GRACE_TTL);
+  return { ...payload, expires, face_verified: payload.face_verified === true };
 }
 
 export async function refreshToken(request: NextRequest) {
@@ -65,6 +139,34 @@ export async function refreshToken(request: NextRequest) {
 
   const pathname = request.nextUrl.pathname;
 
+  // Status verifikasi wajah berlaku lintas perangkat (Redis). Jika user sudah
+  // verifikasi di perangkat lain, sesi di perangkat ini langsung dianggap lolos.
+  let sessionPayload = payload;
+  let forceRenew = false;
+  if (
+    isFaceAuthSession(payload) &&
+    payload.face_verified !== true &&
+    (await isFaceAuthVerified(payload.user.id))
+  ) {
+    sessionPayload = { ...payload, face_verified: true };
+    forceRenew = true;
+  }
+
+  // Role dengan face_auth wajib verifikasi wajah sebelum membuka dashboard
+  if (isFaceAuthSession(sessionPayload)) {
+    if (pathname === FACE_AUTH_PATH) {
+      if (sessionPayload.face_verified === true)
+        return NextResponse.redirect(new URL("/dash", request.url));
+      return await renewSessionOnResponse(
+        sessionPayload,
+        NextResponse.next(),
+        forceRenew,
+      );
+    }
+    if (sessionPayload.face_verified !== true)
+      return NextResponse.redirect(new URL(FACE_AUTH_PATH, request.url));
+  }
+
   if (payload && pathname === "/") {
     return NextResponse.redirect(new URL("/dashboard", request.url));
   }
@@ -72,7 +174,12 @@ export async function refreshToken(request: NextRequest) {
   // Cek menu access
   const menuaccess = listMenuServer.find((f) => f.key === pathname);
   const needaccess = menuaccess ? menuaccess.needaccess : true;
-  if (!needaccess) return NextResponse.next();
+  if (!needaccess)
+    return await renewSessionOnResponse(
+      sessionPayload,
+      NextResponse.next(),
+      forceRenew,
+    );
 
   // OPTIMASI UTAMA: Menggunakan fungsi Cache menggantikan Prisma langsung
   const permission = await getRoleWithCache(payload.user.roleId);
@@ -89,7 +196,43 @@ export async function refreshToken(request: NextRequest) {
   if (!access)
     return NextResponse.redirect(new URL("/unauthorize", request.url));
 
-  return NextResponse.next();
+  return await renewSessionOnResponse(
+    sessionPayload,
+    NextResponse.next(),
+    forceRenew,
+  );
+}
+
+/**
+ * Sliding expiry: sesi face_auth diperpanjang 2 jam setiap ada interaksi
+ * (navigasi halaman). Jika tidak ada interaksi selama 2 jam, cookie & JWT
+ * kedaluwarsa sehingga sesi otomatis hilang.
+ */
+async function renewSessionOnResponse(
+  payload: JwtPayload,
+  response: NextResponse,
+  force = false,
+) {
+  if (!isFaceAuthSession(payload)) return response;
+
+  const nowSeconds = Math.floor(Date.now() / 1000);
+  const issuedAt = typeof payload.iat === "number" ? payload.iat : 0;
+  if (!force && nowSeconds - issuedAt < FACE_AUTH_RENEW_INTERVAL)
+    return response;
+
+  const expires = new Date((nowSeconds + FACE_AUTH_SESSION_TTL) * 1000);
+  const session = await encrypt(
+    {
+      user: payload.user,
+      expires,
+      face_verified: payload.face_verified === true,
+    },
+    FACE_AUTH_SESSION_TTL,
+  );
+  response.cookies.set("session", session, sessionCookieOptions(expires));
+  if (payload.face_verified === true)
+    await setFaceAuthVerified(payload.user.id, FACE_AUTH_GRACE_TTL);
+  return response;
 }
 
 async function getRoleWithCache(roleId: string) {
@@ -143,6 +286,10 @@ function getUserAccess(role: Role, path: string): string[] {
 export const listMenuServer: { key: string; needaccess: boolean }[] = [
   {
     key: "/dash",
+    needaccess: false,
+  },
+  {
+    key: "/face-auth",
     needaccess: false,
   },
   {

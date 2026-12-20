@@ -1,7 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcrypt";
 import prisma from "@/libs/Prisma";
-import { getSession, signIn, signOut } from "@/libs/Auth";
+import {
+  getSession,
+  isFaceAuthSession,
+  renewSession,
+  signIn,
+  signOut,
+} from "@/libs/Auth";
+import {
+  clearFaceAuthVerified,
+  isFaceAuthVerified,
+  setFaceAuthVerified,
+} from "@/libs/FaceAuthUtils";
 import { IPermission } from "@/libs/IInterfaces";
 
 export const POST = async (req: NextRequest) => {
@@ -38,19 +49,34 @@ export const POST = async (req: NextRequest) => {
     }
 
     const { Sumdan, Cabang, Role, password: userPass, ...payload } = find;
-    await signIn({
-      ...payload,
-      sumdan: Sumdan ? Sumdan.name : null,
-      cabang: Cabang.name || "",
-      area: Cabang.Area.name || "",
-      password: userPass,
-      Role: { ...Role, permission: "[]" },
-    });
+    const faceAuth = Role.face_auth === true;
+    // Status verifikasi wajah bersifat per user sehingga berlaku lintas
+    // perangkat sampai window face auth habis.
+    const faceVerified = faceAuth && (await isFaceAuthVerified(find.id));
+    await signIn(
+      {
+        ...payload,
+        sumdan: Sumdan ? Sumdan.name : null,
+        cabang: Cabang.name || "",
+        area: Cabang.Area.name || "",
+        password: userPass,
+        Role: { ...Role, permission: "[]" },
+      },
+      faceVerified,
+    );
+    if (faceVerified) await setFaceAuthVerified(find.id);
+
     const access = JSON.parse(Role.permission) as IPermission[];
+    const body = {
+      msg: "OK",
+      face_auth: faceAuth,
+      face_verified: faceVerified,
+      redirect: faceAuth && !faceVerified ? "/face-auth" : "/dash",
+    };
     if (access.some((a) => a.path === "/dashboard")) {
-      return NextResponse.json({ msg: "OK", status: 200 }, { status: 200 });
+      return NextResponse.json({ ...body, status: 200 }, { status: 200 });
     }
-    return NextResponse.json({ msg: "OK", status: 201 }, { status: 201 });
+    return NextResponse.json({ ...body, status: 201 }, { status: 201 });
   } catch (err) {
     console.log(err);
     return NextResponse.json(
@@ -80,6 +106,7 @@ export const GET = async () => {
             permission: true,
             absence: true,
             tracking: true,
+            face_auth: true,
           },
         },
         Cabang: { select: { name: true, Area: { select: { name: true } } } },
@@ -94,6 +121,11 @@ export const GET = async () => {
       );
     }
     const { Cabang, Sumdan, ...datauser } = user;
+    const faceAuth = user.Role.face_auth === true;
+    // Sesi bisa saja dibuat sebelum verifikasi wajah di perangkat lain.
+    const faceVerified =
+      session.face_verified === true ||
+      (faceAuth && (await isFaceAuthVerified(user.id)));
     return NextResponse.json(
       {
         data: {
@@ -102,8 +134,44 @@ export const GET = async () => {
           area: Cabang.Area.name,
           sumdan: Sumdan?.name,
         },
+        face_auth: faceAuth,
+        face_verified: faceVerified,
         status: 200,
         msg: "OK",
+      },
+      { status: 200 },
+    );
+  } catch (err) {
+    console.log(err);
+    return NextResponse.json(
+      { msg: "Internal Server Error", status: 500 },
+      { status: 500 },
+    );
+  }
+};
+
+/**
+ * Heartbeat sesi: dipanggil client saat ada interaksi user.
+ * Hanya role face_auth yang sesinya diperpanjang (sliding 2 jam).
+ */
+export const PATCH = async () => {
+  const session = await getSession();
+  if (!session) {
+    return NextResponse.json(
+      { msg: "Unauthorize", status: 401 },
+      { status: 401 },
+    );
+  }
+  try {
+    const renewed = await renewSession();
+    return NextResponse.json(
+      {
+        msg: "OK",
+        face_auth: session.user?.Role?.face_auth === true,
+        face_verified:
+          renewed?.face_verified === true || session.face_verified === true,
+        renewed: renewed !== null,
+        status: 200,
       },
       { status: 200 },
     );
@@ -132,6 +200,10 @@ export const DELETE = async (req: NextRequest) => {
         Role: true,
       },
     });
+    // Logout juga mengakhiri status verifikasi wajah lintas perangkat
+    if (isFaceAuthSession(session) || user?.Role.face_auth === true) {
+      await clearFaceAuthVerified(session.user.id);
+    }
     await signOut();
     return NextResponse.json({ msg: "OK", status: 200 }, { status: 200 });
   } catch (err) {

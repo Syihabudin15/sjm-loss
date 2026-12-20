@@ -31,6 +31,7 @@ export type RoleMinAggregateOutputType = {
   permission: string | null
   absence: boolean | null
   tracking: boolean | null
+  face_auth: boolean | null
   status: boolean | null
   created_at: Date | null
   updated_at: Date | null
@@ -43,6 +44,7 @@ export type RoleMaxAggregateOutputType = {
   permission: string | null
   absence: boolean | null
   tracking: boolean | null
+  face_auth: boolean | null
   status: boolean | null
   created_at: Date | null
   updated_at: Date | null
@@ -55,6 +57,7 @@ export type RoleCountAggregateOutputType = {
   permission: number
   absence: number
   tracking: number
+  face_auth: number
   status: number
   created_at: number
   updated_at: number
@@ -69,6 +72,7 @@ export type RoleMinAggregateInputType = {
   permission?: true
   absence?: true
   tracking?: true
+  face_auth?: true
   status?: true
   created_at?: true
   updated_at?: true
@@ -81,6 +85,7 @@ export type RoleMaxAggregateInputType = {
   permission?: true
   absence?: true
   tracking?: true
+  face_auth?: true
   status?: true
   created_at?: true
   updated_at?: true
@@ -93,6 +98,7 @@ export type RoleCountAggregateInputType = {
   permission?: true
   absence?: true
   tracking?: true
+  face_auth?: true
   status?: true
   created_at?: true
   updated_at?: true
@@ -178,6 +184,7 @@ export type RoleGroupByOutputType = {
   permission: string
   absence: boolean
   tracking: boolean
+  face_auth: boolean
   status: boolean
   created_at: Date
   updated_at: Date
@@ -211,6 +218,7 @@ export type RoleWhereInput = {
   permission?: Prisma.StringFilter<"Role"> | string
   absence?: Prisma.BoolFilter<"Role"> | boolean
   tracking?: Prisma.BoolFilter<"Role"> | boolean
+  face_auth?: Prisma.BoolFilter<"Role"> | boolean
   status?: Prisma.BoolFilter<"Role"> | boolean
   created_at?: Prisma.DateTimeFilter<"Role"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Role"> | Date | string
@@ -224,6 +232,7 @@ export type RoleOrderByWithRelationInput = {
   permission?: Prisma.SortOrder
   absence?: Prisma.SortOrder
   tracking?: Prisma.SortOrder
+  face_auth?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -241,6 +250,7 @@ export type RoleWhereUniqueInput = Prisma.AtLeast<{
   permission?: Prisma.StringFilter<"Role"> | string
   absence?: Prisma.BoolFilter<"Role"> | boolean
   tracking?: Prisma.BoolFilter<"Role"> | boolean
+  face_auth?: Prisma.BoolFilter<"Role"> | boolean
   status?: Prisma.BoolFilter<"Role"> | boolean
   created_at?: Prisma.DateTimeFilter<"Role"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Role"> | Date | string
@@ -254,6 +264,7 @@ export type RoleOrderByWithAggregationInput = {
   permission?: Prisma.SortOrder
   absence?: Prisma.SortOrder
   tracking?: Prisma.SortOrder
+  face_auth?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -272,6 +283,7 @@ export type RoleScalarWhereWithAggregatesInput = {
   permission?: Prisma.StringWithAggregatesFilter<"Role"> | string
   absence?: Prisma.BoolWithAggregatesFilter<"Role"> | boolean
   tracking?: Prisma.BoolWithAggregatesFilter<"Role"> | boolean
+  face_auth?: Prisma.BoolWithAggregatesFilter<"Role"> | boolean
   status?: Prisma.BoolWithAggregatesFilter<"Role"> | boolean
   created_at?: Prisma.DateTimeWithAggregatesFilter<"Role"> | Date | string
   updated_at?: Prisma.DateTimeWithAggregatesFilter<"Role"> | Date | string
@@ -284,6 +296,7 @@ export type RoleCreateInput = {
   permission: string
   absence?: boolean
   tracking?: boolean
+  face_auth?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -297,6 +310,7 @@ export type RoleUncheckedCreateInput = {
   permission: string
   absence?: boolean
   tracking?: boolean
+  face_auth?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -310,6 +324,7 @@ export type RoleUpdateInput = {
   permission?: Prisma.StringFieldUpdateOperationsInput | string
   absence?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  face_auth?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -323,6 +338,7 @@ export type RoleUncheckedUpdateInput = {
   permission?: Prisma.StringFieldUpdateOperationsInput | string
   absence?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  face_auth?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -336,6 +352,7 @@ export type RoleCreateManyInput = {
   permission: string
   absence?: boolean
   tracking?: boolean
+  face_auth?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -348,6 +365,7 @@ export type RoleUpdateManyMutationInput = {
   permission?: Prisma.StringFieldUpdateOperationsInput | string
   absence?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  face_auth?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -360,6 +378,7 @@ export type RoleUncheckedUpdateManyInput = {
   permission?: Prisma.StringFieldUpdateOperationsInput | string
   absence?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  face_auth?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -378,6 +397,7 @@ export type RoleCountOrderByAggregateInput = {
   permission?: Prisma.SortOrder
   absence?: Prisma.SortOrder
   tracking?: Prisma.SortOrder
+  face_auth?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -390,6 +410,7 @@ export type RoleMaxOrderByAggregateInput = {
   permission?: Prisma.SortOrder
   absence?: Prisma.SortOrder
   tracking?: Prisma.SortOrder
+  face_auth?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -402,6 +423,7 @@ export type RoleMinOrderByAggregateInput = {
   permission?: Prisma.SortOrder
   absence?: Prisma.SortOrder
   tracking?: Prisma.SortOrder
+  face_auth?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -449,6 +471,7 @@ export type RoleCreateWithoutUsersInput = {
   permission: string
   absence?: boolean
   tracking?: boolean
+  face_auth?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -461,6 +484,7 @@ export type RoleUncheckedCreateWithoutUsersInput = {
   permission: string
   absence?: boolean
   tracking?: boolean
+  face_auth?: boolean
   status?: boolean
   created_at?: Date | string
   updated_at?: Date | string
@@ -489,6 +513,7 @@ export type RoleUpdateWithoutUsersInput = {
   permission?: Prisma.StringFieldUpdateOperationsInput | string
   absence?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  face_auth?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -501,6 +526,7 @@ export type RoleUncheckedUpdateWithoutUsersInput = {
   permission?: Prisma.StringFieldUpdateOperationsInput | string
   absence?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tracking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  face_auth?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -544,6 +570,7 @@ export type RoleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   permission?: boolean
   absence?: boolean
   tracking?: boolean
+  face_auth?: boolean
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
@@ -560,12 +587,13 @@ export type RoleSelectScalar = {
   permission?: boolean
   absence?: boolean
   tracking?: boolean
+  face_auth?: boolean
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
 }
 
-export type RoleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "data_status" | "permission" | "absence" | "tracking" | "status" | "created_at" | "updated_at", ExtArgs["result"]["role"]>
+export type RoleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "data_status" | "permission" | "absence" | "tracking" | "face_auth" | "status" | "created_at" | "updated_at", ExtArgs["result"]["role"]>
 export type RoleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   Users?: boolean | Prisma.Role$UsersArgs<ExtArgs>
   _count?: boolean | Prisma.RoleCountOutputTypeDefaultArgs<ExtArgs>
@@ -583,6 +611,7 @@ export type $RolePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     permission: string
     absence: boolean
     tracking: boolean
+    face_auth: boolean
     status: boolean
     created_at: Date
     updated_at: Date
@@ -962,6 +991,7 @@ export interface RoleFieldRefs {
   readonly permission: Prisma.FieldRef<"Role", 'String'>
   readonly absence: Prisma.FieldRef<"Role", 'Boolean'>
   readonly tracking: Prisma.FieldRef<"Role", 'Boolean'>
+  readonly face_auth: Prisma.FieldRef<"Role", 'Boolean'>
   readonly status: Prisma.FieldRef<"Role", 'Boolean'>
   readonly created_at: Prisma.FieldRef<"Role", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"Role", 'DateTime'>

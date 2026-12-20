@@ -34,6 +34,7 @@ export interface IUser extends Omit<User, "vector"> {
   cabang: string;
   area: string;
   Role: Role;
+  faceVerified?: boolean;
 }
 
 export interface IPermission {

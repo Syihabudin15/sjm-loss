@@ -75,6 +75,7 @@ enum EAbsenceTime {
   IN
   VISIT
   LEAVE
+  FACEAUTH
 }
 
 model Role {
@@ -84,6 +85,7 @@ model Role {
   permission  String      @db.Text
   absence     Boolean     @default(false)
   tracking    Boolean     @default(false)
+  face_auth   Boolean     @default(false)
 
   status     Boolean  @default(true)
   created_at DateTime @default(now())

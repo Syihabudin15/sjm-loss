@@ -25,6 +25,10 @@ const AbsenceLayout = dynamic(
   },
 );
 
+const FaceAuthLayout = dynamic(() => import("@/components/FaceAuthLayout"), {
+  ssr: false,
+});
+
 export default function ILayout({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -102,6 +106,47 @@ export default function ILayout({ children }: { children: React.ReactNode }) {
     return () => clearInterval(interval);
   }, [user, getNotif]);
 
+  // 4. Sesi role face_auth: perpanjang 2 jam selama user masih berinteraksi
+  useEffect(() => {
+    if (!user?.Role?.face_auth || user.faceVerified !== true) return;
+
+    let lastPing = 0;
+    let pinging = false;
+    const ping = async () => {
+      if (pinging || Date.now() - lastPing < 60_000) return;
+      pinging = true;
+      lastPing = Date.now();
+      try {
+        const res = await fetch("/api/auth", {
+          method: "PATCH",
+          cache: "no-store",
+        });
+        if (res.status === 401) window.location.replace("/");
+      } catch (error) {
+        console.error("Gagal memperbarui sesi:", error);
+      } finally {
+        pinging = false;
+      }
+    };
+
+    const onActivity = () => {
+      void ping();
+    };
+    window.addEventListener("pointerdown", onActivity);
+    window.addEventListener("keydown", onActivity);
+    window.addEventListener("touchstart", onActivity, { passive: true });
+    window.addEventListener("scroll", onActivity, { passive: true });
+    window.addEventListener("visibilitychange", onActivity);
+
+    return () => {
+      window.removeEventListener("pointerdown", onActivity);
+      window.removeEventListener("keydown", onActivity);
+      window.removeEventListener("touchstart", onActivity);
+      window.removeEventListener("scroll", onActivity);
+      window.removeEventListener("visibilitychange", onActivity);
+    };
+  }, [user?.Role?.face_auth, user?.faceVerified]);
+
   const handleLogout = async () => {
     setLoading(true);
     await fetch("/api/auth", { method: "DELETE" })
@@ -111,6 +156,11 @@ export default function ILayout({ children }: { children: React.ReactNode }) {
       });
     setLoading(false);
   };
+
+  // Role dengan face_auth wajib lolos verifikasi wajah sebelum dashboard terbuka
+  if (user?.Role?.face_auth && user.faceVerified !== true) {
+    return <FaceAuthLayout user={user} />;
+  }
 
   const isMobile = windowWidth < 600;
 

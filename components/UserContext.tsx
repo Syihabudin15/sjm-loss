@@ -26,6 +26,7 @@ export const UserProvider = ({ children }: { children: React.ReactNode }) => {
             created_at: res.data.created_at,
             updated_at: res.data.updated_at,
             Role: res.data.Role,
+            faceVerified: res.data.face_verified === true,
             roleId: res.data.roleId,
             area: res.data.area,
             nip: res.data.nip,
