@@ -37,6 +37,23 @@ interface FaceAuthStatus {
   verified: boolean;
 }
 
+// Pengaman agar tidak terjadi reload berulang saat status sudah terverifikasi
+// tetapi halaman tujuan belum ikut tersinkron.
+const VERIFIED_REDIRECT_KEY = "faceauth:redirect-at";
+
+const allowAutoRedirect = () => {
+  try {
+    const last = Number(
+      window.sessionStorage.getItem(VERIFIED_REDIRECT_KEY) ?? 0,
+    );
+    if (Date.now() - last < 20_000) return false;
+    window.sessionStorage.setItem(VERIFIED_REDIRECT_KEY, String(Date.now()));
+    return true;
+  } catch {
+    return true;
+  }
+};
+
 export default function FaceAuthLayout({ user }: { user?: IUser }) {
   const [status, setStatus] = useState<FaceAuthStatus | null>(null);
   const [loadingStatus, setLoadingStatus] = useState(true);
@@ -72,8 +89,19 @@ export default function FaceAuthLayout({ user }: { user?: IUser }) {
       if (!response.ok || !result.data) {
         throw new Error(result.msg || "Gagal memuat status verifikasi wajah");
       }
-      if (!result.data.face_auth || result.data.verified) {
+      if (!result.data.face_auth) {
         window.location.replace("/dash");
+        return;
+      }
+      if (result.data.verified) {
+        // Sudah terverifikasi (mis. dari perangkat lain): buka dashboard.
+        // Jika baru saja dialihkan, tampilkan tombol agar tidak reload berulang.
+        if (allowAutoRedirect()) {
+          window.location.replace("/dash");
+          return;
+        }
+        setStatus(result.data);
+        setVerified(true);
         return;
       }
       setStatus(result.data);
@@ -400,6 +428,13 @@ export default function FaceAuthLayout({ user }: { user?: IUser }) {
                 Mengalihkan ke dashboard...
               </p>
               <Loader2 className="mx-auto mt-4 animate-spin text-emerald-700" />
+              <button
+                type="button"
+                onClick={() => window.location.replace("/dash")}
+                className="mt-4 w-full rounded-2xl bg-emerald-700 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-800"
+              >
+                Buka dashboard
+              </button>
             </section>
           ) : loadingStatus && !status ? (
             <div className="flex min-h-40 flex-col items-center justify-center gap-3 text-sm text-slate-500">

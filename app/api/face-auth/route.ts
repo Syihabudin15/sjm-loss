@@ -7,14 +7,31 @@ import {
   readFaceVector,
   recordFaceAuthDetail,
 } from "@/libs/FaceAuthUtils";
-import { GetUserSession } from "../utils/wheres";
 import prisma from "@/libs/Prisma";
+
+// Query langsung ke database (tanpa cache Redis) agar gate verifikasi wajah
+// tidak ikut menggantung saat server cache bermasalah.
+const findSessionUser = async (userId: string) =>
+  prisma.user.findFirst({
+    where: { id: userId },
+    select: { id: true, fullname: true, roleId: true },
+  });
+
+// Pencatatan FACEAUTH bersifat audit: kegagalan menyimpan absensi tidak boleh
+// menghalangi proses verifikasi wajah.
+const safeRecordFaceAuthDetail = async (userId: string, description: string) => {
+  try {
+    await recordFaceAuthDetail(userId, description);
+  } catch (error) {
+    console.error("Failed to record face auth absence detail", error);
+  }
+};
 
 export const GET = async () => {
   const session = await getSession();
   if (!session)
     return NextResponse.json({ msg: "Sesi berakhir" }, { status: 401 });
-  const user = await GetUserSession(session);
+  const user = await findSessionUser(session.user.id);
   if (!user)
     return NextResponse.json({ msg: "Sesi berakhir" }, { status: 401 });
 
@@ -55,7 +72,7 @@ export const POST = async (request: NextRequest) => {
   const session = await getSession();
   if (!session)
     return NextResponse.json({ msg: "Sesi berakhir" }, { status: 401 });
-  const user = await GetUserSession(session);
+  const user = await findSessionUser(session.user.id);
   if (!user)
     return NextResponse.json({ msg: "Sesi berakhir" }, { status: 401 });
 
@@ -95,7 +112,10 @@ export const POST = async (request: NextRequest) => {
         where: { id: user.id },
         data: { vector: descriptor },
       });
-      await recordFaceAuthDetail(user.id, "Registrasi wajah login berhasil");
+      await safeRecordFaceAuthDetail(
+        user.id,
+        "Registrasi wajah login berhasil",
+      );
       await markFaceVerified();
       return NextResponse.json(
         { msg: "Wajah berhasil didaftarkan", status: 201 },
@@ -124,7 +144,10 @@ export const POST = async (request: NextRequest) => {
       );
     }
 
-    await recordFaceAuthDetail(user.id, "Verifikasi wajah login berhasil");
+    await safeRecordFaceAuthDetail(
+      user.id,
+      "Verifikasi wajah login berhasil",
+    );
     await markFaceVerified();
     return NextResponse.json(
       { msg: "Verifikasi wajah berhasil", status: 200 },

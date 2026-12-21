@@ -8,13 +8,30 @@ import { clearCacheHash, getCacheJSON, setCacheJSON } from "./redisservice";
  * verifikasi wajah lagi.
  */
 export const FACE_AUTH_GRACE_TTL = 2 * 60 * 60;
+// Redis tidak boleh memblokir login/gate bila server cache lambat atau mati
+const FACE_AUTH_REDIS_TIMEOUT = 1500;
 
 const faceAuthCacheKey = (userId: string) => `faceauth:${userId}`;
 
+const withTimeout = async <T>(task: Promise<T>, fallback: T): Promise<T> => {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      task,
+      new Promise<T>((resolve) => {
+        timer = setTimeout(() => resolve(fallback), FACE_AUTH_REDIS_TIMEOUT);
+      }),
+    ]);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+};
+
 /** Apakah user sudah lolos verifikasi wajah di perangkat mana pun. */
 export const isFaceAuthVerified = async (userId: string) => {
-  const cached = await getCacheJSON<{ verified: boolean }>(
-    faceAuthCacheKey(userId),
+  const cached = await withTimeout(
+    getCacheJSON<{ verified: boolean }>(faceAuthCacheKey(userId)),
+    null,
   );
   return cached?.verified === true;
 };
@@ -24,12 +41,15 @@ export const setFaceAuthVerified = async (
   userId: string,
   ttlSeconds = FACE_AUTH_GRACE_TTL,
 ) => {
-  await setCacheJSON(faceAuthCacheKey(userId), { verified: true }, ttlSeconds);
+  await withTimeout(
+    setCacheJSON(faceAuthCacheKey(userId), { verified: true }, ttlSeconds),
+    undefined,
+  );
 };
 
 /** Menghapus status verifikasi wajah user. */
 export const clearFaceAuthVerified = async (userId: string) => {
-  await clearCacheHash(faceAuthCacheKey(userId));
+  await withTimeout(clearCacheHash(faceAuthCacheKey(userId)), undefined);
 };
 
 /**
